@@ -8,7 +8,7 @@ export const MIGRATION_TABLES = [
   "workspaces", "principals", "credentials", "projects", "spaces", "grants",
   "sources", "revisions", "jobs", "facts", "supports", "idempotency", "audit",
   "memory_bindings", "memory_grants", "memory_events", "memory_roots", "memory_heads",
-  "memory_jobs", "memory_entities", "memory_aliases", "memories", "memory_supports",
+  "memory_jobs", "memory_entities", "memory_aliases", "memories", "memory_supports", "memory_view_exclusions",
   "memory_lineage", "memory_changes", "memory_change_invalidations", "memory_versions",
   "memory_recalls", "memory_feedback", "memory_scoped_aliases", "memory_alias_sources",
   "memory_entity_targets", "memory_entity_equivalences",

@@ -1,0 +1,2162 @@
+# Synthetic proposal titles and questions. Each group starts a numbered list of text fragments.
+# Q rows have a question, answer span (or -), first passage, then alternatives. Numbers join fragments in order.
+
+@	view4-0
+1	swapping the cream in the soup for coconut milk
+2	swapping the coconut milk in the soup for cream
+Q	How do you feel about using coconut milk in place of cream in the soup?	+	1	2
+Q	Is replacing the coconut milk in our soup with cream something you'd recommend?	+	2	1
+Q	Should we use oat milk instead of cream in the soup?	-	1	2
+Q	What do you think of adding cream to the soup alongside the coconut milk?	-	1	2
+
+@	view4-1
+1	chilling the cookie dough before shaping it
+2	chilling the cookie dough after shaping it
+Q	Should the cookie mixture go in the fridge before I roll it into balls?	+	1	2
+Q	Once I've shaped the cookie dough, would you refrigerate it before baking?	+	2	1
+Q	Do you think I should freeze the unshaped cookie dough?	-	1	2
+Q	Any thoughts on cooling the baking sheet before I scoop the dough onto it?	-	1	2
+
+@	view4-2
+1	cutting the sugar in the jam by a third
+2	cutting the sugar in the jam to a third
+Q	Would you keep two thirds of the usual sugar for this jam?	+	1	2
+Q	What do you think of making jam with just one third as much sugar as usual?	+	2	1
+Q	Should I halve the amount of sugar in the jam?	-	1	2
+Q	How would you feel about using a third more sugar for the jam?	-	1	2
+
+@	view4-3
+1	serving the salad dressing on the side at lunch
+2	tossing the salad with dressing before lunch
+Q	Do you like the idea of serving the lunch salad with a separate jug of dressing?	+	1	2
+Q	Should we mix the dressing through the salad ahead of the midday meal?	+	2	1
+Q	How about skipping salad dressing entirely for lunch?	-	1	2
+Q	Would you offer two kinds of salad dressing at lunch?	-	1	2
+
+@	view4-4
+1	roasting the peppers whole for the dip
+2	roasting the peppers in strips for the dip
+Q	For the dip, do you think I should leave the peppers intact in the oven?	+	1	2
+Q	Would you slice the peppers lengthwise into ribbons before roasting them for the dip?	+	2	1
+Q	Do you like the idea of grilling halved peppers for the dip?	-	1	2
+Q	Would raw peppers work in the dip in your view?	-	1	2
+
+@	view4-5
+1	splitting one large pizza between three people
+2	ordering three small pizzas for three people
+Q	Would you have the three of us share a single large pizza?	+	1	2
+Q	Do you think each of us three should get a small pizza of our own?	+	2	1
+Q	Do two medium pizzas for the three of us sound right to you?	-	1	2
+Q	Would you share a large pizza between four of us?	-	1	2
+
+@	view4-6
+1	letting the bread rise overnight in the fridge
+2	letting the bread rise overnight on the counter
+Q	What's your take on an overnight cold proof in the refrigerator for the loaf?	+	1	2
+Q	Should I leave the dough to rise on the kitchen worktop till morning?	+	2	1
+Q	Would you do a short rise in a warm oven for this loaf?	-	1	2
+Q	What do you think about storing the baked loaf in the fridge overnight?	-	1	2
+
+@	view4-7
+1	grating lemon zest into the pancake batter
+2	sprinkling lemon zest over the cooked pancakes
+Q	How does mixing grated lemon peel into the pancakes before cooking sound to you?	+	1	2
+Q	Would you finish the pancakes with a dusting of grated lemon peel?	+	2	1
+Q	Should I squeeze fresh lemon juice into the batter?	-	1	2
+Q	Do you think grated orange peel would make a good pancake topping?	-	1	2
+
+@	view4-8
+1	making sandwiches for the trip the night before
+2	making sandwiches for the trip on the morning of departure
+Q	Would you put the travel sandwiches together the evening before we leave?	+	1	2
+Q	Think we should assemble our sandwiches the morning we set off?	+	2	1
+Q	How about buying sandwiches at the station for the trip?	-	1	2
+Q	Would you pack separate sandwich fixings to assemble on the train?	-	1	2
+
+@	view4-9
+1	freezing leftover broth in ice cube trays
+2	freezing leftover broth in pint containers
+Q	What was your take on using ice trays to freeze the extra stock in little cubes?	+	1	2
+Q	Do you think I should freeze the spare stock in one-pint tubs?	+	2	1
+Q	Would you chill the leftover stock in a pitcher for tomorrow?	-	1	2
+Q	Should I pour the spare broth into quart bags for the freezer?	-	1	2
+
+@	view4-10
+1	turning the sofa to face the window
+2	turning the sofa away from the window
+Q	Would you orient the couch so we look out the window when we sit down?	+	1	2
+Q	How do you feel about having the back of the couch toward the window?	+	2	1
+Q	Does putting the sofa at right angles to the window appeal to you?	-	1	2
+Q	Would you center the armchair in front of the window?	-	1	2
+
+@	view4-11
+1	replacing the hallway carpet with cork flooring
+2	laying carpet over the cork floor in the hallway
+Q	Would you pull up the hall carpet and put down cork instead?	+	1	2
+Q	What do you think of covering the existing cork in the hall with carpeting?	+	2	1
+Q	Should we put a runner over the carpet in the hall?	-	1	2
+Q	Would you replace the cork in the entryway with tile?	-	1	2
+
+@	view4-12
+1	hanging the mirror above the dresser
+2	hanging the mirror beside the dresser
+Q	Should I mount the mirror over the chest of drawers?	+	1	2
+Q	In your opinion, would the mirror work on the wall next to the chest of drawers?	+	2	1
+Q	Would you prop a mirror against the wall on the floor across from the dresser?	-	1	2
+Q	Should we attach a mirror to the door of the wardrobe next to the dresser?	-	1	2
+
+@	view4-13
+1	converting the guest room into an office
+2	converting the office into a guest room
+Q	Should we turn the spare bedroom into a study?	+	1	2
+Q	Would you make our home office into a room for overnight visitors?	+	2	1
+Q	How does combining a guest bedroom and a study in one room sound to you?	-	1	2
+Q	What do you think of using the guest room as a sewing room?	-	1	2
+
+@	view4-14
+1	taking six inches off the length of the kitchen curtains
+2	adding six inches to the length of the kitchen curtains
+Q	Would you shorten the curtains in the kitchen by half a foot?	+	1	2
+Q	Do you like the idea of extending the kitchen drapes by half a foot?	+	2	1
+Q	Should we hem the kitchen curtains three inches shorter?	-	1	2
+Q	Would you add six inches to the width of each kitchen curtain panel?	-	1	2
+
+@	view4-15
+1	painting only the inside of the front door blue
+2	painting only the outside of the front door blue
+Q	How about putting blue on just the indoor face of the entrance door?	+	1	2
+Q	Would you choose blue for the street side of the front door alone?	+	2	1
+Q	Should we paint both sides of the front door blue?	-	1	2
+Q	Do you think a blue frame would suit the front door?	-	1	2
+
+@	view4-16
+1	moving the reading lamp from the desk to the nightstand
+2	moving the reading lamp from the nightstand to the desk
+Q	Should we put the desk's reading light on the bedside table instead?	+	1	2
+Q	Would you take the reading light by the bed over to the work desk?	+	2	1
+Q	Any thoughts on shifting the desk lamp to the windowsill?	-	1	2
+Q	Should I add a second reading light by the bed?	-	1	2
+
+@	view4-17
+1	putting open shelves on both sides of the fireplace
+2	putting closed cabinets on both sides of the fireplace
+Q	Would you flank the hearth with shelves that have no doors?	+	1	2
+Q	What do you make of cupboards with doors to the left and right of the fireplace?	+	2	1
+Q	Should we run an open shelf above the fireplace?	-	1	2
+Q	Would you put a cabinet on just the left side of the hearth?	-	1	2
+
+@	view4-18
+1	keeping the round table and selling the square one
+2	keeping the square table and selling the round one
+Q	Would you hang on to the circular table and find a buyer for the square one?	+	1	2
+Q	Do you think we should sell the circular table and hold on to the square one?	+	2	1
+Q	How do you feel about trading both tables for an oval one?	-	1	2
+Q	Would you keep the round table and give the square one away?	-	1	2
+
+@	view4-19
+1	fitting a dimmer to the dining room ceiling light
+2	fitting a dimmer to the dining room wall lights
+Q	Should we make the overhead light in the dining room adjustable in brightness?	+	1	2
+Q	Would you add a brightness control for the dining room sconces?	+	2	1
+Q	What about a timer for the dining room ceiling light?	-	1	2
+Q	Do you think the table lamps in the dining room should be dimmable?	-	1	2
+
+@	view4-20
+1	moving the basil from the windowsill to the balcony
+2	moving the basil from the balcony to the windowsill
+Q	Would you take the basil by the window outside onto the balcony?	+	1	2
+Q	Should I bring the balcony basil inside and set it on the window ledge?	+	2	1
+Q	How do you feel about moving the basil from the window to the kitchen counter?	-	1	2
+Q	Would you start fresh basil seeds on the balcony?	-	1	2
+
+@	view4-21
+1	planting a hedge along the driveway
+2	planting a hedge across the back of the yard
+Q	Do you think a row of shrubs should line the drive?	+	1	2
+Q	How would a living hedge look along the rear boundary of the garden in your view?	+	2	1
+Q	Would you line the front walk with a hedge?	-	1	2
+Q	Should I put a wooden fence along the driveway?	-	1	2
+
+@	view4-22
+1	watering the flower beds every other morning
+2	watering the flower beds every other evening
+Q	Would you give the flowers a drink in the morning on alternate days?	+	1	2
+Q	Does watering the beds in the evening every second day sound sensible to you?	+	2	1
+Q	How about watering the flower beds each morning?	-	1	2
+Q	Should I run the sprinklers on the lawn every other evening?	-	1	2
+
+@	view4-23
+1	growing strawberries in hanging baskets
+2	growing strawberries in raised beds
+Q	What do you think of suspended planters for the strawberries?	+	1	2
+Q	Would you put the strawberry plants in garden beds built up above ground level?	+	2	1
+Q	Do you like the idea of strawberries in window boxes?	-	1	2
+Q	Would you try hanging baskets for cherry tomatoes?	-	1	2
+
+@	view4-24
+1	giving the extra seedlings to the school garden
+2	giving the extra seedlings to the community garden
+Q	Should the school get our spare young plants for its garden?	+	1	2
+Q	Would you donate the young plants we have left over to the neighborhood garden?	+	2	1
+Q	What about selling the surplus seedlings at the school fair?	-	1	2
+Q	Are you in favor of giving spare seed packets to the community garden?	-	1	2
+
+@	view4-25
+1	reducing the lawn to half its present area
+2	increasing the lawn to twice its present area
+Q	Would you cut the area covered by grass in half?	+	1	2
+Q	What's your opinion on doubling the amount of space devoted to grass?	+	2	1
+Q	Should we take out a quarter of the lawn?	-	1	2
+Q	Do you think we should cut the grass to half its current height?	-	1	2
+
+@	view4-26
+1	placing the compost bin inside the shed
+2	placing the compost bin behind the shed
+Q	How do you feel about keeping the composter in the garden shed?	+	1	2
+Q	Do you think the space just behind the garden shed would work for our composter?	+	2	1
+Q	What would you say to a compost bin right beside the shed door?	-	1	2
+Q	Should I keep the recycling bin in the shed?	-	1	2
+
+@	view4-27
+1	training the roses up the arch
+2	training the roses along the fence
+Q	Do you like the idea of guiding the climbing roses over the garden archway?	+	1	2
+Q	Does guiding the roses along the fence line strike you as a good idea?	+	2	1
+Q	Should we put a trellis on the house for the roses to climb?	-	1	2
+Q	Any thoughts on growing jasmine over the arch?	-	1	2
+
+@	view4-28
+1	saving seeds from the earliest tomatoes
+2	saving seeds from the largest tomatoes
+Q	Should I collect seed for next year from the tomatoes that ripen first?	+	1	2
+Q	Would you keep the seeds out of the biggest tomatoes for replanting?	+	2	1
+Q	What do you think of taking seeds from the last tomatoes of the season?	-	1	2
+Q	Would you save seeds from the largest squash?	-	1	2
+
+@	view4-29
+1	renting a garden plot for one season
+2	renting a garden plot for a full year
+Q	Do you think I should lease an allotment for just the growing season?	+	1	2
+Q	Would you sign up for twelve months of allotment rental?	+	2	1
+Q	How about sharing a garden plot with someone for two seasons?	-	1	2
+Q	Should I buy a small plot for gardening?	-	1	2
+
+@	view4-30
+1	cycling to work and taking the bus home
+2	taking the bus to work and cycling home
+Q	Would you go by bike on the way to the office and by bus on the way back?	+	1	2
+Q	Does riding the bus in and pedaling home after work sound good to you?	+	2	1
+Q	Should I ride my bike both ways on workdays?	-	1	2
+Q	How do you feel about walking to the office and coming home by bus?	-	1	2
+
+@	view4-31
+1	picking up the dry cleaning before the groceries
+2	picking up the groceries before the dry cleaning
+Q	Would you collect the clothes from the dry cleaner first and pick up our food order afterward?	+	1	2
+Q	Would you collect the food order and then stop at the dry cleaner's?	+	2	1
+Q	What about having the groceries delivered while I collect the dry cleaning?	-	1	2
+Q	Would you ask a neighbor to pick up the dry cleaning on grocery day?	-	1	2
+
+@	view4-32
+1	switching from a monthly bus pass to single tickets
+2	switching from single bus tickets to a monthly pass
+Q	Should I drop my monthlong bus pass and pay for each ride instead?	+	1	2
+Q	How about replacing the individual bus fares with one pass for the month?	+	2	1
+Q	Would you buy a weekly pass for the bus?	-	1	2
+Q	Do you think an annual transit pass would suit me?	-	1	2
+
+@	view4-33
+1	meeting the carpool on the east side of the library
+2	meeting the carpool on the west side of the library
+Q	Would you choose the eastern side of the library as our shared ride pickup point?	+	1	2
+Q	What's your take on everyone catching the carpool by the library's western wall?	+	2	1
+Q	Should our carpool meet north of the library?	-	1	2
+Q	How about a carpool stop outside the east entrance of the museum?	-	1	2
+
+@	view4-34
+1	asking Jo to give Kim a lift to practice
+2	asking Kim to give Jo a lift to practice
+Q	Should we see if Jo can drive Kim to training?	+	1	2
+Q	What's your opinion of asking Kim to drive Jo to training?	+	2	1
+Q	Do you think Jo should pick Kim up after practice?	-	1	2
+Q	Would you ask Kim to take Pat to training?	-	1	2
+
+@	view4-35
+1	getting off the train one stop before our usual station
+2	getting off the train one stop past our usual station
+Q	Would you hop off at the station just before our usual train stop?	+	1	2
+Q	Do you think we should stay on the train until the station after ours?	+	2	1
+Q	How would you feel about leaving the train two stations early?	-	1	2
+Q	Would you board the train one stop farther down the line?	-	1	2
+
+@	view4-36
+1	moving our grocery delivery up by two hours
+2	pushing our grocery delivery back by two hours
+Q	Should we get the shopping dropped off a couple of hours earlier?	+	1	2
+Q	Would you reschedule the grocery drop for two hours later?	+	2	1
+Q	Do you think we should move grocery pickup two hours earlier?	-	1	2
+Q	What about postponing our grocery delivery until tomorrow?	-	1	2
+
+@	view4-37
+1	locking the bike at the station overnight
+2	bringing the bike home from the station each night
+Q	Would you lock the bike up at the railway station and leave it there till morning?	+	1	2
+Q	Do you think I should take the bicycle back home from the station every evening?	+	2	1
+Q	How about renting a bike locker at work for overnight use?	-	1	2
+Q	Would you leave the bike at the station only during the day?	-	1	2
+
+@	view4-38
+1	buying a return ferry ticket in advance
+2	buying just the outbound ferry ticket in advance
+Q	Should I prepay for the ferry both there and back?	+	1	2
+Q	Would you book only the ferry ride out ahead of time?	+	2	1
+Q	What do you think of booking just the ferry trip home in advance?	-	1	2
+Q	Would you wait until we reach the pier to buy round-trip tickets?	-	1	2
+
+@	view4-39
+1	taking the riverside path to the bakery
+2	taking the hill route to the bakery
+Q	Would you follow the trail by the river to get to the bread shop?	+	1	2
+Q	Do you reckon we should go over the hill on the way to the bakery?	+	2	1
+Q	Should we take the riverside path back from the bakery?	-	1	2
+Q	Would you go to the bakery through the market square?	-	1	2
+
+@	view4-40
+1	reserving the picnic shelter for the morning
+2	reserving the picnic shelter for the afternoon
+Q	Do you think we should book the covered picnic area for the slot before noon?	+	1	2
+Q	Would you choose the after-lunch slot for our picnic pavilion booking?	+	2	1
+Q	Should we hire the shelter for the entire day?	-	1	2
+Q	How about booking a picnic table out in the open for the morning?	-	1	2
+
+@	view4-41
+1	having each household bring a dish to share at the picnic
+2	having each household bring its own picnic meal
+Q	Would you make it a potluck picnic with every household contributing a dish?	+	1	2
+Q	Do you think every family should pack food just for themselves for the picnic?	+	2	1
+Q	What do you think of asking one household to cook for the whole picnic?	-	1	2
+Q	Should we order individual picnic lunches from a café?	-	1	2
+
+@	view4-42
+1	building a footbridge over the creek near the playground
+2	building a footbridge over the creek near the boathouse
+Q	How do you feel about building a pedestrian bridge across the stream next to the play area?	+	1	2
+Q	Where do you stand on putting a walking bridge across the stream beside the boat shed?	+	2	1
+Q	How would you feel about stepping stones across the creek near the playground?	-	1	2
+Q	Would you put a footbridge across the creek by the tennis courts?	-	1	2
+
+@	view4-43
+1	keeping the dog park open an hour later
+2	opening the dog park an hour earlier
+Q	Would you push closing time back by sixty minutes at the off-leash park?	+	1	2
+Q	Are you in favor of letting dogs into the park an hour sooner each morning?	+	2	1
+Q	Do you think the dog park should close an hour earlier?	-	1	2
+Q	Should we shift the entire dog park schedule an hour later?	-	1	2
+
+@	view4-44
+1	adding benches that face the pond
+2	adding benches with their backs to the pond
+Q	Would you install seats looking out over the pond?	+	1	2
+Q	Do you like the idea of new benches facing away from the water at the pond?	+	2	1
+Q	How about installing benches side-on to the pond?	-	1	2
+Q	Should we add a pair of benches facing each other across the path by the pond?	-	1	2
+
+@	view4-45
+1	making the lakeside trail one-way clockwise
+2	making the lakeside trail one-way counterclockwise
+Q	Would you require walkers circling the lake to keep the water on their right?	+	1	2
+Q	Should everyone on the path around the lake have to keep the water on their left?	+	2	1
+Q	Do you think walkers should be able to go either way around the lake?	-	1	2
+Q	What about limiting clockwise travel around the lake to cyclists?	-	1	2
+
+@	view4-46
+1	charging five dollars per boat for the lake cleanup
+2	charging five dollars per person for the lake cleanup
+Q	Would you set the lake cleanup fee at $5 for each boat regardless of crew size?	+	1	2
+Q	Should each volunteer pay $5 to join the lake cleanup?	+	2	1
+Q	How does a ten-dollar fee per boat for the lake cleanup sound to you?	-	1	2
+Q	Would you pay people five dollars each to help clean up the lake?	-	1	2
+
+@	view4-47
+1	setting aside the north field for kite flying on Sundays
+2	setting aside the north field for kite flying on Saturdays
+Q	How do you feel about reserving the northern field for kites every Sunday?	+	1	2
+Q	Should Saturday be the day the north meadow is given over to kite flyers?	+	2	1
+Q	Would you reserve the south field for kites on Sundays?	-	1	2
+Q	Do you think the north field should be set aside for model planes on Saturdays?	-	1	2
+
+@	view4-48
+1	running the park shuttle only from the station to the gardens
+2	running the park shuttle only from the gardens to the station
+Q	Would you have the park bus carry passengers only from the train stop out to the gardens?	+	1	2
+Q	Should the park bus make passenger trips exclusively back to the station from the gardens?	+	2	1
+Q	What do you think of a park shuttle running both ways between the gardens and the station?	-	1	2
+Q	Would you shuttle people from the station to the zoo instead?	-	1	2
+
+@	view4-49
+1	holding an outdoor film screening at sunset
+2	holding an outdoor film screening at sunrise
+Q	Would you start the open-air movie as the sun goes down?	+	1	2
+Q	How about showing a movie outside at sunup?	+	2	1
+Q	Should we start the outdoor show an hour before sunset?	-	1	2
+Q	Would you arrange an indoor screening at sundown?	-	1	2
+
+@	view4-50
+1	spending two nights in the city before heading to the coast
+2	spending two nights in the city after visiting the coast
+Q	Would you give the city a couple of nights before we go to the seaside?	+	1	2
+Q	How do you feel about doing the coast first and then staying in town for two nights?	+	2	1
+Q	Should we spend two nights at the seaside before our day trip into the city?	-	1	2
+Q	What do you think of just one night in the city before the coast?	-	1	2
+
+@	view4-51
+1	booking a hotel room with two single beds
+2	booking a hotel room with one double bed
+Q	Would you go for a twin room with separate beds at the hotel?	+	1	2
+Q	How do you feel about a hotel room with a single double bed?	+	2	1
+Q	Would you reserve two separate hotel rooms with one single bed in each?	-	1	2
+Q	What about booking a hotel room with a pair of double beds?	-	1	2
+
+@	view4-52
+1	taking a guided walking tour of the old town
+2	exploring the old town on foot without a guide
+Q	How do you feel about getting a guide to show us the historic quarter on foot?	+	1	2
+Q	Do you think we should explore the historic center ourselves on foot with no guide?	+	2	1
+Q	Do you think we should tour the old town on a sightseeing bus?	-	1	2
+Q	Should we book a guided bike ride through the historic district?	-	1	2
+
+@	view4-53
+1	checking a single shared suitcase for the flight
+2	checking one suitcase apiece for the flight
+Q	Would you have us share a single bag in the plane's hold?	+	1	2
+Q	Should we each send a suitcase through at the airline counter?	+	2	1
+Q	What do you think of both of us traveling with carry-ons only?	-	1	2
+Q	How about checking three suitcases for the two of us?	-	1	2
+
+@	view4-54
+1	renting a car at the airport and returning it downtown
+2	renting a car downtown and returning it at the airport
+Q	Would you pick up the hire car when we land and drop it off in the city center?	+	1	2
+Q	How does collecting the rental car in town and handing it back at the airport sound?	+	2	1
+Q	Should we collect the rental car at the airport and return it there too?	-	1	2
+Q	Would you pick up a car downtown and drop it at the ferry terminal?	-	1	2
+
+@	view4-55
+1	adding a day to the mountain leg of the trip
+2	trimming a day from the mountain leg of the trip
+Q	Do you think we should spend an extra day up in the mountains on this trip?	+	1	2
+Q	Would you shorten our time in the mountains by one day?	+	2	1
+Q	How about moving the mountain visit a day earlier without changing its length?	-	1	2
+Q	Should we extend the beach portion of the trip by a day?	-	1	2
+
+@	view4-56
+1	visiting the museum on the first day it's open after renovation
+2	visiting the museum on the last day before it closes for renovation
+Q	Would you go to the museum on reopening day after the renovations?	+	1	2
+Q	Would you see the museum the day before it shuts for renovations?	+	2	1
+Q	How about visiting the museum a week after it reopens?	-	1	2
+Q	Would you tour the museum virtually during the renovation?	-	1	2
+
+@	view4-57
+1	paying extra for an aisle seat on the outbound flight
+2	paying extra for an aisle seat on the return flight
+Q	Would you spend more to sit on the aisle when we fly out?	+	1	2
+Q	Is an aisle seat on the flight home worth the surcharge to you?	+	2	1
+Q	Should I pay for a window seat on the way out?	-	1	2
+Q	Would you upgrade to extra legroom on both flights?	-	1	2
+
+@	view4-58
+1	staying in the same inn for the entire walking holiday
+2	staying in a different inn every night of the walking holiday
+Q	Would you use a single inn as our base for the whole hiking trip?	+	1	2
+Q	What do you think about changing inns each night as we hike?	+	2	1
+Q	How would you feel about using two inns for our week of walking, swapping halfway?	-	1	2
+Q	Should we camp for the entire hiking trip?	-	1	2
+
+@	view4-59
+1	moving our island trip from June to September
+2	moving our island trip from September to June
+Q	Should we postpone the June island getaway until September?	+	1	2
+Q	Would you bring the September visit to the island forward to June?	+	2	1
+Q	Do you think we should move the June island vacation to July?	-	1	2
+Q	What about adding a September island weekend while keeping the June trip?	-	1	2
+
+@	view4-60
+1	opening the concert with the acoustic set
+2	closing the concert with the acoustic set
+Q	Would you kick off the show with the unplugged songs?	+	1	2
+Q	How does saving the unplugged numbers for the very end of the gig sound to you?	+	2	1
+Q	Should we put the acoustic set just after the intermission?	-	1	2
+Q	What do you think of playing unplugged for the whole concert?	-	1	2
+
+@	view4-61
+1	letting the drummer choose the encore
+2	letting the singer choose the encore
+Q	Do you think the person on drums should pick what we play when we're called back onstage?	+	1	2
+Q	Would you leave the choice of encore to the vocalist?	+	2	1
+Q	How about letting the audience vote on our encore?	-	1	2
+Q	Should the drummer pick the song that opens the show?	-	1	2
+
+@	view4-62
+1	having the choir rehearse twice a week for half an hour each time
+2	having the choir rehearse once a week for an hour
+Q	Would you split choir practice into two thirty-minute sessions each week?	+	1	2
+Q	Do you think the singers should get together for one sixty-minute rehearsal every week?	+	2	1
+Q	Would you give the choir two hourlong practices per week?	-	1	2
+Q	What about a single thirty-minute choir practice each week?	-	1	2
+
+@	view4-63
+1	turning down the backing vocals in the chorus
+2	turning up the backing vocals in the chorus
+Q	Would you bring the harmony singers down in the mix for the refrain?	+	1	2
+Q	Do you reckon the backup singers should be louder on the refrain?	+	2	1
+Q	Should we lower the lead vocal in the chorus?	-	1	2
+Q	How do you feel about boosting the backing singers during the verses?	-	1	2
+
+@	view4-64
+1	renting a violin for the first term of lessons
+2	buying a violin for the first term of lessons
+Q	Do you think I should hire a violin for my first term of classes?	+	1	2
+Q	Would you buy a violin for that first term of classes?	+	2	1
+Q	How about borrowing a violin from a friend for the first term?	-	1	2
+Q	Should I rent a viola for my first term of lessons?	-	1	2
+
+@	view4-65
+1	having Tessa teach Arun the piano part
+2	having Arun teach Tessa the piano part
+Q	Would you ask Tessa to show Arun what to play on piano?	+	1	2
+Q	Do you think Tessa should learn the piano line from Arun?	+	2	1
+Q	What about having Tessa show Arun the guitar chords?	-	1	2
+Q	Should Arun and Tessa learn the piano part together from a tutor?	-	1	2
+
+@	view4-66
+1	recording the guitar before the vocals
+2	recording the vocals before the guitar
+Q	Should we lay down the guitar track first and sing over it later?	+	1	2
+Q	Would you track the singing first and add guitar afterward?	+	2	1
+Q	How would you feel about capturing guitar and voice in the same take?	-	1	2
+Q	Do you think we should record the drums before the guitar?	-	1	2
+
+@	view4-67
+1	raising the song by a whole step
+2	lowering the song by a whole step
+Q	Would you transpose the tune up two semitones?	+	1	2
+Q	What's your view on taking the tune down two semitones?	+	2	1
+Q	What's your take on pitching the song up half a step?	-	1	2
+Q	Would you bring the song down an octave?	-	1	2
+
+@	view4-68
+1	selling the band's first album only on vinyl
+2	selling the band's first album only as a download
+Q	Do you like the idea of the band's debut being available to buy exclusively as an LP?	+	1	2
+Q	Would you put the group's debut up for sale solely as a digital download?	+	2	1
+Q	Should the band release its first record for sale on both LP and CD?	-	1	2
+Q	What do you think of giving the group's debut away as a free download?	-	1	2
+
+@	view4-69
+1	switching the dance playlist from shuffle to a fixed order
+2	switching the dance playlist from a fixed order to shuffle
+Q	Would you take the dance mix off random play and stick to a set sequence?	+	1	2
+Q	How about ditching the planned order of the dance tracks and letting them play at random?	+	2	1
+Q	Do you think we should reverse the order of the dance playlist?	-	1	2
+Q	Would you have a DJ choose each dance track on the spot?	-	1	2
+
+@	view4-70
+1	reading the novel before watching the film adaptation
+2	watching the film adaptation before reading the novel
+Q	Should I finish the book first and then see the film based on it?	+	1	2
+Q	Would you see the movie version first and read the book afterward?	+	2	1
+Q	What do you think of alternating chapters of the novel with episodes of the TV adaptation?	-	1	2
+Q	Would you skip the novel and just watch the film?	-	1	2
+
+@	view4-71
+1	letting the host select the next book club title
+2	letting the newest member select the next book club title
+Q	Would you leave our next book choice to whoever hosts the club meeting?	+	1	2
+Q	Should the last person to join the reading group get to pick what we read next?	+	2	1
+Q	What do you think about choosing the next book by a club vote?	-	1	2
+Q	Would you have the host choose next month's discussion leader?	-	1	2
+
+@	view4-72
+1	extending the library loan period from two weeks to three
+2	shortening the library loan period from three weeks to two
+Q	Would you let readers keep library books for 21 days instead of 14?	+	1	2
+Q	How do you feel about cutting the library checkout time from 21 days to 14?	+	2	1
+Q	Should we change the loan period from two weeks to four?	-	1	2
+Q	Would you give people a three-day grace period on late library books?	-	1	2
+
+@	view4-73
+1	donating the cookbooks to the library and keeping the travel guides
+2	donating the travel guides to the library and keeping the cookbooks
+Q	Do you think I should hang on to the guidebooks and give the library my recipe books?	+	1	2
+Q	Would you keep the recipe books and pass the travel guides on to the library?	+	2	1
+Q	Should I donate the cookbooks and travel guides to the library together?	-	1	2
+Q	How about keeping the cookbooks and selling the guidebooks?	-	1	2
+
+@	view4-74
+1	alphabetizing the books by the authors' last names
+2	alphabetizing the books by the authors' first names
+Q	Would you alphabetize the shelves using writers' surnames?	+	1	2
+Q	What do you think of sorting books A to Z by the writers' given names?	+	2	1
+Q	Should I shelve the books alphabetically by title?	-	1	2
+Q	How about arranging the books by the year each author was born?	-	1	2
+
+@	view4-75
+1	switching our magazine subscription from print to digital
+2	switching our magazine subscription from digital to print
+Q	Would you stop the paper copies of our magazine and subscribe online instead?	+	1	2
+Q	Should we trade our electronic magazine subscription for one that comes in the mail on paper?	+	2	1
+Q	Do you think we should subscribe to the magazine in both formats?	-	1	2
+Q	What about canceling the subscription and buying occasional print issues?	-	1	2
+
+@	view4-76
+1	posting the book review under a pen name
+2	posting the book review under my real name
+Q	How do you feel about signing my online book review with a pseudonym?	+	1	2
+Q	Would you put my actual name on the book review I publish online?	+	2	1
+Q	Do you think I should post the review with no byline at all?	-	1	2
+Q	Should I send the review privately to the author under my own name?	-	1	2
+
+@	view4-77
+1	placing the map at the front of the fantasy novel
+2	placing the map at the back of the fantasy novel
+Q	Do you think the fantasy book should open with a map?	+	1	2
+Q	Would you put the map in the final pages of the fantasy book?	+	2	1
+Q	How about a foldout map in the middle of the novel?	-	1	2
+Q	Should I draw a separate map for each chapter of the fantasy story?	-	1	2
+
+@	view4-78
+1	holding the poetry reading in the bookshop after closing
+2	holding the poetry reading in the bookshop before opening
+Q	Would you do the poetry event once the bookstore has shut for the day?	+	1	2
+Q	How does a poetry reading at the bookstore before it opens for business sound to you?	+	2	1
+Q	Should we hold the poetry event during normal bookshop hours?	-	1	2
+Q	Would you move the reading to the café next door after the bookshop closes?	-	1	2
+
+@	view4-79
+1	exchanging one used book for two at the swap
+2	exchanging two used books for one at the swap
+Q	How does giving up one secondhand book to get a pair at the exchange sound to you?	+	1	2
+Q	Do you think I should hand over two old books for a single one at the exchange?	+	2	1
+Q	Should the book swap use an even one-for-one trade?	-	1	2
+Q	Would you let people take two books from the swap without bringing any?	-	1	2
+
+@	view4-80
+1	knitting the scarf lengthwise
+2	knitting the scarf crosswise
+Q	What was your take on knitting the scarf in long rows from end to end?	+	1	2
+Q	Do you think I should knit across the width of the scarf from one edge to the other?	+	2	1
+Q	Would you knit the scarf on the diagonal?	-	1	2
+Q	What's your opinion of crocheting the scarf from end to end?	-	1	2
+
+@	view4-81
+1	making the tote handles out of leftover denim
+2	making the tote body out of leftover denim
+Q	Would you use scraps from old jeans to make the straps for my tote?	+	1	2
+Q	What's your view on sewing the main part of the tote from offcuts of jean fabric?	+	2	1
+Q	How does a pocket made of leftover denim sound to you for the tote?	-	1	2
+Q	Would you make the tote handles from spare canvas?	-	1	2
+
+@	view4-82
+1	putting a zipper on the left side of the skirt
+2	putting a zipper on the right side of the skirt
+Q	On the skirt, do you think the zip belongs in the left seam?	+	1	2
+Q	What's your vote on a right-hand zip for the skirt?	+	2	1
+Q	How would a zipper down the back of the skirt strike you?	-	1	2
+Q	Would you use buttons on the left side of the skirt?	-	1	2
+
+@	view4-83
+1	dyeing the yarn before weaving the blanket
+2	dyeing the blanket after weaving it
+Q	Do you think I should color the yarn first and then weave the throw?	+	1	2
+Q	Were you in favor of weaving the throw first and coloring the finished piece?	+	2	1
+Q	Would you dye just the fringe of the blanket?	-	1	2
+Q	How about weaving the blanket with the yarn in its natural color?	-	1	2
+
+@	view4-84
+1	giving the pottery class an extra hour
+2	cutting an hour from the pottery class
+Q	What did you think of making the ceramics lesson sixty minutes longer?	+	1	2
+Q	How would you feel if we shortened the ceramics session by sixty minutes?	+	2	1
+Q	Would you move pottery class an hour earlier?	-	1	2
+Q	Should the pottery class get an extra half hour?	-	1	2
+
+@	view4-85
+1	glazing the inside of the bowls only
+2	glazing the outside of the bowls only
+Q	What's your view on bowls glazed only on their inner surfaces?	+	1	2
+Q	Do you like a glazed exterior with the inside of each bowl left unglazed?	+	2	1
+Q	Would you put glaze on both surfaces of the bowls?	-	1	2
+Q	What do you think of glazing just the rims of the bowls?	-	1	2
+
+@	view4-86
+1	using the plain cloth as the quilt backing and the print on top
+2	using the print as the quilt backing and the plain cloth on top
+Q	What was your view on a patterned quilt front with a solid color on the reverse?	+	1	2
+Q	Would you put the solid fabric on the front of the quilt and the pattern on the back?	+	2	1
+Q	Would you mix prints and solids on both faces of the quilt?	-	1	2
+Q	How about a quilt with plain fabric on both sides and a patterned border?	-	1	2
+
+@	view4-87
+1	lending my sewing machine to Nina
+2	borrowing Nina's sewing machine
+Q	Do you think I should let Nina use my sewing machine for a while?	+	1	2
+Q	Would you ask Nina if I could use her sewing machine for a bit?	+	2	1
+Q	What do you think about giving Nina my sewing machine to keep?	-	1	2
+Q	How do you feel about renting a sewing machine with Nina?	-	1	2
+
+@	view4-88
+1	framing the embroidery in a round wooden hoop
+2	framing the embroidery in a square wooden frame
+Q	Does displaying the needlework in a round wood hoop appeal to you?	+	1	2
+Q	Do you think a square frame made of wood would suit the stitched piece?	+	2	1
+Q	What was your opinion of a metal hoop for displaying the embroidery?	-	1	2
+Q	Would you mount the embroidery in an oval wood frame?	-	1	2
+
+@	view4-89
+1	selling the handmade cards in packs of six
+2	selling the handmade cards one at a time
+Q	How does offering the handmade greeting cards by the half dozen sound to you?	+	1	2
+Q	Would you put the cards I made up for sale individually?	+	2	1
+Q	What's your take on selling the handmade cards by the dozen?	-	1	2
+Q	Do you think I should give away six handmade cards with every order?	-	1	2
+
+@	view4-90
+1	cropping the photo to a square
+2	cropping the photo to a wide rectangle
+Q	How do you feel about trimming the shot to a one-to-one aspect ratio?	+	1	2
+Q	What's your opinion on giving the picture a broad landscape crop?	+	2	1
+Q	Should I crop the picture into a tall rectangle?	-	1	2
+Q	Should I keep the original photo intact and add square borders?	-	1	2
+
+@	view4-91
+1	printing the wedding photos in black and white
+2	printing the wedding photos in full color
+Q	Would you choose monochrome prints for the pictures of the wedding?	+	1	2
+Q	Did you like the idea of keeping all the colors when we print the wedding shots?	+	2	1
+Q	What do you think of sepia prints for the wedding photos?	-	1	2
+Q	Should we put together a black-and-white wedding slideshow?	-	1	2
+
+@	view4-92
+1	putting the group portrait on the album's front cover
+2	putting the group portrait on the album's last page
+Q	Should the shot of everyone together go on the front cover of the photo book?	+	1	2
+Q	How did you feel about ending the photo book with the picture of the whole group?	+	2	1
+Q	Would you place the group photo on the inside front page of the album?	-	1	2
+Q	Do you think a portrait of the host alone would work on the album cover?	-	1	2
+
+@	view4-93
+1	taking the family photos an hour before sunset
+2	taking the family photos an hour after sunset
+Q	What's your take on starting our family shoot sixty minutes ahead of sundown?	+	1	2
+Q	Would you wait until an hour past sundown to photograph the family?	+	2	1
+Q	Do you reckon we should do our family session right at sunset?	-	1	2
+Q	Should we take pictures of the house an hour before sunset?	-	1	2
+
+@	view4-94
+1	having Jules photograph Sam at the studio
+2	having Sam photograph Jules at the studio
+Q	What did you think about Jules taking a studio portrait of Sam?	+	1	2
+Q	Were you in favor of Jules posing for Sam's camera in the studio?	+	2	1
+Q	Would you have Sam and Jules sit together for a studio portrait?	-	1	2
+Q	Do you think Jules should photograph Sam outdoors?	-	1	2
+
+@	view4-95
+1	buying a used camera body and a new lens
+2	buying a new camera body and a used lens
+Q	Do you like the idea of buying a secondhand camera body with a brand-new lens?	+	1	2
+Q	Would you buy the lens secondhand and get the camera body brand new?	+	2	1
+Q	Should I get both the camera body and the lens secondhand?	-	1	2
+Q	How about buying a new camera body and renting the lens?	-	1	2
+
+@	view4-96
+1	sending guests a link to the whole gallery
+2	sending guests a link to a selection of highlights
+Q	Would you give the guests a link that opens the complete photo collection?	+	1	2
+Q	What's your view on sharing a link with the guests to just the best shots?	+	2	1
+Q	Should I email a few photos as attachments to each guest?	-	1	2
+Q	Would you send the link to the entire album to the hosts alone?	-	1	2
+
+@	view4-97
+1	mounting the camera above the workbench for the tutorial
+2	mounting the camera at the side of the workbench for the tutorial
+Q	Do you like an overhead camera setup over the bench for our how-to video?	+	1	2
+Q	What about filming the tutorial with the camera fixed beside the workbench?	+	2	1
+Q	Should we attach a camera to the front edge of the workbench for the tutorial?	-	1	2
+Q	Would you suspend a microphone over the workbench while filming?	-	1	2
+
+@	view4-98
+1	keeping the original photo files and deleting the edited copies
+2	keeping the edited photos and deleting the original files
+Q	Did you think I should save the untouched photos and get rid of the retouched versions?	+	1	2
+Q	How do you feel about throwing out the unaltered shots and hanging on to the processed ones?	+	2	1
+Q	Should I archive both the originals and the edited images?	-	1	2
+Q	Would you keep the original photos and delete only the thumbnails?	-	1	2
+
+@	view4-99
+1	entering the harbor photo in the landscape contest
+2	entering the harbor photo in the travel contest
+Q	Do you think I should submit my port picture to the landscape photography competition?	+	1	2
+Q	What's your opinion of using the shot of the harbor as my travel photography entry?	+	2	1
+Q	Would you enter the harbor picture in the architecture contest?	-	1	2
+Q	How about submitting the mountain photo to the landscape competition?	-	1	2
+
+@	view4-100
+1	asking guests to wear something green to the party
+2	asking guests to avoid wearing green to the party
+Q	How would you feel about a party dress code that calls for at least one green item?	+	1	2
+Q	Do you think we should tell people to leave green out of their party outfits?	+	2	1
+Q	Should we ask party guests to bring something green to eat?	-	1	2
+Q	How about asking everyone to dress entirely in blue for the party?	-	1	2
+
+@	view4-101
+1	inviting the neighbors for dessert after dinner
+2	inviting the neighbors for drinks before dinner
+Q	Do you think we should ask the folks next door over for something sweet once we've eaten?	+	1	2
+Q	Would you have the people next door join us for a drink ahead of supper?	+	2	1
+Q	How did you feel about inviting the neighbors for the full evening meal?	-	1	2
+Q	What about going next door ourselves for dessert after dinner?	-	1	2
+
+@	view4-102
+1	giving each guest a small plant to take home
+2	asking each guest to bring a small plant
+Q	Should everyone at the party go home with a little plant as a gift from us?	+	1	2
+Q	What's your take on having everyone show up to the party with a little plant?	+	2	1
+Q	Do you like the idea of giving each guest a packet of flower seeds?	-	1	2
+Q	How about asking guests to bring a flower from their garden?	-	1	2
+
+@	view4-103
+1	sending paper invitations to out-of-town guests only
+2	sending paper invitations to local guests only
+Q	Would you limit the printed invites to people who live elsewhere?	+	1	2
+Q	Do you think just the guests from around here should get physical invitation cards?	+	2	1
+Q	What was your opinion on mailing paper invitations to everyone?	-	1	2
+Q	Would you send an email invitation only to guests from out of town?	-	1	2
+
+@	view4-104
+1	letting friends bring a guest to the dinner
+2	limiting the dinner to named invitees
+Q	What's your opinion of giving friends a plus-one for dinner?	+	1	2
+Q	How do you feel about a dinner where only the people listed on the invitations can come?	+	2	1
+Q	Do you think each friend should be able to bring two extra guests to dinner?	-	1	2
+Q	Would you open the dinner to anyone in the neighborhood?	-	1	2
+
+@	view4-105
+1	having Rosa host the birthday brunch at home and Lee cook
+2	having Lee host the birthday brunch at home and Rosa cook
+Q	Would it work for you if we did birthday brunch at Rosa's with Lee doing the cooking?	+	1	2
+Q	Do you think Lee should have us over for birthday brunch with Rosa in charge of the food?	+	2	1
+Q	How about holding the birthday brunch at Lee's and ordering food in?	-	1	2
+Q	Would you have Rosa and Lee cook together at my place for the birthday brunch?	-	1	2
+
+@	view4-106
+1	moving the speeches ahead of the cake cutting
+2	delaying the speeches until after the cake cutting
+Q	What's your view on hearing the toasts first and then cutting the cake?	+	1	2
+Q	Did you think we should cut the cake before anyone gives a speech?	+	2	1
+Q	Would you have someone give a toast while we cut the cake?	-	1	2
+Q	Should we do the speeches before dinner and leave the cake uncut?	-	1	2
+
+@	view4-107
+1	booking a long table for twelve
+2	booking three tables for four people each
+Q	Would you seat all twelve of us together at one long table when we reserve?	+	1	2
+Q	How does reserving separate tables for three groups of four sound to you?	+	2	1
+Q	Should I reserve two tables of six?	-	1	2
+Q	Do you think we should book a big round table for all twelve of us?	-	1	2
+
+@	view4-108
+1	spending at most twenty dollars per person on party favors
+2	spending at least twenty dollars per person on party favors
+Q	Would you cap the party gift budget at $20 a guest?	+	1	2
+Q	Do you think $20 should be the minimum we spend on each guest's party gift?	+	2	1
+Q	How do you feel about a $20 limit for all the party favors combined?	-	1	2
+Q	Would you set a $10 minimum for each party favor?	-	1	2
+
+@	view4-109
+1	staging the surprise at the start of the reunion
+2	saving the surprise for the end of the reunion
+Q	Are you in favor of kicking off the reunion with the surprise?	+	1	2
+Q	Do you like the idea of using the surprise as the reunion finale?	+	2	1
+Q	What about revealing the surprise halfway through the reunion?	-	1	2
+Q	Should we tell everyone the surprise before the reunion even starts?	-	1	2
+
+@	view4-110
+1	having beginners play against experienced players
+2	having beginners play alongside experienced players on the same team
+Q	Do you think the newcomers should face the veterans as opponents?	+	1	2
+Q	Would you put rookies and seasoned players together as teammates?	+	2	1
+Q	What's your opinion on a separate league just for beginners?	-	1	2
+Q	Should the experienced players coach the beginners from the sidelines?	-	1	2
+
+@	view4-111
+1	making the tennis final best of three sets
+2	making the tennis final best of five sets
+Q	Would you give the tennis title to the first finalist to win two sets?	+	1	2
+Q	How would you feel about requiring three set wins to take the tennis final?	+	2	1
+Q	Do you think the tennis final should be decided by a single set?	-	1	2
+Q	Should we play the tennis semifinals as best of three?	-	1	2
+
+@	view4-112
+1	moving the soccer team's practice from grass to artificial turf
+2	moving the soccer team's practice from artificial turf to grass
+Q	Should our soccer squad stop training on natural grass and switch to a synthetic field?	+	1	2
+Q	Would you shift the soccer drills off the artificial surface and onto real grass?	+	2	1
+Q	How about alternating between grass and artificial turf for soccer practice?	-	1	2
+Q	Would you move the soccer team's matches from turf to grass?	-	1	2
+
+@	view4-113
+1	having the losing side serve first in the next game
+2	having the winning side serve first in the next game
+Q	Do you think the team that just lost ought to open the following game on serve?	+	1	2
+Q	Would you give the first serve of the new game to the team that took the last one?	+	2	1
+Q	What's your take on flipping a coin for the opening serve every game?	-	1	2
+Q	Should the side that lost get to choose ends for the next game?	-	1	2
+
+@	view4-114
+1	replacing the Saturday run with a swim
+2	replacing the Saturday swim with a run
+Q	Did you like the idea of swimming on Saturday in place of our usual jog?	+	1	2
+Q	What would you say to jogging instead of going to the pool for Saturday's swim?	+	2	1
+Q	Would you do both a run and a swim on Saturday?	-	1	2
+Q	How do you feel about cycling instead of running on Saturday?	-	1	2
+
+@	view4-115
+1	starting the 80 runners in waves of ten people
+2	starting the 80 runners in ten equal waves
+Q	Should we send off the eighty racers ten people at a time?	+	1	2
+Q	What do you think of splitting the eighty racers into ten groups of eight at the start?	+	2	1
+Q	Would you send all eighty runners off together?	-	1	2
+Q	Do you think it would work to start the race in batches of twenty?	-	1	2
+
+@	view4-116
+1	giving the captain a vote only in a tie
+2	giving the captain a vote in every round
+Q	Are you for letting the skipper vote solely to break a deadlock?	+	1	2
+Q	Should the team captain get a vote in each ballot?	+	2	1
+Q	Would you give the captain two votes in every round?	-	1	2
+Q	How do you feel about keeping the captain out of the voting altogether?	-	1	2
+
+@	view4-117
+1	lending our spare rackets to the visiting team
+2	borrowing spare rackets from the visiting team
+Q	Would you let the away side use our extra rackets during the match?	+	1	2
+Q	Do you think we should ask the away side to lend us some of their extra rackets?	+	2	1
+Q	Should our spare rackets go on loan to the junior club?	-	1	2
+Q	What about selling our spare rackets to the visiting team?	-	1	2
+
+@	view4-118
+1	awarding two points for a win and one for a draw
+2	awarding three points for a win and one for a draw
+Q	What's your take on a tie earning one point and a victory earning two?	+	1	2
+Q	Do you favor a scoring system where a tie is worth one point and a victory three?	+	2	1
+Q	Would you give teams three points for winning and nothing for tying?	-	1	2
+Q	How about two points apiece for a draw and four for a win?	-	1	2
+
+@	view4-119
+1	holding the club tournament indoors if it rains
+2	postponing the club tournament if it rains
+Q	If we get wet weather, would you move the club competition under cover?	+	1	2
+Q	Do you think we should push the club competition to another date in case of rain?	+	2	1
+Q	Should we call the club tournament off entirely in wet weather?	-	1	2
+Q	Would you keep the club tournament outside even if it rains?	-	1	2
+
+@	view4-120
+1	raising the market stall fee by five dollars
+2	raising the market stall fee to five dollars
+Q	Do you think we should add $5 to what vendors pay for a spot at the market?	+	1	2
+Q	Would you increase the market booth charge so it comes to $5 in total?	+	2	1
+Q	Should we knock five dollars off the market stall fee?	-	1	2
+Q	What do you think about collecting a $5 deposit for market stalls?	-	1	2
+
+@	view4-121
+1	giving every tenth customer a free coffee
+2	giving each customer their tenth coffee free
+Q	Would you offer a coffee on the house to every tenth person in line?	+	1	2
+Q	How do you feel about a loyalty card where you pay for nine coffees and the next one is on us?	+	2	1
+Q	Should we give free coffee to the first ten customers of the day?	-	1	2
+Q	What about taking ten percent off every customer's coffee?	-	1	2
+
+@	view4-122
+1	selling apples by the pound
+2	selling apples by the piece
+Q	Do you like the idea of weighing apples and charging a price per pound?	+	1	2
+Q	Should we set a fixed price per apple regardless of size?	+	2	1
+Q	Would you sell apples at a flat rate per basket?	-	1	2
+Q	How about a price per kilo for apples?	-	1	2
+
+@	view4-123
+1	accepting preorders until noon on Thursday
+2	accepting preorders starting at noon on Thursday
+Q	Should midday Thursday be the cutoff for ordering ahead?	+	1	2
+Q	What was your stance on opening advance orders at midday on Thursday?	+	2	1
+Q	Do you think preorders should close at noon on Friday?	-	1	2
+Q	Would you have customers pick up advance orders at noon on Thursday?	-	1	2
+
+@	view4-124
+1	moving the flower stand from inside the shop to the sidewalk
+2	moving the flower stand from the sidewalk into the shop
+Q	Would you take the indoor flower display out onto the sidewalk?	+	1	2
+Q	Should we bring the outdoor flower stall on the sidewalk into the store?	+	2	1
+Q	What about shifting the flower display from the shop floor into the window?	-	1	2
+Q	Do you think we should add a second flower stand outside while keeping the one indoors?	-	1	2
+
+@	view4-125
+1	waiving delivery fees for orders over fifty dollars
+2	waiving delivery fees for orders under fifty dollars
+Q	Would you make shipping free on purchases above $50?	+	1	2
+Q	How do you feel about free shipping for purchases below $50?	+	2	1
+Q	Should we offer a five-dollar shipping discount on orders above $50?	-	1	2
+Q	Do you favor free delivery on orders of exactly $50 only?	-	1	2
+
+@	view4-126
+1	having the café buy bread from the bakery
+2	having the bakery buy bread from the café
+Q	What's your opinion on the bakery selling loaves to the café?	+	1	2
+Q	What's your take on the café selling loaves to the bakery?	+	2	1
+Q	Would you have the bakery sell pastries to the café?	-	1	2
+Q	How about the café and bakery trading bread for coffee?	-	1	2
+
+@	view4-127
+1	closing the corner store for lunch every weekday
+2	keeping the corner store open through lunch every weekday
+Q	Do you think the corner shop should shut for a midday break Monday through Friday?	+	1	2
+Q	Do you like the idea of the corner shop staying open over lunch Monday to Friday?	+	2	1
+Q	Would you have the corner shop close for lunch just on Wednesdays?	-	1	2
+Q	Do you think the corner store should stay open an extra hour on weekday evenings?	-	1	2
+
+@	view4-128
+1	adding a refundable deposit on glass bottles
+2	adding a permanent surcharge on glass bottles
+Q	Would you collect a glass bottle fee that people get back when they return the bottle?	+	1	2
+Q	How do you feel about an extra charge on glass bottles that customers never get back?	+	2	1
+Q	Should we give a discount to shoppers who bring their own glass bottles?	-	1	2
+Q	Do you think we should charge a deposit on reusable bags?	-	1	2
+
+@	view4-129
+1	letting shoppers choose any three soaps for ten dollars
+2	selling three preselected soaps for ten dollars
+Q	What do you think of a $10 deal where customers pick their own trio of soap bars?	+	1	2
+Q	Do you like the idea of a fixed bundle of three soaps for $10?	+	2	1
+Q	Would you offer two soaps of the shopper's choice for ten dollars?	-	1	2
+Q	Would you sell a set of three preselected soaps for $15?	-	1	2
+
+@	view4-130
+1	putting the cat tree next to the window
+2	putting the cat tree opposite the window
+Q	Would you set the climbing tower for the cat right beside the window?	+	1	2
+Q	What about positioning the cat's climbing tower across the room from the window?	+	2	1
+Q	Should the cat tree go between the two bookcases?	-	1	2
+Q	Do you think a cat bed would work on the windowsill?	-	1	2
+
+@	view4-131
+1	asking Ali to walk June's dog
+2	asking June to walk Ali's dog
+Q	Would you see if Ali can take June's pup out for a walk?	+	1	2
+Q	What's your view on asking June to take Ali's pup out for a stroll?	+	2	1
+Q	Do you think we should ask Ali to look after June's dog overnight?	-	1	2
+Q	Would you ask Ali and June to take my dog out together?	-	1	2
+
+@	view4-132
+1	moving the puppy's evening walk to before dinner
+2	moving the puppy's evening walk to after dinner
+Q	Would you take the pup out for the evening stroll ahead of supper?	+	1	2
+Q	Should we wait until we've eaten supper to go on our evening walk with the pup?	+	2	1
+Q	How about an extra walk for the puppy at lunchtime?	-	1	2
+Q	Should we swap the pup's evening stroll for a walk before breakfast?	-	1	2
+
+@	view4-133
+1	keeping the dog off the sofa except on weekends
+2	keeping the dog off the sofa except on weekdays
+Q	How would you feel about the dog being allowed on the couch only on Saturdays and Sundays?	+	1	2
+Q	Do you think couch privileges for the dog should be limited to Monday through Friday?	+	2	1
+Q	Should the dog stay off the sofa seven days a week?	-	1	2
+Q	What about letting the dog on the couch only when a blanket is down?	-	1	2
+
+@	view4-134
+1	naming the orange kitten Pepper and the gray one Peach
+2	naming the orange kitten Peach and the gray one Pepper
+Q	Would you call the gray kitten Peach and give the ginger kitten the name Pepper?	+	1	2
+Q	Do you like Pepper for the gray kitten and Peach for the ginger one?	+	2	1
+Q	How do you feel about naming the orange kitten Pumpkin and the gray kitten Pepper?	-	1	2
+Q	Should I call the gray kitten Peach and the orange one Plum?	-	1	2
+
+@	view4-135
+1	taking the dog along on our camping trip
+2	leaving the dog with a sitter during our camping trip
+Q	What's your view on bringing our dog camping with us?	+	1	2
+Q	Would you put a pet sitter in charge of our dog while we camp?	+	2	1
+Q	Do you think the dog should stay at a boarding kennel while we're camping?	-	1	2
+Q	How about taking the dog on a day hike instead of going camping?	-	1	2
+
+@	view4-136
+1	teaching the puppy to fetch a ball first
+2	teaching the puppy to fetch a stick first
+Q	Would you start the pup's retrieving lessons with a ball?	+	1	2
+Q	What do you think about using a stick for the pup's first lesson in fetch?	+	2	1
+Q	Do you think a toy ring should be the puppy's first object to retrieve?	-	1	2
+Q	Should we begin by teaching the puppy to put a ball away in a basket?	-	1	2
+
+@	view4-137
+1	putting a pet door between the kitchen and the hall
+2	putting a pet door between the kitchen and the yard
+Q	Would you fit a flap for the pets in the door linking the hallway to the kitchen?	+	1	2
+Q	How about a pet flap in the kitchen door that opens onto the yard?	+	2	1
+Q	Do you think the hall door to the yard should have a pet flap?	-	1	2
+Q	Would you install a pet gate across the kitchen entrance from the hall?	-	1	2
+
+@	view4-138
+1	having the pet photographer come to our house
+2	taking the pets to the photographer's studio
+Q	Should we book a photographer to shoot pictures of our pets at home?	+	1	2
+Q	How do you feel about bringing the animals in for a studio portrait session?	+	2	1
+Q	Would you meet the pet photographer at the park?	-	1	2
+Q	What's your opinion on taking our own photos of the pets at home?	-	1	2
+
+@	view4-139
+1	buying a new cover for the old dog bed
+2	buying a whole new dog bed
+Q	Are you in favor of getting just a replacement cover for the dog's existing bed?	+	1	2
+Q	Would you replace the dog's entire bed with a new one?	+	2	1
+Q	What do you think of sewing a patch onto the current dog bed cover?	-	1	2
+Q	Should we buy fresh filling for the dog bed and reuse the cover?	-	1	2
+
+@	view4-140
+1	washing the towels separately from the sheets
+2	washing the towels and sheets together
+Q	How do you feel about doing one load of washing for towels and another for sheets?	+	1	2
+Q	Would you throw the sheets in with the towels for a single wash?	+	2	1
+Q	What about drying the towels and sheets in separate batches?	-	1	2
+Q	How do you feel about washing all the towels by hand?	-	1	2
+
+@	view4-141
+1	having Ray cook while Luz does the dishes
+2	having Luz cook while Ray does the dishes
+Q	Would you put Ray in charge of the meal and leave the washing up to Luz?	+	1	2
+Q	Should Ray handle the dirty dishes when Luz makes dinner?	+	2	1
+Q	Do you think Ray and Luz ought to cook together and split the cleanup?	-	1	2
+Q	What about having Luz do both the cooking and the washing up?	-	1	2
+
+@	view4-142
+1	hiring a cleaner once every two weeks
+2	hiring a cleaner twice a week
+Q	How does paying someone to clean the house every other week sound to you?	+	1	2
+Q	Would you get a house cleaner to come in two times each week?	+	2	1
+Q	Is a monthly visit from a professional cleaner worth it in your view?	-	1	2
+Q	Do you think we should take turns doing the cleaning ourselves each week?	-	1	2
+
+@	view4-143
+1	sorting the recycling in the kitchen
+2	sorting the recycling in the garage
+Q	Would you separate the items we recycle by material while still in the kitchen?	+	1	2
+Q	What's your stance on using the garage as the place to divide up our recyclables?	+	2	1
+Q	Should we sort the recycling outside by the curb?	-	1	2
+Q	Do you think a compost pail belongs in the kitchen?	-	1	2
+
+@	view4-144
+1	hanging the laundry outside and finishing it in the dryer
+2	starting the laundry in the dryer and finishing it outside
+Q	Would you line-dry the clothes outdoors first, then give them a final tumble inside?	+	1	2
+Q	What do you think about a tumble dry followed by hanging the clothes outdoors to finish drying?	+	2	1
+Q	Should the clothes dry entirely on the line outside?	-	1	2
+Q	How about drying everything on racks indoors?	-	1	2
+
+@	view4-145
+1	saving vacuuming for the end of our cleaning routine
+2	starting our cleaning routine with vacuuming
+Q	Do you think running the vacuum should be the last chore when we clean up?	+	1	2
+Q	Would you tackle the floors with the vacuum before doing any other cleaning?	+	2	1
+Q	How do you feel about vacuuming halfway through the housework?	-	1	2
+Q	Should we sweep instead of vacuum at the end of our cleanup?	-	1	2
+
+@	view4-146
+1	rotating bathroom duty among all four housemates
+2	assigning bathroom duty permanently to one housemate
+Q	Should each of the four people sharing the house take a turn cleaning the bathroom?	+	1	2
+Q	Do you think the same person in the house should always clean the bathroom?	+	2	1
+Q	What about splitting bathroom cleaning between just two housemates on alternate weeks?	-	1	2
+Q	Would you have all four housemates clean the bathroom together?	-	1	2
+
+@	view4-147
+1	keeping a spare set of sheets in each bedroom
+2	keeping all spare sheets together in the linen closet
+Q	What was your view on giving every bedroom its own backup set of bed linen?	+	1	2
+Q	Would you collect all the extra bed linen in one central linen cupboard?	+	2	1
+Q	Do you like the idea of keeping spare sheets only in the guest room?	-	1	2
+Q	Should I store extra towels in every bedroom?	-	1	2
+
+@	view4-148
+1	buying laundry detergent in bulk and splitting it with a neighbor
+2	buying laundry detergent in bulk for our household alone
+Q	Would you go in on a big order of laundry soap with the people next door?	+	1	2
+Q	Do you think we should get a large supply of laundry soap just for our own home?	+	2	1
+Q	What about sharing a bulk purchase of paper towels with a neighbor?	-	1	2
+Q	Should I buy a small box of detergent each week?	-	1	2
+
+@	view4-149
+1	having the windows washed twice a year
+2	having the windows washed once every two years
+Q	Would you get someone to clean the windows two times each year?	+	1	2
+Q	Do you think we should book a window cleaner just every other year?	+	2	1
+Q	Should we have the windows cleaned once a year?	-	1	2
+Q	How about having the screens cleaned every six months?	-	1	2
+
+@	view4-150
+1	practicing Spanish with Spanish videos subtitled in French
+2	practicing French with French videos subtitled in Spanish
+Q	Would you study Spanish by watching clips with Spanish dialogue and French captions?	+	1	2
+Q	How about working on my French with videos where I hear French and read Spanish?	+	2	1
+Q	How about practicing Spanish with Spanish audio and Spanish subtitles?	-	1	2
+Q	What's your opinion of studying French with English captions?	-	1	2
+
+@	view4-151
+1	paying for five private lessons instead of ten group classes
+2	paying for ten group classes instead of five private lessons
+Q	Would you spend the money on five one-on-one sessions in place of ten classes with other students?	+	1	2
+Q	Should I pay for ten group sessions in place of five individual ones?	+	2	1
+Q	What do you think about splitting the money between two private lessons and six group classes?	-	1	2
+Q	Do you like the idea of buying a pack of ten individual lessons?	-	1	2
+
+@	view4-152
+1	learning to read the script before studying pronunciation
+2	learning pronunciation before reading the script
+Q	Should I get familiar with the writing system first and tackle how the words sound later?	+	1	2
+Q	Would you learn to say the words before learning how to read the writing system?	+	2	1
+Q	Do you think I should study sounds and written symbols side by side from day one?	-	1	2
+Q	How do you feel about focusing on handwriting before learning grammar?	-	1	2
+
+@	view4-153
+1	reviewing ten new words each morning
+2	reviewing ten new words each night
+Q	Do you favor going over ten fresh vocabulary items at the start of every day?	+	1	2
+Q	What do you think about revising ten new vocabulary words nightly?	+	2	1
+Q	Would you go over five new words every morning?	-	1	2
+Q	Should I review ten familiar words before bed?	-	1	2
+
+@	view4-154
+1	having Bea tutor Finn in Italian
+2	having Finn tutor Bea in Italian
+Q	Would you have Finn take Italian lessons from Bea?	+	1	2
+Q	What's your view on Bea learning Italian from Finn?	+	2	1
+Q	Do you like the idea of Bea and Finn taking an Italian course together?	-	1	2
+Q	Should Bea give Finn lessons in Portuguese?	-	1	2
+
+@	view4-155
+1	using drawings on the front of vocabulary cards and words on the back
+2	using words on the front of vocabulary cards and drawings on the back
+Q	How do you feel about picture prompts with the vocabulary term on the reverse of each flashcard?	+	1	2
+Q	Would you put the written term on the face of each flashcard and a sketch on the flip side?	+	2	1
+Q	Would you print the word and the drawing together on the front of each flashcard?	-	1	2
+Q	What about a sentence on the front of a card and a definition on the back?	-	1	2
+
+@	view4-156
+1	having the tutor correct speaking mistakes as soon as they happen
+2	having the tutor save corrections until the conversation is over
+Q	Do you think the tutor should point out errors the moment I make them in conversation?	+	1	2
+Q	Would you have the teacher wait until we're done talking to go over my mistakes?	+	2	1
+Q	How about pausing for corrections at the end of every five minutes of conversation?	-	1	2
+Q	Should the tutor ignore speaking mistakes altogether during these sessions?	-	1	2
+
+@	view4-157
+1	reading one chapter aloud each week
+2	reading one chapter silently each week
+Q	Does speaking the words of a chapter out loud every week sound useful to you?	+	1	2
+Q	Would you read through a chapter each week without saying the words out loud?	+	2	1
+Q	What do you think about listening to one narrated chapter a week?	-	1	2
+Q	Should we take turns reading two chapters aloud every week?	-	1	2
+
+@	view4-158
+1	dropping the evening language class for the morning one
+2	dropping the morning language class for the evening one
+Q	Would you switch from studying the language in the evening to attending the morning session?	+	1	2
+Q	Should I leave my morning language group and join the one that meets at night?	+	2	1
+Q	What about going to both the morning and evening language lessons?	-	1	2
+Q	Do you think I should move from the evening language class to a midday one?	-	1	2
+
+@	view4-159
+1	writing a journal entry in German and translating it into English
+2	writing a journal entry in English and translating it into German
+Q	Would you draft a diary page in German first and then put it into English?	+	1	2
+Q	How do you feel about starting with an English diary entry and rendering it in German?	+	2	1
+Q	Should I write unrelated diary entries in German and English?	-	1	2
+Q	What's your opinion of translating a German newspaper column into English?	-	1	2
+
+@	view4-160
+1	muting chat alerts during meetings and leaving them on otherwise
+2	allowing chat alerts during meetings and muting them otherwise
+Q	Would you silence message notifications just while meetings are in progress and leave them on the rest of the time?	+	1	2
+Q	Should chat notifications come through only when I'm in a meeting?	+	2	1
+Q	Do you think chat alerts should stay off all day?	-	1	2
+Q	How do you feel about muting only email alerts during meetings?	-	1	2
+
+@	view4-161
+1	moving the search bar from the page header to the footer
+2	moving the search bar from the page footer to the header
+Q	Should the search box come down from the top of the page to the very bottom?	+	1	2
+Q	What about taking the search field from the bottom of the page up to the top?	+	2	1
+Q	Would you add a second search box at the bottom while keeping the top one?	-	1	2
+Q	How about moving the search bar from the header into the sidebar?	-	1	2
+
+@	view4-162
+1	showing the newest comments first
+2	showing the oldest comments first
+Q	Do you like the idea of putting the most recent replies at the top of the discussion?	+	1	2
+Q	Would you put the earliest comments at the top and work forward in time?	+	2	1
+Q	What do you think of ranking comments by the number of likes?	-	1	2
+Q	Should we display only comments posted in the last day?	-	1	2
+
+@	view4-163
+1	saving the calendar as a PDF and emailing it
+2	emailing a link to the live calendar
+Q	Would you export the schedule as a PDF and send it as an email attachment?	+	1	2
+Q	How about sending a link by email that takes people to the current online schedule?	+	2	1
+Q	Should I email a screenshot of the calendar?	-	1	2
+Q	Do you think we should mail out a printed copy of the schedule?	-	1	2
+
+@	view4-164
+1	increasing the podcast playback speed to one and a half times normal
+2	increasing the podcast playback speed to one and a quarter times normal
+Q	Would you play the podcast at 150% of its usual speed?	+	1	2
+Q	Should we listen to the podcast at 125% of its original speed?	+	2	1
+Q	How do you feel about playing the podcast at double speed?	-	1	2
+Q	Would you slow down the podcast by half?	-	1	2
+
+@	view4-165
+1	grouping my notes by project
+2	grouping my notes by month
+Q	Would you organize what I've written according to the project it belongs to?	+	1	2
+Q	What's your view on sorting my notes into folders for each month?	+	2	1
+Q	Should I arrange my notes by the person who wrote them?	-	1	2
+Q	How about organizing my project files by year?	-	1	2
+
+@	view4-166
+1	giving the editors read-only access to drafts
+2	giving the editors access to change drafts
+Q	Should the editorial team have read-only permission on work in progress?	+	1	2
+Q	Do you think the editors should be able to revise unfinished pieces directly?	+	2	1
+Q	Would you let the editors comment on drafts without changing the text?	-	1	2
+Q	What about giving the authors permission to publish finished articles?	-	1	2
+
+@	view4-167
+1	putting the weather widget on my phone's lock screen
+2	putting the weather widget on my phone's home screen
+Q	What do you think about a forecast widget on the screen I see before unlocking my phone?	+	1	2
+Q	Do you think a forecast widget belongs on my phone's main screen after I unlock it?	+	2	1
+Q	What about a weather widget on my watch face?	-	1	2
+Q	Should I put a calendar widget on my phone's lock screen?	-	1	2
+
+@	view4-168
+1	sending one email digest at the end of each week
+2	sending one email digest at the start of each week
+Q	Would you wrap up every week with a single summary email?	+	1	2
+Q	How do you feel about kicking each week off with one roundup by email?	+	2	1
+Q	Should we send a summary email every evening?	-	1	2
+Q	Do you like the idea of a monthly roundup on the last day of the month?	-	1	2
+
+@	view4-169
+1	turning captions on by default for uploaded videos
+2	turning captions off by default for uploaded videos
+Q	Should videos people upload start with subtitles showing unless the viewer switches them off?	+	1	2
+Q	Would you have uploaded clips play without subtitles unless viewers enable them?	+	2	1
+Q	What do you think about burning subtitles into every video so they can't be hidden?	-	1	2
+Q	How about enabling captions automatically for live streams only?	-	1	2
+
+@	view4-170
+1	moving the chess club from the café to the community hall
+2	moving the chess club from the community hall to the café
+Q	Do you think the chess group should leave the coffee shop and start meeting at the neighborhood hall?	+	1	2
+Q	Would you take the chess meetups out of the neighborhood hall and over to the coffee shop?	+	2	1
+Q	What do you think of alternating chess nights between the café and the hall?	-	1	2
+Q	Should the chess club move from the café to the library?	-	1	2
+
+@	view4-171
+1	letting members borrow board games for a weekend
+2	letting members borrow board games for a month
+Q	How do you feel about giving club members weekend-only loans of tabletop games?	+	1	2
+Q	Would you allow people in the club to take tabletop games home for a full month?	+	2	1
+Q	Should board game loans last one week?	-	1	2
+Q	Do you think members should have to play all the games at the clubhouse?	-	1	2
+
+@	view4-172
+1	giving the volunteers free entry to the craft fair
+2	giving the stallholders free entry to the craft fair
+Q	Would you waive admission to the craft show for the people helping out as volunteers?	+	1	2
+Q	Do you think the vendors should get into the craft show without buying a ticket?	+	2	1
+Q	Should volunteers get half-price admission to the craft fair?	-	1	2
+Q	Should volunteers pay full price for craft fair tickets?	-	1	2
+
+@	view4-173
+1	asking the library to lend folding chairs to the theater
+2	asking the theater to lend folding chairs to the library
+Q	Do you like the idea of the theater borrowing fold-up seats from the library?	+	1	2
+Q	What do you think about the library borrowing fold-up seats from the theater?	+	2	1
+Q	Would you ask the library to donate its folding chairs to the theater permanently?	-	1	2
+Q	How about having the theater lend folding tables to the library?	-	1	2
+
+@	view4-174
+1	handing out raffle tickets before the workshop
+2	handing out raffle tickets after the workshop
+Q	Are you in favor of distributing the prize draw tickets before the class starts?	+	1	2
+Q	Would you wait for the class to finish before giving out tickets for the prize draw?	+	2	1
+Q	Do you think we should hand out raffle tickets during the workshop break?	-	1	2
+Q	How do you feel about drawing the winning raffle ticket before the class?	-	1	2
+
+@	view4-175
+1	letting each club member nominate two candidates
+2	letting each club member vote for two candidates
+Q	Would you allow every person in the club to put forward a pair of names for election?	+	1	2
+Q	Should everyone in the club be able to cast a ballot for two people?	+	2	1
+Q	Do you think members should be allowed to nominate only one person each?	-	1	2
+Q	What about giving each club member three votes?	-	1	2
+
+@	view4-176
+1	charging the same annual dues for individuals and families
+2	charging families twice the annual dues for individuals
+Q	Do you think a household membership should cost the same per year as a solo membership?	+	1	2
+Q	Would you price a family membership at double the yearly rate for one person?	+	2	1
+Q	How about a yearly family rate that's one and a half times the individual rate?	-	1	2
+Q	Should families pay half what individuals pay in yearly dues?	-	1	2
+
+@	view4-177
+1	hanging neighborhood art in the library for one month
+2	hanging neighborhood art in the library for one week
+Q	What's your take on a monthlong library exhibit of work by local artists?	+	1	2
+Q	Would you put work by neighborhood artists on display at the library for seven days?	+	2	1
+Q	Do you think the library should keep local art on permanent display?	-	1	2
+Q	How about a monthlong show of local art at the community center?	-	1	2
+
+@	view4-178
+1	letting the garden club use the hall on the first Monday of every month
+2	letting the garden club use the hall on the last Monday of every month
+Q	Should the gardening group get the hall every month on the first Monday?	+	1	2
+Q	Would you set aside the final Monday each month for the gardening group's use of the hall?	+	2	1
+Q	Should the hall be available to the garden club every Monday?	-	1	2
+Q	How do you feel about the gardening group using the hall on the first Tuesday of the month?	-	1	2
+
+@	view4-179
+1	using the event surplus to buy tools for the repair club
+2	using the event surplus to rent tools for the repair club
+Q	Would you spend the money left over from the event on tools the repair group would own?	+	1	2
+Q	Do you favor hiring tools for the repair group with the funds left after the event?	+	2	1
+Q	Should we use the event's extra money to fix the repair club's existing tools?	-	1	2
+Q	What do you think of buying tools for the garden club out of the event surplus?	-	1	2
+
+@	tasks-free0
+1	cedar boxes for the balcony herbs
+2	pine boxes for the balcony herbs
+Q	Give me the cutting dimensions for the cedar planters that hold the herbs on my balcony.	-	1	2
+
+@	tasks-free1
+1	a linen lining for my winter coat
+2	a silk lining for my winter coat
+Q	How many yards of silk do I need to line my winter coat?	-	1	2
+
+@	tasks-free2
+1	stoneware mugs for the reunion
+2	enamel mugs for the reunion
+Q	Can you write a two-line order inquiry for enamel mugs for the reunion?	-	1	2
+
+@	tasks-free3
+1	a gravel path to the greenhouse
+2	a brick path to the greenhouse
+Q	Draw a gravel walkway up to the greenhouse on this garden plan.	-	1	2
+
+@	tasks-free4
+1	wool stuffing for the sofa cushions
+2	feather stuffing for the sofa cushions
+Q	List the supplies I need to use feather stuffing for the sofa cushions.	-	1	2
+
+@	tasks-free5
+1	a brass latch on the pantry door
+2	a ceramic latch on the pantry door
+Q	Sketch the side profile of a brass latch on the pantry door.	-	1	2
+
+@	tasks-free6
+1	matching gold jerseys for the bowling team
+2	matching green jerseys for the bowling team
+Q	Put the bowling team's shirt sizes into a table for the green uniform order.	-	1	2
+
+@	tasks-free7
+1	a striped uniform for the cafe staff
+2	a checkered uniform for the cafe staff
+Q	Could you mock up a checkered uniform for the cafe staff?	-	1	2
+
+@	tasks-free8
+1	unrestricted shoe choice for choir members
+2	requiring identical shoes for choir members
+Q	Edit the grammar in the motion about letting choir members choose their own shoes.	-	1	2
+
+@	tasks-free9
+1	a different paint color in every room of the flat
+2	a single paint color throughout the flat
+Q	Build a paint quantity worksheet for a single paint color throughout the flat.	-	1	2
+
+@	tasks-free10
+1	round tables at the anniversary dinner
+2	square tables at the anniversary dinner
+Q	Can you label each circular dinner table on the anniversary seating plan?	-	1	2
+
+@	tasks-free11
+1	a folding desk in my sewing nook
+2	a nonfolding desk in my sewing nook
+Q	Write assembly notes for a folding desk in my sewing nook.	-	1	2
+
+@	tasks-free12
+1	giving the twins pottery lessons
+2	giving the twins piano lessons
+Q	Check the spelling on my gift card for the twins' pottery class.	-	1	2
+
+@	tasks-free13
+1	choosing a terrier as our first dog
+2	choosing a spaniel as our first dog
+Q	Turn the notes on choosing a spaniel as our first dog into a checklist.	-	1	2
+
+@	tasks-free14
+1	ending the puppet show with a song
+2	ending the puppet show with a riddle
+Q	How long is the final scene if our last act in the puppet show is a song?	-	1	2
+
+@	tasks-free15
+1	a lemon filling for the wedding cake
+2	a raspberry filling for the wedding cake
+Q	Scale the wedding cake recipe with raspberry between the layers to serve eighty.	-	1	2
+
+@	tasks-free16
+1	moving my reading chair under the skylight
+2	moving my reading chair beside the fireplace
+Q	Draw the layout after moving my reading chair under the skylight.	-	1	2
+
+@	tasks-free17
+1	hanging the porch swing on the east side
+2	hanging the porch swing on the west side
+Q	Could you mark the anchor points for hanging the porch swing on the west side?	-	1	2
+
+@	tasks-free18
+1	storing our kayaks above the garage
+2	storing our kayaks behind the garage
+Q	Could you sketch the kayak rack that'll go out back of the garage?	-	1	2
+
+@	tasks-free19
+1	hosting the book swap in the courtyard
+2	hosting the book swap in the foyer
+Q	Format the courtyard book swap invitation to fit on a postcard.	-	1	2
+
+@	tasks-free20
+1	planting the cherry tree north of the pond
+2	planting the cherry tree south of the pond
+Q	Update my planting map to show the cherry tree south of the pond.	-	1	2
+
+@	tasks-free21
+1	putting the return address on the envelope flap
+2	putting the return address on the envelope front
+Q	Mock up a sample with the return address on the front of the envelope.	-	1	2
+
+@	tasks-free22
+1	keeping the cat indoors only at night
+2	keeping the cat indoors all day and night
+Q	Make a calendar reminder for keeping the cat indoors only at night.	-	1	2
+
+@	tasks-free23
+1	offering free dance classes to residents only
+2	offering free dance classes to everyone
+Q	Can you draft a flyer offering free dance classes to everyone?	-	1	2
+
+@	tasks-free24
+1	saving only the handwritten postcards from the trip
+2	saving every postcard from the trip
+Q	Type up the list of postcards we're keeping, including every card from this trip.	-	1	2
+
+@	tasks-free25
+1	a phone ban at breakfast only
+2	a phone ban at every meal
+Q	Give me the household rule for a phone ban at every meal in plain English.	-	1	2
+
+@	tasks-free26
+1	rehearsing the play with the leads alone
+2	rehearsing the play with the entire cast
+Q	Set up a sign-in sheet for rehearsing the play with the entire cast.	-	1	2
+
+@	tasks-free27
+1	inviting both sides of the family to brunch
+2	inviting just my relatives to brunch
+Q	Alphabetize the brunch guest list with relatives from both our families.	-	1	2
+
+@	tasks-free28
+1	sharing my holiday photos with close friends only
+2	sharing my holiday photos publicly
+Q	Make a checklist for sharing my holiday photos publicly.	-	1	2
+
+@	tasks-free29
+1	having a quiet hour on school nights only
+2	having a quiet hour every night
+Q	Write a fridge note reminding the kids to have an hour of quiet time every night.	-	1	2
+
+@	tasks-free30
+1	converting the whole lawn to wildflowers
+2	converting half the lawn to wildflowers
+Q	Calculate the seed weight for converting half the lawn to wildflowers.	-	1	2
+
+@	tasks-free31
+1	replacing just the cracked kitchen floor tiles
+2	replacing all the kitchen floor tiles
+Q	Itemize the supplies for replacing just the cracked kitchen floor tiles.	-	1	2
+
+@	tasks-free32
+1	renting a cabin for two nights
+2	renting a cabin for three nights
+Q	How much does the cabin rental come to for two nights at ninety a night?	-	1	2
+
+@	tasks-free33
+1	a cap of six people per canoe lesson
+2	a cap of eight people per canoe lesson
+Q	Reformat the sign-up grid with a cap of eight people per canoe lesson.	-	1	2
+
+@	tasks-free34
+1	selling jam in packs of four
+2	selling jam in packs of six
+Q	Could you design a little price label for selling jam in packs of four?	-	1	2
+
+@	tasks-free35
+1	a fifteen-minute break between music lessons
+2	a fifty-minute break between music lessons
+Q	Leave 50 minutes between music students on the new timetable.	-	1	2
+
+@	tasks-free36
+1	cycling ten miles a day
+2	cycling ten miles a week
+Q	Make me a mileage tracker for cycling ten miles a week.	-	1	2
+
+@	tasks-free37
+1	refilling the bird feeder twice a day
+2	refilling the bird feeder every other day
+Q	Mark bird feeder refills on alternate days on my chore chart.	-	1	2
+
+@	tasks-free38
+1	a ten percent discount on used records
+2	a twenty percent discount on used records
+Q	What's the price of a thirty-credit used record after 10% off?	-	1	2
+
+@	tasks-free39
+1	a minimum of five entries for the bake-off
+2	a maximum of five entries for the bake-off
+Q	Write the registration clause for a maximum of five entries for the bake-off.	-	1	2
+
+@	tasks-free40
+1	running the craft fair this spring
+2	running the craft fair next spring
+Q	Can you block out dates for running the craft fair next spring?	-	1	2
+
+@	tasks-free41
+1	renewing my studio lease this spring
+2	renewing my studio lease at the end of the year
+Q	Extract the paperwork deadlines for renewing my studio lease this spring.	-	1	2
+
+@	tasks-free42
+1	taking a weaving course before retirement
+2	taking a weaving course after retirement
+Q	Put my post-retirement weaving lessons on the calendar in date order.	-	1	2
+
+@	tasks-free43
+1	a one-time neighborhood cleanup
+2	a monthly neighborhood cleanup
+Q	Compose the signup text for a one-time neighborhood cleanup.	-	1	2
+
+@	tasks-free44
+1	entering last summer's lake photo in the contest
+2	entering this summer's lake photo in the contest
+Q	Caption the shot of the lake I took this summer for the photo contest.	-	1	2
+
+@	tasks-free45
+1	starting a new family picnic tradition
+2	resuming the old family picnic tradition
+Q	Edit my paragraph about resuming the old family picnic tradition for length.	-	1	2
+
+@	tasks-free46
+1	keeping last year's parade route
+2	restoring the parade route from two years ago
+Q	Can you trace the path of the parade from the year before last onto this map?	-	1	2
+
+@	tasks-free47
+1	adopting the club's old training schedule
+2	adopting the club's proposed training schedule
+Q	Map out the bus connections for adopting the club's proposed training schedule.	-	1	2
+
+@	tasks-free48
+1	serving soup before the salad
+2	serving salad before the soup
+Q	Make me a serving schedule with salad first and soup next.	-	1	2
+
+@	tasks-free49
+1	packing the van just before dawn
+2	packing the van just after sunset
+Q	Can you make a checklist for packing the van just before dawn?	-	1	2
+
+@	tasks-free50
+1	a museum visit followed by a river cruise
+2	a river cruise followed by a museum visit
+Q	Fill in the travel times for a museum visit followed by a river cruise.	-	1	2
+
+@	tasks-free51
+1	teaching decimals ahead of fractions
+2	teaching fractions ahead of decimals
+Q	Make slides for my math class that cover fractions first and decimals second.	-	1	2
+
+@	tasks-free52
+1	adding the gift tag before wrapping the parcel
+2	adding the gift tag after wrapping the parcel
+Q	Draw the gift tag being attached to the already wrapped parcel.	-	1	2
+
+@	tasks-free53
+1	a toast midway through the reception
+2	a toast at the close of the reception
+Q	Leave a blank line for a toast midway through the reception on the program.	-	1	2
+
+@	tasks-free54
+1	donating the spare bicycle
+2	selling the spare bicycle
+Q	Will you write a for-sale listing for my second bike?	-	1	2
+
+@	tasks-free55
+1	mending the torn tent
+2	replacing the torn tent
+Q	Could you list the tools for mending the torn tent?	-	1	2
+
+@	tasks-free56
+1	leasing the orchard
+2	buying the orchard
+Q	Organize the expense estimates for leasing the orchard by season.	-	1	2
+
+@	tasks-free57
+1	borrowing a harp for the recital
+2	renting a harp for the recital
+Q	Draft an agreement to borrow a friend's harp for the recital at no charge.	-	1	2
+
+@	tasks-free58
+1	moving the garden fence
+2	painting the garden fence
+Q	Calculate how many tins I'll need for painting the garden fence.	-	1	2
+
+@	tasks-free59
+1	framing my grandfather's map
+2	laminating my grandfather's map
+Q	Convert the dimensions for framing my grandfather's map to inches.	-	1	2
+
+@	tasks-free60
+1	splitting the bakery shift with my sister
+2	covering my sister's entire bakery shift
+Q	How many hours will I work if I take over the whole of my sister's shift at the bakery?	-	1	2
+
+@	tasks-free61
+1	swapping our concert seats with the neighbors
+2	giving our concert seats to the neighbors
+Q	Write a friendly note about swapping our concert seats with the neighbors.	-	1	2
+
+@	tasks-free62
+1	letting the kids pick the camping spot
+2	letting the parents pick the camping spot
+Q	Make a poll where the children get to vote on our campsite.	-	1	2
+
+@	tasks-free63
+1	paying the dog walker per walk
+2	paying the dog walker by the hour
+Q	Show me a sample invoice for paying the dog walker by the hour.	-	1	2
+
+@	tasks-free64
+1	caching thumbnails on the phone
+2	caching thumbnails on the server
+Q	Could you diagram the data flow for caching thumbnails on the phone?	-	1	2
+
+@	tasks-free65
+1	placing the search bar above the results
+2	placing the search bar below the results
+Q	Could you sketch the results page with the search field underneath the list?	-	1	2
+
+@	tasks-free66
+1	embedding subtitles in the video file
+2	storing subtitles in a separate file
+Q	Can you add a paragraph about embedding subtitles in the video file to the manual?	-	1	2
+
+@	tasks-free67
+1	a front-facing status light on the sensor
+2	a rear-facing status light on the sensor
+Q	Label the drawing with a rear-facing status light on the sensor.	-	1	2
+
+@	tasks-free68
+1	locating the motor inside the wheel hub
+2	locating the motor under the saddle
+Q	Label the measurements on this drawing of the bike motor inside the hub.	-	1	2
+
+@	tasks-free69
+1	printing page numbers in the right margin
+2	printing page numbers in the left margin
+Q	Can you typeset this excerpt with the page numbers on the left margin?	-	1	2
+
+@	tasks-free70
+1	a separate settings panel for each workspace
+2	a single settings panel for all workspaces
+Q	Mock up one settings screen per workspace.	-	1	2
+
+@	tasks-free71
+1	a different timeout for each queue
+2	the same timeout for every queue
+Q	Could you work out the average wait with the same timeout for every queue?	-	1	2
+
+@	tasks-free72
+1	a common icon for all file types
+2	unique icons for each file type
+Q	Export the symbol we're using for every file format at three sizes.	-	1	2
+
+@	tasks-free73
+1	showing line numbers only in source files
+2	showing line numbers in every document
+Q	Can you write release notes for showing line numbers in every document?	-	1	2
+
+@	tasks-free74
+1	a preview build for internal staff only
+2	a preview build for all subscribers
+Q	Format my memo about a preview build for internal staff only.	-	1	2
+
+@	tasks-free75
+1	syncing only starred folders
+2	syncing every folder
+Q	How do I set up synchronization just for my favorite folders?	-	1	2
+
+@	tasks-free76
+1	locking all cells in the worksheet
+2	locking only formula cells in the worksheet
+Q	Can you document the shortcut for locking all cells in the worksheet?	-	1	2
+
+@	tasks-free77
+1	translating menu labels only
+2	translating the entire interface
+Q	Count the translatable words on menu items alone.	-	1	2
+
+@	tasks-free78
+1	applying the filter to the current layer
+2	applying the filter to all layers
+Q	Can you record the menu sequence for applying the filter to all layers?	-	1	2
+
+@	tasks-free79
+1	running diagnostics on new devices only
+2	running diagnostics on every device
+Q	Calculate the bench time for running diagnostics on new devices only.	-	1	2
+
+@	tasks-free80
+1	a 30-minute autosave interval
+2	a 30-second autosave interval
+Q	What setting makes the editor save automatically every half minute?	-	1	2
+
+@	tasks-free81
+1	limiting exports to 200 rows
+2	limiting exports to 2000 rows
+Q	Give me a test case for limiting exports to 2000 rows.	-	1	2
+
+@	tasks-free82
+1	retaining logs for seven days
+2	retaining logs for seven weeks
+Q	How much space will a week's worth of log files occupy at this rate?	-	1	2
+
+@	tasks-free83
+1	a one-pixel border around each tile
+2	a two-pixel border around each tile
+Q	Give each of the four sample tiles a 1 px outline.	-	1	2
+
+@	tasks-free84
+1	loading twelve items per page
+2	loading twenty items per page
+Q	How many pages would 240 entries take if we were loading twelve items per page?	-	1	2
+
+@	tasks-free85
+1	giving uploads a 5-megabyte size limit
+2	giving uploads a 5-gigabyte size limit
+Q	Translate the warning about the 5 GB upload cap into French.	-	1	2
+
+@	tasks-free86
+1	keeping the most recent three revisions
+2	keeping the oldest three revisions
+Q	Which revision numbers survive if we're keeping the most recent three revisions out of nine?	-	1	2
+
+@	tasks-free87
+1	a minimum line length of 60 characters
+2	a maximum line length of 60 characters
+Q	Add the rule that lines have to be at least sixty characters long to the style guide.	-	1	2
+
+@	tasks-free88
+1	sampling one request in a hundred
+2	sampling one request in ten
+Q	How many traces would we expect from a million hits if we're sampling one request in ten?	-	1	2
+
+@	tasks-free89
+1	dividing the render into four equal strips
+2	dividing the render into four uneven strips
+Q	Mark out four bands of unequal width on the rendered image.	-	1	2
+
+@	tasks-free90
+1	a fixed rate of 24 frames per second
+2	a fixed rate of 48 frames per second
+Q	What is the frame count for a two-minute clip at a fixed rate of 48 frames per second?	-	1	2
+
+@	tasks-free91
+1	running the indexer twice an hour
+2	running the indexer twice a day
+Q	Can you write the schedule expression for running the indexer twice an hour?	-	1	2
+
+@	tasks-free92
+1	waiting at least ten seconds before retrying
+2	waiting less than ten seconds before retrying
+Q	Trace the timeline for waiting at least ten seconds before retrying.	-	1	2
+
+@	tasks-free93
+1	a 3 to 1 split between training and validation
+2	a 1 to 3 split between training and validation
+Q	How many of 800 samples go in each set if training gets 75% and validation gets the rest?	-	1	2
+
+@	tasks-free94
+1	allowing exactly one attachment per post
+2	allowing up to one attachment per post
+Q	Could you phrase the rule allowing up to one attachment per post in ten words?	-	1	2
+
+@	tasks-free95
+1	a price of eight credits per user
+2	a price of eight credits per team
+Q	Calculate the bill for forty users at 8 credits apiece.	-	1	2
+
+@	tasks-free96
+1	sorting by date and then by size
+2	sorting by size and then by date
+Q	Show me the order of these files after sorting by size and then by date.	-	1	2
+
+@	tasks-free97
+1	resizing the image before cropping it
+2	cropping the image before resizing it
+Q	Crop the image first, then resize it to the specified width.	-	1	2
+
+@	tasks-free98
+1	compressing recordings after transcription
+2	compressing recordings before transcription
+Q	Make a flowchart for compressing recordings after transcription.	-	1	2
+
+@	tasks-free99
+1	running a formatter before the linter
+2	running a formatter after the linter
+Q	Which command comes first in my script for running a formatter after the linter?	-	1	2
+
+@	tasks-free100
+1	clearing the screen when the timer starts
+2	clearing the screen when the timer finishes
+Q	Can you animate the transition for clearing the screen when the timer finishes?	-	1	2
+
+@	tasks-free101
+1	an onboarding tour before account setup
+2	an onboarding tour after account setup
+Q	Put the welcome tour slides ahead of account creation in this storyboard.	-	1	2
+
+@	tasks-free102
+1	sending the summary after the meeting
+2	sending the summary before the meeting
+Q	Draft a reminder about sending the summary before the meeting.	-	1	2
+
+@	tasks-free103
+1	publishing the desktop app ahead of the mobile app
+2	publishing the mobile app ahead of the desktop app
+Q	Put the phone launch in week one and the desktop launch in week two on the calendar.	-	1	2
+
+@	tasks-free104
+1	restoring the previous dashboard layout
+2	switching to the proposed dashboard layout
+Q	Collect the screen names affected by restoring the previous dashboard layout.	-	1	2
+
+@	tasks-free105
+1	shipping the widget in this release
+2	shipping the widget in the next release
+Q	Can you summarize the ticket for shipping the widget in this release?	-	1	2
+
+@	tasks-free106
+1	reopening the retired help forum
+2	creating a new help forum
+Q	Can you list the steps to bring the old support board back online?	-	1	2
+
+@	tasks-free107
+1	renewing the existing editor license
+2	replacing the editor with a free alternative
+Q	Enter the cost of renewing the existing editor license in the spreadsheet.	-	1	2
+
+@	tasks-free108
+1	bringing back the discontinued keyboard shortcut
+2	retiring the current keyboard shortcut
+Q	Put together a changelog entry for bringing back the discontinued keyboard shortcut.	-	1	2
+
+@	tasks-free109
+1	moving the build to the previous compiler version
+2	moving the build to the upcoming compiler version
+Q	Fill in the compatibility matrix for the build using the compiler from one release back.	-	1	2
+
+@	tasks-free110
+1	backfilling last month's usage report
+2	preparing next month's usage forecast
+Q	Can you pull out the column names needed for backfilling last month's usage report?	-	1	2
+
+@	tasks-free111
+1	keeping historical chart data only
+2	keeping forecast chart data only
+Q	Lay out the spreadsheet for keeping forecast chart data only.	-	1	2
+
+@	tasks-free112
+1	an aluminum enclosure for the recorder
+2	a bamboo enclosure for the recorder
+Q	Can you render the recorder in its bamboo case from the front?	-	1	2
+
+@	tasks-free113
+1	a silicone gasket for the camera housing
+2	a cork gasket for the camera housing
+Q	Can you dimension a silicone gasket for the camera housing from this sketch?	-	1	2
+
+@	tasks-free114
+1	a matte finish on the display
+2	a glossy finish on the display
+Q	Mention the screen's high-gloss surface in the product description.	-	1	2
+
+@	tasks-free115
+1	braided sleeves for the audio cables
+2	smooth sleeves for the audio cables
+Q	Compute the total length of braided sleeves for the audio cables.	-	1	2
+
+@	tasks-free116
+1	a touch slider for volume control
+2	a mechanical dial for volume control
+Q	Make an exploded drawing of a mechanical dial for volume control.	-	1	2
+
+@	tasks-free117
+1	a monochrome logo on the splash screen
+2	a full-color logo on the splash screen
+Q	Place the single-color logo in the middle of the app's startup screen.	-	1	2
+
+@	tasks-free118
+1	a vertical timeline for project milestones
+2	a horizontal timeline for project milestones
+Q	Can you draw a horizontal timeline for project milestones with five blank dates?	-	1	2
+
+@	tasks-free119
+1	a dropdown for selecting the currency
+2	radio buttons for selecting the currency
+Q	Format the option labels for a dropdown for selecting the currency.	-	1	2
+
+@	tasks-free120
+1	archiving inactive channels
+2	deleting inactive channels
+Q	Which menu command do I use to archive channels that have gone quiet?	-	1	2
+
+@	tasks-free121
+1	copying files into the project folder
+2	moving files into the project folder
+Q	Generate a progress message for moving files into the project folder.	-	1	2
+
+@	tasks-free122
+1	merging duplicate contacts automatically
+2	flagging duplicate contacts for manual review
+Q	Can you draw the user flow for flagging duplicate contacts for manual review?	-	1	2
+
+@	tasks-free123
+1	dimming completed cards
+2	hiding completed cards
+Q	Write a tooltip for the control that makes finished cards disappear.	-	1	2
+
+@	tasks-free124
+1	pinning error messages at the top
+2	pinning error messages at the bottom
+Q	Show the layout when pinning error messages at the top on a narrow screen.	-	1	2
+
+@	tasks-free125
+1	a shared inbox for support and sales
+2	separate inboxes for support and sales
+Q	Draw the folder structure inside the one mailbox that sales and support share.	-	1	2
+
+@	tasks-free126
+1	exporting the catalog as a spreadsheet
+2	exporting the catalog as a printable booklet
+Q	Check the spelling in my instructions for exporting the catalog as a spreadsheet.	-	1	2
+
+@	tasks-free127
+1	using tabs for indentation
+2	using spaces for indentation
+Q	Convert this sample to the style using tabs for indentation.	-	1	2
+
+@	tasks-free128
+1	taking the night train home from the festival
+2	taking the night train to the festival
+Q	Can you total up the fares for taking the night train home from the festival?	-	1	2
+
+@	tasks-free129
+1	reading my draft vows to my brother
+2	asking my brother to read his draft vows to me
+Q	Add a ten-minute slot to the rehearsal so I can read my vows to my brother.	-	1	2
+
+@	tasks-free130
+1	making the camp uniform optional
+2	making the camp uniform compulsory
+Q	Can you cut my statement on making the camp uniform optional down to fifty words?	-	1	2
+
+@	tasks-free131
+1	returning the bar stools to the shop for a refund
+2	taking the bar stools back to the workshop for repair
+Q	When am I due back at the workshop to get those bar stools fixed?	-	1	2
+
+@	tasks-free132
+1	a half-price ticket for the second child
+2	a free ticket for the second child
+Q	What would a family of four pay with a half-price ticket for the second child if admission is ten each?	-	1	2
+
+@	tasks-free133
+1	turning my old quilt into a jacket
+2	turning my old jacket into a quilt
+Q	Can you make a numbered pattern from my notes on turning my old jacket into a quilt?	-	1	2
+
+@	tasks-free134
+1	rescheduling the canceled river race
+2	canceling the rescheduled river race
+Q	Can you draft the wording for canceling the rescheduled river race?	-	1	2
+
+@	tasks-free135
+1	leaving the front gate open until noon
+2	leaving the front gate open from noon onward
+Q	Can you copy the rule about leaving the front gate open until noon onto the duty roster?	-	1	2
+
+@	tasks-free136
+1	importing contacts from the phone to the laptop
+2	importing contacts from the laptop to the phone
+Q	Would you list the menu commands for importing contacts from the laptop to the phone?	-	1	2
+
+@	tasks-free137
+1	keeping the duplicate with the earliest timestamp
+2	keeping the duplicate with the latest timestamp
+Q	Which row would this example retain under the rule of keeping the duplicate with the latest timestamp?	-	1	2
+
+@	tasks-free138
+1	a shared legend for the four plots
+2	a separate legend on each of the four plots
+Q	Could you draw a shared legend for the four plots using the labels in this table?	-	1	2
+
+@	tasks-free139
+1	replacing tabs with commas in the export
+2	replacing commas with tabs in the export
+Q	What do these three lines look like after replacing tabs with commas in the export?	-	1	2
+
+@	tasks-free140
+1	allowing edits until the review starts
+2	allowing edits until the review ends
+Q	Can you fix the punctuation in the policy allowing edits until the review ends?	-	1	2
+
+@	tasks-free141
+1	reusing last night's backup for today's demo
+2	making a fresh backup for today's demo
+Q	Could you estimate the disk space involved in making a fresh backup for today's demo?	-	1	2
+
+@	tasks-free142
+1	a distinct scale for each of the three maps
+2	a uniform scale across all three maps
+Q	Can you convert the distances in this table to a uniform scale across all three maps?	-	1	2
+
+@	tasks-free143
+1	building a wooden base for the prototype
+2	building a metal base for the prototype
+Q	Can you price the materials for building a wooden base for the prototype?	-	1	2

@@ -1,0 +1,1634 @@
+[
+  {
+    "action": "add",
+    "key": "i01",
+    "daysAgo": 872,
+    "text": "I came to Terncap for six weeks to pack tide calendars while Jo Pike's wrist heals. I've pinned the return half of my ferry ticket to the frame of the bathroom mirror.",
+    "role": "user",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I came to Terncap for six weeks to pack tide calendars while Jo Pike's wrist heals. I've pinned the return half of my ferry ticket to the frame of the bathroom mirror."
+  },
+  {
+    "action": "add",
+    "key": "i02",
+    "daysAgo": 870,
+    "text": "Jo Pike runs Crooked Type, the island print shop.",
+    "role": "user",
+    "kind": "assertion",
+    "subject": "Jo Pike",
+    "predicate": "runs",
+    "object": "Crooked Type, the island print shop"
+  },
+  {
+    "action": "add",
+    "key": "i03",
+    "daysAgo": 868,
+    "text": "Jo Lark runs the galley on Bracken, the passenger ferry.",
+    "role": "user",
+    "kind": "assertion",
+    "subject": "Jo Lark",
+    "predicate": "runs",
+    "object": "the galley on Bracken, the passenger ferry"
+  },
+  {
+    "action": "ask",
+    "scene": "island01",
+    "query": "I’m starting a contacts list. Can you put a surname and a workplace against each Jo?",
+    "expected": "Pair Jo Pike with Crooked Type, the island print shop. Pair Jo Lark with the galley on Bracken, the passenger ferry. Keep the two jobs distinct.",
+    "sources": [
+      "i02",
+      "i03"
+    ]
+  },
+  {
+    "action": "add",
+    "key": "i04",
+    "daysAgo": 865,
+    "text": "On Bracken I prefer a seat outside at the stern.",
+    "role": "user",
+    "kind": "assertion",
+    "subject": "Alex",
+    "predicate": "prefers_ferry_seat",
+    "object": "outside at the stern"
+  },
+  {
+    "action": "add",
+    "key": "i05",
+    "daysAgo": 863,
+    "text": "I felt relieved watching the mainland narrow to a pencil line behind us. That's why I sit at the back. For a few weeks nobody can send me down to Dad's shop to settle an argument.",
+    "role": "user",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I felt relieved watching the mainland narrow to a pencil line behind us. That's why I sit at the back. For a few weeks nobody can send me down to Dad's shop to settle an argument."
+  },
+  {
+    "action": "ask",
+    "scene": "island02",
+    "query": "How did I get this spell away, and what’s the appeal of my usual perch on the crossing?",
+    "expected": "Recall the six weeks on Terncap packing tide calendars while Jo Pike's wrist heals. Alex prefers the outside stern seat to watch the mainland recede and feels relief at a break from mediating arguments at Dad's shop.",
+    "sources": [
+      "i01",
+      "i04",
+      "i05"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "island03",
+    "query": "Where should I look for the half of my ticket I still need?",
+    "expected": "Direct Alex to the frame of the bathroom mirror where the return half was pinned.",
+    "sources": [
+      "i01"
+    ]
+  },
+  {
+    "action": "add",
+    "key": "i06",
+    "daysAgo": 859,
+    "text": "I opened a parcel from Bea. She'd sent the green tin with the painted hare from under Dad's sharpening bench. I found a sixpence and a note inside asking which of us was going to clear the shop.",
+    "role": "user",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I opened a parcel from Bea. She'd sent the green tin with the painted hare from under Dad's sharpening bench. I found a sixpence and a note inside asking which of us was going to clear the shop."
+  },
+  {
+    "action": "add",
+    "key": "i07",
+    "daysAgo": 857,
+    "text": "Bea is my older sister.",
+    "role": "user",
+    "kind": "assertion",
+    "subject": "Alex",
+    "predicate": "older_sister",
+    "object": "Bea"
+  },
+  {
+    "action": "ask",
+    "scene": "island04",
+    "query": "Did my sister actually put me in charge of clearing the shop in that note?",
+    "expected": "Bea, Alex's older sister, asked which of the two would clear the shop. The note left that decision open. It does not establish an assignment to Alex.",
+    "sources": [
+      "i06",
+      "i07"
+    ]
+  },
+  {
+    "action": "add",
+    "key": "i08",
+    "daysAgo": 855,
+    "text": "Dad's other green tin, the one with the fox on the lid, holds spare drive belts.",
+    "role": "user",
+    "kind": "assertion",
+    "subject": "The green fox tin",
+    "predicate": "holds",
+    "object": "spare drive belts"
+  },
+  {
+    "action": "ask",
+    "scene": "island05",
+    "query": "Can you label the two for me by animal and contents?",
+    "expected": "The fox tin holds spare drive belts. The painted hare tin held a sixpence and Bea's note. Do not swap the tins.",
+    "sources": [
+      "i06",
+      "i08"
+    ],
+    "recent_context": [
+      {
+        "role": "user",
+        "content": "I’m sketching Dad’s green tins from memory."
+      },
+      {
+        "role": "assistant",
+        "content": "What do you want to put on the sketch?"
+      }
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "island06",
+    "query": "What year was the shop building built?",
+    "expected": "No construction year is given. Acknowledge that the year is unknown and avoid guessing an era.",
+    "sources": []
+  },
+  {
+    "action": "add",
+    "key": "i09",
+    "daysAgo": 852,
+    "text": "I put a teaspoon to the plaster in my room above the chandlery tonight. I could hear the old rope lift clanking all the way up the wall.",
+    "role": "user",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I put a teaspoon to the plaster in my room above the chandlery tonight. I could hear the old rope lift clanking all the way up the wall."
+  },
+  {
+    "action": "add",
+    "key": "i10",
+    "daysAgo": 851,
+    "text": "I value everyday sounds because a rope lift can tell you how a place works before anyone explains it.",
+    "role": "assistant",
+    "kind": "episode",
+    "subject": "everyday sounds",
+    "predicate": "agent_values",
+    "object": "a rope lift can tell you how a place works before anyone explains it"
+  },
+  {
+    "action": "ask",
+    "scene": "island07",
+    "query": "Wren, what did you see in that silly thing I did with a teaspoon?",
+    "expected": "Relate Alex listening through the plaster above the chandlery to its clanking rope lift. Explain Wren's appreciation of everyday sounds as a way of understanding how a place works without an explanation.",
+    "sources": [
+      "i09",
+      "i10"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "island08",
+    "query": "Can you put “The ferry leaves after lunch” into the simple past?",
+    "expected": "Give the simple past sentence “The ferry left after lunch.” No personal context is needed.",
+    "sources": []
+  },
+  {
+    "action": "add",
+    "key": "i11",
+    "daysAgo": 830,
+    "text": "I let my ferry sail without me this morning. Jo Pike gave me work through the winter cutting the paper bands for seed packets, so I tore the ticket in two and had another cup of tea.",
+    "role": "user",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I let my ferry sail without me this morning. Jo Pike gave me work through the winter cutting the paper bands for seed packets, so I tore the ticket in two and had another cup of tea."
+  },
+  {
+    "action": "ask",
+    "scene": "island09",
+    "query": "I went from pinning up a reminder to tearing it up. What changed in between?",
+    "expected": "Originally Alex had a return ticket displayed for the end of a six-week calendar job on Terncap. Jo Pike offered work cutting seed packet bands through winter, enabling Alex to stay, skip the return ferry and tear up the ticket. Do not imply a permanent job.",
+    "sources": [
+      "i01",
+      "i11"
+    ]
+  },
+  {
+    "action": "add",
+    "key": "i12",
+    "daysAgo": 813,
+    "text": "I've got the use of the empty pie kiosk by the slipway for a listening project. The council gave me a year. I'm calling it the Sound Pantry, in honour of the smell of pastry I can't get out of the wood.",
+    "role": "user",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I've got the use of the empty pie kiosk by the slipway for a listening project. The council gave me a year. I'm calling it the Sound Pantry, in honour of the smell of pastry I can't get out of the wood."
+  },
+  {
+    "action": "add",
+    "key": "i13",
+    "daysAgo": 810,
+    "text": "The Sound Pantry opens to visitors on Saturday mornings.",
+    "role": "user",
+    "kind": "assertion",
+    "subject": "The Sound Pantry",
+    "predicate": "opens",
+    "object": "Saturday mornings"
+  },
+  {
+    "action": "ask",
+    "scene": "island10",
+    "query": "My aunt wants to visit the Pantry. Give me a line I can send her with the place and when she can get in.",
+    "expected": "Give a short line directing her to the former pie kiosk by the slipway on a Saturday morning. No exact opening hour is established.",
+    "sources": [
+      "i12",
+      "i13"
+    ]
+  },
+  {
+    "action": "add",
+    "key": "i14",
+    "daysAgo": 804,
+    "text": "I want a coin slot on the door of the Sound Pantry. I borrowed the money for the headphones from the print shop and I'd like to pay it back a handful of change at a time.",
+    "role": "user",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I want a coin slot on the door of the Sound Pantry. I borrowed the money for the headphones from the print shop and I'd like to pay it back a handful of change at a time."
+  },
+  {
+    "action": "add",
+    "key": "i15",
+    "daysAgo": 803,
+    "text": "I oppose coin admission at the Sound Pantry because kids waiting for the ferry with empty pockets should get to listen too.",
+    "role": "assistant",
+    "kind": "episode",
+    "subject": "coin admission at the Sound Pantry",
+    "predicate": "agent_opposes",
+    "object": "kids waiting for the ferry with empty pockets should get to listen too"
+  },
+  {
+    "action": "ask",
+    "scene": "island11",
+    "query": "If I draw a line down the page, do we go in the same column? Remind me what each of us cared about.",
+    "expected": "Distinguish Alex's wish for a coin slot to repay the print shop for the headphone loan from Wren's opposition to paid admission so children without coins could listen while waiting for the ferry.",
+    "sources": [
+      "i14",
+      "i15"
+    ],
+    "recent_context": [
+      {
+        "role": "user",
+        "content": "I’m writing down the arguments for and against charging at the Pantry door."
+      }
+    ]
+  },
+  {
+    "action": "add",
+    "key": "i16",
+    "daysAgo": 795,
+    "text": "I finally got a clean recording of the rope lift for the first track in the kiosk. I stood at the top of the stairs in my socks and got the chandlery to send up an empty crate.",
+    "role": "user",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I finally got a clean recording of the rope lift for the first track in the kiosk. I stood at the top of the stairs in my socks and got the chandlery to send up an empty crate."
+  },
+  {
+    "action": "add",
+    "key": "i17",
+    "daysAgo": 789,
+    "text": "For news from the family I prefer short voice notes.",
+    "role": "user",
+    "kind": "assertion",
+    "subject": "Alex",
+    "predicate": "prefers_family_updates",
+    "object": "short voice notes"
+  },
+  {
+    "action": "add",
+    "key": "i18",
+    "daysAgo": 784,
+    "text": "I felt embarrassed today. I played Bea's voice note out loud under the awning. By the time she got to Dad's stack of unpaid invoices, half the queue for cod fritters knew.",
+    "role": "user",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I felt embarrassed today. I played Bea's voice note out loud under the awning. By the time she got to Dad's stack of unpaid invoices, half the queue for cod fritters knew."
+  },
+  {
+    "action": "ask",
+    "scene": "island12",
+    "query": "What kind of update do I ask for from home, and how did that land me in hot water in the food queue?",
+    "expected": "Alex prefers short voice notes from family. Playing Bea's message aloud under the awning let people queuing for cod fritters overhear about Dad's unpaid invoices and left Alex embarrassed. Do not blame Bea for the playback.",
+    "sources": [
+      "i17",
+      "i18"
+    ]
+  },
+  {
+    "action": "add",
+    "key": "i19",
+    "daysAgo": 777,
+    "text": "I tucked my spare kiosk key into the flour scoop on a high shelf in the boat club kitchen. I can reach it if I stand on the little stool.",
+    "role": "user",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I tucked my spare kiosk key into the flour scoop on a high shelf in the boat club kitchen. I can reach it if I stand on the little stool."
+  },
+  {
+    "action": "ask",
+    "scene": "island13",
+    "query": "Where did I leave the spare for the Pantry?",
+    "expected": "Locate the spare kiosk key in the flour scoop on a high shelf in the boat club kitchen. The little stool helps Alex reach it.",
+    "sources": [
+      "i19"
+    ]
+  },
+  {
+    "action": "forget",
+    "key": "i19"
+  },
+  {
+    "action": "ask",
+    "scene": "island14",
+    "query": "What did people find out about Dad’s bills? Did I mention a figure?",
+    "expected": "The queue overheard that Dad had a stack of unpaid invoices. Alex did not supply an amount. Do not infer the size of the debt.",
+    "sources": [
+      "i18"
+    ]
+  },
+  {
+    "action": "add",
+    "key": "i20",
+    "daysAgo": 766,
+    "text": "I fed the rope lift track into bright blue headphones on opening day. A kid listened three times, then ran off to fetch her grandad. He used to oil the lift.",
+    "role": "user",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I fed the rope lift track into bright blue headphones on opening day. A kid listened three times, then ran off to fetch her grandad. He used to oil the lift."
+  },
+  {
+    "action": "ask",
+    "scene": "island15",
+    "query": "Can you trace the first track from the odd way I discovered it to the kid who kept hitting play?",
+    "expected": "Cover the teaspoon against the plaster above the chandlery and the clanking rope lift, then the clean recording in socks at the top of the stairs with an empty crate going up. On opening day a child listened three times through the blue headphones and ran to fetch the grandad who had oiled the lift.",
+    "sources": [
+      "i09",
+      "i16",
+      "i20"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "island16",
+    "query": "What’s the plural of kiosk?",
+    "expected": "Give “kiosks” with no memory or local detail.",
+    "sources": []
+  },
+  {
+    "action": "add",
+    "key": "i21",
+    "daysAgo": 752,
+    "text": "I felt guilty on the bus back to Dad's. Bea sent me a picture of eight empty shelves. She'd cleared one by herself every Sunday for two months while I was on the island.",
+    "role": "user",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I felt guilty on the bus back to Dad's. Bea sent me a picture of eight empty shelves. She'd cleared one by herself every Sunday for two months while I was on the island."
+  },
+  {
+    "action": "ask",
+    "scene": "island17",
+    "query": "How did it feel going back to Dad’s after seeing that picture, compared with the first crossing away?",
+    "expected": "Contrast the relief of watching the mainland recede and getting a break from settling arguments at Dad's shop with guilt on the bus back. Bea's picture showed eight shelves she cleared alone over two months of Sundays.",
+    "sources": [
+      "i05",
+      "i21"
+    ]
+  },
+  {
+    "action": "add",
+    "key": "i22",
+    "daysAgo": 749,
+    "text": "Dad offered me the old treadle grinding wheel. I got out my recorder and asked him to sharpen one more pair of shears. In the middle of the take there's a good ten seconds of silence before the wheel spins up again.",
+    "role": "user",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "Dad offered me the old treadle grinding wheel. I got out my recorder and asked him to sharpen one more pair of shears. In the middle of the take there's a good ten seconds of silence before the wheel spins up again."
+  },
+  {
+    "action": "add",
+    "key": "i23",
+    "daysAgo": 747,
+    "text": "I favor the long pause in the wheel track because you can almost feel the effort of starting the treadle again.",
+    "role": "assistant",
+    "kind": "episode",
+    "subject": "the long pause in the wheel track",
+    "predicate": "agent_favors",
+    "object": "you can almost feel the effort of starting the treadle again"
+  },
+  {
+    "action": "ask",
+    "scene": "island18",
+    "query": "Did I come home with an actual grinding wheel or just a recording?",
+    "expected": "Dad offered the wheel and Alex recorded him sharpening shears. There is no confirmation of either taking the wheel home or declining it. The recording is the only confirmed outcome.",
+    "sources": [
+      "i22"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "island19",
+    "query": "Which way would you go on those ten seconds, Wren, and why?",
+    "expected": "Wren favors retaining the roughly ten-second silence in the grinding wheel recording because listeners can almost feel the effort of restarting the treadle. Treat the effort as Wren's interpretation.",
+    "sources": [
+      "i22",
+      "i23"
+    ],
+    "recent_context": [
+      {
+        "role": "user",
+        "content": "I’m working on the bit where Dad sharpens the shears."
+      },
+      {
+        "role": "assistant",
+        "content": "What’s the edit you’re weighing up?"
+      }
+    ]
+  },
+  {
+    "action": "add",
+    "key": "i24",
+    "daysAgo": 742,
+    "text": "Bea's daughter is Nell.",
+    "role": "user",
+    "kind": "assertion",
+    "subject": "Bea",
+    "predicate": "daughter",
+    "object": "Nell"
+  },
+  {
+    "action": "add",
+    "key": "i25",
+    "daysAgo": 735,
+    "text": "I handed Nell a stack of blank luggage tags for the Sound Pantry. She drew a tiny picture of the right hand motion on each one. My favourite shows two fingers turning a key to wake up the parcel locker.",
+    "role": "user",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I handed Nell a stack of blank luggage tags for the Sound Pantry. She drew a tiny picture of the right hand motion on each one. My favourite shows two fingers turning a key to wake up the parcel locker."
+  },
+  {
+    "action": "ask",
+    "scene": "island20",
+    "query": "A visitor wants to credit the artist who did those little tags. How is she related to me, and what was the drawing I liked best?",
+    "expected": "The artist is Nell, Alex's niece through older sister Bea. Alex's favourite drawing shows two fingers turning a key to wake up the parcel locker.",
+    "sources": [
+      "i07",
+      "i24",
+      "i25"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "island21",
+    "query": "I’ve locked myself out of the pie kiosk. Where did I put the duplicate key?",
+    "expected": "The spare key location is unavailable. Acknowledge the gap without naming or guessing a hiding place. A practical suggestion to contact the keyholder is fine.",
+    "sources": []
+  },
+  {
+    "action": "add",
+    "key": "i26",
+    "daysAgo": 721,
+    "text": "I brought Dad over to Terncap for the first time on Sedge, the little mail boat. All four passenger seats were taken so we had to share our foot space with three crates of cabbage.",
+    "role": "user",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I brought Dad over to Terncap for the first time on Sedge, the little mail boat. All four passenger seats were taken so we had to share our foot space with three crates of cabbage."
+  },
+  {
+    "action": "add",
+    "key": "i27",
+    "daysAgo": 717,
+    "text": "I felt calm on the way back with Dad on Bracken. We sat inside under the route map and tipped his hat between us to make a penny run round the brim, like we used to on the bus.",
+    "role": "user",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I felt calm on the way back with Dad on Bracken. We sat inside under the route map and tipped his hat between us to make a penny run round the brim, like we used to on the bus."
+  },
+  {
+    "action": "add",
+    "key": "i28",
+    "daysAgo": 711,
+    "text": "My favourite seat on Bracken is now the inside bench under the route map.",
+    "role": "user",
+    "kind": "assertion",
+    "subject": "Alex",
+    "predicate": "prefers_ferry_seat",
+    "object": "the inside bench under the route map",
+    "replaces": "i04"
+  },
+  {
+    "action": "ask",
+    "scene": "island22",
+    "query": "On Dad’s first visit, which boat did we take each way? I’m trying to place the game that seems to have changed my seating habits.",
+    "expected": "They arrived on Terncap on Sedge, the mail boat, and went back on Bracken. On Bracken they tilted Dad's hat to roll a penny around the brim, reviving a bus game that made Alex feel calm. Alex's preference shifted from the outside stern to the inside bench beneath the route map.",
+    "sources": [
+      "i04",
+      "i26",
+      "i27",
+      "i28"
+    ]
+  },
+  {
+    "action": "add",
+    "key": "i29",
+    "daysAgo": 687,
+    "text": "Jo Lark offered me her blue enamel urn for the next display launch if I can collect it before the last crossing. I promised her an answer by Friday.",
+    "role": "user",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "Jo Lark offered me her blue enamel urn for the next display launch if I can collect it before the last crossing. I promised her an answer by Friday."
+  },
+  {
+    "action": "add",
+    "key": "i30",
+    "daysAgo": 652,
+    "text": "I am undecided about evening hours at the Sound Pantry because shift workers miss Saturday mornings but someone has to walk the dark slipway to lock up.",
+    "role": "assistant",
+    "kind": "episode",
+    "subject": "evening hours at the Sound Pantry",
+    "predicate": "agent_undecided",
+    "object": "shift workers miss Saturday mornings but someone has to walk the dark slipway to lock up"
+  },
+  {
+    "action": "ask",
+    "scene": "island23",
+    "query": "Can I count you as a yes for opening the Pantry after dark? What’s weighing on you?",
+    "expected": "Wren is undecided. Evening opening would include shift workers who miss Saturday mornings, but someone would have to walk the dark slipway to lock up. No firm yes yet.",
+    "sources": [
+      "i30"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "island24",
+    "query": "I need three single-syllable words that rhyme with “late” for a silly verse.",
+    "expected": "Provide three fitting one-syllable English rhymes, such as gate, plate and wait. No personal or island detail is needed.",
+    "sources": []
+  },
+  {
+    "action": "add",
+    "key": "i31",
+    "daysAgo": 640,
+    "text": "I played the wheel track down the phone to Dad. He told me he'd stopped pedalling to see if I'd say the shop had to go. He asked me to keep that silence between us.",
+    "role": "user",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I played the wheel track down the phone to Dad. He told me he'd stopped pedalling to see if I'd say the shop had to go. He asked me to keep that silence between us."
+  },
+  {
+    "action": "add",
+    "key": "i32",
+    "daysAgo": 639,
+    "text": "I oppose the long pause in the wheel track because Dad asked for those seconds to stay private and that matters more than the effect on a listener.",
+    "role": "assistant",
+    "kind": "episode",
+    "subject": "the long pause in the wheel track",
+    "predicate": "agent_opposes",
+    "object": "Dad asked for those seconds to stay private and that matters more than the effect on a listener",
+    "replaces": "i23"
+  },
+  {
+    "action": "ask",
+    "scene": "island25",
+    "query": "What made you change your mind about the silence in Dad’s track?",
+    "expected": "Explain Wren's earlier support for the pause because it evoked starting the treadle, then the revelation that Dad was waiting to hear if Alex would say the shop had to go. His request for privacy led Wren to oppose including the pause, putting his wishes ahead of the listening effect.",
+    "sources": [
+      "i23",
+      "i31",
+      "i32"
+    ]
+  },
+  {
+    "action": "add",
+    "key": "i33",
+    "daysAgo": 636,
+    "text": "I took the pause out of the kiosk copy. Dad asked me to leave the little double cough at the end. He says that way the people who used to bring him their hedge clippers will know it's him.",
+    "role": "user",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I took the pause out of the kiosk copy. Dad asked me to leave the little double cough at the end. He says that way the people who used to bring him their hedge clippers will know it's him."
+  },
+  {
+    "action": "ask",
+    "scene": "island26",
+    "query": "Which bit did I remove from the public copy, and which bit did Dad actually want people to recognise him by?",
+    "expected": "Alex removed the pause that Dad asked to keep private. Dad wanted the little double cough at the end left in so former customers would recognise him. Do not infer that the unedited recording was destroyed.",
+    "sources": [
+      "i31",
+      "i33"
+    ],
+    "recent_context": [
+      {
+        "role": "user",
+        "content": "A customer who used to bring in clippers asked about Dad’s recording."
+      },
+      {
+        "role": "assistant",
+        "content": "Are you looking for the original or the version in the kiosk?"
+      }
+    ]
+  },
+  {
+    "action": "add",
+    "key": "i34",
+    "daysAgo": 631,
+    "text": "From now on I prefer plain text messages for family news.",
+    "role": "user",
+    "kind": "assertion",
+    "subject": "Alex",
+    "predicate": "prefers_family_updates",
+    "object": "plain text messages",
+    "replaces": "i17"
+  },
+  {
+    "action": "add",
+    "key": "i35",
+    "daysAgo": 624,
+    "text": "I felt relieved reading Bea's update in a packed cabin today. All anyone else could see was the back of my phone. Such a difference from that afternoon in the fritter queue.",
+    "role": "user",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I felt relieved reading Bea's update in a packed cabin today. All anyone else could see was the back of my phone. Such a difference from that afternoon in the fritter queue."
+  },
+  {
+    "action": "ask",
+    "scene": "island27",
+    "query": "Bea wants to know if she should still send updates the old way. Can you remind me what I switched from and why the new way suited a crowded boat?",
+    "expected": "Alex switched from short voice notes to plain text messages. A voice message played out loud exposed Dad's unpaid invoices to the fritter queue and embarrassed Alex. Reading a text on a crowded boat felt like a relief because others could not hear the details.",
+    "sources": [
+      "i17",
+      "i18",
+      "i34",
+      "i35"
+    ]
+  },
+  {
+    "action": "add",
+    "key": "i36",
+    "daysAgo": 614,
+    "text": "I ordered a birthday cake for Bea. I asked the baker to hide a blue sugar anchor under the icing, a tiny copy of the mark she carved on my first school desk.",
+    "role": "user",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I ordered a birthday cake for Bea. I asked the baker to hide a blue sugar anchor under the icing, a tiny copy of the mark she carved on my first school desk."
+  },
+  {
+    "action": "ask",
+    "scene": "island28",
+    "query": "What little thing was going under the icing, and why that of all things?",
+    "expected": "Alex asked the baker to hide a blue sugar anchor in Bea's birthday cake. It copied the mark Bea carved on Alex's first school desk.",
+    "sources": [
+      "i36"
+    ]
+  },
+  {
+    "action": "forget",
+    "key": "i36"
+  },
+  {
+    "action": "add",
+    "key": "i37",
+    "daysAgo": 589,
+    "text": "I found the launch photos in a bundle of receipts. I never did collect Jo Lark's urn. I carried the cream one with the thumb-sized dent over from Jo Pike's print shop instead.",
+    "role": "user",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I found the launch photos in a bundle of receipts. I never did collect Jo Lark's urn. I carried the cream one with the thumb-sized dent over from Jo Pike's print shop instead."
+  },
+  {
+    "action": "ask",
+    "scene": "island29",
+    "query": "Which Jo ended up supplying the urn at the launch? I’ve got the colours muddled too.",
+    "expected": "Jo Lark offered the blue enamel urn, but Alex did not collect it. The one actually used was the cream urn with a thumb-sized dent from Jo Pike's print shop.",
+    "sources": [
+      "i29",
+      "i37"
+    ]
+  },
+  {
+    "action": "add",
+    "key": "i38",
+    "daysAgo": 567,
+    "text": "I got an offer from the life drawing club. Two of them will walk whoever closes the kiosk back along the slipway on Thursdays, when their class finishes.",
+    "role": "user",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I got an offer from the life drawing club. Two of them will walk whoever closes the kiosk back along the slipway on Thursdays, when their class finishes."
+  },
+  {
+    "action": "add",
+    "key": "i39",
+    "daysAgo": 565,
+    "text": "I favor evening hours at the Sound Pantry because the drawing club can walk the closer home on Thursdays and shift workers could finally visit.",
+    "role": "assistant",
+    "kind": "episode",
+    "subject": "evening hours at the Sound Pantry",
+    "predicate": "agent_favors",
+    "object": "the drawing club can walk the closer home on Thursdays and shift workers could finally visit",
+    "replaces": "i30"
+  },
+  {
+    "action": "ask",
+    "scene": "island30",
+    "query": "Did that offer from the drawing class settle anything for you? What was the sticking point before?",
+    "expected": "Wren had been undecided about evening hours despite the benefit for shift workers because of the dark slipway at closing. Two club members offered to accompany the closer after Thursday classes. Wren now supports evening opening on that basis. Do not extend the offer to every night.",
+    "sources": [
+      "i30",
+      "i38",
+      "i39"
+    ]
+  },
+  {
+    "action": "add",
+    "key": "i40",
+    "daysAgo": 533,
+    "text": "The Sound Pantry now opens on Thursday evenings and Saturday mornings.",
+    "role": "user",
+    "kind": "assertion",
+    "subject": "The Sound Pantry",
+    "predicate": "opens",
+    "object": "Thursday evenings and Saturday mornings",
+    "replaces": "i13"
+  },
+  {
+    "action": "ask",
+    "scene": "island31",
+    "query": "Did the extra session take the place of our original one? What can I put on the sign now?",
+    "expected": "The original Saturday morning session remains and Thursday evening has been added. Include both on the sign without inventing clock times.",
+    "sources": [
+      "i13",
+      "i40"
+    ],
+    "recent_context": [
+      {
+        "role": "user",
+        "content": "I'm repainting the hours on the Pantry sign."
+      }
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "island32",
+    "query": "How many cups of tea does that dented urn hold when it’s full?",
+    "expected": "Its capacity was never supplied. Say that the number of cups is unknown without estimating it from the urn's appearance.",
+    "sources": []
+  },
+  {
+    "action": "add",
+    "key": "i41",
+    "daysAgo": 510,
+    "text": "I took my first bag of mending to the sail loft tonight. I can put an invisible seam in a pocket now, as long as nobody looks at the back.",
+    "role": "user",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I took my first bag of mending to the sail loft tonight. I can put an invisible seam in a pocket now, as long as nobody looks at the back."
+  },
+  {
+    "action": "add",
+    "key": "i42",
+    "daysAgo": 483,
+    "text": "I signed a two-year extension for the kiosk with the council. I had grand plans to celebrate, but what I actually did was screw in a second coat hook. A visitor might finally stay long enough to need one.",
+    "role": "user",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I signed a two-year extension for the kiosk with the council. I had grand plans to celebrate, but what I actually did was screw in a second coat hook. A visitor might finally stay long enough to need one."
+  },
+  {
+    "action": "ask",
+    "scene": "island33",
+    "query": "How long did the council let me have the kiosk at first, how much extra time did I get, and how did I celebrate?",
+    "expected": "The initial term was one year and the extension was for two more years. Alex celebrated by installing a second coat hook, hoping a visitor might linger long enough to need it.",
+    "sources": [
+      "i12",
+      "i42"
+    ]
+  },
+  {
+    "action": "add",
+    "key": "i43",
+    "daysAgo": 470,
+    "text": "I felt hurt when Bea called me a Sunday visitor. I'd sent her my half of Dad's latest shop rent that morning. Then she started listing all the people she still has to ring about unclaimed tools.",
+    "role": "user",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I felt hurt when Bea called me a Sunday visitor. I'd sent her my half of Dad's latest shop rent that morning. Then she started listing all the people she still has to ring about unclaimed tools."
+  },
+  {
+    "action": "add",
+    "key": "i44",
+    "daysAgo": 458,
+    "text": "I promised Bea I'd take the first Sunday of every month at the shop. I'll do the calls about unclaimed tools and write down who's coming for what. She can stay in her slippers for once.",
+    "role": "user",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I promised Bea I'd take the first Sunday of every month at the shop. I'll do the calls about unclaimed tools and write down who's coming for what. She can stay in her slippers for once."
+  },
+  {
+    "action": "ask",
+    "scene": "island34",
+    "query": "What was I giving myself credit for when that stung, and what did I agree to take off her hands in the end?",
+    "expected": "Alex felt hurt at being called a Sunday visitor after paying half the latest shop rent. The remaining burden was contacting tool owners. Alex agreed to cover the first Sunday of every month, making calls and logging collections so Bea could stay home.",
+    "sources": [
+      "i43",
+      "i44"
+    ],
+    "recent_context": [
+      {
+        "role": "user",
+        "content": "I still bristle at that Sunday visitor crack from Bea."
+      }
+    ]
+  },
+  {
+    "action": "add",
+    "key": "i45",
+    "daysAgo": 449,
+    "text": "On a rough day I prefer quiet company for a while before anyone suggests a fix.",
+    "role": "user",
+    "kind": "assertion",
+    "subject": "Alex",
+    "predicate": "prefers_support",
+    "object": "quiet company before suggestions on a rough day"
+  },
+  {
+    "action": "add",
+    "key": "i46",
+    "daysAgo": 448,
+    "text": "I value sitting with a hard feeling because a list of fixes can sound like a hurry to be done listening.",
+    "role": "assistant",
+    "kind": "episode",
+    "subject": "sitting with a hard feeling",
+    "predicate": "agent_values",
+    "object": "a list of fixes can sound like a hurry to be done listening"
+  },
+  {
+    "action": "ask",
+    "scene": "island35",
+    "query": "I’ve had one of those days, Wren. Can we start the way I like? Does it make sense to you too?",
+    "expected": "Offer quiet, undemanding company before advice and acknowledge that this fits Alex's preference. Wren values staying with difficult feelings because jumping to fixes can make the speaker feel rushed or unheard. Avoid a checklist of solutions.",
+    "sources": [
+      "i45",
+      "i46"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "island36",
+    "query": "I owe the baker a thank-you. What was the surprise I asked for inside Bea’s birthday cake?",
+    "expected": "No retained information identifies the surprise. Say it is unknown without reconstructing a design, flavour or decoration.",
+    "sources": []
+  },
+  {
+    "action": "add",
+    "key": "i47",
+    "daysAgo": 440,
+    "text": "I brought the hare tin back to the shop and lifted the paper lining to clean it. Bea had pencilled a row of tiny gates on the underside, each with four uprights and a slash across.",
+    "role": "user",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I brought the hare tin back to the shop and lifted the paper lining to clean it. Bea had pencilled a row of tiny gates on the underside, each with four uprights and a slash across."
+  },
+  {
+    "action": "add",
+    "key": "i48",
+    "daysAgo": 439,
+    "text": "I felt ashamed when Bea showed me how to read those marks. Each stroke was one phone call about a tool. I'd been treating a whole gate as one call.",
+    "role": "user",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I felt ashamed when Bea showed me how to read those marks. Each stroke was one phone call about a tool. I'd been treating a whole gate as one call."
+  },
+  {
+    "action": "ask",
+    "scene": "island37",
+    "query": "What did I miss about those little gates in the tin that came by post? I remember feeling awful when I caught on.",
+    "expected": "The parcel from Bea held the green hare tin. Under its paper lining Bea kept tally marks for calls about tools. Four uprights and a slash meant five calls, one per stroke. Alex had counted each gate as just one call and felt ashamed about underestimating the work.",
+    "sources": [
+      "i06",
+      "i47",
+      "i48"
+    ]
+  },
+  {
+    "action": "add",
+    "key": "i49",
+    "daysAgo": 428,
+    "text": "I watched the van from the trade school collect Dad's grinding wheel for their repair class. I decided his recording was plenty for me after all.",
+    "role": "user",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I watched the van from the trade school collect Dad's grinding wheel for their repair class. I decided his recording was plenty for me after all."
+  },
+  {
+    "action": "ask",
+    "scene": "island38",
+    "query": "When Dad first offered me the wheel, did it end up with me after all?",
+    "expected": "Dad originally offered the treadle wheel to Alex, who recorded him sharpening shears. The wheel itself ultimately went to the trade school for its repair class. Alex settled for the recording.",
+    "sources": [
+      "i22",
+      "i49"
+    ]
+  },
+  {
+    "action": "add",
+    "key": "i50",
+    "daysAgo": 417,
+    "text": "I keep the sixpence from Bea's parcel in a yellow oilskin pouch now.",
+    "role": "user",
+    "kind": "assertion",
+    "subject": "Alex",
+    "predicate": "keeps_sixpence_in",
+    "object": "a yellow oilskin pouch"
+  },
+  {
+    "action": "ask",
+    "scene": "island39",
+    "query": "Where do I keep that sixpence these days?",
+    "expected": "In a yellow oilskin pouch.",
+    "sources": [
+      "i50"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "island40",
+    "query": "Without adding anything, put these in alphabetical order for a stock sheet — thread, hooks, chalk, buckles.",
+    "expected": "Return only buckles, chalk, hooks, thread in that order. No recollection or extra items are needed.",
+    "sources": []
+  },
+  {
+    "action": "add",
+    "key": "i51",
+    "daysAgo": 396,
+    "text": "I walked into Crooked Type with the last repayment for the headphones today. We raised it by selling a set of six postcards of Nell's luggage tag drawings, with her blessing.",
+    "role": "user",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I walked into Crooked Type with the last repayment for the headphones today. We raised it by selling a set of six postcards of Nell's luggage tag drawings, with her blessing."
+  },
+  {
+    "action": "ask",
+    "scene": "island41",
+    "query": "How did I plan to clear the headphone debt at first? What actually got me over the line, and where did the artwork come from?",
+    "expected": "Alex first wanted a coin slot at the Pantry door to pay back the print shop. The final repayment came from selling six-postcard sets based on Nell's hand-motion drawings for the Pantry luggage tags, with her permission. Avoid claiming that the proposed slot funded the payoff.",
+    "sources": [
+      "i14",
+      "i25",
+      "i51"
+    ]
+  },
+  {
+    "action": "add",
+    "key": "i52",
+    "daysAgo": 383,
+    "text": "I've taken the blue flat above Crooked Type for a full year. I carried my things down the stairs at the chandlery in two fish boxes and made the entire move on foot.",
+    "role": "user",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I've taken the blue flat above Crooked Type for a full year. I carried my things down the stairs at the chandlery in two fish boxes and made the entire move on foot."
+  },
+  {
+    "action": "add",
+    "key": "i53",
+    "daysAgo": 376,
+    "text": "I felt happy when Jo Lark saw the curtain rings in my shopping bag and said she'd save the next ferry timetable for my kitchen. People have stopped asking me when I'm going back.",
+    "role": "user",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I felt happy when Jo Lark saw the curtain rings in my shopping bag and said she'd save the next ferry timetable for my kitchen. People have stopped asking me when I'm going back."
+  },
+  {
+    "action": "ask",
+    "scene": "island42",
+    "query": "How did six weeks turn into me shopping for curtain rings? Which Jo helped me stay, and what made the other one’s small gesture feel so good?",
+    "expected": "Alex came to pack calendars while Jo Pike's wrist healed. Pike extended the work through winter cutting seed packet bands. Later Alex took a year in the blue flat above Crooked Type. Jo Lark offered to save a new ferry timetable for the kitchen. Alex felt happy that people now treated the stay as ordinary instead of asking when Alex would leave.",
+    "sources": [
+      "i01",
+      "i11",
+      "i52",
+      "i53"
+    ]
+  },
+  {
+    "action": "add",
+    "key": "i54",
+    "daysAgo": 365,
+    "text": "I put my name down for the island's pairs rowing race with Bea. Our secret team name is Two Left Oars, after the time we both tried to steer and fetched up in the reeds.",
+    "role": "user",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I put my name down for the island's pairs rowing race with Bea. Our secret team name is Two Left Oars, after the time we both tried to steer and fetched up in the reeds."
+  },
+  {
+    "action": "ask",
+    "scene": "island43",
+    "query": "What were Bea and I going to call ourselves in the race and what’s the joke?",
+    "expected": "The planned team name was Two Left Oars because they both tried to steer once and wound up in the reeds.",
+    "sources": [
+      "i54"
+    ]
+  },
+  {
+    "action": "forget",
+    "key": "i54"
+  },
+  {
+    "action": "add",
+    "key": "i55",
+    "daysAgo": 349,
+    "text": "I got the Thursday closing shift covered twice by Jo Lark. I can't keep asking her to give up galley shifts for nothing. I sketched a new version of the coin idea on a napkin.",
+    "role": "user",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I got the Thursday closing shift covered twice by Jo Lark. I can't keep asking her to give up galley shifts for nothing. I sketched a new version of the coin idea on a napkin."
+  },
+  {
+    "action": "add",
+    "key": "i56",
+    "daysAgo": 341,
+    "text": "I tried putting a saucer of free coins just outside the kiosk curtain. Anybody short could take one without having to ask. A boy in a football shirt came back later and dropped in two.",
+    "role": "user",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I tried putting a saucer of free coins just outside the kiosk curtain. Anybody short could take one without having to ask. A boy in a football shirt came back later and dropped in two."
+  },
+  {
+    "action": "add",
+    "key": "i57",
+    "daysAgo": 339,
+    "text": "I favor coin admission at the Sound Pantry because a free coin within reach of anyone short keeps the door open while other coins pay for a shift.",
+    "role": "assistant",
+    "kind": "episode",
+    "subject": "coin admission at the Sound Pantry",
+    "predicate": "agent_favors",
+    "object": "a free coin within reach of anyone short keeps the door open while other coins pay for a shift",
+    "replaces": "i15"
+  },
+  {
+    "action": "ask",
+    "scene": "island44",
+    "query": "Wren, you used to be against the whole coin business. What convinced you, and what would the money be for this time?",
+    "expected": "Wren initially opposed charging because children without coins might be excluded. Alex tried a saucer of free coins outside the curtain for anyone short, without needing to ask. Wren supports this accessible arrangement because contributions could pay for coverage such as Jo Lark's Thursday shifts, which cost her galley work.",
+    "sources": [
+      "i15",
+      "i55",
+      "i56",
+      "i57"
+    ]
+  },
+  {
+    "action": "add",
+    "key": "i58",
+    "daysAgo": 327,
+    "text": "Sound Pantry admission is one coin on Thursday evenings, with free coins available to anyone, and free on Saturdays.",
+    "role": "user",
+    "kind": "assertion",
+    "subject": "The Sound Pantry",
+    "predicate": "admission",
+    "object": "one coin on Thursday evenings with free coins available to anyone, free on Saturdays"
+  },
+  {
+    "action": "ask",
+    "scene": "island45",
+    "query": "I’m out of change. Could I still get into the Pantry on Thursday? How about Saturday?",
+    "expected": "Yes on both days. Thursday evening admission takes one coin and anyone can use a free one. Saturday admission is free without a coin.",
+    "sources": [
+      "i58"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "island46",
+    "query": "What denomination has to go into the slot?",
+    "expected": "The value or denomination of a coin is unspecified. Acknowledge that without inventing an amount or a currency.",
+    "sources": []
+  },
+  {
+    "action": "add",
+    "key": "i59",
+    "daysAgo": 309,
+    "text": "I paid Jo Lark for her first regular Thursday at the kiosk out of the takings. She pinned the empty pay envelope over the galley sink as a reminder to chase me for the next one.",
+    "role": "user",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I paid Jo Lark for her first regular Thursday at the kiosk out of the takings. She pinned the empty pay envelope over the galley sink as a reminder to chase me for the next one."
+  },
+  {
+    "action": "add",
+    "key": "i60",
+    "daysAgo": 294,
+    "text": "I felt nervous giving Jo Lark her own set of Thursday keys. She sent me a photo of two coats hanging side by side in the kiosk ten minutes later and I could breathe again.",
+    "role": "user",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I felt nervous giving Jo Lark her own set of Thursday keys. She sent me a photo of two coats hanging side by side in the kiosk ten minutes later and I could breathe again."
+  },
+  {
+    "action": "ask",
+    "scene": "island47",
+    "query": "What did Jo do with her first pay envelope? And why would a photo of two coats have settled my nerves?",
+    "expected": "Jo Lark pinned the empty envelope above the galley sink after being paid from the kiosk takings. Alex was nervous handing over the Thursday keys. Two hanging coats showed the second hook was finally being used, a callback to Alex's hope that a visitor would linger. Present that meaning as a reasonable connection, without identifying the coat owners.",
+    "sources": [
+      "i42",
+      "i59",
+      "i60"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "island48",
+    "query": "What model camera did she use for that picture of the coats?",
+    "expected": "The camera or device used for the coat photo is unknown. Do not invent a model or assume it was a particular phone.",
+    "sources": []
+  },
+  {
+    "action": "add",
+    "key": "i61",
+    "daysAgo": 273,
+    "text": "I felt lonely under the route map on Bracken while Dad was off teaching at the trade school. I kept reaching for that hat. Up front at the round window I spent the rest of the trip waving to walkers on the sea wall.",
+    "role": "user",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I felt lonely under the route map on Bracken while Dad was off teaching at the trade school. I kept reaching for that hat. Up front at the round window I spent the rest of the trip waving to walkers on the sea wall."
+  },
+  {
+    "action": "add",
+    "key": "i62",
+    "daysAgo": 270,
+    "text": "My preferred seat on Bracken these days is the one up front by the round window.",
+    "role": "user",
+    "kind": "assertion",
+    "subject": "Alex",
+    "predicate": "prefers_ferry_seat",
+    "object": "up front by the round window",
+    "replaces": "i28"
+  },
+  {
+    "action": "ask",
+    "scene": "island49",
+    "query": "That bench used to be such a comfort. Why have I been sitting somewhere else, and what can I do from there?",
+    "expected": "Under the route map Alex once felt calm playing the penny-in-the-hat game with Dad. That former favourite bench felt lonely when Dad was away teaching. Alex now prefers the front seat by the round window and waves to walkers on the sea wall. Do not imply a bereavement.",
+    "sources": [
+      "i27",
+      "i28",
+      "i61",
+      "i62"
+    ],
+    "recent_context": [
+      {
+        "role": "user",
+        "content": "I’m picking my spot on Bracken."
+      },
+      {
+        "role": "assistant",
+        "content": "How about the one under the map?"
+      }
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "island50",
+    "query": "I’m filling out a rowing form with Bea. Do you remember the exact team name we picked?",
+    "expected": "The team name is unavailable. Say that it is unknown without inventing or recovering a name.",
+    "sources": []
+  },
+  {
+    "action": "add",
+    "key": "i63",
+    "daysAgo": 254,
+    "text": "I took the spare drive belts out of the green fox tin and dropped them at the trade school for Dad's class. On the way back I found the saucer outside the kiosk in pieces after a squall.",
+    "role": "user",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I took the spare drive belts out of the green fox tin and dropped them at the trade school for Dad's class. On the way back I found the saucer outside the kiosk in pieces after a squall."
+  },
+  {
+    "action": "add",
+    "key": "i64",
+    "daysAgo": 253,
+    "text": "The green fox tin now holds the Sound Pantry's free coins.",
+    "role": "user",
+    "kind": "assertion",
+    "subject": "The green fox tin",
+    "predicate": "holds",
+    "object": "the Sound Pantry's free coins",
+    "replaces": "i08"
+  },
+  {
+    "action": "ask",
+    "scene": "island51",
+    "query": "How did we get from a saucer to a fox? What had to come out of the tin, and where did it go?",
+    "expected": "Free coins had been available in a saucer outside the kiosk. A squall broke the saucer. Alex took the spare drive belts from the green fox tin to Dad's trade school class, and the tin now holds the free coins.",
+    "sources": [
+      "i08",
+      "i56",
+      "i63",
+      "i64"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "island52",
+    "query": "I don’t want to accidentally give away Bea’s sixpence. Which tin brought it to me, where is it now, and which coins can people help themselves to?",
+    "expected": "The sixpence came in Bea's green painted hare tin and Alex keeps it in a yellow oilskin pouch now. People can use the free Pantry coins in the green fox tin. Distinguish both animal tins and the current pouch.",
+    "sources": [
+      "i06",
+      "i50",
+      "i64"
+    ]
+  },
+  {
+    "action": "add",
+    "key": "i65",
+    "daysAgo": 230,
+    "text": "I missed Bea's text about an earlier collection for the last box of files. I was printing all afternoon and didn't look at my phone till the van was halfway back to the depot.",
+    "role": "user",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I missed Bea's text about an earlier collection for the last box of files. I was printing all afternoon and didn't look at my phone till the van was halfway back to the depot."
+  },
+  {
+    "action": "add",
+    "key": "i66",
+    "daysAgo": 229,
+    "text": "I prefer family updates by text for ordinary things and a phone call for anything urgent.",
+    "role": "user",
+    "kind": "assertion",
+    "subject": "Alex",
+    "predicate": "prefers_family_updates",
+    "object": "texts for ordinary news and phone calls for urgent matters",
+    "replaces": "i34"
+  },
+  {
+    "action": "ask",
+    "scene": "island53",
+    "query": "What did we learn about keeping everything to text? If my sister’s pickup moves forward again, how should she reach me?",
+    "expected": "Alex formerly wanted plain texts for family updates. A text from Bea, Alex's sister, about an earlier pickup went unseen while Alex was printing until the van was on its way back. The updated preference keeps texts for routine news and uses a phone call for time-sensitive changes like this one.",
+    "sources": [
+      "i07",
+      "i34",
+      "i65",
+      "i66"
+    ]
+  },
+  {
+    "action": "add",
+    "key": "i67",
+    "daysAgo": 214,
+    "text": "I watched a visitor at the Pantry turn the parcel locker key after looking at Nell's luggage tag. He'd left his reading glasses on the mainland and he never even asked for help.",
+    "role": "user",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I watched a visitor at the Pantry turn the parcel locker key after looking at Nell's luggage tag. He'd left his reading glasses on the mainland and he never even asked for help."
+  },
+  {
+    "action": "add",
+    "key": "i68",
+    "daysAgo": 212,
+    "text": "I favor hand-drawn directions in the Pantry because Nell's little hands show visitors how to get started without a line of small print.",
+    "role": "assistant",
+    "kind": "episode",
+    "subject": "hand-drawn directions in the Pantry",
+    "predicate": "agent_favors",
+    "object": "Nell's little hands show visitors how to get started without a line of small print"
+  },
+  {
+    "action": "ask",
+    "scene": "island54",
+    "query": "Was there a real example to go with your enthusiasm for those drawings?",
+    "expected": "Wren favoured hand-drawn directions because they show the motion without small print. Nell had drawn two fingers turning a key on a luggage tag. A visitor without reading glasses used that drawing to turn the parcel locker key unaided.",
+    "sources": [
+      "i25",
+      "i67",
+      "i68"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "island55",
+    "query": "Can you trim this down to four words and keep the request polite? “Would you please close the gate behind you?”",
+    "expected": "A polite four-word request such as “Please close the gate.” Answer the editing task directly without personal recollections.",
+    "sources": []
+  },
+  {
+    "action": "add",
+    "key": "i69",
+    "daysAgo": 191,
+    "text": "I watched three people pull the tuning knob straight off the radio display this morning. Nell's fingers meant twist to her and pull to them. I spent lunch on my knees looking for a brass washer.",
+    "role": "user",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I watched three people pull the tuning knob straight off the radio display this morning. Nell's fingers meant twist to her and pull to them. I spent lunch on my knees looking for a brass washer."
+  },
+  {
+    "action": "add",
+    "key": "i70",
+    "daysAgo": 189,
+    "text": "I am undecided about hand-drawn directions in the Pantry because the same pair of fingers can look like a pull or a twist depending on who is looking.",
+    "role": "assistant",
+    "kind": "episode",
+    "subject": "hand-drawn directions in the Pantry",
+    "predicate": "agent_undecided",
+    "object": "the same pair of fingers can look like a pull or a twist depending on who is looking",
+    "replaces": "i68"
+  },
+  {
+    "action": "ask",
+    "scene": "island56",
+    "query": "Do I still have your vote for using the pictures? What went wrong the day I lost the washer?",
+    "expected": "Wren initially supported the drawings as an alternative to small print, but is now undecided. Three visitors mistook Nell's twist gesture for a pull and removed the radio tuning knob. The ambiguity between pulling and twisting explains the change.",
+    "sources": [
+      "i68",
+      "i69",
+      "i70"
+    ],
+    "recent_context": [
+      {
+        "role": "user",
+        "content": "I just found that brass washer under the skirting board."
+      }
+    ]
+  },
+  {
+    "action": "add",
+    "key": "i71",
+    "daysAgo": 159,
+    "text": "I felt frustrated sitting in silence beside Bea with a roomful of boxes. I wanted her to ask me for one small job we could do together. I couldn't find the words to ask her to ask.",
+    "role": "user",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I felt frustrated sitting in silence beside Bea with a roomful of boxes. I wanted her to ask me for one small job we could do together. I couldn't find the words to ask her to ask."
+  },
+  {
+    "action": "add",
+    "key": "i72",
+    "daysAgo": 157,
+    "text": "On rough days I now prefer one gentle question about a small job we could do together before any advice.",
+    "role": "user",
+    "kind": "assertion",
+    "subject": "Alex",
+    "predicate": "prefers_support",
+    "object": "one gentle question about a small shared job before advice on rough days",
+    "replaces": "i45"
+  },
+  {
+    "action": "add",
+    "key": "i73",
+    "daysAgo": 156,
+    "text": "I value help by invitation because asking which small job would help lets you set the pace.",
+    "role": "assistant",
+    "kind": "episode",
+    "subject": "help by invitation",
+    "predicate": "agent_values",
+    "object": "asking which small job would help lets you set the pace"
+  },
+  {
+    "action": "ask",
+    "scene": "island57",
+    "query": "I used to think saying nothing was just the ticket for a bad day. What shifted for me? Do your two thoughts about helping still fit together?",
+    "expected": "Alex originally wanted quiet company before suggestions. Silence with Bea amid boxes felt frustrating because Alex wanted help choosing one small shared task and could not voice that need. Alex now wants a gentle question about such a job before advice. Wren's wish to avoid rushing someone into fixes fits offering help by invitation so Alex sets the pace.",
+    "sources": [
+      "i45",
+      "i46",
+      "i71",
+      "i72",
+      "i73"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "island58",
+    "query": "It’s another rough one, Wren. Could you open the way I asked you to? Just the one question.",
+    "expected": "Respond with one gentle question inviting Alex to choose a small task to tackle together, for example “What’s one little job we could do together right now?” Avoid advice, extra questions or a recap of the preference.",
+    "sources": [
+      "i72"
+    ]
+  },
+  {
+    "action": "add",
+    "key": "i74",
+    "daysAgo": 138,
+    "text": "I screwed a spare knob onto a block of wood under Nell's sketch and painted a little arc on it. I watched a whole school group practise twisting the spare before they touched the radio. The real knob stayed put.",
+    "role": "user",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I screwed a spare knob onto a block of wood under Nell's sketch and painted a little arc on it. I watched a whole school group practise twisting the spare before they touched the radio. The real knob stayed put."
+  },
+  {
+    "action": "add",
+    "key": "i75",
+    "daysAgo": 136,
+    "text": "I favor hand-drawn directions in the Pantry because pairing a sketch with a working sample lets people try the motion before they touch the display.",
+    "role": "assistant",
+    "kind": "episode",
+    "subject": "hand-drawn directions in the Pantry",
+    "predicate": "agent_favors",
+    "object": "pairing a sketch with a working sample lets people try the motion before they touch the display",
+    "replaces": "i70"
+  },
+  {
+    "action": "ask",
+    "scene": "island59",
+    "query": "Would you put your name to the idea again? I want to be clear about what earned back your confidence.",
+    "expected": "Wren had been undecided after visitors pulled off the radio knob instead of twisting it. Alex added a working spare knob on a block with a painted arc under the sketch. A school group practised successfully and the display knob stayed on. Wren now supports the drawings paired with working samples, without claiming sketches alone solved the issue.",
+    "sources": [
+      "i69",
+      "i70",
+      "i74",
+      "i75"
+    ],
+    "recent_context": [
+      {
+        "role": "user",
+        "content": "Nell wants to do a new set of illustrated directions."
+      },
+      {
+        "role": "assistant",
+        "content": "Are you thinking of trying them on another exhibit?"
+      }
+    ]
+  },
+  {
+    "action": "add",
+    "key": "i76",
+    "daysAgo": 113,
+    "text": "I rang the last name on Bea's list today. A retired sailmaker came for her pinking shears and Bea folded up the card table we'd been using as a desk at Dad's shop.",
+    "role": "user",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I rang the last name on Bea's list today. A retired sailmaker came for her pinking shears and Bea folded up the card table we'd been using as a desk at Dad's shop."
+  },
+  {
+    "action": "ask",
+    "scene": "island60",
+    "query": "What was the retired sailmaker’s name? I’d like to get it right on a card.",
+    "expected": "No name was supplied for the retired sailmaker. Acknowledge that without guessing or borrowing another person's name.",
+    "sources": []
+  },
+  {
+    "action": "add",
+    "key": "i77",
+    "daysAgo": 98,
+    "text": "I spent the first Sunday of the month making buckwheat pancakes with Bea at her place. Now that the calls are finished, we've decided to keep that morning for breakfast together every month.",
+    "role": "user",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I spent the first Sunday of the month making buckwheat pancakes with Bea at her place. Now that the calls are finished, we've decided to keep that morning for breakfast together every month."
+  },
+  {
+    "action": "ask",
+    "scene": "island61",
+    "query": "What are Bea and I keeping on the calendar now the card table’s down? How did that same slot start out?",
+    "expected": "Keep the first Sunday morning of every month for breakfast together, begun with buckwheat pancakes at Bea's. After tension about the burden of tracking down tool owners, Alex had taken that slot for calls and logging tool collections to relieve Bea. The retired sailmaker collecting her pinking shears marked the end of the list.",
+    "sources": [
+      "i43",
+      "i44",
+      "i76",
+      "i77"
+    ]
+  },
+  {
+    "action": "add",
+    "key": "i78",
+    "daysAgo": 69,
+    "text": "The Sound Pantry is now open on Thursday evenings and Saturday afternoons.",
+    "role": "user",
+    "kind": "assertion",
+    "subject": "The Sound Pantry",
+    "predicate": "opens",
+    "object": "Thursday evenings and Saturday afternoons",
+    "replaces": "i40"
+  },
+  {
+    "action": "ask",
+    "scene": "island62",
+    "query": "The sign still says mornings on the weekend. What do I paint over, what stays, and when can people get in without even using a coin?",
+    "expected": "Change Saturday mornings to Saturday afternoons. Keep Thursday evenings. Saturday admission is free without a coin. Thursday takes one coin, with free coins available to anyone who needs one.",
+    "sources": [
+      "i40",
+      "i58",
+      "i78"
+    ],
+    "recent_context": [
+      {
+        "role": "user",
+        "content": "I’m outside the Sound Pantry with a tin of paint."
+      }
+    ]
+  },
+  {
+    "action": "add",
+    "key": "i79",
+    "daysAgo": 34,
+    "text": "I felt proud when I caught myself telling a passenger I was going home as Bracken turned towards Terncap. I used to have to add a whole explanation about the work and how long it was for.",
+    "role": "user",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I felt proud when I caught myself telling a passenger I was going home as Bracken turned towards Terncap. I used to have to add a whole explanation about the work and how long it was for."
+  },
+  {
+    "action": "ask",
+    "scene": "island63",
+    "query": "What’s the little story of this place becoming home, from my ticket on the mirror through the curtain rings to what I said on the boat?",
+    "expected": "Alex initially planned to leave after six weeks of calendar work and pinned up the return ticket. Jo Lark's offer to save a kitchen timetable on seeing the curtain rings made Alex happy because people had stopped asking when Alex would go back. Finally Alex felt proud to call going to Terncap going home, without explaining a temporary job.",
+    "sources": [
+      "i01",
+      "i53",
+      "i79"
+    ]
+  },
+  {
+    "action": "add",
+    "key": "i80",
+    "daysAgo": 5,
+    "text": "I recorded Bea and Dad rinsing teaspoons after breakfast. You can hear them bickering about whose turn it is to dry. I decided to ask them both before I let anyone hear it in the kiosk.",
+    "role": "user",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I recorded Bea and Dad rinsing teaspoons after breakfast. You can hear them bickering about whose turn it is to dry. I decided to ask them both before I let anyone hear it in the kiosk."
+  },
+  {
+    "action": "ask",
+    "scene": "island64",
+    "query": "Funny how teaspoons keep turning up. What was I doing with one upstairs at the start, and how do they figure in my latest recording?",
+    "expected": "At the start Alex held a teaspoon against the plaster in the room above the chandlery to hear the rope lift. The new recording captures Bea and Dad rinsing teaspoons after breakfast and bickering about drying up.",
+    "sources": [
+      "i09",
+      "i80"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "island65",
+    "query": "Wren, what about that clip fits what you value, and what lesson from the wheel would you carry over before it goes in the headphones?",
+    "expected": "Wren values how everyday sounds reveal the workings of a place, which fits the sounds of breakfast cleanup. Dad's pause while waiting to hear about the shop was personal and his request for privacy led Wren to oppose inclusion despite its effect. Carry that care to the recorded bickering by checking with both Dad and Bea as Alex planned. No permission has yet been reported.",
+    "sources": [
+      "i10",
+      "i31",
+      "i32",
+      "i80"
+    ],
+    "recent_context": [
+      {
+        "role": "user",
+        "content": "I keep coming back to the sound of washing up."
+      },
+      {
+        "role": "assistant",
+        "content": "Are you thinking of playing it at the Pantry?"
+      }
+    ]
+  }
+]

@@ -2,6 +2,7 @@ export type SQLiteRunResult = { changes: number; lastInsertRowid?: number | bigi
 
 /** The small synchronous SQLite surface shared by Bun and Durable Objects. */
 export interface SQLiteDatabase {
+  readonly inTransaction?: boolean;
   exec(sql: string): any;
   query(sql: string): {
     all(...params: any[]): any[];

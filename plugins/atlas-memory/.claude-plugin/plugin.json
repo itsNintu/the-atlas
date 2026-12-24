@@ -1,8 +1,8 @@
 {
   "name": "atlas-memory",
   "displayName": "Atlas memory",
-  "version": "1.0.1",
-  "description": "Automatic scoped Atlas capture and compact query-specific pre-answer recall for Claude Code, plus the Atlas MCP tools.",
+  "version": "1.1.0",
+  "description": "Automatic scoped Atlas capture, compact pre-answer recall and opt-in companion cues for Claude Code, plus the Atlas MCP tools.",
   "author": { "name": "The Atlas maintainers" },
   "homepage": "https://github.com/itsNintu/the-atlas",
   "repository": "https://github.com/itsNintu/the-atlas",

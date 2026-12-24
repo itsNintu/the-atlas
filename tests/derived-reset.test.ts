@@ -92,12 +92,14 @@ test("clean slate physically purges all derived projections, preserves custody, 
     expect(f.store.one("SELECT COUNT(*) n FROM memories").n).toBe(2);
     expect(f.store.one("SELECT COUNT(*) n FROM memory_search").n).toBe(2);
     expect(f.store.one("SELECT COUNT(*) n FROM facts").n).toBe(1);
+    f.store.run("INSERT INTO memory_preference_sources SELECT event_pk,NULL FROM memory_supports LIMIT 1");
+    f.store.run("INSERT INTO memory_view_exclusions SELECT memory_id,event_pk,'retention',? FROM memory_supports LIMIT 1",now());
     for (const table of DERIVED_PURGE_TABLES)
       expect(f.store.one(`SELECT COUNT(*) AS n FROM "${table}"`).n, table).toBeGreaterThan(0);
 
     const preservedTables = [
       "workspaces", "principals", "credentials", "projects", "spaces", "grants", "sources", "revisions",
-      "idempotency", "audit", "memory_bindings", "memory_grants", "memory_events", "memory_roots", "memory_heads",
+      "idempotency", "audit", "memory_bindings", "memory_grants", "memory_events", "memory_roots", "memory_source_references", "memory_heads",
       "memory_reprocess_requests", "memory_reconsider_requests", "memory_curation_metrics",
     ];
     const snapshots = Object.fromEntries(preservedTables.map(table => [table, f.store.all(`SELECT * FROM "${table}" ORDER BY rowid`)]));

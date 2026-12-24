@@ -5,6 +5,7 @@ import { Memory } from "./memory.ts";
 import { repairPlan, repairReconciliation } from "./memory-repair.ts";
 import { entityRepairPlan, repairMemoryEntity, authorizeEntityRepair } from './memory-entity-repair.ts';
 import { memoryGraph } from "./memory-graph.ts";
+import { bindRead, sealRead } from "./recall-delivery.ts";
 import { inferenceStatus } from "./inference.ts";
 import { providerDiagnostics } from "./provider-availability.ts";
 import { assertCurrentJobEpoch } from "./reset-state.ts";
@@ -192,6 +193,7 @@ export class App {
           hash(a.id + path + (u.searchParams.get("space_id") ?? "")),
         );
       let result: any;
+      let confirm: ReturnType<typeof bindRead>;
       const match = (pattern: RegExp) => path.match(pattern)?.[1];
       if (method === "POST" && path === "/v1/events")
         result = {
@@ -206,11 +208,15 @@ export class App {
             () => this.memory.event(a, b),
           ),
         };
-      else if (method === "POST" && path === "/v1/recall")
+      else if (method === "POST" && path === "/v1/recall") {
+        confirm=bindRead(request,b);
         result = { data: await this.memory.recall(a, b) };
-      else if (method === "POST" && path === "/v1/memory/graph")
+      } else if (method === "POST" && path === "/v1/memory/graph") {
+        confirm=bindRead(request,request);
+        const stamp=this.store.readStamp();
         result = { data: memoryGraph(this.memory, a, b) };
-      else if (method === "POST" && path === '/v1/memory/entities/repair-preview')
+        sealRead(request,this.store,stamp);
+      } else if (method === "POST" && path === '/v1/memory/entities/repair-preview')
         result={data:entityRepairPlan(this.memory,a,b)};
       else if (method === "POST" && path === '/v1/memory/entities/repair')
         result={data:write(()=>authorizeEntityRepair(this.memory,a,b),()=>repairMemoryEntity(this.memory,a,b))};
@@ -281,7 +287,12 @@ export class App {
           api_version: "v1",
           schema_version: SCHEMA_VERSION,
           provider: providerStatus(),
-          memory_inference: { ...inferenceStatus(), availability: providerDiagnostics(this.store) },
+          memory_inference: {
+            ...inferenceStatus(), availability: providerDiagnostics(this.store),
+            // Configured scheduler switch. Runtime health is separate.
+            worker_enabled: setting("WORKER") !== "false" &&
+              !(this.store.storage_kind === "cloudflare_durable_object_sqlite" && setting("MIGRATION_TOKEN")),
+          },
           storage: this.store.storage_kind,
           sqlite_version: this.store.sqlite_version,
           sqlite_wal_reset_fix: this.store.sqlite_wal_reset_fix,
@@ -698,7 +709,11 @@ export class App {
         );
       } else fail(404, "not_found", "Route not found");
       if (browser) { this.browserAuth.current(browser); this.store.active(a); }
-      return this.json({ api_version: "v1", request_id, ...result });
+      // A second WAL connection can revoke a grant during serialization.
+      // Hand off the completed bytes only after checking the original read.
+      const response=this.json({ api_version: "v1", request_id, ...result });
+      confirm?.(this.store);
+      return response;
     } catch (e) {
       if (!(e instanceof ApiError))
         console.error(JSON.stringify({ event: "atlas_request_error", request_id,

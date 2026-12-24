@@ -1,0 +1,1652 @@
+# Synthetic proposal titles and questions. Each group starts a numbered list of text fragments.
+# Q rows have a question, answer span (or -), first passage, then alternatives. Numbers join fragments in order.
+
+@	view-2-spoken
+1	moving the nightly backup job from the laptop to the tower
+2	moving the nightly backup job from the tower to the laptop
+3	saving draft messages on the device only
+4	syncing draft messages across devices
+5	letting guests edit the shared calendar
+6	letting guests view the shared calendar without editing
+7	sending an alert after three failed imports
+8	sending an alert after a single failed import
+9	sorting the inbox by sender within each day
+10	sorting the inbox by day within each sender
+11	displaying file sizes in decimal kilobytes
+12	displaying file sizes in binary kibibytes
+13	using the rotary knob for zoom and the slider for volume
+14	using the rotary knob for volume and the slider for zoom
+15	putting the search box above the results
+16	pinning the search box below the results
+17	charging the speaker from the tablet
+18	charging the tablet from the speaker
+19	cropping photos before resizing them
+20	resizing photos before cropping them
+21	waking the display with two taps
+22	waking the display with a long press
+23	keeping the older copy when filenames collide
+24	keeping the newer copy when filenames collide
+25	turning spoken notes into typed text
+26	reading typed notes aloud
+27	adding a separate mute switch for each microphone
+28	adding one master mute switch for all the microphones
+29	making the printer wait until five jobs are queued
+30	making the printer wait five minutes per batch
+31	flipping the second monitor into portrait orientation
+32	leaving the second monitor in landscape orientation
+33	hiding completed tasks from everyone except their authors
+34	hiding completed tasks from their authors alone
+35	replacing the doorbell chime with a flashing lamp
+36	adding a flashing lamp alongside the doorbell chime
+37	printing a label on each storage bin lid
+38	printing a label on the front of each storage bin
+39	raising the kitchen shelf by two inches
+40	lowering the kitchen shelf by two inches
+41	painting the trim cream and leaving the doors bare
+42	painting the doors cream and leaving the trim bare
+43	storing the bedding under the guest bed
+44	storing the bedding above the guest closet
+45	rotating the rug a quarter turn
+46	rotating the rug half a turn
+47	hanging the curtains just inside the window frame
+48	hanging the curtains just outside the window frame
+49	splitting the rent evenly among four housemates
+50	splitting the rent according to bedroom size
+51	washing the windows before dusting the blinds
+52	dusting the blinds before washing the windows
+53	turning the sofa to face the garden
+54	turning the sofa to face the fireplace
+55	sharing one toolbox between the two apartments
+56	keeping a toolbox in each of the two apartments
+57	growing mint in a pot sunk into the soil
+58	growing mint in a pot raised off the soil
+59	moving the birdbath from deep shade into morning sun
+60	moving the birdbath from morning sun into deep shade
+61	training vines clockwise around a post
+62	training vines counterclockwise around a post
+63	collecting fallen leaves for mulch
+64	collecting fallen leaves for pressed artwork
+65	sowing a wildflower strip north of the path
+66	sowing a wildflower strip south of the path
+67	placing a trail camera at the pond inlet
+68	placing a trail camera at the pond outlet
+69	watering the garden twice a week
+70	watering the garden every other week
+71	putting the compost bin uphill from the vegetable patch
+72	putting the compost bin downhill from the vegetable patch
+73	counting birds by species at one lake
+74	counting birds of one species across several lakes
+75	planting a willow where the old bench stood
+76	installing a bench where the old willow stood
+77	leaving a gap in the hedge for hedgehogs
+78	closing the gap in the hedge to keep hedgehogs out
+79	photographing the tide pool at low water
+80	photographing the tide pool at high water
+81	inviting the neighbors to teach our club chess
+82	inviting our club to teach the neighbors chess
+83	treating the new volunteer to lunch
+84	letting the new volunteer treat me to lunch
+85	having the losing team host the next game night
+86	having the winning team host the next game night
+87	asking guests to bring a book they love
+88	asking guests to bring a book they dislike
+89	celebrating the move at the old apartment
+90	celebrating the move at the new apartment
+91	pairing each newcomer with a longtime member
+92	pairing newcomers with one another
+93	giving the toast before dessert
+94	giving the toast after dessert
+95	giving my spare ticket to my cousin’s roommate
+96	giving my spare ticket to my roommate’s cousin
+97	letting the host choose the teams
+98	letting the teams choose the host
+99	holding a swap for tools in the library courtyard
+100	holding a swap for books in the workshop courtyard
+101	playing the chorus softly and the verses loudly
+102	playing the chorus loudly and the verses softly
+103	tuning the guitar down a whole step
+104	tuning the guitar down a half step
+105	teaching the drummer the bass line
+106	teaching the bassist the drum part
+107	recording the choir in an empty stairwell
+108	recording the choir in a packed concert hall
+109	starting the round with tenors followed by altos
+110	starting the round with altos followed by tenors
+111	replacing the snare drum with handclaps
+112	layering handclaps over the snare drum
+113	writing a waltz for two flutes and a cello
+114	writing a waltz for two cellos and a flute
+115	ending the set with an instrumental version of the opener
+116	opening the set with an instrumental version of the finale
+117	printing the lyrics on the back of the concert poster
+118	printing the lyrics across the front of the concert poster
+119	leaving a bar of silence between the two movements
+120	letting the two movements overlap by one bar
+121	mixing blue paint into the white base
+122	mixing white paint into the blue base
+123	drawing the skyline in ink on linen
+124	drawing the skyline in charcoal on paper
+125	carving the bird motif into the frame
+126	carving away the background to raise the bird motif
+127	putting the artist’s name above the title
+128	putting the title above the artist’s name
+129	making a mosaic of a fish out of mirror shards
+130	making a mosaic of a mirror out of fish scales
+131	projecting the dancer’s shadow onto the curtain
+132	projecting the curtain’s pattern onto the dancer
+133	hanging three small prints in a vertical line
+134	hanging three small prints in a horizontal line
+135	binding the sketchbook along its top edge
+136	binding the sketchbook along its left edge
+137	packing twelve knobs into each of six cartons
+138	packing six knobs into each of twelve cartons
+139	applying a matte finish to the lid only
+140	applying a matte finish to the base only
+141	turning a brass sleeve for a steel shaft
+142	turning a steel sleeve for a brass shaft
+143	checking every tenth part off the line
+144	checking ten parts from each production run
+145	stamping the batch number before polishing
+146	stamping the batch number after polishing
+147	drilling a hole four millimeters deep and six across
+148	drilling a hole six millimeters deep and four across
+149	cutting dovetails by hand with a saw
+150	cutting dovetails on a router table
+151	weaving a cotton warp with a wool weft
+152	weaving a wool warp with a cotton weft
+153	gluing the felt to the inside of the case
+154	gluing the felt to the outside of the case
+155	folding each sheet in thirds before stacking
+156	stacking the sheets before folding the pile in thirds
+157	moving the pocket from the apron to the tote
+158	moving the pocket from the tote to the apron
+159	making a clay mold for a wax seal
+160	making a wax mold for a clay seal
+161	taking the ferry out and the train back
+162	taking the train out and the ferry back
+163	changing buses at the last stop before the bridge
+164	changing buses at the first stop after the bridge
+165	booking a room for the night of the twelfth
+166	booking a room for the night of the twenty-first
+167	cycling along the east bank toward the river mouth
+168	cycling along the east bank toward the river source
+169	crossing the island from the lighthouse to the citadel
+170	crossing the island from the citadel to the lighthouse
+171	rolling the suitcase under the bench lengthwise
+172	rolling the suitcase under the bench sideways
+173	walking one lap of the park every morning
+174	walking the park loop once every evening
+175	practicing the dance step on the left foot first
+176	practicing the dance step on the right foot first
+177	turning toward my partner as I step backward
+178	turning away from my partner as I step backward
+179	carrying the canoe down to the lake before the paddles
+180	carrying the paddles down to the lake before the canoe
+181	basing the map on walking time between stops
+182	basing the map on straight-line distances between stops
+183	centering the wall map on the Pacific Ocean
+184	centering the wall map on the Atlantic Ocean
+185	labeling each peninsula with its nearest island
+186	labeling each island with its nearest peninsula
+187	following the ridge to the northern pass
+188	following the valley to the northern pass
+189	spending two nights in the capital and one at the coast
+190	spending one night in the capital and two at the coast
+191	taking the local train with a reserved seat
+192	taking the express train without a seat reservation
+193	meeting at the fountain inside the station
+194	meeting at the fountain outside the station
+195	taking a day trip to the foothills from the port
+196	taking a day trip to the port from the foothills
+197	putting the tent entrance toward the sunrise
+198	putting the tent entrance toward the sunset
+199	shipping our bikes ahead and carrying the luggage
+200	shipping our luggage ahead and riding the bikes
+201	teaching fractions with paper strips
+202	teaching fractions with measuring cups
+203	quizzing myself before rereading the chapter
+204	quizzing myself after rereading the chapter
+205	learning one new word a day for a month
+206	learning a month’s worth of new words in a day
+207	having beginners critique advanced students’ sketches
+208	having advanced students critique beginners’ sketches
+209	giving the answer and asking for the question
+210	giving the question and asking for the answer
+211	replacing the last lecture with a workshop
+212	replacing the last workshop with a lecture
+213	rounding each price before adding the list
+214	rounding the total after adding the exact prices
+215	increasing the ribbon length by a quarter
+216	cutting the ribbon length to a quarter
+217	dividing the points by the number of games
+218	dividing the number of games by the points
+219	adding three to the score before doubling it
+220	doubling the score before adding three
+221	picking the middle value of the five readings
+222	picking the arithmetic mean of the five readings
+223	allocating two of every five seats to students
+224	allocating two of every five seats to teachers
+225	translating the poem from Italian into Greek
+226	translating the poem from Greek into Italian
+227	putting the verb before the subject in the example
+228	putting the subject before the verb in the example
+229	teaching spelling through sound
+230	teaching pronunciation through spelling
+231	writing the invitation in the first person singular
+232	writing the invitation in the first person plural
+233	giving the glossary terms in order of appearance
+234	giving the glossary terms in alphabetical order
+235	calling the small room the study and the large room the den
+236	calling the large room the study and the small room the den
+237	performing the dialogue in pairs without a script
+238	reading the dialogue solo with a script
+239	putting the translation in a footnote
+240	printing the translation beside the original
+241	making a replica of an astrolabe from wood
+242	making a replica of an astrolabe from brass
+243	displaying a ship in a bottle on a rotating stand
+244	displaying a bottle on a rotating model ship
+245	using a stereoscope to show visitors our old mountain slides
+246	showing visitors old slides of a stereoscope on the big screen
+247	lending my orrery to the maker of the sundial
+248	lending my sundial to the maker of the orrery
+249	hanging the marionette by its control bar
+250	resting the marionette on a miniature chair
+251	putting a facsimile of the manuscript in the reading room
+252	putting the original manuscript in the reading room
+253	playing the original cylinder on a replica phonograph
+254	playing a replica cylinder on the original phonograph
+255	filling the hourglass with black sand
+256	filling the hourglass with white sand
+257	folding chopped pears into the batter
+258	scattering chopped pears over the batter
+259	sweetening the tea with honey instead of sugar
+260	sweetening the tea with sugar instead of honey
+261	adding five milliliters of cinnamon to the dough
+262	adding fifteen milliliters of cinnamon to the dough
+263	roasting the peppers before peeling them
+264	peeling the peppers before roasting them
+265	serving cold cheese with warm bread
+266	serving warm cheese with cold bread
+267	making noodles from squash
+268	making a squash sauce for noodles
+269	using lemon zest in the filling and juice in the glaze
+270	using lemon juice in the filling and zest in the glaze
+271	serving a chilled soup in a warm bowl
+272	serving a warm soup in a chilled bowl
+273	dividing each loaf between two tables
+274	giving each table two whole loaves
+275	putting the onions under the mushrooms on the pizza
+276	putting the onions over the mushrooms on the pizza
+277	grinding the beans the night before brewing
+278	grinding the beans just before brewing
+279	choosing a melon for the baker to give the florist
+280	choosing a melon for the florist to give the baker
+281	moving the rehearsal forward from Friday to Thursday
+282	moving the rehearsal back from Thursday to Friday
+283	opening the doors a quarter hour before the show
+284	opening the doors three quarters of an hour before the show
+285	running the market on the last Sunday of every month
+286	running the Sunday market at four-week intervals
+287	starting the countdown at midnight
+288	ending the countdown at midnight
+289	leaving ten minutes between appointments
+290	keeping each appointment to ten minutes
+291	meeting for breakfast the day before the wedding
+292	meeting for breakfast the day after the wedding
+293	collecting orders until noon on Saturday
+294	collecting orders from noon on Saturday
+295	posting the puzzle at six in the morning in each reader’s zone
+296	posting the puzzle worldwide at six in the morning in our zone
+297	holding the lantern parade before the bell rings
+298	holding the lantern parade as soon as the bell rings
+299	adding an intermission halfway through the first act
+300	adding an intermission between the first and second acts
+301	playing a board game while we wait for the bus
+302	waiting for the bus after we finish the board game
+303	giving every other customer a paper flower
+304	giving every customer two paper flowers
+305	saving the first row for relatives of the performers
+306	saving the first row for performers’ former teachers
+307	giving my aunt the portrait I painted of my uncle
+308	giving my uncle the portrait I painted of my aunt
+309	taking the puppy to visit the older dog
+310	bringing the older dog to visit the puppy
+311	naming the boat after the cat
+312	naming the cat after the boat
+313	allowing one entry per household
+314	allowing one entry per person
+315	buying a secondhand case for my new violin
+316	buying a new case for my secondhand violin
+317	trading seedlings for pots
+318	trading pots for seedlings
+319	keeping the hand-drawn map and donating the compass
+320	keeping the compass and donating the hand-drawn map
+Q	Would you trust the desktop to take over the notebook’s overnight backup job?	+	1	2
+Q	How do you feel about handing the desktop’s overnight backup duties to the notebook?	+	2	1
+Q	Is it worth keeping unfinished replies confined to the gadget I wrote them on?	+	3	4
+Q	Should I be able to pick up a half-written reply on any of my screens, in your view?	+	4	3
+Q	Any objections to visitors changing entries in our group schedule?	+	5	6
+Q	For guests, is read-only access to the group schedule enough?	+	6	5
+Q	Does waiting for a third failed import before ringing the alarm sound sensible to you?	+	7	8
+Q	If you were on call, would you want a heads-up the very first time an import went wrong?	+	8	7
+Q	Could you find mail faster if each date had its own alphabetical list of correspondents?	+	9	10
+Q	Does it make sense to you to give each correspondent a section with their mail grouped by date?	+	10	9
+Q	Are you in favor of counting a thousand bytes as one unit on the file list?	+	11	12
+Q	Would units of 1,024 bytes be your pick for the file list?	+	12	11
+Q	How would you like a dial for magnification and a fader for loudness?	+	13	14
+Q	Would it feel natural to turn a dial for sound level and push a fader to get a closer look?	+	14	13
+Q	Do you think the field where I type my query belongs up top, before the matches?	+	15	16
+Q	Would you be happy with the query field fixed to the bottom under the matches?	+	16	15
+Q	What’s your take on letting the little sound system draw power from my tablet?	+	17	18
+Q	In a pinch, is using the speaker as a power bank for my tablet a reasonable move?	+	18	17
+Q	When shrinking photos, is it smarter to cut off the unwanted edges first?	+	19	20
+Q	Do you see any merit in shrinking the whole picture and trimming the edges afterward?	+	20	19
+Q	Are two quick taps on the glass a good way to light up the screen?	+	21	22
+Q	How does holding a finger on the glass to bring the screen to life strike you?	+	22	21
+Q	If two files share a name, how do you feel about hanging on to the one with the earlier timestamp?	+	23	24
+Q	When two files turn up under one name, would you go with the most recent version?	+	24	23
+Q	Do you like the idea of having my voice memos transcribed?	+	25	26
+Q	Could you get behind having a voice narrate the notes I type?	+	26	25
+Q	Are individual cutoffs for the mics worth the extra hardware in your book?	+	27	28
+Q	How would you rate a single button that silences the entire mic array in one go?	+	28	27
+Q	Does holding off on printing until there are five requests in line seem reasonable?	+	29	30
+Q	Think a five-minute hold on each print batch would be annoying?	+	30	29
+Q	If I stand the extra screen on its short edge, will that make reading long pages easier in your opinion?	+	31	32
+Q	Is keeping the spare screen wider than it is tall the better call, you reckon?	+	32	31
+Q	Once a task is done, should the person who posted it be the only one who can still see it?	+	33	34
+Q	How odd would it be if a finished to-do disappeared just for the person who made it?	+	34	33
+Q	Would you swap the sound at the front door for a silent blink of light?	+	35	36
+Q	How about keeping the doorbell’s ding-dong and having a light blink too?	+	36	35
+Q	Is the lid of each storage box a good spot to print what’s inside?	+	37	38
+Q	For bins on shelves, is the front face the best spot to print what’s inside?	+	38	37
+Q	Would you move the ledge in the kitchen a couple of inches closer to the ceiling?	+	39	40
+Q	Can you see a downside to dropping the kitchen shelf two inches toward the counter?	+	40	39
+Q	For my hallway, do you like ivory frames around plain wood doors?	+	41	42
+Q	Can you see pale cream doors working with bare wood frames?	+	42	41
+Q	What do you make of tucking the spare sheets under the mattress frame in the guest room?	+	43	44
+Q	Is the space over the guest room wardrobe a decent home for spare sheets?	+	44	43
+Q	With the long side of the rug turned 90 degrees from where it is now, would the room feel more spacious to you?	+	45	46
+Q	Do you reckon spinning the carpet 180 degrees would improve the room?	+	46	45
+Q	Any reason you’d steer me away from mounting the drapes within the window recess?	+	47	48
+Q	How keen are you on drapes that hang just beyond the edges of the window casing?	+	48	47
+Q	Is a straight quarter of the rent apiece fair to the four of us?	+	49	50
+Q	In your eyes, should a bigger bedroom mean a bigger share of the rent?	+	50	49
+Q	How bad an idea is it to get the glass sparkling and only then tackle the dusty slats?	+	51	52
+Q	Does clearing the dust off the slats and doing the glass second sound like the right order?	+	52	51
+Q	Any thoughts on pointing the couch out toward the flower beds?	+	53	54
+Q	Would you point the couch straight at the hearth?	+	54	53
+Q	Are we asking for trouble if both flats have to borrow from the same kit of tools?	+	55	56
+Q	Would having our own tool kit in each flat be worth the duplication?	+	56	55
+Q	For mint, is burying the pot right in the herb bed a trick you’d recommend?	+	57	58
+Q	What do you think of putting the potted mint up on feet clear of the ground?	+	58	57
+Q	Do you see a benefit to bringing the birds’ basin out of the shadows so it catches the early rays?	+	59	60
+Q	Should I take the birds’ basin out of that dawn light and tuck it well under the trees?	+	60	59
+Q	Looking down on the pole, would you guide the creepers the way clock hands travel?	+	61	62
+Q	Viewed from above, is winding the creepers around the stake opposite the way a clock runs a good call?	+	62	61
+Q	Is it worthwhile gathering autumn leaves to spread around the shrubs as ground cover?	+	63	64
+Q	How do you feel about gathering autumn leaves to flatten and frame?	+	64	63
+Q	Does the north side of the walkway seem a good spot to seed a ribbon of meadow flowers?	+	65	66
+Q	What’s your verdict on scattering meadow seed in a band just south of the walkway?	+	66	65
+Q	Is the spot where the stream feeds the pond a good place to set up our wildlife camera?	+	67	68
+Q	How much luck would we have filming wildlife right where the water drains out of the pond?	+	68	67
+Q	Do two garden soakings per week sound about right to you?	+	69	70
+Q	How would you feel about leaving a fortnight between garden soakings?	+	70	69
+Q	Can you think of a snag with keeping the compost higher up the slope than the kitchen garden?	+	71	72
+Q	Would you be comfortable with the compost sitting below the vegetable beds on that slope?	+	72	71
+Q	Is a species-by-species tally of all the birds on a single lake worth doing?	+	73	74
+Q	Does tracking the numbers of just one kind of bird at a string of lakes sound worthwhile?	+	74	73
+Q	Could a willow work in the spot the old seat occupied?	+	75	76
+Q	What do you say to a new seat in the patch where that willow used to grow?	+	76	75
+Q	Is keeping a little passage through the hedge for hedgehogs a good idea in your view?	+	77	78
+Q	Should we block the hole in the hedge so hedgehogs can’t get through?	+	78	77
+Q	Would you plan the rock pool shoot for when the sea has retreated the farthest?	+	79	80
+Q	Does it make sense to take the rock pool shots when the tide is right up?	+	80	79
+Q	Would it go over well if we asked the folks next door to coach our club at chess?	+	81	82
+Q	Any merit in having our club give chess lessons to the people next door?	+	82	81
+Q	Do you think I should pick up the tab for the new helper’s midday meal?	+	83	84
+Q	Would you feel awkward accepting lunch on the new helper’s dime?	+	84	83
+Q	Does making the losing side throw our next games evening sound like fair play?	+	85	86
+Q	Is getting to host our next game night a fun perk for the champs?	+	86	85
+Q	Would asking everyone to turn up with a favorite read make for good conversation?	+	87	88
+Q	Could we liven up the party by asking guests to bring along a book they couldn’t stand?	+	88	87
+Q	Does a farewell bash at the flat we’re leaving appeal to you?	+	89	90
+Q	What would you say to marking the move with a party at the place we’ve just taken?	+	90	89
+Q	How well would a buddy system matching rookies with old hands work in your view?	+	91	92
+Q	Are you sold on putting first-timers together in pairs?	+	92	91
+Q	Is it too early to raise a glass while we’re still waiting for the sweets?	+	93	94
+Q	How does waiting till everyone’s finished pudding to say a few words and raise a glass sound?	+	94	93
+Q	What about offering my extra seat at the show to the person who shares my cousin’s flat?	+	95	96
+Q	Should my flatmate’s cousin get my spare pass to the show?	+	96	95
+Q	Any concerns with having the person running the evening pick the sides?	+	97	98
+Q	Are you in favor of the sides picking who runs the evening?	+	98	97
+Q	Can you see a tool exchange working in the open yard at the library?	+	99	100
+Q	What’s your gut feeling about a book exchange out in the workshop yard?	+	100	99
+Q	Do you like the effect of booming through the verses and pulling back for the refrain?	+	101	102
+Q	Could hushed verses opening out into a big, loud refrain work here?	+	102	101
+Q	How would the guitar sound to you with every string dropped two semitones?	+	103	104
+Q	Is lowering all six strings by a single semitone worth a try?	+	104	103
+Q	Do you see any point in showing the person behind the kit what the bass plays?	+	105	106
+Q	Does walking our bass player through the beat on the kit seem useful to you?	+	106	105
+Q	For the choir recording, is a deserted stairwell a stroke of genius or a terrible idea?	+	107	108
+Q	Are you a fan of capturing the choir live in a hall full of listeners?	+	108	107
+Q	For the round, do you like the tenors coming in first with the altos hot on their heels?	+	109	110
+Q	In a round, do you prefer the altos leading off with the tenors echoing them?	+	110	109
+Q	Can the clapping carry the backbeat on its own if we drop the snare, you think?	+	111	112
+Q	Would it sound too busy with people clapping right on top of the snare hits?	+	112	111
+Q	Could a pair of flutes over a single cello make a lovely waltz, in your opinion?	+	113	114
+Q	Would you be tempted to score the waltz for a lone flute and a pair of cellos?	+	114	113
+Q	How strong a finish would it be to reprise our first song without the vocals?	+	115	116
+Q	What do you make of kicking things off with a wordless preview of our closing number?	+	116	115
+Q	Is the reverse of the gig poster a good place to print the words to the songs?	+	117	118
+Q	Think the gig poster would look too busy with the words to the songs right across the front?	+	118	117
+Q	Between the two movements, is a full measure of quiet too much?	+	119	120
+Q	How do you rate having the next movement start while the last measure of the first is still playing?	+	120	119
+Q	To get that shade of paint, should I start with a pot of white and tint it with blue?	+	121	122
+Q	What’s your take on starting with blue and lightening it with some white?	+	122	121
+Q	Does an ink study of the city silhouette on linen sound promising?	+	123	124
+Q	Would you like to see the city silhouette sketched on paper with charcoal?	+	124	123
+Q	Is it worth cutting the bird design down into the surface of the frame?	+	125	126
+Q	If we cut away everything around the bird so it stands proud of the wood, will it look good to you?	+	126	125
+Q	On a gallery label, should the painter get top billing over the name of the work?	+	127	128
+Q	In your book, does the name of the painting belong first with the painter’s name underneath?	+	128	127
+Q	Do you like the sparkle we’d get building a picture of a fish from broken looking glass?	+	129	130
+Q	Would a picture of a looking glass pieced together from fish scales be too peculiar?	+	130	129
+Q	How effective would it be to cast the performer’s silhouette on the drape?	+	131	132
+Q	Could we get a striking effect by projecting the design from the drape onto the performer?	+	132	131
+Q	Does a stack of three little prints, one above the next, work on that wall?	+	133	134
+Q	Across that wall, can you picture the three little prints working side by side?	+	134	133
+Q	How handy would a drawing pad be if the pages flipped up over the top?	+	135	136
+Q	Would a spine down the left side suit this drawing pad?	+	136	135
+Q	Any reason to avoid shipping six boxes of knobs with a dozen in each?	+	137	138
+Q	Do you favor sending a dozen boxes with half a dozen knobs in each?	+	138	137
+Q	Any appeal in giving just the top cover a dull sheen?	+	139	140
+Q	What’s your verdict on a low-gloss treatment for the bottom piece alone?	+	140	139
+Q	Do you reckon a brass bushing machined on the lathe would suit our steel spindle?	+	141	142
+Q	Is it sensible to machine a steel bushing on the lathe to fit our brass spindle?	+	142	141
+Q	If we pull one unit in every ten as it comes off the line, are we checking enough in your view?	+	143	144
+Q	Does inspecting a fixed sample of ten units per batch strike you as enough?	+	144	143
+Q	Do you see a problem with buffing the pieces once we’ve punched in the lot code?	+	145	146
+Q	In your experience, is waiting until the buffing’s done to punch in the lot code a good idea?	+	146	145
+Q	Is a 6 mm wide bore that goes 4 mm into the stock about right in your opinion?	+	147	148
+Q	What do you think of taking a 4 mm drill bit down to a depth of 6 mm?	+	148	147
+Q	Given the choice, would you tackle the dovetail joints the old-fashioned way with a hand saw?	+	149	150
+Q	Is a table-mounted router your idea of a good way to make those dovetail joints?	+	150	149
+Q	Could we get a nice cloth by running wool across cotton threads stretched lengthwise on the loom?	+	151	152
+Q	How does cotton running crosswise through lengthwise strands of wool sound for this fabric?	+	152	151
+Q	Do you think I should line the case with felt held in place by adhesive?	+	153	154
+Q	Think sticking felt over the exterior of the case would look odd?	+	154	153
+Q	For a tidy pile, should I fold the sheets into three panels one at a time and then stack them?	+	155	156
+Q	How likely is it to work if I pile up the sheets and fold the whole lot into thirds together?	+	156	155
+Q	Can you picture the patch pocket from my apron looking good sewn onto my carry bag?	+	157	158
+Q	Is it worth unpicking the pocket on the carry bag and stitching it onto my apron?	+	158	157
+Q	Would you shape the mold in clay if the seal itself is going to be wax?	+	159	160
+Q	How well do you reckon a mold made of wax would work for forming a seal out of clay?	+	160	159
+Q	How does sailing there and coming home by rail sound for our day trip?	+	161	162
+Q	Does rail on the way there and a ferry on the way home seem like a good combination?	+	162	161
+Q	Just before we cross the river bridge, is that a good point to switch buses?	+	163	164
+Q	Is it a good plan to ride across the bridge and switch buses as soon as we reach the far side?	+	164	163
+Q	Do you think we should reserve a bed for the night that leads into the 13th?	+	165	166
+Q	Given the dates, would you put us down for an overnight stay starting on the 21st?	+	166	165
+Q	Does riding downstream on the eastern side sound like your kind of bike trip?	+	167	168
+Q	How tempting is a bike ride upstream along the river’s eastern bank?	+	168	167
+Q	Is a trek across the island from the beacon to the old fortress worth the effort?	+	169	170
+Q	How appealing is a hike from the fortress to the beacon on the other side of the island?	+	170	169
+Q	Do you think the suitcase will fit if I wheel it under the bench narrow end first?	+	171	172
+Q	Is wheeling the suitcase broad side first beneath the seat worth a shot?	+	172	171
+Q	Does a single daily circuit of the park on foot before noon sound like a habit worth keeping?	+	173	174
+Q	What’s your take on winding down each evening with one stroll around the park loop?	+	174	173
+Q	Do you reckon I should lead with my left when I rehearse that dance move?	+	175	176
+Q	When practicing that step, am I better off starting on my right foot?	+	176	175
+Q	Does pivoting to face my dance partner as I step back look graceful to you?	+	177	178
+Q	How do you like the move where I take a backward step and turn my back to my partner?	+	178	177
+Q	For our first trip to the water, would you take the canoe and leave the paddles for later?	+	179	180
+Q	Reckon it’s easier to carry the paddles down to the lake and come back for the canoe?	+	180	179
+Q	Would it help if the gaps between stations on our map showed minutes on foot?	+	181	182
+Q	Do you like spacing the stations on the map by how far apart they are as the crow flies?	+	182	181
+Q	How would you feel about putting the ocean between Asia and the Americas right in the middle of our wall map?	+	183	184
+Q	Is a wall map with the ocean between the Americas and Europe at its heart a good fit?	+	184	183
+Q	For a geography class, is it useful to mark every peninsula on the chart with the name of the closest island?	+	185	186
+Q	How useful would it be to put the name of the nearest peninsula beside each island on the chart?	+	186	185
+Q	Is sticking to the high spine of the hills a good route to the pass up north?	+	187	188
+Q	What’s your read on taking the low route along the valley floor to the pass up north?	+	188	187
+Q	With three nights to play with, what do you say to a couple in the capital and just one by the sea?	+	189	190
+Q	Are you happy with just one night in the capital so we get a couple by the sea?	+	190	189
+Q	Do you think a guaranteed place to sit on the train that makes every stop is worth it?	+	191	192
+Q	At the risk of standing, would you chance the fast train without booking a seat?	+	192	191
+Q	Does the indoor fountain in the station hall strike you as an easy place to find each other?	+	193	194
+Q	How easy do you think it’ll be to meet up at the fountain out in front of the station?	+	194	193
+Q	How much fun would a day out in the foothills be if we’re staying down at the harbor?	+	195	196
+Q	Is the harbor worth a day’s excursion from our base in the foothills?	+	196	195
+Q	In your ideal campsite, does the tent open toward the rising sun?	+	197	198
+Q	Does pitching camp with the tent opening toward the setting sun sound appealing?	+	198	197
+Q	Any merit in sending the bicycles on in advance and carrying the bags ourselves?	+	199	200
+Q	How keen are you to travel by bike and have the bags sent on ahead?	+	200	199
+Q	Can you see pupils getting the hang of halves and quarters by folding bands of paper?	+	201	202
+Q	Would you use a set of kitchen measuring cups to get the idea of fractions across?	+	202	201
+Q	Does testing what I remember and then going back through the chapter sound effective?	+	203	204
+Q	Right after a second read of the chapter, how useful would a self-test be?	+	204	203
+Q	How realistic is it to add a single word to my vocabulary each day for a month?	+	205	206
+Q	What are my chances of mastering the entire month’s vocabulary list in a single day?	+	206	205
+Q	Do you like asking the novices for feedback on the experienced students’ drawings?	+	207	208
+Q	Might the novices find it encouraging to have experienced students review their drawings?	+	208	207
+Q	How well would a quiz work if I handed out solutions and asked people to invent the matching questions?	+	209	210
+Q	Is there much appeal in a straightforward quiz where I read out questions and players supply solutions?	+	210	209
+Q	Is a hands-on session in place of the final talk a worthwhile change?	+	211	212
+Q	Should the final hands-on session give way to a talk?	+	212	211
+Q	Does it make sense to round off each item’s cost and then add them all up?	+	213	214
+Q	Should I keep every penny in the sum and round off only the grand total?	+	214	213
+Q	What do you think of making the ribbon 25 percent longer?	+	215	216
+Q	If we keep just 25 percent of the original length, do you think that’ll be enough ribbon?	+	216	215
+Q	Are points per game a useful figure to report, in your judgment?	+	217	218
+Q	Can you see a use for a statistic showing how many games it takes to earn one point on average?	+	218	217
+Q	Does the game sound more fun if the three bonus points get doubled along with the base score?	+	219	220
+Q	Is awarding three extra points on top of an already doubled score fair?	+	220	219
+Q	Once all five measurements are put in order of size, how much would you trust the third one?	+	221	222
+Q	Do you think adding all five measurements and dividing by five gives us a sensible figure?	+	222	221
+Q	Does earmarking forty percent of the seats for learners seem generous enough?	+	223	224
+Q	Is it fair to set aside 40 percent of the seating for instructors?	+	224	223
+Q	How do you feel about turning the Italian verses into a poem that Greek readers can enjoy in their own language?	+	225	226
+Q	Is it worth making an Italian rendering of the original Greek verses?	+	226	225
+Q	Does leading with the action word and naming the doer afterward make a good sample sentence?	+	227	228
+Q	Is the sample sentence clearer with the doer named ahead of the action word?	+	228	227
+Q	Can learners reliably work out how to write words by listening to them, in your view?	+	229	230
+Q	How much faith do you put in using written words to show learners how to say them?	+	230	229
+Q	Could I make the invitation warmer by speaking just for myself and using “I”?	+	231	232
+Q	Are you happy with a collective “we” as the voice of the invitation?	+	232	231
+Q	Is a glossary that follows the sequence in which words crop up in the book easy to use?	+	233	234
+Q	Do you favor an A-to-Z arrangement for the list of terms and definitions?	+	234	233
+Q	Does “study” suit the snug little room and “den” the spacious one on our floor plan?	+	235	236
+Q	Would you label the roomy space “study” and the little one “den” on the plan?	+	236	235
+Q	How do you rate performing the conversation from memory with a partner as a language drill?	+	237	238
+Q	Is doing both sides of the conversation alone with the lines in front of me decent practice?	+	238	237
+Q	On a crowded page, should we tuck the translated line into a note at the bottom?	+	239	240
+Q	How readable would the page be with the two languages running side by side?	+	240	239
+Q	How much charm would a wooden copy of an old astrolabe have?	+	241	242
+Q	For a reproduction astrolabe, how do you rate brass as a material?	+	242	241
+Q	Do you think a turntable would show off the tiny ship inside its bottle nicely?	+	243	244
+Q	Is balancing a bottle on a model ship that slowly spins a bit much for a window display?	+	244	243
+Q	Reckon the visitors would get a kick out of looking at vintage mountain slides through a stereoscope?	+	245	246
+Q	Are those vintage slides picturing a stereoscope worth projecting onto the big screen for the visitors?	+	246	245
+Q	Would you let the person who built the sundial borrow my mechanical model of the planets?	+	247	248
+Q	Does loaning my sundial to the person who built the mechanical solar system sound sensible?	+	248	247
+Q	Could the string puppet look more lifelike hanging from its wooden controller?	+	249	250
+Q	Do you like the idea of posing the string puppet in a tiny seat?	+	250	249
+Q	Would a faithful copy of the handwritten book do for the reading room?	+	251	252
+Q	Is the reading room a good spot to let people see the actual handwritten book itself?	+	252	251
+Q	Would you play the original cylinder on a reproduction of that old talking machine?	+	253	254
+Q	How would you feel about running a copy of the cylinder on the actual historic talking machine?	+	254	253
+Q	In a sand timer, do jet-black grains have enough drama for you?	+	255	256
+Q	How would snow-white grains look in the sand timer to your eye?	+	256	255
+Q	Does gently mixing bits of pear right through the cake mixture appeal to you?	+	257	258
+Q	Are little pieces of pear sprinkled across the surface of the cake mixture a nice touch?	+	258	257
+Q	Would you ditch the sugar for a spoonful of honey in your tea?	+	259	260
+Q	Do you like the idea of swapping out the honey in our tea for plain sugar?	+	260	259
+Q	Does a level 5 ml spoonful of cinnamon sound right for this dough?	+	261	262
+Q	Could three 5 ml spoonfuls of cinnamon overpower the dough?	+	262	261
+Q	What’s your take on leaving the skins on while the peppers roast and slipping them off afterward?	+	263	264
+Q	Before the peppers ever see the oven, should I strip off their skins?	+	264	263
+Q	How does chilled cheese alongside a loaf still warm from the oven sound?	+	265	266
+Q	Any appeal in cold bread with gently heated cheese on the side?	+	266	265
+Q	Could ribbons of squash in place of pasta make a satisfying supper?	+	267	268
+Q	How well do you think a sauce made from squash would go over pasta?	+	268	267
+Q	Would you put the grated lemon peel inside the tart and the squeezed juice in the shiny topping?	+	269	270
+Q	Does a tart center flavored with lemon juice under a glaze flecked with lemon peel sound good?	+	270	269
+Q	Is there anything to be said for ladling cold soup into a bowl I’ve heated up?	+	271	272
+Q	Do you reckon hot soup served in a bowl straight from the fridge would work?	+	272	271
+Q	Am I making extra work by splitting every loaf in half for two different tables?	+	273	274
+Q	Is a pair of whole loaves per table too much bread, you think?	+	274	273
+Q	For the pizza, would you lay down the onion slices first and cover them with mushrooms?	+	275	276
+Q	Do you like a pizza with the mushroom layer hidden beneath rings of onion?	+	276	275
+Q	Any downside to milling the coffee beans in the evening for the next morning’s pot?	+	277	278
+Q	Would you wait until the last minute to grind the coffee for each pot?	+	278	277
+Q	Should I pick out a nice melon for the baker to take to the flower seller as a gift?	+	279	280
+Q	How do you feel about me selecting a melon for the florist to give the person who bakes our bread?	+	280	279
+Q	Does bringing Friday’s practice up a day to Thursday make life easier in your view?	+	281	282
+Q	Can you see any harm in pushing Thursday’s practice out a day to Friday?	+	282	281
+Q	Is a 15-minute head start on curtain time enough for letting the audience in?	+	283	284
+Q	Are we being too generous if we let people in 45 minutes ahead of the performance?	+	284	283
+Q	How do you like a market that always falls on the final Sunday of the calendar month?	+	285	286
+Q	Could a steady four-week gap between Sunday markets suit us, even when the dates drift?	+	286	285
+Q	What’s your feeling about waiting for the stroke of twelve at night to begin counting down?	+	287	288
+Q	Should we time the count so we hit zero right as the new day begins?	+	288	287
+Q	Is it worth building in ten minutes of breathing room between bookings?	+	289	290
+Q	Are ten-minute sessions too short for each booking?	+	290	289
+Q	Does catching up over breakfast the day before the wedding sound doable?	+	291	292
+Q	How does getting together for breakfast the morning after the wedding sound to you?	+	292	291
+Q	Is midday Saturday a sensible cutoff for taking orders?	+	293	294
+Q	Would you make twelve noon on Saturday the point when we start accepting orders?	+	294	293
+Q	Does it sound fair for each reader to get the puzzle at 6 am by their own clock?	+	295	296
+Q	Any qualms about releasing the puzzle everywhere at once as soon as it hits six in the morning here?	+	296	295
+Q	Do you like the idea of getting the lantern procession over with before the bell sounds?	+	297	298
+Q	Could the first peal of the bell make a good cue to set the lantern procession in motion?	+	298	297
+Q	Is it too disruptive to pause for a break right in the middle of act one?	+	299	300
+Q	Does the gap between acts one and two feel like the right time to give the audience a breather?	+	300	299
+Q	What do you think of passing the time at the bus stop over a board game?	+	301	302
+Q	Are we cutting it fine if we finish our board game and only then head out to wait for the bus?	+	302	301
+Q	Is handing a paper bloom to alternate shoppers a charming idea or an odd one?	+	303	304
+Q	Do a couple of paper blooms for each shopper sound like a nice gesture?	+	304	303
+Q	Think the cast would appreciate us keeping the front seats for their families?	+	305	306
+Q	Should the people who once taught the cast get dibs on the front seats?	+	306	305
+Q	Would my painting of my uncle make a thoughtful present for my aunt?	+	307	308
+Q	How would you feel about me giving my uncle the likeness I painted of my aunt?	+	308	307
+Q	Is taking the pup over to the older dog’s home for a visit a good idea?	+	309	310
+Q	Does it sound wise to have the older dog come over to the pup’s place for a visit?	+	310	309
+Q	Sweet or silly to use our cat’s name for the new boat, in your opinion?	+	311	312
+Q	Do you see any charm in giving the kitten the same name as our boat?	+	312	311
+Q	What’s your take on making everyone who lives together share a single contest entry?	+	313	314
+Q	Should each individual get a single shot at entering the contest?	+	314	313
+Q	Am I being too frugal if my brand-new violin gets a used case?	+	315	316
+Q	How good an investment is a factory-fresh case for the violin I bought used?	+	316	315
+Q	How does trading our young plants for some empty pots strike you?	+	317	318
+Q	If those spare pots were yours, would you swap them for some little plants to grow on?	+	318	317
+Q	Do you think I’ll regret giving the compass to the museum and holding on to the map drawn by hand?	+	319	320
+Q	In my shoes, would you give the hand-drawn map to the museum and hang on to the compass?	+	320	319
+
+@	view-3-free0
+1	cedar boxes for the balcony herbs
+2	pine boxes for the balcony herbs
+Q	Would you go with cedar for the herb planters on my balcony?	+	1	2
+Q	Does pine strike you as a good wood for those balcony herb boxes?	+	2	1
+Q	What do you think of oak for the balcony herb planters?	-	1	2
+
+@	view-3-free1
+1	a linen lining for my winter coat
+2	a silk lining for my winter coat
+Q	I can get linen by the yard. Would you line my winter coat with it?	+	1	2
+Q	How do you feel about silk inside my winter coat?	+	2	1
+Q	Is cotton a sensible pick for the lining of my winter coat?	-	1	2
+
+@	view-3-free2
+1	stoneware mugs for the reunion
+2	enamel mugs for the reunion
+Q	Do you still like the idea of everyone taking home a stoneware mug from the reunion?	+	1	2
+Q	Would enamel make the reunion mugs look too much like camping gear?	+	2	1
+Q	Should the mugs we give out at the reunion be porcelain?	-	1	2
+
+@	view-3-free3
+1	a gravel path to the greenhouse
+2	a brick path to the greenhouse
+Q	Am I going to regret laying gravel on the walk out to the greenhouse?	+	1	2
+Q	The greenhouse walkway in brick sounds lovely to me. Are you sold on it?	+	2	1
+Q	How about paving the path to the greenhouse with slate?	-	1	2
+
+@	view-3-free4
+1	wool stuffing for the sofa cushions
+2	feather stuffing for the sofa cushions
+Q	Do you think the couch cushions would feel right filled with wool?	+	1	2
+Q	Would you put feathers in our sofa cushions if it were your place?	+	2	1
+Q	Are you keen on using foam to fill those sofa cushions?	-	1	2
+
+@	view-3-free5
+1	a brass latch on the pantry door
+2	a ceramic latch on the pantry door
+Q	Should we pick brass for the pantry door latch?	+	1	2
+Q	I'm tempted to try a ceramic catch on the pantry. Any reservations?	+	2	1
+Q	Does a wrought iron latch suit the pantry door in your view?	-	1	2
+
+@	view-3-free6
+1	matching gold jerseys for the bowling team
+2	matching green jerseys for the bowling team
+Q	How would you feel about putting the whole bowling team in gold jerseys?	+	1	2
+Q	Would we look good bowling in identical green team shirts?	+	2	1
+Q	Is a purple uniform a bit much for our bowling team?	-	1	2
+
+@	view-3-free7
+1	a striped uniform for the cafe staff
+2	a checkered uniform for the cafe staff
+Q	Do you reckon the cafe crew could pull off stripes on their uniforms?	+	1	2
+Q	Would you dress everyone at the cafe in a checked pattern?	+	2	1
+Q	What's your take on plain solid uniforms for the cafe staff?	-	1	2
+
+@	view-3-free8
+1	unrestricted shoe choice for choir members
+2	requiring identical shoes for choir members
+Q	Should every singer in the choir be free to wear any shoes they want?	+	1	2
+Q	Are you in favor of making the whole choir wear the exact same shoes?	+	2	1
+Q	Would a choice of two approved shoe styles be a good compromise for the choir?	-	1	2
+
+@	view-3-free9
+1	a different paint color in every room of the flat
+2	a single paint color throughout the flat
+Q	Does giving each room in the apartment its own unique wall color appeal to you?	+	1	2
+Q	Would one shade on all the walls make my apartment feel more spacious?	+	2	1
+Q	Would you use just two wall colors across the five rooms in my flat?	-	1	2
+
+@	view-3-free10
+1	round tables at the anniversary dinner
+2	square tables at the anniversary dinner
+Q	Do you think circular tables would work for our anniversary dinner?	+	1	2
+Q	How do you feel about seating our anniversary guests at square dinner tables?	+	2	1
+Q	Are long oval tables a good fit for the anniversary meal?	-	1	2
+
+@	view-3-free11
+1	a folding desk in my sewing nook
+2	a nonfolding desk in my sewing nook
+Q	Is a desk I can fold away worth getting for my sewing corner?	+	1	2
+Q	For my sewing nook, would you pick a rigid desk that can't fold up?	+	2	1
+Q	What would you say to a rolling cart as the only work surface in my sewing nook?	-	1	2
+
+@	view-3-free12
+1	giving the twins pottery lessons
+2	giving the twins piano lessons
+Q	How does a ceramics class sound as a gift for the twins?	+	1	2
+Q	Would the twins like piano lessons as a present, in your opinion?	+	2	1
+Q	Do you like the idea of signing the twins up for archery as their present?	-	1	2
+
+@	view-3-free13
+1	choosing a terrier as our first dog
+2	choosing a spaniel as our first dog
+Q	For a family that's never owned a dog, would you go for a terrier?	+	1	2
+Q	What's your view on us starting out with a spaniel for our first pup?	+	2	1
+Q	Would you steer us toward a greyhound as our first dog?	-	1	2
+
+@	view-3-free14
+1	ending the puppet show with a song
+2	ending the puppet show with a riddle
+Q	Would a musical number work as the puppet show's finale?	+	1	2
+Q	Would you close the puppet show by asking the kids a riddle?	+	2	1
+Q	Do you like a silent bow as the last beat of the puppet show?	-	1	2
+
+@	view-3-free15
+1	a lemon filling for the wedding cake
+2	a raspberry filling for the wedding cake
+Q	Lemon between the wedding cake layers, too sharp or just right?	+	1	2
+Q	Would you back raspberry as the flavor inside our wedding cake?	+	2	1
+Q	How would you rate pistachio as a filling for the wedding cake?	-	1	2
+
+@	view-3-free16
+1	moving my reading chair under the skylight
+2	moving my reading chair beside the fireplace
+Q	Would you put my reading seat directly beneath the skylight?	+	1	2
+Q	Was I onto something when I suggested the spot by the fire for my reading chair?	+	2	1
+Q	Does the corner next to the bookcase sound right for my reading chair?	-	1	2
+
+@	view-3-free17
+1	hanging the porch swing on the east side
+2	hanging the porch swing on the west side
+Q	Do you like the east end of the porch for our swing?	+	1	2
+Q	Is the western end where you'd hang the swing on the porch?	+	2	1
+Q	How do you feel about centering the swing on the porch?	-	1	2
+
+@	view-3-free18
+1	storing our kayaks above the garage
+2	storing our kayaks behind the garage
+Q	What do you think of keeping the kayaks up in the loft over the garage?	+	1	2
+Q	Would the space out back of the garage work for storing our kayaks?	+	2	1
+Q	Should we keep the kayaks in the cellar instead?	-	1	2
+
+@	view-3-free19
+1	hosting the book swap in the courtyard
+2	hosting the book swap in the foyer
+Q	Do you still want the book exchange out in the courtyard?	+	1	2
+Q	The entrance hall is free. Would you hold the book swap there?	+	2	1
+Q	Is the upstairs lounge a good venue for the book exchange?	-	1	2
+
+@	view-3-free20
+1	planting the cherry tree north of the pond
+2	planting the cherry tree south of the pond
+Q	I had the pond's north bank in mind for the cherry tree. What do you think?	+	1	2
+Q	Would you settle on the southern shore of the pond for that cherry sapling?	+	2	1
+Q	Does the island in the middle of the pond appeal to you for the cherry tree?	-	1	2
+
+@	view-3-free21
+1	putting the return address on the envelope flap
+2	putting the return address on the envelope front
+Q	Should I write my return address on the bit that folds over the back of the envelope?	+	1	2
+Q	What's your feeling on putting the sender's address on the face of each envelope?	+	2	1
+Q	Would you leave the return address off the envelopes altogether?	-	1	2
+
+@	view-3-free22
+1	keeping the cat indoors only at night
+2	keeping the cat indoors all day and night
+Q	Are you comfortable with an overnight curfew for the cat if she roams by day?	+	1	2
+Q	Would you turn our cat into a full-time indoor pet?	+	2	1
+Q	How do you feel about keeping the cat in only during daylight and letting her out at night?	-	1	2
+
+@	view-3-free23
+1	offering free dance classes to residents only
+2	offering free dance classes to everyone
+Q	Is it fair in your view to waive dance tuition for locals alone?	+	1	2
+Q	Do you agree that anyone should be able to come to dance class for free?	+	2	1
+Q	Would you reserve the free dance lessons just for visiting students?	-	1	2
+
+@	view-3-free24
+1	saving only the handwritten postcards from the trip
+2	saving every postcard from the trip
+Q	Would you hang on to just the cards from our trip that people wrote on by hand?	+	1	2
+Q	Do you think I should keep the whole stack of trip postcards, even the blank ones?	+	2	1
+Q	Should I keep only the unused postcards from the trip?	-	1	2
+
+@	view-3-free25
+1	a phone ban at breakfast only
+2	a phone ban at every meal
+Q	Would you make just the morning meal a phone-free zone?	+	1	2
+Q	Does making every family meal phone-free sound reasonable to you?	+	2	1
+Q	What's your take on banning phones at dinner alone?	-	1	2
+
+@	view-3-free26
+1	rehearsing the play with the leads alone
+2	rehearsing the play with the entire cast
+Q	Does a run-through with just the principal actors strike you as worthwhile?	+	1	2
+Q	Would you bring every cast member in for this rehearsal of the play?	+	2	1
+Q	Are you on board with a rehearsal for understudies only?	-	1	2
+
+@	view-3-free27
+1	inviting both sides of the family to brunch
+2	inviting just my relatives to brunch
+Q	Do you reckon our two families should all be asked to Sunday brunch?	+	1	2
+Q	Should the brunch guest list be limited to my side of the family?	+	2	1
+Q	How would you feel if brunch was exclusively for my partner's relatives?	-	1	2
+
+@	view-3-free28
+1	sharing my holiday photos with close friends only
+2	sharing my holiday photos publicly
+Q	Would you let just my inner circle of friends see my vacation pictures?	+	1	2
+Q	Should I make my holiday album visible to anyone who comes across it?	+	2	1
+Q	Is sharing vacation snaps exclusively with my coworkers a good move?	-	1	2
+
+@	view-3-free29
+1	having a quiet hour on school nights only
+2	having a quiet hour every night
+Q	Would you make that hour of quiet a rule just on nights before school?	+	1	2
+Q	Are you happy with a nightly quiet hour, weekends included?	+	2	1
+Q	Would it work to give the kids a quiet hour solely on the nights before days off?	-	1	2
+
+@	view-3-free30
+1	converting the whole lawn to wildflowers
+2	converting half the lawn to wildflowers
+Q	Should we trade every last bit of grass for a wildflower meadow?	+	1	2
+Q	Do you still think an even split between turf and wildflowers is the way to go?	+	2	1
+Q	Would it look better if wildflowers covered exactly a quarter of our lawn?	-	1	2
+
+@	view-3-free31
+1	replacing just the cracked kitchen floor tiles
+2	replacing all the kitchen floor tiles
+Q	Would you swap out only the broken tiles on the kitchen floor?	+	1	2
+Q	Is retiling the entire kitchen floor worth it in your eyes?	+	2	1
+Q	What do you think of patching the cracked kitchen tiles without replacing any?	-	1	2
+
+@	view-3-free32
+1	renting a cabin for two nights
+2	renting a cabin for three nights
+Q	Do you think a couple of nights at a rented cabin is long enough?	+	1	2
+Q	Would you book the cabin for a three-night stay?	+	2	1
+Q	How does renting the cabin for a single night sound to you?	-	1	2
+
+@	view-3-free33
+1	a cap of six people per canoe lesson
+2	a cap of eight people per canoe lesson
+Q	Should we draw the line at 6 learners in each canoe class?	+	1	2
+Q	Does a class limit of 8 seem right for the canoe lessons?	+	2	1
+Q	Would you be comfortable setting the canoe lesson maximum at ten?	-	1	2
+
+@	view-3-free34
+1	selling jam in packs of four
+2	selling jam in packs of six
+Q	Would four jars to a bundle be a good way to sell the jam?	+	1	2
+Q	Do you like the idea of marketing our jam by the half dozen?	+	2	1
+Q	Is a set of three jam jars a better bet for the stall?	-	1	2
+
+@	view-3-free35
+1	a fifteen-minute break between music lessons
+2	a fifty-minute break between music lessons
+Q	Do you think a quarter of an hour is enough of a gap between music students?	+	1	2
+Q	Would you leave a full 50 minutes free between music lessons?	+	2	1
+Q	Is a 5-minute pause between music students too short in your view?	-	1	2
+
+@	view-3-free36
+1	cycling ten miles a day
+2	cycling ten miles a week
+Q	Am I overdoing it if I aim to ride 10 miles every single day?	+	1	2
+Q	How realistic is a weekly total of 10 miles on my bike, in your opinion?	+	2	1
+Q	What would you say to a goal of ten miles on the bike per month?	-	1	2
+
+@	view-3-free37
+1	refilling the bird feeder twice a day
+2	refilling the bird feeder every other day
+Q	Should I top up the bird feeder morning and evening?	+	1	2
+Q	Is going two days between bird feeder refills sensible?	+	2	1
+Q	Would you refill the bird feeder once each week?	-	1	2
+
+@	view-3-free38
+1	a ten percent discount on used records
+2	a twenty percent discount on used records
+Q	How does knocking a tenth off our secondhand record prices sound?	+	1	2
+Q	Are you on board with marking all the used vinyl down by 20%?	+	2	1
+Q	What do you make of a 15% price cut for the preowned records?	-	1	2
+
+@	view-3-free39
+1	a minimum of five entries for the bake-off
+2	a maximum of five entries for the bake-off
+Q	Would you insist on at least five cakes before the baking contest can go ahead?	+	1	2
+Q	Should we stop accepting bake-off entries as soon as we have five?	+	2	1
+Q	What do you think of leaving the bake-off open with no lower or upper limit on entries?	-	1	2
+
+@	view-3-free40
+1	running the craft fair this spring
+2	running the craft fair next spring
+Q	Do you stand by holding the craft fair in the spring of this year?	+	1	2
+Q	Would the spring of next year be your pick for our craft fair?	+	2	1
+Q	How do you feel about holding the craft fair this fall?	-	1	2
+
+@	view-3-free41
+1	renewing my studio lease this spring
+2	renewing my studio lease at the end of the year
+Q	It's only April. Should I sign the studio lease extension right away?	+	1	2
+Q	Does waiting until year's end to renew the studio lease sound wise to you?	+	2	1
+Q	Would you hold off until the middle of next year to extend the studio lease?	-	1	2
+
+@	view-3-free42
+1	taking a weaving course before retirement
+2	taking a weaving course after retirement
+Q	Would you advise me to try that weaving class while I'm still working?	+	1	2
+Q	Am I right to wait until I've retired before enrolling in weaving lessons?	+	2	1
+Q	Do you think I should skip the weaving course entirely?	-	1	2
+
+@	view-3-free43
+1	a one-time neighborhood cleanup
+2	a monthly neighborhood cleanup
+Q	Is it worth organizing just one day to pick up litter around the neighborhood?	+	1	2
+Q	How do you feel about getting the neighbors together to clean the streets once a month?	+	2	1
+Q	Would an annual neighborhood litter pickup be worth backing?	-	1	2
+
+@	view-3-free44
+1	entering last summer's lake photo in the contest
+2	entering this summer's lake photo in the contest
+Q	Would you send the contest judges my lake shot from last summer?	+	1	2
+Q	Does the lake picture I took this summer stand a chance in the competition?	+	2	1
+Q	Should I submit the photo of the lake from last winter for the contest?	-	1	2
+
+@	view-3-free45
+1	starting a new family picnic tradition
+2	resuming the old family picnic tradition
+Q	Would you back an entirely new picnic tradition for our family?	+	1	2
+Q	Should we bring back the family picnics we used to have?	+	2	1
+Q	Do you think we should drop the idea of family picnics for good?	-	1	2
+
+@	view-3-free46
+1	keeping last year's parade route
+2	restoring the parade route from two years ago
+Q	Is sticking with the course the parade took last year the right call?	+	1	2
+Q	Would you go back to the parade path we followed the year before last?	+	2	1
+Q	How do you feel about a brand-new parade route this time?	-	1	2
+
+@	view-3-free47
+1	adopting the club's old training schedule
+2	adopting the club's proposed training schedule
+Q	Should the club go back to its former practice times?	+	1	2
+Q	What do you think of switching club training to the new times on the draft schedule?	+	2	1
+Q	Would you keep club training times exactly as they are today?	-	1	2
+
+@	view-3-free48
+1	serving soup before the salad
+2	serving salad before the soup
+Q	Would you have the soup come out first and follow it with the salad?	+	1	2
+Q	Are you sold on opening with salad and bringing the soup out second?	+	2	1
+Q	Should I set out the soup and salad at the same time?	-	1	2
+
+@	view-3-free49
+1	packing the van just before dawn
+2	packing the van just after sunset
+Q	Am I being too ambitious wanting the van loaded right before sunrise?	+	1	2
+Q	Does it make sense to load the van as soon as the sun goes down?	+	2	1
+Q	Would noon be a reasonable time to pack the van?	-	1	2
+
+@	view-3-free50
+1	a museum visit followed by a river cruise
+2	a river cruise followed by a museum visit
+Q	Would you tour the museum first and save the boat ride down the river for later?	+	1	2
+Q	Is doing the river trip before we set foot in the museum a good call?	+	2	1
+Q	Should we drop the cruise and make it a museum-only day?	-	1	2
+
+@	view-3-free51
+1	teaching decimals ahead of fractions
+2	teaching fractions ahead of decimals
+Q	Would you start with decimal notation and leave fractions until later?	+	1	2
+Q	Do you think my class should learn fractions before they tackle decimals?	+	2	1
+Q	How do you feel about introducing decimals and fractions together in the first lesson?	-	1	2
+
+@	view-3-free52
+1	adding the gift tag before wrapping the parcel
+2	adding the gift tag after wrapping the parcel
+Q	Should I attach the gift tag to the box before covering it in wrapping paper?	+	1	2
+Q	Do you like the idea of fixing the tag onto the outside of the wrapped present?	+	2	1
+Q	What about enclosing a loose card and skipping the gift tag altogether?	-	1	2
+
+@	view-3-free53
+1	a toast midway through the reception
+2	a toast at the close of the reception
+Q	How do you feel about raising our glasses halfway through the reception?	+	1	2
+Q	Would a toast be a good way to bring the reception to an end?	+	2	1
+Q	Should we kick off the reception with a toast?	-	1	2
+
+@	view-3-free54
+1	donating the spare bicycle
+2	selling the spare bicycle
+Q	Would you give the extra bike away to charity?	+	1	2
+Q	Do you think I should put the spare bike up for sale?	+	2	1
+Q	Is keeping our second bicycle a sensible idea?	-	1	2
+
+@	view-3-free55
+1	mending the torn tent
+2	replacing the torn tent
+Q	Is it worth patching up that rip in the tent?	+	1	2
+Q	Would you buy a new tent to replace the ripped one?	+	2	1
+Q	Should I leave the tent as it is and make do with the tear?	-	1	2
+
+@	view-3-free56
+1	leasing the orchard
+2	buying the orchard
+Q	Do you see any merit in renting that orchard from the owner?	+	1	2
+Q	Would you recommend we purchase the orchard outright?	+	2	1
+Q	How would you feel about volunteering at the orchard without taking it over?	-	1	2
+
+@	view-3-free57
+1	borrowing a harp for the recital
+2	renting a harp for the recital
+Q	Should I ask a friend to lend me their harp for the recital for free?	+	1	2
+Q	Do you think it's worth paying to rent a harp for the recital?	+	2	1
+Q	Would a recital with no harp part at all sound too thin?	-	1	2
+
+@	view-3-free58
+1	moving the garden fence
+2	painting the garden fence
+Q	Would you shift the existing fence to a different part of the garden?	+	1	2
+Q	What's your view on giving the garden fence a fresh coat of paint?	+	2	1
+Q	Should we take the garden fence down permanently?	-	1	2
+
+@	view-3-free59
+1	framing my grandfather's map
+2	laminating my grandfather's map
+Q	Does Grandpa's map deserve a proper frame in your opinion?	+	1	2
+Q	Would you seal my grandfather's map in laminate?	+	2	1
+Q	Do you think I should just roll Grandpa's map up and store it in a tube?	-	1	2
+
+@	view-3-free60
+1	splitting the bakery shift with my sister
+2	covering my sister's entire bakery shift
+Q	Do you think I should take half of my sister's shift at the bakery and let her work the rest?	+	1	2
+Q	Should I work every hour of my sister's bakery shift for her?	+	2	1
+Q	Do you think I ought to leave my sister to handle the whole bakery shift herself?	-	1	2
+
+@	view-3-free61
+1	swapping our concert seats with the neighbors
+2	giving our concert seats to the neighbors
+Q	Would you trade concert seats with the people next door?	+	1	2
+Q	Is handing over our concert tickets to the neighbors for free too generous?	+	2	1
+Q	Would you sell our concert tickets to the neighbors at face value?	-	1	2
+
+@	view-3-free62
+1	letting the kids pick the camping spot
+2	letting the parents pick the camping spot
+Q	Do you trust the children to decide where we pitch camp?	+	1	2
+Q	Should the adults in the family have the final say on our campsite?	+	2	1
+Q	Are you in favor of drawing a campsite at random?	-	1	2
+
+@	view-3-free63
+1	paying the dog walker per walk
+2	paying the dog walker by the hour
+Q	Is a flat fee for each outing fair to our dog walker?	+	1	2
+Q	Would you base the dog walker's pay on time spent walking?	+	2	1
+Q	How do you feel about a fixed weekly payment for dog walking regardless of time or outings?	-	1	2
+
+@	view-3-free64
+1	caching thumbnails on the phone
+2	caching thumbnails on the server
+Q	Is the handset the right place to cache those thumbnail images?	+	1	2
+Q	Would you keep the thumbnail cache on the server side?	+	2	1
+Q	How would you feel about doing away with thumbnail caching altogether?	-	1	2
+
+@	view-3-free65
+1	placing the search bar above the results
+2	placing the search bar below the results
+Q	Search box at the top of the results list, does that work for you?	+	1	2
+Q	Do you think the search field belongs underneath the results?	+	2	1
+Q	What's your opinion on putting search in a sidebar beside the results?	-	1	2
+
+@	view-3-free66
+1	embedding subtitles in the video file
+2	storing subtitles in a separate file
+Q	Would you bundle the subtitle track into the same file as the movie?	+	1	2
+Q	Are you partial to keeping subtitles in their own file alongside the video?	+	2	1
+Q	Should we stream subtitles straight from a database without saving a file?	-	1	2
+
+@	view-3-free67
+1	a front-facing status light on the sensor
+2	a rear-facing status light on the sensor
+Q	Should the indicator on the sensor face forward?	+	1	2
+Q	Do you think a status light that points out the back of the sensor makes sense?	+	2	1
+Q	Is the top of the sensor a good spot for an upward-facing indicator?	-	1	2
+
+@	view-3-free68
+1	locating the motor inside the wheel hub
+2	locating the motor under the saddle
+Q	Would you put the motor right in the hub of the bike wheel?	+	1	2
+Q	Where do you stand on mounting the bike motor beneath the seat?	+	2	1
+Q	Could a motor down by the pedals be a good choice for this bike?	-	1	2
+
+@	view-3-free69
+1	printing page numbers in the right margin
+2	printing page numbers in the left margin
+Q	Are you happy with page numbers out on the right-hand side?	+	1	2
+Q	Does numbering pages down the left edge look natural to you?	+	2	1
+Q	Would you center the page numbers in the footer?	-	1	2
+
+@	view-3-free70
+1	a separate settings panel for each workspace
+2	a single settings panel for all workspaces
+Q	Should each workspace have its own place to edit settings?	+	1	2
+Q	Do you favor having just one settings screen shared across all the workspaces?	+	2	1
+Q	Would you get rid of the workspace settings panel and use commands alone?	-	1	2
+
+@	view-3-free71
+1	a different timeout for each queue
+2	the same timeout for every queue
+Q	Would you give every queue its own distinct timeout value?	+	1	2
+Q	How do you rate a uniform time limit across our job queues?	+	2	1
+Q	Is it wise to remove time limits from all the queues?	-	1	2
+
+@	view-3-free72
+1	a common icon for all file types
+2	unique icons for each file type
+Q	Are you comfortable showing the exact same symbol for every kind of file?	+	1	2
+Q	Should we give each file format a symbol of its own?	+	2	1
+Q	Would it look cleaner to display the file types as text with no icons?	-	1	2
+
+@	view-3-free73
+1	showing line numbers only in source files
+2	showing line numbers in every document
+Q	Do you think the editor should number lines solely when I'm looking at code?	+	1	2
+Q	Would you turn line numbering on across the board, including plain documents?	+	2	1
+Q	Any thoughts on numbering the lines in plain text files alone and leaving code unnumbered?	-	1	2
+
+@	view-3-free74
+1	a preview build for internal staff only
+2	a preview build for all subscribers
+Q	Does it sound right to limit this preview version to our own employees?	+	1	2
+Q	Would you give the entire subscriber base access to the preview release?	+	2	1
+Q	Are you in favor of giving just the outside translators a preview build?	-	1	2
+
+@	view-3-free75
+1	syncing only starred folders
+2	syncing every folder
+Q	Would you copy just the folders I've marked as favorites to my other devices?	+	1	2
+Q	Are you still sold on synchronizing all of my folders, stars or no stars?	+	2	1
+Q	Do you see a case for syncing just the folders without a star?	-	1	2
+
+@	view-3-free76
+1	locking all cells in the worksheet
+2	locking only formula cells in the worksheet
+Q	Does it make sense to protect the whole spreadsheet tab against edits?	+	1	2
+Q	Would you put a lock just on the cells that contain formulas?	+	2	1
+Q	Should we lock only the input cells and leave every formula editable?	-	1	2
+
+@	view-3-free77
+1	translating menu labels only
+2	translating the entire interface
+Q	How does limiting translation to the wording on the menus sit with you?	+	1	2
+Q	Is it worth localizing every bit of text in the interface?	+	2	1
+Q	What would you say to a translation pass on just the error messages?	-	1	2
+
+@	view-3-free78
+1	applying the filter to the current layer
+2	applying the filter to all layers
+Q	Should the effect change only the layer I've got selected?	+	1	2
+Q	Would you run this filter across the entire stack of layers?	+	2	1
+Q	How about applying the effect solely to the layer underneath the selected one?	-	1	2
+
+@	view-3-free79
+1	running diagnostics on new devices only
+2	running diagnostics on every device
+Q	Would you test just the newly arrived units and leave the old devices alone?	+	1	2
+Q	Should every device we own go through the diagnostic routine?	+	2	1
+Q	Do you think the diagnostics ought to cover only the refurbished units, excluding new ones?	-	1	2
+
+@	view-3-free80
+1	a 30-minute autosave interval
+2	a 30-second autosave interval
+Q	Would it be all right to save automatically every half hour?	+	1	2
+Q	Half a minute between automatic saves seems pretty frequent. Is that what you'd pick?	+	2	1
+Q	Are you in favor of saving automatically once a minute?	-	1	2
+
+@	view-3-free81
+1	limiting exports to 200 rows
+2	limiting exports to 2000 rows
+Q	Is two hundred records per export too restrictive in your view?	+	1	2
+Q	Can you get behind a ceiling of two thousand rows per export?	+	2	1
+Q	Do you think we ought to stop each export at twenty rows?	-	1	2
+
+@	view-3-free82
+1	retaining logs for seven days
+2	retaining logs for seven weeks
+Q	Are we being shortsighted if we hang on to log files for just one week?	+	1	2
+Q	Does a retention period of 49 days seem right for the logs?	+	2	1
+Q	How do you feel about keeping logs for seven months?	-	1	2
+
+@	view-3-free83
+1	a one-pixel border around each tile
+2	a two-pixel border around each tile
+Q	Does a single pixel of outline make each tile stand out enough?	+	1	2
+Q	Would you outline the tiles with a stroke two pixels wide?	+	2	1
+Q	Do you like the tiles better with a four-pixel frame around each one?	-	1	2
+
+@	view-3-free84
+1	loading twelve items per page
+2	loading twenty items per page
+Q	Would a dozen results on each page feel too crowded?	+	1	2
+Q	What do you think of showing 20 entries at a time on each page?	+	2	1
+Q	Is a page size of sixteen items a sensible pick?	-	1	2
+
+@	view-3-free85
+1	giving uploads a 5-megabyte size limit
+2	giving uploads a 5-gigabyte size limit
+Q	Do you see any downside to capping each upload at five megabytes?	+	1	2
+Q	Would you set the ceiling for file uploads at 5 GB?	+	2	1
+Q	Does ten megabytes sound right as the upper bound on uploads?	-	1	2
+
+@	view-3-free86
+1	keeping the most recent three revisions
+2	keeping the oldest three revisions
+Q	Are the last three versions the ones you'd save if we had to throw out the rest?	+	1	2
+Q	Would you hang on to just the first three revisions ever made?	+	2	1
+Q	How about preserving only the middle three of the nine revisions?	-	1	2
+
+@	view-3-free87
+1	a minimum line length of 60 characters
+2	a maximum line length of 60 characters
+Q	Should we insist that every line be at least sixty characters long?	+	1	2
+Q	Would you reject any line longer than sixty characters?	+	2	1
+Q	How do you feel about leaving line length entirely unrestricted?	-	1	2
+
+@	view-3-free88
+1	sampling one request in a hundred
+2	sampling one request in ten
+Q	How would you feel about inspecting just one percent of the requests?	+	1	2
+Q	Is tracing 10% of incoming requests worth the overhead?	+	2	1
+Q	Would a five percent sample of requests tell us enough?	-	1	2
+
+@	view-3-free89
+1	dividing the render into four equal strips
+2	dividing the render into four uneven strips
+Q	When we render the image, should all four bands be the same width?	+	1	2
+Q	Would you split the render into four bands with different widths?	+	2	1
+Q	Is it worth switching to eight equal strips for this render?	-	1	2
+
+@	view-3-free90
+1	a fixed rate of 24 frames per second
+2	a fixed rate of 48 frames per second
+Q	For this clip, would you lock the frame rate at 24 fps?	+	1	2
+Q	How do you like a constant forty-eight frames a second for the video?	+	2	1
+Q	Should we settle on a steady thirty frames a second instead?	-	1	2
+
+@	view-3-free91
+1	running the indexer twice an hour
+2	running the indexer twice a day
+Q	Is it worth firing up the indexer every thirty minutes?	+	1	2
+Q	Would you be happy with an indexing pass every twelve hours?	+	2	1
+Q	Do you agree with letting the indexer run just once per day?	-	1	2
+
+@	view-3-free92
+1	waiting at least ten seconds before retrying
+2	waiting less than ten seconds before retrying
+Q	Should we hold off on any retry until a full 10 seconds have passed?	+	1	2
+Q	Would you send the next attempt before the ten-second mark?	+	2	1
+Q	Do you back disabling retries entirely after a failed attempt?	-	1	2
+
+@	view-3-free93
+1	a 3 to 1 split between training and validation
+2	a 1 to 3 split between training and validation
+Q	Does training on three quarters of the data and validating on the rest seem balanced to you?	+	1	2
+Q	Would you put 25% into training and reserve the other 75% for validation?	+	2	1
+Q	Do you like an even split between the training and validation sets?	-	1	2
+
+@	view-3-free94
+1	allowing exactly one attachment per post
+2	allowing up to one attachment per post
+Q	Do you think a post should be valid only when it has exactly one file attached?	+	1	2
+Q	Should adding a file to a post be optional with a limit of one?	+	2	1
+Q	What's your take on requiring precisely two attachments on each post?	-	1	2
+
+@	view-3-free95
+1	a price of eight credits per user
+2	a price of eight credits per team
+Q	Would you set the rate at 8 credits for each individual seat?	+	1	2
+Q	Is eight credits for the entire team a reasonable price to you?	+	2	1
+Q	How does a flat eight credits per project sound as the pricing model?	-	1	2
+
+@	view-3-free96
+1	sorting by date and then by size
+2	sorting by size and then by date
+Q	Would you order the files chronologically and use file size to break ties?	+	1	2
+Q	Is file size the right primary sort key with the date as a tiebreaker?	+	2	1
+Q	Should we sort by filename first and date second?	-	1	2
+
+@	view-3-free97
+1	resizing the image before cropping it
+2	cropping the image before resizing it
+Q	Would you change the picture's dimensions first and crop it afterward?	+	1	2
+Q	Do you like trimming the edges away first and scaling down what's left?	+	2	1
+Q	How do you feel about scaling the whole image and skipping the crop?	-	1	2
+
+@	view-3-free98
+1	compressing recordings after transcription
+2	compressing recordings before transcription
+Q	Should we wait for the transcript to be done before we shrink the audio files?	+	1	2
+Q	Would you compress the audio first and transcribe from the smaller recording?	+	2	1
+Q	Is there a case for leaving the recordings uncompressed forever?	-	1	2
+
+@	view-3-free99
+1	running a formatter before the linter
+2	running a formatter after the linter
+Q	Do you think we should tidy the code layout first and lint it second?	+	1	2
+Q	Is it a good idea to get the lint results before we run the code formatter?	+	2	1
+Q	How does running the formatter and the linter in parallel sound?	-	1	2
+
+@	view-3-free100
+1	clearing the screen when the timer starts
+2	clearing the screen when the timer finishes
+Q	Should the display go blank the moment we start the countdown?	+	1	2
+Q	Would you wipe the screen once the timer hits zero?	+	2	1
+Q	What do you think of clearing the display halfway through the countdown?	-	1	2
+
+@	view-3-free101
+1	an onboarding tour before account setup
+2	an onboarding tour after account setup
+Q	Would you lead with the product tour and have newcomers set up their accounts afterward?	+	1	2
+Q	Does it feel right to finish setting up an account before showing the welcome tour?	+	2	1
+Q	Would a tour woven into the account setup steps make more sense to you?	-	1	2
+
+@	view-3-free102
+1	sending the summary after the meeting
+2	sending the summary before the meeting
+Q	Would you wait until the meeting wraps up to send out the summary?	+	1	2
+Q	Should the team receive the summary ahead of the meeting?	+	2	1
+Q	Is the middle of the meeting an awkward time to send everyone the summary?	-	1	2
+
+@	view-3-free103
+1	publishing the desktop app ahead of the mobile app
+2	publishing the mobile app ahead of the desktop app
+Q	Do you still prefer a desktop launch first with the phone app to follow?	+	1	2
+Q	Should the phone release come out first and the desktop version later?	+	2	1
+Q	Are you leaning toward a simultaneous mobile and desktop launch?	-	1	2
+
+@	view-3-free104
+1	restoring the previous dashboard layout
+2	switching to the proposed dashboard layout
+Q	Did the old arrangement work well enough to bring it back to the dashboard?	+	1	2
+Q	Are you sold on replacing the dashboard with the new layout in the mockup?	+	2	1
+Q	What do you think of leaving today's dashboard layout alone?	-	1	2
+
+@	view-3-free105
+1	shipping the widget in this release
+2	shipping the widget in the next release
+Q	Should the widget go out in the version we're about to ship?	+	1	2
+Q	Would you hold the widget back for one more release cycle?	+	2	1
+Q	How would you feel about dropping the widget from the roadmap for good?	-	1	2
+
+@	view-3-free106
+1	reopening the retired help forum
+2	creating a new help forum
+Q	Would you bring the old support board back online?	+	1	2
+Q	Does it make sense to start a help forum from scratch?	+	2	1
+Q	Do you think we'd be better off without any support forum?	-	1	2
+
+@	view-3-free107
+1	renewing the existing editor license
+2	replacing the editor with a free alternative
+Q	Should we pay to extend the license for our current text editor?	+	1	2
+Q	Would you move to a no-cost editor in place of the licensed one?	+	2	1
+Q	Are you in favor of buying a different paid editor to replace this one?	-	1	2
+
+@	view-3-free108
+1	bringing back the discontinued keyboard shortcut
+2	retiring the current keyboard shortcut
+Q	Is reviving the old key combination worth the hassle?	+	1	2
+Q	Would you do away with the keyboard shortcut that's active today?	+	2	1
+Q	Should we leave both old and current shortcuts alone and add a completely new binding?	-	1	2
+
+@	view-3-free109
+1	moving the build to the previous compiler version
+2	moving the build to the upcoming compiler version
+Q	Would it be wise to roll our build back one compiler release?	+	1	2
+Q	How do you feel about upgrading the build to the next compiler as soon as it comes out?	+	2	1
+Q	Does staying on today's compiler for the build seem like the right call?	-	1	2
+
+@	view-3-free110
+1	backfilling last month's usage report
+2	preparing next month's usage forecast
+Q	Should we fill the missing usage figures in the report for the month just gone?	+	1	2
+Q	Do you see any point in projecting usage for the month ahead?	+	2	1
+Q	What about doing a midmonth report on usage so far this month?	-	1	2
+
+@	view-3-free111
+1	keeping historical chart data only
+2	keeping forecast chart data only
+Q	Are you comfortable saving only the chart values from the past?	+	1	2
+Q	Should we retain just the projected figures behind the chart?	+	2	1
+Q	Do you think the chart should retain both historical and predicted values?	-	1	2
+
+@	view-3-free112
+1	an aluminum enclosure for the recorder
+2	a bamboo enclosure for the recorder
+Q	Would you house the recorder in an aluminium shell?	+	1	2
+Q	Do you like bamboo as the material for the recorder case?	+	2	1
+Q	Would a clear acrylic enclosure suit the recorder in your opinion?	-	1	2
+
+@	view-3-free113
+1	a silicone gasket for the camera housing
+2	a cork gasket for the camera housing
+Q	Is silicone what you'd pick to seal the camera case?	+	1	2
+Q	Would you use a gasket cut from cork on the camera housing?	+	2	1
+Q	How do you feel about a felt gasket on the camera housing?	-	1	2
+
+@	view-3-free114
+1	a matte finish on the display
+2	a glossy finish on the display
+Q	Do you think the screen would look best with a nonreflective matte surface?	+	1	2
+Q	Would you go for a shiny high-gloss screen finish?	+	2	1
+Q	Do you favor a satin finish halfway between matte and gloss for the screen?	-	1	2
+
+@	view-3-free115
+1	braided sleeves for the audio cables
+2	smooth sleeves for the audio cables
+Q	Would a woven braid be a good outer covering for our sound cables?	+	1	2
+Q	How would you rate smooth tubing as a sleeve for the audio leads?	+	2	1
+Q	Are ridged sleeves a sensible option for the audio cables?	-	1	2
+
+@	view-3-free116
+1	a touch slider for volume control
+2	a mechanical dial for volume control
+Q	Do you like having a touch-sensitive strip to slide along for volume?	+	1	2
+Q	Does this design call for a physical knob to turn the volume up and down?	+	2	1
+Q	Would two push buttons be a good choice for adjusting the volume?	-	1	2
+
+@	view-3-free117
+1	a monochrome logo on the splash screen
+2	a full-color logo on the splash screen
+Q	Should the launch screen show our logo in a single color?	+	1	2
+Q	Do you want the logo in all its original colors when the app starts up?	+	2	1
+Q	What do you think of a splash screen with no logo on it?	-	1	2
+
+@	view-3-free118
+1	a vertical timeline for project milestones
+2	a horizontal timeline for project milestones
+Q	How does a top-to-bottom view of project milestones strike you?	+	1	2
+Q	Would you lay the milestone timeline out from left to right?	+	2	1
+Q	Is a circular timeline for the project milestones too gimmicky?	-	1	2
+
+@	view-3-free119
+1	a dropdown for selecting the currency
+2	radio buttons for selecting the currency
+Q	Would you have people choose a currency from a drop-down menu?	+	1	2
+Q	Do you see any reason to avoid a row of radio buttons for choosing the currency?	+	2	1
+Q	Do you think typing a currency code in a plain text box would work well?	-	1	2
+
+@	view-3-free120
+1	archiving inactive channels
+2	deleting inactive channels
+Q	Should we tuck the quiet channels away in an archive so they can be reopened?	+	1	2
+Q	What's your take on permanently removing channels that aren't active?	+	2	1
+Q	Do you think we should leave the inactive channels open and visible?	-	1	2
+
+@	view-3-free121
+1	copying files into the project folder
+2	moving files into the project folder
+Q	Would you duplicate the files inside the project and leave the originals where they are?	+	1	2
+Q	Should we relocate the original files to the project directory?	+	2	1
+Q	Is linking to the files in place without copying or moving them a good option?	-	1	2
+
+@	view-3-free122
+1	merging duplicate contacts automatically
+2	flagging duplicate contacts for manual review
+Q	Do you trust the app to combine matching address book entries on its own?	+	1	2
+Q	Should potential contact duplicates just be marked so a person can check them?	+	2	1
+Q	How would you feel about ignoring duplicate contacts without flagging or merging them?	-	1	2
+
+@	view-3-free123
+1	dimming completed cards
+2	hiding completed cards
+Q	Would you lower the brightness of finished cards but leave them on the board?	+	1	2
+Q	Should finished cards disappear from the board?	+	2	1
+Q	Would you keep completed cards at full brightness and mark them with a tick?	-	1	2
+
+@	view-3-free124
+1	pinning error messages at the top
+2	pinning error messages at the bottom
+Q	Do you think errors should stay fixed along the upper edge of the window?	+	1	2
+Q	Would you anchor the error notices to the bottom of the screen?	+	2	1
+Q	How about displaying errors in a box that stays in the middle of the window?	-	1	2
+
+@	view-3-free125
+1	a shared inbox for support and sales
+2	separate inboxes for support and sales
+Q	Is one mailbox for both the sales team and support a mistake?	+	1	2
+Q	Do you agree that sales and support should each get a dedicated inbox?	+	2	1
+Q	Would you move sales and support to a phone-only service with no inboxes?	-	1	2
+
+@	view-3-free126
+1	exporting the catalog as a spreadsheet
+2	exporting the catalog as a printable booklet
+Q	Should the catalog export open as an editable workbook?	+	1	2
+Q	Does a print-ready booklet sound like a useful way to export the catalog?	+	2	1
+Q	What would you say to a catalog export that produces a narrated slideshow?	-	1	2
+
+@	view-3-free127
+1	using tabs for indentation
+2	using spaces for indentation
+Q	Are you in the camp that indents code with tab characters?	+	1	2
+Q	Would you set the editor to indent with spaces alone?	+	2	1
+Q	Do you think we should leave this generated code completely unindented?	-	1	2
+
+@	view-3-free128
+1	taking the night train home from the festival
+2	taking the night train to the festival
+Q	My friends want to catch the overnight train back after the festival. Where do you stand on that?	+	1	2
+Q	For the journey out to the festival, is the overnight train your pick?	+	2	1
+Q	Would you choose the midday train for the ride home from the festival?	-	1	2
+
+@	view-3-free129
+1	reading my draft vows to my brother
+2	asking my brother to read his draft vows to me
+Q	My vows are a little rough. Is reading them aloud to my brother a good idea?	+	1	2
+Q	Would it be awkward to ask my brother to read me the vows he's writing?	+	2	1
+Q	Would swapping our written vows by mail without reading them out loud be any better?	-	1	2
+
+@	view-3-free130
+1	making the camp uniform optional
+2	making the camp uniform compulsory
+Q	I'd let campers decide for themselves whether to wear the uniform. Where do you come down on that?	+	1	2
+Q	What's your honest take on requiring everyone at camp to wear the uniform?	+	2	1
+Q	Is dropping the camp uniform entirely going too far?	-	1	2
+
+@	view-3-free131
+1	returning the bar stools to the shop for a refund
+2	taking the bar stools back to the workshop for repair
+Q	I've kept the receipt. Do you think I should return the bar stools to the store for my money back?	+	1	2
+Q	How much sense does it make to send the bar stools back to the workshop for repairs?	+	2	1
+Q	Might we be better off keeping the bar stools at home as they are?	-	1	2
+
+@	view-3-free132
+1	a half-price ticket for the second child
+2	a free ticket for the second child
+Q	We could charge only half the normal fare for child number two. Does that sit well with you?	+	1	2
+Q	Is letting the second kid in at no charge too generous?	+	2	1
+Q	Would you make the second child pay full price for admission?	-	1	2
+
+@	view-3-free133
+1	turning my old quilt into a jacket
+2	turning my old jacket into a quilt
+Q	I worry I'd miss that quilt. Is it worth cutting it up to make a coat?	+	1	2
+Q	How do you feel about using the fabric from my worn jacket to sew a patchwork quilt?	+	2	1
+Q	Could you see yourself cutting up the old quilt to make a set of placemats instead?	-	1	2
+
+@	view-3-free134
+1	rescheduling the canceled river race
+2	canceling the rescheduled river race
+Q	Last month's race on the river got called off. Does giving it a new date feel right?	+	1	2
+Q	The river race already has a replacement date. Should we call the whole thing off again?	+	2	1
+Q	Do you like the idea of scrapping river races forever and holding a hill climb each year instead?	-	1	2
+
+@	view-3-free135
+1	leaving the front gate open until noon
+2	leaving the front gate open from noon onward
+Q	I'd close the front gate at lunchtime after an open morning. Are you with me?	+	1	2
+Q	Is there a good argument for opening the front gate at twelve and keeping it open all afternoon?	+	2	1
+Q	Would you open the front gate for just fifteen minutes at midday?	-	1	2
+
+@	view-3-free136
+1	importing contacts from the phone to the laptop
+2	importing contacts from the laptop to the phone
+Q	The laptop address book is empty. Would you fill it from the contacts on my phone?	+	1	2
+Q	Does pulling the laptop's contact list onto the phone sound reasonable to you?	+	2	1
+Q	Is importing phone contacts to my tablet worth doing?	-	1	2
+
+@	view-3-free137
+1	keeping the duplicate with the earliest timestamp
+2	keeping the duplicate with the latest timestamp
+Q	When a row occurs twice, what's your view on saving only the older copy?	+	1	2
+Q	Do you buy the argument for retaining just the more recent of two duplicate rows?	+	2	1
+Q	Is it wise to throw away both copies when we find a pair of duplicates?	-	1	2
+
+@	view-3-free138
+1	a shared legend for the four plots
+2	a separate legend on each of the four plots
+Q	One legend to explain all four plots would save room. Are you convinced?	+	1	2
+Q	Do we really want each of those four charts to have its own key?	+	2	1
+Q	Would you pair up the four plots and give each pair its own legend?	-	1	2
+
+@	view-3-free139
+1	replacing tabs with commas in the export
+2	replacing commas with tabs in the export
+Q	Do you stand by swapping out the tabs in our exported rows for commas?	+	1	2
+Q	I'm on the fence about changing the export delimiter from a comma to a tab. Your view?	+	2	1
+Q	Would pipes work as a replacement for the commas in our exported file?	-	1	2
+
+@	view-3-free140
+1	allowing edits until the review starts
+2	allowing edits until the review ends
+Q	Would you cut off editing as soon as a reviewer begins?	+	1	2
+Q	Should authors have the right to make changes all the way up to the end of review?	+	2	1
+Q	How does an editing cutoff exactly one day before review begins strike you?	-	1	2
+
+@	view-3-free141
+1	reusing last night's backup for today's demo
+2	making a fresh backup for today's demo
+Q	Are you still comfortable basing today's demo on the backup we made last night?	+	1	2
+Q	Does taking a brand-new backup for the demo today justify the extra wait?	+	2	1
+Q	Any objections to using last week's backup for today's demo?	-	1	2
+
+@	view-3-free142
+1	a distinct scale for each of the three maps
+2	a uniform scale across all three maps
+Q	Would you let each of the three maps use a different scale from the others?	+	1	2
+Q	Our three maps could all use the same distance scale. Is that your preference?	+	2	1
+Q	How about using one scale on the first two maps and a second scale on the third?	-	1	2
+
+@	view-3-free143
+1	building a wooden base for the prototype
+2	building a metal base for the prototype
+Q	Wood underneath the prototype might be easier to shape. Would that be your choice?	+	1	2
+Q	What do you make of metal as the material for the prototype's base?	+	2	1
+Q	Are you keen on a base made entirely of recycled plastic for the prototype?	-	1	2

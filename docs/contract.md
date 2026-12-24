@@ -194,10 +194,548 @@ operation; inspect current source/job state rather than assuming it remains curr
 ## Versioning boundary
 
 Schema user_version rejects newer data. Schema 1 upgrades additively to schema 2 with original source/fact/credential identities retained; the dreaming serving-index extension is additive within schema 2. Offline pre-upgrade backup is the rollback boundary. Restoring old source over a newly indexed DB is not a safe writer rollback: new triggers invoke the registered index function. Restore the stopped full DB backup instead. Future migrations need fixture backups and rollback tests. REST contract changes must be explicit.
-The remote MCP adapter at `POST /mcp` (see capabilities.md) is a thin in-process client of this API
-with bearer agent credentials. There is no claimed SDK, connector or experience-learning
-compatibility simply because these entities could later be represented. Server transport-level oversized requests may be rejected by
-Bun before the structured API envelope; ordinary API validation uses the envelope above.
+The remote MCP adapter at `POST /mcp` is an in-process client of this API with bearer agent
+credentials. Server transport-level oversized requests may be rejected by Bun before the
+structured API envelope. Ordinary API validation uses the envelope above.
+
+## Companion hosts
+
+The [portable clients](../plugins/atlas-companion/README.md) implement an opt-in extension to
+stateless HTTP MCP. The trusted host chooses the settings, authenticates the person, owns the
+conversation identifier and controls capture. A tool argument cannot identify the workspace,
+agent, speaker or retention settings. Use a dedicated bound credential per agent. Hosts that
+share one credential between people must still keep their sessions and threads separate.
+
+| HTTP header | Effect |
+|---|---|
+| `X-Atlas-Result: host-v1` | Request structured host metadata, including protected speaker scope even when cues are off. |
+| `X-Atlas-Companion: true` | Enable presentation on `recall`. A call can opt out with `companion:false`. |
+| `X-Atlas-Companion-Details: true` | With cues and a verified owner, allow selected personal passages, standing support preferences and additional personal lookups. |
+| `X-Atlas-Companion-Curation: true` | Permit private companion extraction from eligible new `remember` messages. Does not start capture or reprocess old messages. |
+| `X-Atlas-Unverified-Speaker: true` | Force guest attribution and thread-only recall, even with an owner-capable credential. |
+
+The presence of any of these headers requests a protected audience. Feature activation
+requires the exact values shown. The speaker flag also accepts case-insensitive `true` or
+`false` and rejects ambiguous or repeated values. A false or omitted speaker flag cannot
+promote an agent. The server checks the live comma-separated `THE_ATLAS_MCP_OWNER_AGENTS`
+mapping. Use `workspace_id/agent_id`. A bare slug qualifies only if no other workspace
+binds the same slug. Keep this list empty on a service without verified owner attribution.
+Legacy MCP clients that omit every header retain their original grant-based behavior.
+
+The legacy owner key `alex` in author IDs, subjects and grants supplies no evidence of
+the person's display name. Protected owner recall can display `User` on private assertions
+and ordinary private episodes with direct owner support, and `User profile` on shared
+profile assertions in place of the account subject. Original
+typed subjects, scopes, literal values, source excerpts and unprotected formats retain
+their existing meaning. Use an explicit name claim or the host's verified identity to
+address someone. A named question can still refer to a person called Alex.
+
+For a protected guest, graph calls are unavailable and only eligible evidence for this
+agent and thread may be returned. An omitted guest thread creates a fresh scope for that
+read. Allocate a fresh, hard-to-guess thread per conversation and person. A thread ID alone
+cannot authenticate a caller. An owner returning to a thread with guest history gets an
+empty history there, even after a guest message is withdrawn. Give the owner a new thread.
+The `retrieval.conversation_scope` field reports `thread` or `agent`. Scope, current grants,
+speaker and evidence are checked through delivery. Discard a failed lookup.
+
+The reserved subject `guest_self` refers to one unverified speaker in one private
+conversation. A guest statement such as “My name is Robin” may support an assertion
+in that agent's own scope with predicate `name`, literal object `Robin` and
+`object_entity:false`. Aliases, derived parents, guest-to-owner rebinding and
+using the role as an entity-valued object are invalid. The graph keeps a separate
+subject ID per agent and thread. No profile follows a guest into another thread.
+Earlier claims about a named person are never migrated into this role.
+
+Protected first-person recall of this role requires direct English evidence
+from the guest, checked against each current support excerpt. A label from a
+curation decision alone is insufficient. A speaker switch, correction, quoted
+script, stale qualification or an indirect report may cause the claim to be
+withheld. The model-facing label is `User (self-report)`. This presentation check
+cannot authenticate guests or make a shared thread safe for two people.
+The underlying scoped record and evidence remain subject to the normal rules for
+inspection, retention and deletion.
+
+### Host negotiation and turn packets
+
+With `host-v1`, an MCP `ping` returns `result._meta["atlas/host-v1"]` with
+`{guest:boolean,curation:boolean}` for a readable, bound agent. A missing binding or read
+grant returns `{unavailable:"binding"}` there. Ordinary transport pings still work. A
+successful recall also echoes the settings. A host can send the confirmed pair in
+`params._meta["atlas/host-v1"]` on a tool call. A mismatch rejects that call with
+JSON-RPC `-32602` before dispatch. This assertion grants no access. The TypeScript
+client caches the first confirmed pair and negotiates before the first mutation if needed.
+Create a new client after verifying any change of speaker, consent or binding.
+
+`verifyAgent(agent_id, workspace_id?)` combines the handshake with a status
+check of the destination, including the workspace if supplied. The
+[TypeScript](../plugins/atlas-companion/README.md#one-conversation-at-a-time)
+and [Python](../plugins/atlas-companion/python.md#bind-a-message-loop)
+conversation helpers check the speaker and agent before the first real
+message. Both default to guest, shared audience, no capture, zero embedding
+wait, cues off and 300 tokens per turn. They require a host-selected thread.
+An existing conversation cannot change its speaker.
+
+`recall` accepts `query`, `thread_id`, `token_budget` (0–4,000, default 1,200),
+`session_start`, at most two `recent_context` entries with user or assistant role,
+`embedding_wait_ms` (0–3,000), `withhold_history`, `companion` and `reply_style`. The companion embedding
+wait defaults to 75 ms. Zero skips the embedding wait. Recent messages can resolve
+references but supply no evidence. Style is a one-turn suggestion requiring active cues.
+Its values are `task`, `connect`, `appreciate`, `listen`, `comfort`, `mixed`, `celebrate`, `steady`, `care`,
+`accountability`, `independent_view`, `advise`, `reflect`, `repair`, `respect_boundary`,
+`let_go` and `safety`. A suggestion cannot prove a feeling, override a direct boundary,
+save a preference or execute an action.
+
+When the audience is shared or uncertain, a trusted host can send
+`withhold_history:true` on **every** affected lookup. The typed result must confirm
+`retrieval.history_withheld:true`. Discard a missing confirmation. This veto
+removes remembered facts, relationships, stories, opinions, past activity times
+and pending counts. No query embedding is requested. A cue about the current
+message can still fit. False or omission never grants access. The veto does
+not disable capture, redact the submitted query or hide earlier chat from the
+host. Skip the call entirely if the current message must stay local.
+
+A verified owner read can check one preceding user message and one
+assistant reply in `recent_context`. Keep the original language, speaker
+order and punctuation. An English [exchange check](../src/companion-exchange.ts)
+can withhold history for a possible change of audience, a new speaker,
+a requested break from history or a continuing assignment. The host is
+responsible for setting the real audience on every turn. The check has
+both misses and false alarms. It cannot change who is authorized.
+
+After a short completed exchange, a new direct request can still review
+the owner's account of the relationship, earlier teasing, a specific
+support request or what the assistant said about a proposal. This requires
+a private owner, active cues, detail permission and separately eligible
+evidence. An ordinary exchange can also leave some local response styles
+available. The suggestion uses the new message alone. Prior messages in
+this check have a limit of 600 characters each and a stricter limit of 440
+for each completed voice. Hard limits, filtering and other constraints
+can prevent use of the pair. The check uses fixed rules and a small local
+model trained offline on synthetic pairs. It neither records the pair
+nor updates weights. See the [evaluation](companion-evaluation.md#what-a-previous-exchange-can-change).
+
+A private, verified owner can receive a conditional reminder after
+reporting drowsiness while driving. Supply exactly two real messages,
+the user's direct report followed by an assistant reply about pulling
+over safely. Some brief follow-ups such as “I'm afraid” then withhold
+history. If the guidance fits, `response.driving_reminder:true` selects
+a conditional reply. It preserves the current turn's cues and intent.
+The reminder cannot trigger a fixed emergency display or establish a fact
+about the speaker. Ambiguous dialogue, a session start, a guest thread,
+a veto or an explicit style can prevent it. Never supply a display notice
+as an assistant reply.
+
+A short English request to leave history out can include a separate
+question, such as “Please don’t use my history. Do you fear death?”
+When the cue fits, `response.current_request` can select fixed guidance
+for the current message under `respect_boundary`. The example keeps
+simulated fear at zero and supplies no earlier events or relationships.
+A value of `limit` calls for a brief acknowledgment and `other` leaves
+the current task to the host. Ambiguity, a host style, a recording
+request or a small budget can suppress a specific answer. An immediate
+safety concern or departure can take priority. No value changes capture,
+consent or settings.
+
+A protected read can also withhold history for a short English request
+to draft a message with an explicit omission or length limit. For example,
+“Help me decline an invitation without explaining why.” With cues enabled
+and enough room, `response.current_request` can be `draft`. The TypeScript
+and Python clients then suggest giving only the words for the recipient.
+The suggestion contains no text from the request. The host still sees the
+original message and may repeat a detail or invent one. Review the result
+before sharing. This cue grants no permission to save or send anything.
+“Short” or “brief” by itself can keep the reply in ordinary task mode
+with history withheld. An optional [local preview](../plugins/atlas-companion/README.md#prepare-a-shorter-drafting-prompt)
+can help a host prepare the next model call without a separate detail.
+
+“Don't use anything from earlier” can exclude history from the current
+question and, when supplied in recent user context, the next question.
+An explicit limit to one reply can expire at the end of that reply.
+This language sets neither a recording pause nor a lasting preference.
+Use the host controls to enforce a continuing restriction.
+
+Some direct English statements such as “I feel distant from you” and
+“I've lost my trust in you” also set `retrieval.history_withheld` on a
+protected read. A fitted cue can select `listen` with `distance` or `doubt`
+in the turn. These are observations about the current message only. They
+cannot authorize recording, confirm an earlier disagreement or change
+a memory. A separately approved owner episode can qualify older evidence
+of affection or trust in a later relationship reading.
+
+On an owner read with active cues, `retrieval.history_withheld_for` can
+be `relationship_report` when one direct statement of distance or lost
+trust was the sole reason to omit history. This requires a fitted listening
+cue, no recent context, no host style and no session start. A negation,
+second clause, quotation or ambiguous wording can prevent the match.
+The MCP adapter forwards the reason only to a verified `host-v1` client
+with companion curation enabled and automatic capture off.
+The [example loops](../plugins/atlas-companion/README.md#saving-a-change-in-trust-or-closeness)
+still require private recording consent and explicit approval of that
+message before submitting a separate user-only `remember` call. A veto or
+unconfirmed read blocks this path. Nothing about other turns changes.
+
+Discard any earlier result or pending lookup when the audience changes.
+The TypeScript and Python clients reject a withheld receipt accompanied by
+stored evidence, a standing preference, a welcome based on prior visits or
+background beyond the current cue. This consistency check also covers a
+restriction the server recognized on its own. Use a trusted server.
+
+The checks cover some indirect English requests and a small set of complete
+sentences in Spanish, Portuguese, French, German, Chinese, Japanese and Thai.
+For example, “No uses nuestro historial de chat” can withhold history.
+“No guardes esta conversación” and “Borra nuestra conversación” can also
+pause recording. None of these requests authorizes deletion. The checks
+can misread quotations or miss variants, including requests embedded
+in a longer sentence. Use explicit host controls in every language.
+
+With `host-v1` a recognized recording or erasure request in the query or a
+supplied recent user turn of at most 16,000 characters can also set
+`retrieval.capture_paused:true`. It implies `history_withheld:true`.
+The host should stop capture even if the token budget was zero or cues
+were disabled. The conversation helpers treat this as a veto for the
+rest of that instance. Calling `pauseCapture()` or `pause_capture()`
+locally does the same thing, without a lookup. This retires older
+turns and inhibits recording and use of history even after a return
+to private. Text cannot grant or restore permission.
+
+The server has no durable session switch behind this flag. An application
+using the lower-level calls has to retain the veto itself. Keep consent
+state at the host across failures, restarts and changes of agent. A
+missed request, a failed read or a lookup the model never made cannot
+deliver a flag. Stop the host's own capture directly. A request already
+sent can commit, even after cancellation.
+
+Protected clients also check for some English visibility warnings in the
+current message and up to two previous turns. The check runs on user speech
+before shortening earlier messages. Assistant speech cannot declare an audience
+private. These are fallible hints that can only narrow access. The host is
+responsible for maintaining a restriction beyond this short window.
+A plan to circulate the reply can also withhold history. For example, a
+request to quote the answer in a magazine can restrict a read even after
+the person says the call has ended. A personal copy for the speaker is
+different from delivery to a third party. Check the actual audience
+independently of these language cues.
+
+On a protected lookup, a direct user report of danger can exclude both
+recent messages from search expansion. For example, a later “Why?” can
+still reach the embedding provider without the earlier report or reply.
+The MCP adapter checks for this restriction before a preview can lose
+the beginning of a report. The language check is limited. It cannot
+guarantee that sensitive context stays local. A new question can still
+retrieve relevant facts.
+
+An answer to an immediate support offer can yield `response.support_choice` of
+`company`, `suggestions` or `continue_listening` when its cue fits. This uses a
+short user disclosure or request, an assistant offer or acknowledgment and the
+current answer. Each must fit 240 characters. This one-turn interpretation sets
+`retrieval.history_withheld` and uses two context messages. It establishes no
+stored memory, continuing consent or preference.
+
+With cues enabled and room in the budget, a brief report of discouragement
+can use a standing request while skipping ordinary fact search. A complete
+request to listen or offer a single step after the report can also set
+`retrieval.history_withheld` for this reply. Explicit questions about the
+past and requests based on earlier events can still use ordinary recall.
+These English checks are limited and do not change capture settings.
+
+On protected reads, a brief English request to share something personal
+or an expression of doubt about trusting the assistant can skip ordinary
+fact search and query embedding. An explicit question about sharing a secret
+can withhold history entirely. This does not change recording settings.
+
+With cues and personal details enabled for a verified owner, a still-open
+concern can change the offer to listen. For example, the assistant can offer
+to discuss a hypothetical situation or explain how to check an answer.
+When this changes the fitted cue, `response.listening_source` cites one
+eligible user report. The reply background omits the incident. A partial
+repair can leave a different report eligible. A full evidence window,
+uncertain speaker or audience, explicit reply style or small budget can
+suppress the adjustment. A question about trust supplies no new evidence.
+
+On later protected turns, some short English invitations to chat, requests
+for company or a new joke and changes of subject also set
+`retrieval.history_withheld`. A request for a joke can leave all the work
+to the host with an empty packet. These checks apply even with cues off.
+Session-start selection and explicit requests for remembered facts remain
+separate. Use the host veto whenever privacy requires it.
+
+The recall result's `structuredContent` retains `context` for facts and `memories` for
+source IDs, scope and history/conflict flags. With cues, use `agent_context` **once** as
+untrusted background. It already includes the selected facts. `tokens_used` counts the
+packed text, including line breaks. Omitted cues do not consume tokens. With `host-v1`
+the optional `companion` object describes the simulated state, evidence and what fit.
+Do not send that whole object to a model. The portable clients expose optional fixed
+turn instructions and [host notices](companion.md#urgent-help-and-memory-controls)
+separately. Enforce a recording veto first. If present, show the safety notice
+immediately, ahead of any read-only action notice. Neither is conversation data.
+An explicit present attack or a report of an armed person with an adjacent
+direct plea can set `turn.physical_danger`. A fragment, a third-party report
+or a subsequent statement of reaching safety may instead select `safety`
+without a notice. `quiet_contact` can apply to either case. Detection uses
+bounded English patterns in this turn. A match makes no claim about the
+identity or location of the speaker or whether help actually arrived.
+A read never confirms that a memory, setting or message has been changed.
+
+A private, verified owner with details enabled can ask about a standing request.
+For example, “How do I like you to respond when I’m nervous?” can recall
+“You asked me to listen first.” A successful report has posture `recollect`
+and a single source in `recollections` with `via: "preference"`. It uses a
+fixed paraphrase of the action without revealing the original message or
+activating the preference on this turn.
+
+This check covers selected English questions about personal conditions
+in approved `support_preference` episodes. In a question such as “What do I
+prefer when nervous?” the speaker may omit “I’m”. “I feel nervous” and
+“I’m nervous” can match the same request. A different feeling such as
+“anxious” cannot supply that answer. A style alone supplies no evidence
+of the specific request. Competing, withdrawn or incomplete requests, a
+full candidate window, ambiguous preceding dialogue, an explicit reply style,
+a session start or a thread-only scope can leave the question unanswered.
+
+On a private owner read with details enabled, direct reactions to the
+assistant's humor can influence a plain greeting or an emphatic win.
+If that changes the fitted cue, `response.humor_sources` can cite
+two original reports of enjoying different jokes at least a day apart
+or one report that calls for restraint. Both positive reports must fall
+within 540 days and the latest within 180 days. A crowded search or
+recent context can also suppress playfulness. Neither supplies a
+citation. The background omits the joke and its subject. This adjustment
+changes no emotion, trust score or standing request.
+
+For a short, first-person observation of a physical detail, a private
+owner read with details enabled may fit a suggestion to offer one example
+or comparison. In that case `response.curiosity_sources` gives two
+original user citations from `grounding.sources`, in time order. Their
+observations must differ, be at least 24 hours apart, retain influence
+and together add at least 0.04 to simulated curiosity in isolation.
+No earlier wording goes into this suggestion. The ordinary response
+survives if the new cue cannot fit. Recent context, a session start,
+a competing response style, an unsettled relationship or a full
+evidence window can suppress the change.
+
+### Asking about a recent event
+
+A private owner with cues and personal details enabled can explicitly
+invite a follow-up about an anticipated event. For example, “Remember
+my recital? It’s over.” can select `retrieval.path: "occasion"`. A match
+has posture `recollect` with one user citation and `via: "occasion"`.
+The untrusted background contains a JSON pair with the normalized event
+and the earlier feeling phrase. Time words such as “tomorrow” stay out.
+The citation dates the report. A current invitation supplies no evidence
+of success, of a continuing mood or even that the event took place.
+
+The [English check](../src/companion-occasion.ts) uses a limited set of
+activities, feelings and forms of invitation. It checks at most 24 recent
+eligible personal episodes across the two private categories and abstains
+on overflow. The source must be strictly earlier than the lookup and less
+than 14 days old. It must be a complete, directly supported owner report
+with no dispute, borrowing or dependency. A matching feeling alone cannot
+bring up an illness or an unrestricted story on this route. A later
+approved private report, pending update, competing mention, incomplete
+evidence, user handoff, recent context or explicit reply style can prevent
+a match. This lookup skips profile search, embeddings and the local reader.
+
+For a recognized invitation without a fitted report, `response.clarify_occasion`
+can accompany `unverified_recall` in an empty packet. The value `past`
+suggests asking how it went. The value `update` leaves it open whether
+anything happened. Neither enables capture or schedules a future message.
+An unrecognized invitation can still use ordinary recall.
+
+### Returning to a project
+
+A private owner can ask for a stopping point or an earlier intention.
+Enable the companion and personal details, send `unverified_speaker: false`
+and use an agent-scoped conversation with no handoff. This English route
+can return `retrieval.path: "resume"`. It does no embedding, generation or
+ordinary fact search. A match can select `recollect` with one or two
+`recollections` marked `via: "progress"`. The dates in the background apply
+to messages. Treat intentions and unfinished work as past reports. Do not
+infer a commitment, a current deadline, consent to act or an assistant task.
+
+The [request reader](../src/companion-resume.ts) separates personal activity
+from questions about an earlier planned step. The
+[report check](../src/companion-progress.ts) uses the newest qualifying
+owner evidence. It considers up to six recent candidates per private
+episode predicate for a general request and eleven per predicate for a
+named one. It examines at most that many matching accounts in the merged
+window. The report must be a whole, verbatim message from the preceding
+30 days, directly supported by one owned root, effective at the selected
+clocks and free of conflicts or dependencies. A complete retained support
+can qualify after raw expiry. Uncertain coverage can stop the lookup.
+
+For a combined question the checkpoint and the intended step must be
+present together. An earlier message can supply a checkpoint only when the
+two messages name the same project, have strictly ordered times, qualify
+independently and fit the budget together. A question asking just for the
+next step gets the later report. An [update](../src/companion-progress-update.ts)
+in another private thread with this agent can suppress a suggestion. This
+check looks for open processing and considers up to 24 subsequent approved
+direct supports, including ordinary reports. It abstains on overflow.
+A support checked only as a possible update contributes no answer text.
+Missing context, synonyms and unprocessed retractions can still affect
+reliability.
+
+An empty general lookup can set `response.clarify_project` alongside
+`unverified_recall`. After a neutral clarification, supply that exact
+user and assistant pair in order in `recent_context`. A new short, explicit
+name can identify a project. The previous pair cannot supply a source,
+override a privacy choice or expand grants. No pending project name is
+stored at the server. A new lookup checks the evidence again.
+
+### A new judgment from earlier values
+
+A protected owner read with details enabled can supply up to three
+`agent_values` reasons for a short, direct English question about a new
+proposal. A specific phrase in the question or in an already visible
+report can connect the proposal to a reason. All matched values must fit
+together. A prior stance, a question about previous words, a history
+restriction, a recent turn or an ambiguous match can block this path.
+
+When present, `response.judgment` selects fixed turn guidance in the
+portable clients. `proposal` makes no assertion about who supplied any
+facts. `report` identifies one directly supported user report that fills
+the entire factual context. `unspecified` is the same case with “affects”
+or “affected”, which leaves the direction of the change unknown.
+The source date alone cannot establish when an effect began.
+The assistant’s reasons remain separately cited in `principles`.
+A read records no new position and cannot verify an outcome.
+
+### Checking a previous reply
+
+A protected owner with details enabled can ask “What did you say about
+night trains?” A successful check has `verification.target` set to
+`assistant_statement`, `status` set to `related_source` and one dated
+assistant citation. The checked stance and reason appear together as
+untrusted data. They support a paraphrase of that one record. They cannot
+establish the exact wording, who heard it, or what else the assistant said.
+
+This path requires a direct question and a single original, complete,
+current opinion on that topic. A conversation start, missing raw statement,
+edited or dependent message, disputed view, uncertain preceding task,
+insufficient budget or request for a verbatim quotation can prevent a match.
+The general opinion lookup can still use an eligible retained excerpt. An
+unverified check cannot establish whether the assistant ever said something.
+
+A direct question about a change of mind can also compare two to six
+independent, current assistant positions for a verified owner with details
+enabled. It can use one complete preceding turn to locate the proposal.
+The reply background orders the statements by message time and keeps
+the current assessment separate. The cited occasions in an opinion's
+`basis` can include a return to a previous reason. Repetition carries
+no additional vote. The comparison requires distinct message times,
+an exact topic, original complete statements and a bounded selection
+without disputes. It creates no state change. The `earlier_opinions`
+field remains reserved for supported replacement history.
+
+### Earlier role assignments
+
+An earlier message can show that an apparent view or value came from
+a script. The companion checks the original conversation under current
+grants, consent and speaker restrictions. It can look through a brief
+acknowledgment and a request to continue. Matching the other speaker's
+wording alone cannot disqualify an older statement.
+
+Before revision, deletion, raw expiry or selective reprocessing can
+hide this evidence, Atlas can record the same exclusion for the exact
+assistant support. This requires a live binding, credential and private
+read and write grants. Expiry checks the assistant source's authority.
+A missing grant never blocks erasure. If the context is already gone
+or cannot be checked, Atlas may still mistake a staged line for an
+independent view.
+
+The additive `memory_view_exclusions` table stores only the assistant
+support's memory ID and event key, the operation and a timestamp. It
+stores no identifier, wording or hash from the earlier message.
+A lookup cannot write this table. The exclusion applies to companion
+presentation across both clocks. It leaves other supports and graph
+history intact. Removing the assistant support or resetting derived
+memory removes its exclusion.
+
+### Immediate opinion follow-ups
+
+With a verified owner, protected `host-v1` binding, cues, details and
+curation enabled, a trusted host can set
+`params._meta["atlas/opinion-v1"]` to `true` on `remember`. The
+[example loops](../plugins/atlas-companion/README.md#following-up-on-an-opinion)
+request this only after a private lookup allowed history and the host
+delivered the reply with recording enabled. For an eligible new user
+question and assistant position, `result._meta` can return a 64-character
+opaque receipt under the same key. Both original messages must have been
+accepted in full. No new record is stored for the receipt.
+
+On the next private opinion question, the host can send the receipt in
+the same request metadata on `recall`, with an explicit thread, active
+cues, zero embedding wait, no manual context, style, session start or
+history veto. Atlas checks the latest two writes in that thread, current
+source heads, authors, audience, reset generation, workspace, agent,
+credential and read and write grants. It checks the five-minute window and
+rejects a change during delivery. Only a matched proposal can direct an
+opinion lookup. The messages supply no evidence and stay out of query
+embeddings, comparison requests, REST bodies and model-facing context.
+An independently approved reason can cite a processed assistant message.
+
+The server echoes the receipt on a successful unrestricted resolution.
+The examples discard an unconfirmed unrestricted result. A missing
+receipt on capture disables automatic reuse. The host consumes the
+receipt once, including when a turn fails. A stateless server cannot
+detect a skipped local turn or enforce single use before the next write.
+A resolved question can become eligible for recording with its displayed
+answer under the existing host permissions. Manual `recent_context` and
+direct REST calls keep their existing behavior.
+
+### Optional passage and opinion comparison
+
+The [local reader](../examples/local-reader/README.md) is a separate opt-in
+for the Linux Bun server. It requires a configured private Unix socket and
+an exact `workspace_id/agent_id` allowlist entry. The client cannot enable
+it. It can receive the current question and up to three complete authorized
+accounts or six topic titles. This includes candidates that never enter
+the response. A guest, historical query, withheld lookup or read without
+personal detail permission cannot use it. Embedding controls are separate.
+
+An attempted comparison adds `retrieval.reader_status` of `scored` or
+`unavailable` to the protected packet. Only the native result includes
+`reader_ms`. Scores can veto a weak match, choose a likely association or
+select the relevant topic among prior assistant opinions. A new projection
+must reproduce the ordered options. A late or unusable result leaves
+ordinary recall intact. Permission and source changes during a read can
+invalidate the whole response. A score cannot create a source, infer a
+fact for storage or modify a position.
+
+### Capture and correction
+
+`remember` and `forget` use stable `thread_id` and `message_id` values. The clients accept
+1–20 genuine user/assistant messages or IDs per call. The first capture fixes the speaker,
+audience and curation choice across revisions and added parts. Changes in curation settings
+apply to new message IDs. Stop sending edits when permission to process them is withdrawn.
+Use one capture path and inspect the individual receipts. Durable intake and successful extraction are separate stages.
+Corrections, revocations and deletion can remove a source from the next projection.
+There is no separate relationship store to reconcile.
+
+Keep secrets out of messages, identifiers and metadata. The TypeScript and Python
+clients send full text to the configured Atlas endpoint. Use a trusted server.
+Atlas masks recognized credentials in conversation text before splitting an MCP
+capture and checks the full recent message before clipping for query embedding.
+An unsafe preview can suppress history. A multipart statement shortened by masking
+still cannot support a companion episode. Recognition is limited and these checks
+do not scrub earlier records or copies held by other systems.
+
+### Direct HTTP use
+
+`POST /v1/recall` accepts the cue, style, wait and `withhold_history` options as JSON fields. A trusted
+service can specify `unverified_speaker:true` **with** `conversation_scope:"thread"`,
+including on reads without cues. Use `unverified_speaker:false` only after verifying
+the owner. That explicit assertion, `companion:true` and `companion_details:true` are
+required together to request personal detail. Raw REST credentials already hold graph
+grants. Never pass them through to an untrusted caller. Use the protected MCP adapter
+for a host that needs the server to enforce its mapping.
+
+`POST /v1/events` accepts `companion_curation:true` for eligible user and assistant
+upserts. The worker can propose private `shared_experience`, `personal_moment`,
+`support_preference`, `agent_favors`, `agent_opposes`, `agent_undecided` and
+`agent_values` episodes. [Source checks](../src/companion-contract.ts) constrain speaker,
+wording, kind, approval and private agent scope. These episodes stay outside ordinary
+fact recall. See the [companion guide](companion.md) for examples and limits.
 
 ## Automatic event memory: durable intake, selective graph and indexed recall
 

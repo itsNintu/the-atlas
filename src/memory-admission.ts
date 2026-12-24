@@ -1,4 +1,5 @@
-import { canonical, hash } from './store.ts';
+import { canonical, hash, type Store } from './store.ts';
+import { atlasGeneratedNotice } from '../plugins/atlas-companion/client.ts';
 
 export const COMMUNICATION_ROLES = ['user', 'assistant', 'inter_agent'] as const;
 export const communicationRole = (role: unknown) => COMMUNICATION_ROLES.includes(role as any);
@@ -8,6 +9,8 @@ export const AUTOMATIC_NOTIFICATION_PRODUCERS = new Set([
   'watch_match', 'watch_disabled', 'cron', 'heartbeat',
 ]);
 const AUTOMATIC_STATUS_PREFIXES = [
+  /^\s*<(tool[_-](?:call|output|result)|task[_-](?:event|notification)|execution[_-]output|event[_-]feed)(?:\s[^>\r\n]*)?>(?:[ \t]*\r?\n|[\s\S]*<\/\1>\s*$)/i,
+  /^\s*(?:execution output|command output|tool[ _-](?:result|output|call)):[ \t]*\r?\n/i,
   /^\s*(?:\[Alex\]\s*)?\[kanban-wake\b/i,
   /^\s*(?:\[Alex\]\s*)?\[completion\b/i,
   /^\s*(?:\[Alex\]\s*)?\[IMPORTANT:\s*(?:\d+\s+)?Background process\b/i,
@@ -21,6 +24,28 @@ function notificationMetadata(event: any) {
   try { const value = JSON.parse(raw); return value && typeof value === 'object' && !Array.isArray(value) ? value : {}; }
   catch { return {}; }
 }
+// Some transports wrap a machine payload in a user/assistant envelope.
+// Inspect only explicit event discriminators and non-empty payload fields.
+// Free text about tools, code, a task or a result stays ordinary speech.
+const machineTypes = new Set([
+  'tool_call','tool_result','tool_output','tool_use','function_call','function_call_output',
+  'execution_output','command_output','task_event','task_notification','event_feed',
+  'internal_notification','generated_notification','automatic_status','delivery_notice','delivery_notification',
+]);
+const payloadKeys = ['tool_calls','tool_call','tool_result','tool_results','tool_output','tool_use','tool_call_id','tool_use_id',
+  'function_call','function_call_output','execution_output','command_output','event_feed','task_event'];
+function machineEnvelope(value: any) {
+  if (!value || typeof value !== 'object') return false;
+  for (const key of ['type','kind','event_type','display_kind','message_type','content_type']) {
+    const type=value[key];
+    if (typeof type==='string' && type.length<64 && machineTypes.has(type.trim().toLowerCase().replaceAll('-','_'))) return true;
+  }
+  for (const key of payloadKeys) {
+    const data=value[key];
+    if (data!==undefined && data!==null && data!==false && data!=='' && !(Array.isArray(data) && !data.length)) return true;
+  }
+  return false;
+}
 // Native producer/attribution metadata is authoritative. The text fallbacks are
 // complete machine-form prefixes, never broad task/result/completion substrings.
 export function automaticStatusNotification(event: any) {
@@ -29,11 +54,31 @@ export function automaticStatusNotification(event: any) {
   const producer = typeof metadata.notification_source === 'string' ? metadata.notification_source : null;
   const author = String(event.author_id ?? '');
   const authorProducer = author.match(/^native:notification:([a-z_-]+)$/i)?.[1] ?? null;
-  if (metadata.display_kind === 'internal_notification' ||
+  if (machineEnvelope(event) || machineEnvelope(metadata) ||
       (metadata.boundary === 'generated_notification' && producer && AUTOMATIC_NOTIFICATION_PRODUCERS.has(producer)) ||
-      (authorProducer && AUTOMATIC_NOTIFICATION_PRODUCERS.has(authorProducer))) return true;
+      (authorProducer && AUTOMATIC_NOTIFICATION_PRODUCERS.has(authorProducer.toLowerCase()))) return true;
   const content = String(event.content ?? '');
-  return AUTOMATIC_STATUS_PREFIXES.some(pattern => pattern.test(content));
+  return atlasGeneratedNotice(content) || AUTOMATIC_STATUS_PREFIXES.some(pattern => pattern.test(content));
+}
+
+// A clipped preview can hide the end of an envelope, or look like a
+// complete notice even when the writer commented on it afterwards.
+// Fetch one original only if the prefix could still match the rules above.
+// Exact Atlas notices fit in 256 trimmed characters. The other patterns
+// can continue beyond a long prefix only after these opening forms.
+export function originalStatusNotification(store: Store, event: any) {
+  const notice = automaticStatusNotification(event);
+  if (event.content_clipped !== 1) return notice;
+  const prefix = event.content.trimStart().replace(/^\[Alex\]\s*/i, "");
+  const couldContinue = /^(?:<(?:tool|task|execution|event)[_-]|\[(?:important:|kanban\])|tool[ _-]|execution output:|command output:)/i;
+  if (!notice && prefix.length >= 256 && !couldContinue.test(prefix)) return false;
+  const source = store.one(
+    `SELECT role,author_id,content,metadata_json FROM memory_events
+     WHERE id=? AND workspace_id=? AND agent_id=? AND thread_id=? AND operation='upsert'
+       AND status NOT IN ('forgotten','deleted','superseded')`,
+    event.source_pk ?? event.id, event.workspace_id, event.agent_id, event.thread_id,
+  );
+  return source?.content == null || automaticStatusNotification(source);
 }
 
 // JEV receives a bounded auditor view of communication only, never the whole

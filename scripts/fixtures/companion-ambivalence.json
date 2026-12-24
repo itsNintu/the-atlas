@@ -1,0 +1,202 @@
+[
+  {
+    "id": "support-01",
+    "query": "I’m happy for her and sad for myself.",
+    "expected": true
+  },
+  {
+    "id": "support-02",
+    "query": "I’m devastated we lost the place. I feel grateful we had the summer there.",
+    "expected": true
+  },
+  {
+    "id": "support-03",
+    "query": "I feel overwhelmingly proud of my daughter and nervous about her flying alone.",
+    "expected": true
+  },
+  {
+    "id": "support-04",
+    "query": "I’m glad the appointment came through. I’m grieving the future I imagined.",
+    "expected": true
+  },
+  {
+    "id": "support-05",
+    "query": "I'm scared of losing the studio and hopeful we'll keep the community.",
+    "expected": true
+  },
+  {
+    "id": "support-06",
+    "query": "I’m overjoyed it's finished and angry we had to fight for it.",
+    "expected": true
+  },
+  {
+    "id": "support-07",
+    "query": "On paper, I’m elated. In practice, I’m scared.",
+    "expected": true
+  },
+  {
+    "id": "support-08",
+    "query": "I’m worried but I’m really excited to give it a go.",
+    "expected": true
+  },
+  {
+    "id": "support-09",
+    "query": "I feel embarrassed to admit I’m relieved, and I'm anxious too.",
+    "expected": true
+  },
+  {
+    "id": "support-10",
+    "query": "I’m thrilled, although a little bit of me feels worried.",
+    "expected": true
+  },
+  {
+    "id": "support-11",
+    "query": "I feel joyful and I’m still feeling vulnerable.",
+    "expected": true
+  },
+  {
+    "id": "support-12",
+    "query": "Part of me feels grateful for the quiet, another part of me is lonely.",
+    "expected": true
+  },
+  {
+    "id": "support-13",
+    "query": "I feel strangely hopeful about being alone and a bit scared by it.",
+    "expected": true
+  },
+  {
+    "id": "support-14",
+    "query": "I’m both scared and, weirdly, optimistic.",
+    "expected": true
+  },
+  {
+    "id": "support-15",
+    "query": "I'm proud. My boss moved the deadline again. I'm also furious.",
+    "expected": true
+  },
+  {
+    "id": "support-16",
+    "query": "I’m terrified that I might lose her. I’m thankful for today.",
+    "expected": true
+  },
+  {
+    "id": "support-17",
+    "query": "I’m disappointed with what I made and excited to try again.",
+    "expected": true
+  },
+  {
+    "id": "support-18",
+    "query": "I feel angry, yes, but I'm hopeful we'll sort it out.",
+    "expected": true
+  },
+  {
+    "id": "support-19",
+    "query": "I feel some relief about going home. I’m sad to be leaving.",
+    "expected": true
+  },
+  {
+    "id": "support-20",
+    "query": "It made me feel hopeful. I’m scared it won't last.",
+    "expected": true
+  },
+  {
+    "id": "quiet-01",
+    "query": "I feel relieved. 'I feel terrified', her message read.",
+    "expected": false
+  },
+  {
+    "id": "quiet-02",
+    "query": "I wish I could say I feel hopeful and calm. I just feel worried.",
+    "expected": false
+  },
+  {
+    "id": "quiet-03",
+    "query": "I’m glad to help. I am nervous about the appointment.",
+    "expected": false
+  },
+  {
+    "id": "quiet-04",
+    "query": "I’m really worried today. My sister told me she feels excited.",
+    "expected": false
+  },
+  {
+    "id": "quiet-05",
+    "query": "I am proud of my brother. He was grieving at the time.",
+    "expected": false
+  },
+  {
+    "id": "quiet-06",
+    "query": "I don't feel sad now. I feel hopeful.",
+    "expected": false
+  },
+  {
+    "id": "quiet-07",
+    "query": "This quoted note says, ‘I’m grateful and worried.’",
+    "expected": false
+  },
+  {
+    "id": "quiet-08",
+    "query": "I feel afraid. How can I make her feel hopeful?",
+    "expected": false
+  },
+  {
+    "id": "quiet-09",
+    "query": "I’m relieved. The part of me that used to be devastated is at peace.",
+    "expected": false
+  },
+  {
+    "id": "quiet-10",
+    "query": "I’m delighted the scene worked. The character is furious.",
+    "expected": false
+  },
+  {
+    "id": "quiet-11",
+    "query": "How can I portray ‘I’m worried and relieved’ without sounding melodramatic?",
+    "expected": false
+  },
+  {
+    "id": "quiet-12",
+    "query": "I’m anxious, not excited.",
+    "expected": false
+  },
+  {
+    "id": "quiet-13",
+    "query": "I am grateful to be going home, even though everyone else is upset.",
+    "expected": false
+  },
+  {
+    "id": "quiet-14",
+    "query": "I was angry then. I feel pretty optimistic about it now.",
+    "expected": false
+  },
+  {
+    "id": "quiet-15",
+    "query": "I’m happy. If I were anxious instead, what should I do?",
+    "expected": false
+  },
+  {
+    "id": "quiet-16",
+    "query": "I am devastated. I’m grateful, their spokesperson wrote.",
+    "expected": false
+  },
+  {
+    "id": "quiet-17",
+    "query": "I’m happy. I’m devastated. Sorry, I take that back. I’m just happy.",
+    "expected": false
+  },
+  {
+    "id": "quiet-18",
+    "query": "I’m furious. I’m not grateful for that.",
+    "expected": false
+  },
+  {
+    "id": "quiet-19",
+    "query": "I’m grateful for you. I’m worried, says my friend.",
+    "expected": false
+  },
+  {
+    "id": "quiet-20",
+    "query": "I feel relieved and the children are angry.",
+    "expected": false
+  }
+]

@@ -3,6 +3,9 @@ import { type Actor, hash, now } from "./store.ts";
 import { fail, integer, text, timestamp } from "./errors.ts";
 import { activeChanges } from "./memory-truth.ts";
 import { redact } from "./inference.ts";
+import { conversationRead } from "./recall-conversation.ts";
+import { audienceFilter } from "./memory-index.ts";
+import { isGuestSubject, companionPredicates, isCompanionPredicate } from "./companion-contract.ts";
 
 // A synchronous, read-only projection. No model calls, recall feedback, intake
 // promotion or alternate authorization path lives in this module.
@@ -34,24 +37,37 @@ export function memoryGraph(memory: Memory, actor: Actor, body: any) {
   }
   const offset = integer(body.offset, 'offset', 0, 1900, 0);
   const store = memory.store;
+  // Protected model clients see the owner audience. Apply it before
+  // pagination, canonicalization, type inference and source expansion.
+  // Operators retain the existing grant-scoped inspection view.
+  const owner = body.owner_view===true;
+  const audience = owner ? conversationRead(store,actor.workspace_id,body.agent_id,"",
+    recorded_at,true,false,false,scopes.includes("user:alex")) : undefined;
+  const proof = audience ?? conversationRead(store,actor.workspace_id,body.agent_id,"",recorded_at,false,false,false);
+  const permitted = (row:any) => (!owner || !isCompanionPredicate(row.predicate)) && proof.visible(row);
+  const restricted = audienceFilter(store,actor.workspace_id,owner ? "owner" : undefined);
   const slots = scopes.map(() => "?").join(",");
   // Bound synchronous inspection work independently of the display limit. Search
   // is literal, not SQL wildcard syntax. Disclose candidate exhaustion honestly.
   const rows = store.all(
-    `SELECT * FROM memories WHERE workspace_id=? AND scope IN (${slots}) AND recorded_from<=? AND valid_from<=?
+    `SELECT * FROM memories m WHERE workspace_id=? AND scope IN (${slots}) AND recorded_from<=? AND valid_from<=?
+     ${restricted.sql}
+     ${owner ? "AND predicate NOT IN (SELECT value FROM json_each(?))" : ""}
      AND (?='' OR instr(lower(subject||' '||predicate||' '||object),lower(?))>0)
      AND (?='' OR (scope=? AND (subject=? COLLATE NOCASE OR object=? COLLATE NOCASE)))
      ORDER BY recorded_from DESC,id LIMIT 2001`,
-    actor.workspace_id, ...scopes, recorded_at, valid_at, query, query,
+    actor.workspace_id, ...scopes, recorded_at, valid_at, ...restricted.params,
+    ...(owner ? [JSON.stringify(companionPredicates)] : []), query, query,
     focus?.scope ?? '', focus?.scope ?? '', focus?.label ?? '', focus?.label ?? '',
   );
   let truncated = rows.length > 2000;
   const visible: any[] = [];
   for (const m of rows.slice(0, 2000)) {
-    const effective = memory.effective(m, valid_at, recorded_at);
+    if (!permitted(m)) continue;
+    const effective = memory.effective(m, valid_at, recorded_at,audience?.local);
     if (effective) {
       visible.push({ ...effective, status: effective.conflict ? "conflict" : "active" });
-    } else if (include_history) {
+    } else if (include_history && memory.admitted(m, recorded_at)) {
       const supports = memory.support(m, recorded_at);
       if (!supports.length) continue;
       const changes = activeChanges(store,m.id,recorded_at);
@@ -71,7 +87,10 @@ export function memoryGraph(memory: Memory, actor: Actor, body: any) {
   const selected = visible.slice(offset, offset + limit);
   const nodes = new Map<string, any>();
   const node = (m: any, label: string, entity?: string) => {
-    if(entity){entity=memory.canonicalEntity(actor.workspace_id,m.scope,entity,recorded_at);label=store.one('SELECT canonical FROM memory_entities WHERE id=?',entity).canonical;}
+    if(entity && !isCompanionPredicate(m.predicate) && !(entity===m.subject_id && isGuestSubject(m.subject))){
+      entity=memory.canonicalEntity(actor.workspace_id,m.scope,entity,recorded_at,[],audience?.local);
+      label=store.one('SELECT canonical FROM memory_entities WHERE id=?',entity).canonical;
+    }
     const id = (entity ? "entity:" : "literal:") + hash(JSON.stringify([actor.workspace_id, m.scope, entity ?? label]));
     if (!nodes.has(id)) nodes.set(id, { id, label, kind: entity ? "entity" : "literal", scope: m.scope, types:[] });
     return id;
@@ -84,14 +103,14 @@ export function memoryGraph(memory: Memory, actor: Actor, body: any) {
       "SELECT * FROM memories WHERE workspace_id=? AND scope=? AND subject=? AND recorded_from<=? AND valid_from<=? ORDER BY id LIMIT 101",
       actor.workspace_id, m.scope, m.object, recorded_at, valid_at,
     );
-    const targetEntity = targets.slice(0, 100).find((t) => memory.support(t, recorded_at).length > 0);
+    const targetEntity = targets.slice(0, 100).find((t) => !isGuestSubject(t.subject) && permitted(t) && memory.admitted(t, recorded_at) && memory.support(t, recorded_at).length > 0);
     if (targets.length > 100) truncated = true;
     // Explicit typed targets are supported by this very edge, including when
     // the target has never been a subject. Legacy rows keep exact-only lookup.
     const explicit = store.one('SELECT entity_id FROM memory_entity_targets WHERE memory_id=?',m.id);
     const target = node(m, m.object, explicit ? explicit.entity_id ?? undefined : targetEntity?.subject_id);
     const supports = m.supports ?? memory.support(m, recorded_at);
-    const info=memory.entityInfo(m,valid_at,recorded_at);
+    const info=memory.entityInfo(m,valid_at,recorded_at,undefined,undefined,permitted);
     for(const [nodeId,labels] of [[source,info.subjectTypes],[target,info.objectTypes]] as [string,string[]][]) {
       const n=nodes.get(nodeId);
       if(n.kind==='entity')for(const label of labels)if(!n.types.some((t:any)=>t.label===label&&t.relation_id===m.id))n.types.push({label,relation_id:m.id,status:m.status,basis:'source_relation'});
@@ -119,13 +138,14 @@ export function memoryGraph(memory: Memory, actor: Actor, body: any) {
     .sort((a, b) => b.recorded_at.localeCompare(a.recorded_at) || a.id.localeCompare(b.id));
   // Diagnostics deliberately cover only the caller-bound agent, never private
   // intake from another agent even when shared curated memory is readable.
-  const processing = store.all(
+  const processing = owner ? [] : store.all(
     "SELECT j.status,COUNT(*) AS count,MIN(j.created_at) AS oldest_at FROM memory_jobs j JOIN memory_events e ON e.id=j.event_pk JOIN memory_heads h ON h.event_pk=e.id WHERE j.reset_epoch=(SELECT epoch FROM derived_brain_reset_state WHERE singleton=1) AND e.reset_epoch=(SELECT epoch FROM derived_brain_reset_state WHERE singleton=1) AND e.workspace_id=? AND e.agent_id=? AND e.operation='upsert' GROUP BY j.status", actor.workspace_id, body.agent_id,
   );
   return { nodes: [...nodes.values()], edges, changes: changes.slice(0, 200), snapshot: { valid_at, recorded_at }, truncated: truncated || changesTruncated || changes.length > 200,
     page: {offset, returned:selected.length, next_offset:hasMore && offset + limit <= 1900 ? offset + limit : null, candidate_scan_truncated:rows.length > 2000},
     focus:focus ?? null,
-    scopes, available_scopes: allowed, processing: { agent_id: body.agent_id, jobs: processing, note: "Caller-agent intake only. Pending intake is not graph knowledge; other agents' shared digestion may lag." },
+    scopes, available_scopes: allowed, processing: { agent_id: body.agent_id, jobs: processing,
+      note: owner ? "Intake diagnostics omitted from the owner view." : "Caller-agent intake only. Pending intake is not graph knowledge; other agents' shared digestion may lag." },
     limits: { edges: limit, candidate_scan: 2000, sources_per_edge: 20, versions_per_edge: 20, changes: 200 },
   };
 }

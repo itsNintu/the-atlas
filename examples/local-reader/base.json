@@ -1,0 +1,37 @@
+{
+  "repository": "deepset/deberta-v3-base-squad2",
+  "revision": "eea39c60cc305c2e4a9504f5ff117294bebb42db",
+  "license": "cc-by-4.0",
+  "files": [
+    {
+      "name": "config.json",
+      "bytes": 992,
+      "sha256": "10362f86504bdffbc7296412ff01240a391e4b683c7ea2aced2ce099f1e80261"
+    },
+    {
+      "name": "tokenizer.json",
+      "bytes": 8648791,
+      "sha256": "7fb827d15550c884144bec6129b81d7ee7cc42c7181a678aa6b408c04a03d764"
+    },
+    {
+      "name": "tokenizer_config.json",
+      "bytes": 379,
+      "sha256": "b4a034b657a1dbbc871d283ece7418b5f48a673259fd0ad56145e752f3059b1d"
+    },
+    {
+      "name": "special_tokens_map.json",
+      "bytes": 173,
+      "sha256": "311de3f4eed9d76a43bf0d71f10e62e086ca65ccce9f15d5da0d2098bf519ecc"
+    },
+    {
+      "name": "added_tokens.json",
+      "bytes": 23,
+      "sha256": "dc046d04c9b0ada7ae6f1dc89c465801799acdf0c9a6aab8c15a1b2d5ca4e91f"
+    },
+    {
+      "name": "model.safetensors",
+      "bytes": 735360940,
+      "sha256": "aff8759009b728d7d35c1163cd3578b911a3e3e1fbd2522c2b4af398e523f92a"
+    }
+  ]
+}

@@ -16,7 +16,7 @@ export function sessionPacketLine(m:any,format:(m:any,time?:string)=>string,topi
  if(topic){
   // Attribute the label using the same support rule as ordinary compact facts.
   const author=String(m.supports?.[0]?.author_id??'');
-  const speaker=!author||author==='alex'||author.endsWith('/alex')?'':`${author} noted: `;
+  const speaker=!author||author==='alex'||author.endsWith('/alex')?'':author==='mcp:user:unknown'?'A user reported: ':`${author} noted: `;
   return `${speaker}recent: ${topicLabel(m)} (${source})`;
  }
  if(continuityLocation(m)){

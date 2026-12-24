@@ -1,0 +1,332 @@
+# Synthetic episode passages and questions. Each group starts a numbered list of text fragments.
+# Q rows have a question, answer span (or -), first passage, then alternatives. Numbers join fragments in order.
+
+@	matinee
+1	Grandad used to tear the stubs at the Rialto. When we cleared his flat I found a tobacco tin full of the little halves with the seat numbers on. Every one was for the afternoon Mum sang before the feature.
+2	I finally took Mum back to the Rialto. We got as far as the old sweet counter and she started shaking. I thought it was the memories, but she'd spotted her first boyfriend selling raffle tickets in a dinner jacket.
+3	I had the Rialto all to myself for ten minutes after the memorial. The projectionist let me run Grandad's favourite bit of film backwards, the horses coming up out of the sea. I could hear him laughing in my head.
+Q	Mum's big day, where had he stashed all those stubs?	a tobacco tin	1	2	3
+Q	Grandad worked at the pictures, didn't he? Doing what?	tear the stubs	1	2	3
+Q	Who gave Mum such a turn when we went back?	her first boyfriend	2	1	3
+Q	How far inside the cinema did we make it together?	the old sweet counter	2	1	3
+Q	Remember what they let me do after the memorial?	run Grandad's favourite bit of film backwards	3	1	2
+Q	Which scene did he love so much that I stayed behind for it?	the horses coming up out of the sea	3	1	2
+
+@	chalk
+1	I was hopeless on the wall once I got high enough to see the top of the vending machine. Lin told me to try singing the bass part of our old warm-up. Hard to hold your breath when you're doing that. I made the next hold.
+2	Lin wouldn't go near the high ropes after her fall, even with me on the other end. So I got us a month at the little bouldering place by the crematorium. No harnesses, thick mats, very forgiving tea ladies.
+3	I turned up to choir with chalk all down my good black trousers. Lin lent me her long coat for the first half and I spent the interval in the gents with a damp hand towel, swearing off the climbing gym on concert days.
+Q	How did Lin get me breathing again on that climb?	singing the bass part of our old warm-up	1	2	3
+Q	What could I see from the point where I always froze?	the top of the vending machine	1	2	3
+Q	Where did I take her to ease her back into climbing?	the little bouldering place by the crematorium	2	1	3
+Q	Our passes after Lin fell, how long did I get us?	a month	2	1	3
+Q	How did I hide the state of my trousers through the opening numbers?	her long coat	3	1	2
+Q	How did I scrub off that chalk between sets?	a damp hand towel	3	1	2
+
+@	mudlarks
+1	I've still got the first thing I pulled out of the river with Jo. Looks like a little pewter moon. The woman at the museum reckoned it was the heel plate off a child's shoe and showed us the tiny nail holes.
+2	Jo lost her wedding ring down on the mud. I spent two tides with a borrowed detector and came home with a bicycle bell. She found the ring a week later in the rolled cuff of her rubber glove.
+3	I said I'd take Jo's place on the museum walk and instantly wished I hadn't. Thirty people looking at me on the river steps. I passed round my jar of clay pipe stems to buy myself a minute to remember the opening line.
+Q	What did the expert make of our crescent-shaped find?	the heel plate off a child's shoe	1	2	3
+Q	And the giveaway on our little metal moon?	the tiny nail holes	1	2	3
+Q	Where was Jo's missing band all along?	the rolled cuff of her rubber glove	2	1	3
+Q	What did my heroic search for her jewellery actually turn up?	a bicycle bell	2	1	3
+Q	What did I hand the group when my mind went blank?	my jar of clay pipe stems	3	1	2
+Q	Did I say how big my first tour group was?	Thirty people	3	1	2
+
+@	violets
+1	The night we told my aunties we were separating, Bev kept quietly picking the sugared violets off the cake. On the bus home she opened her fist. She'd saved them for me because I always eat them last. That was when I lost it.
+2	Bev came over for the last of her pots. I was all set for a row about the big blue casserole and she only wanted the dented milk pan. She said the lip on it was perfect for pouring wax into candle moulds.
+3	I invited the aunties to see my freshly painted front room and set out the good cake forks by force of habit. Aunt Dee turned up with a paper bag of chips and two cans of stout. We ate on the floor where Bev's piano used to be.
+Q	What had Bev quietly collected for me the night I broke down?	the sugared violets	1	2	3
+Q	Where did I break down after we broke the news to the family?	On the bus home	1	2	3
+Q	Which bit of cookware did my ex actually care about?	the dented milk pan	2	1	3
+Q	What did Bev need that particular spout for?	pouring wax into candle moulds	2	1	3
+Q	And what were we drinking on the floor that day?	two cans of stout	3	1	2
+Q	What of Bev's used to stand where we had our chips?	piano	3	1	2
+
+@	pager
+1	On my first solo night as harbourmaster I got a call about a body off the fuel berth. I sent the launch and stood there feeling sick. The lads hauled in an orange survival suit stuffed with wet copies of the local paper.
+2	I rang the harbour office from bed to report a distress flare. You could hear the poor lad trying to be tactful. It was the opening night of the seafood festival and the fireworks were on a barge right outside my window.
+3	I used to keep the launch keys on an orange float the size of a pear. Then a gull flew off with the lot while I was sorting out the fuel hose. They're clipped to my belt now, even in the office.
+Q	What was floating out there on my first shift in charge?	an orange survival suit	1	2	3
+Q	What had somebody put inside that dummy we fished out?	wet copies of the local paper	1	2	3
+Q	That flare I called in from home, what was it really?	the fireworks	2	1	3
+Q	What were they celebrating the night of my false alarm?	the opening night of the seafood festival	2	1	3
+Q	Any idea who nicked my keys at the marina?	a gull	3	1	2
+Q	Where did I clip the launch keys after that?	clipped to my belt	3	1	2
+
+@	trestle
+1	I'd just taken my boots off when the caller announced my name for the last dance. Len ducked under the trestle table and came up with two bread bags. I slid round that polished floor in them like a champion.
+2	At the village dance I watched Len spend twenty minutes trying to work up the courage to ask Sal. In the end she crossed the floor, took his glasses off and breathed on them. He says that's the moment he knew.
+3	We'd promised Len a sprung floor for his wedding. I spent the morning before it trying to get the last strip of sticky tape up with a library card. The groom was outside cutting the soles off his old boots for fiddle mutes.
+Q	What did I end up dancing in instead of proper footwear?	two bread bags	1	2	3
+Q	Where did Len find my ridiculous emergency slippers?	under the trestle table	1	2	3
+Q	Who made the first move between those two at the hall?	Sal	2	1	3
+Q	So how did she win Len over in one go?	took his glasses off and breathed on them	2	1	3
+Q	How did I get that tape up before the wedding?	a library card	3	1	2
+Q	What was the groom making out of his old footwear?	fiddle mutes	3	1	2
+
+@	frostline
+1	I thought I was doing the allotment a favour turning the compost on my day off. Out rolled six perfect white eggs. Mr Venn came pelting down in his socks yelling grass snake, so I put the whole warm mess back together.
+2	Mr Venn gave me a bag of his first potatoes and asked for my old net curtains in exchange. He draped them over the gooseberries. Now it looks as though somebody's getting married on the plot next to mine.
+3	I brought two dozen eggs to the allotment breakfast and left without a single one. On the way out I finally asked Mr Venn why he always worked in his socks. Turns out he's looking for the warmest spot to put his melons.
+Q	Whose clutch had I accidentally disturbed in the garden?	grass snake	1	2	3
+Q	How many eggs did I uncover in the heap?	six	1	2	3
+Q	What did I get for parting with those curtains?	a bag of his first potatoes	2	1	3
+Q	Which crop got the bridal treatment next door?	gooseberries	2	1	3
+Q	What was my contribution to the growers' morning get-together?	two dozen eggs	3	1	2
+Q	Why the socks on Mr Venn, did I ever find out?	looking for the warmest spot to put his melons	3	1	2
+
+@	signalbox
+1	I couldn't quite bring myself to scatter Dad at the railway like he wanted. I sat on the footbridge with the urn between my knees until a freight train came through. The driver gave me a little wave and somehow that did it.
+2	Dad put me on the sleeper with a tenner and a warning about the man with the trolley. I was thirty and going north for my divorce hearing. He still thought I'd spend the lot on miniature bottles of gin.
+3	I paid for a cab ride in a steam engine for Dad's seventieth. Halfway down the line the driver let him pull the whistle cord. He'd spent forty years in a signal box and that was his first go.
+Q	What small gesture helped me let go of Dad's ashes?	The driver gave me a little wave	1	2	3
+Q	Where was I sitting with his remains when I found the nerve?	on the footbridge	1	2	3
+Q	What did Dad reckon I'd blow my travelling money on?	miniature bottles of gin	2	1	3
+Q	Why was I taking the overnight train north on my own?	my divorce hearing	2	1	3
+Q	Dad's seventieth, what did I splurge on?	a cab ride in a steam engine	3	1	2
+Q	What had Dad never done despite a whole career on the railway?	pull the whistle cord	3	1	2
+
+@	driveway
+1	Mom had already taped my boxes shut by the time I admitted I wasn't going back to grad school. She got the car keys and I braced for it. We went to the batting cages and she fed me tokens till my hands hurt.
+2	I found Mom's old softball glove in one of the boxes I'd been dragging from apartment to apartment since college. She'd written an emergency phone number inside in purple ink. It was ours, from the year we lived above the bowling alley.
+3	I tried to teach Mom to drive stick in the community college parking lot. Every time she stalled she put a quarter in the cup holder. By August we'd saved enough for a pair of cheap seats down the third base line.
+Q	Where did Mom take me instead of giving me the lecture I expected?	the batting cages	1	2	3
+Q	What had I finally come clean about with my stuff all packed?	I wasn't going back to grad school	1	2	3
+Q	That number inside Mom's mitt, what color ink?	purple	2	1	3
+Q	Where were we living when Mom put that contact info on her gear?	above the bowling alley	2	1	3
+Q	What did each stall cost Mom on those driving lessons?	a quarter	3	1	2
+Q	Where did we practice shifting gears together?	the community college parking lot	3	1	2
+
+@	drydock
+1	After the yard laid us off I kept meeting my old paint partner for coffee at five like we still had a boat to paint. One morning he slid me an application for the school district. That's how I ended up fixing trombones for a living.
+2	I offered to paint Ray's skiff for free and he insisted on a trade. Now every other Thursday he picks my kid up from band and takes her to get pie. She won't tell me what they talk about. I kind of love that.
+3	I got a call from the band director about my daughter's solo. All puffed up till he explained she'd taken the whole slide off her trombone, held it like a spyglass and yelled land ho. Ray swears he had nothing to do with it.
+Q	Who pointed me toward work when the shipyard let us go?	my old paint partner	1	2	3
+Q	What did I end up doing for the schools after I lost the boat job?	fixing trombones	1	2	3
+Q	What did I offer to paint in exchange for those rides to get pie?	Ray's skiff	2	1	3
+Q	How often do those two have their little date after rehearsal?	every other Thursday	2	1	3
+Q	My kid's big solo, what did she holler?	land ho	3	1	2
+Q	Who broke the news about her nautical stunt to me?	the band director	3	1	2
+
+@	inlay
+1	Went back to the tattoo shop with my brother after twelve years. We both had the same ugly little anchor. I had mine covered with a sprig of rosemary and he got his touched up. Still a matched set according to him.
+2	I asked my brother to bring a little of Nana's rosemary to the shop opening. He showed up with the whole bush in a pickle bucket. It's still there by my register with a pair of scissors on a string for the regulars.
+3	My brother had his wedding band tattooed on after losing the real one at my shop. I finally found it behind the kick plate on the ice machine. He wears it on a chain with Nana's house key these days.
+Q	What did I choose to hide my half of our matching ink?	a sprig of rosemary	1	2	3
+Q	How long did we go between our two trips to get inked together?	twelve years	1	2	3
+Q	Remind me how he lugged Nana's whole bush over?	in a pickle bucket	2	1	3
+Q	What did I leave out so customers could help themselves to a cutting?	a pair of scissors on a string	2	1	3
+Q	Where did that missing ring turn up at the shop?	behind the kick plate on the ice machine	3	1	2
+Q	What did my brother pair his ring with once I found it?	Nana's house key	3	1	2
+
+@	sandlot
+1	My first week umpiring adult kickball, I threw my own dentist out for calling me a crook. Guess whose chair I was in on Monday at eight. He gave me an extra travel toothbrush and neither of us said a word about Saturday.
+2	I let my sister talk me into playing kickball at the company picnic. One trip around the bases and I noticed my temporary crown was gone. She found it stuck in the frosting on the cupcake I'd handed her before I went up to kick.
+3	I thought the dentist was kidding about sponsoring our kickball league until a box of shirts showed up at my door. The molar on the back had tiny red sneakers. We wore them to the city finals in the rain.
+Q	Who did I eject from a game right after I got the gig?	my own dentist	1	2	3
+Q	What extra did I get at my appointment after that game?	an extra travel toothbrush	1	2	3
+Q	Where did my sister discover the missing bit of dental work?	stuck in the frosting on the cupcake	2	1	3
+Q	Who got me onto the field at the office outing in the first place?	my sister	2	1	3
+Q	What was so cute about the tooth on our uniforms?	tiny red sneakers	3	1	2
+Q	How far did we get that season with the dental practice behind us?	the city finals	3	1	2
+
+@	stillwater
+1	I was doing okay at the baby shower until they started passing around the little socks. I texted Kit a single dot like we'd agreed. Two minutes later she called to say the basement was flooding and I got to leave without explaining.
+2	Kit came by with a basket of laundry the week we lost the pregnancy. She folded laundry on the bed while I talked, going so slowly I could've gone on all night. I only realized later she'd brought her own clean clothes.
+3	I used to call Kit from the basement whenever I felt myself sliding again. Then one day her little boy picked up and asked if I'd read him a dinosaur book over the phone. Now we do it every Sunday after his bath.
+Q	What was our signal that I needed rescuing from the party?	a single dot	1	2	3
+Q	What excuse did Kit give me to head home early?	the basement was flooding	1	2	3
+Q	How did Kit keep busy while I talked about the loss?	folded laundry on the bed	2	1	3
+Q	Whose washing had my friend actually brought over that awful week?	her own clean clothes	2	1	3
+Q	What kind of story did her kid request that first time?	a dinosaur book	3	1	2
+Q	When did we settle on for our little phone story ritual?	every Sunday after his bath	3	1	2
+
+@	plainsong
+1	I sent my audition tape to the wrong Mara. My old landlord wrote back that the cello was a little loud but she liked my voice. That was the nicest review I got all year.
+2	The night Mara got the part I sat in my car outside her building and cried my eyes out. Felt lousy about being jealous. I went up eventually with a bag of blood oranges because I couldn't face buying her flowers.
+3	I borrowed Mara's cello case for a ridiculous bit of stage business. On opening night the latch caught my sleeve and I had to drag the thing all the way through the death scene. We got our first laugh in three weeks.
+Q	Who heard my tryout by mistake?	My old landlord	1	2	3
+Q	What did she say was too loud on my audition tape?	the cello	1	2	3
+Q	What did I bring the woman who beat me to the role?	a bag of blood oranges	2	1	3
+Q	Why did I feel lousy outside Mara's place?	being jealous	2	1	3
+Q	Why couldn't I put the borrowed prop down during the show?	the latch caught my sleeve	3	1	2
+Q	Which part of the play did I accidentally turn into a comedy?	the death scene	3	1	2
+
+@	rooftop
+1	We had a stretch when our shifts barely overlapped. I'd leave a mug upside down on the dish rack if I was up for company when Dani got in. Otherwise she'd let me sleep. It saved us so many dumb fights.
+2	Dani worked nights at the bakery and I was still getting used to sleeping alone. I put one of her floury sweatshirts over the spare pillow. I swear the smell of yeast could knock me out faster than any lullaby.
+3	I picked Dani up after her last shift and she asked to sit on the roof of the parking deck for a while. We split a still-warm cheese Danish and watched the lights go on in the office towers. She'd been there seventeen years.
+Q	How did I tell Dani it was okay to wake me without leaving a note?	a mug upside down on the dish rack	1	2	3
+Q	Why all those signals between me and Dani back then?	our shifts barely overlapped	1	2	3
+Q	What did I dress the empty pillow in while she was away?	one of her floury sweatshirts	2	1	3
+Q	Which scent made those nights on my own easier?	the smell of yeast	2	1	3
+Q	Where did Dani want to sit after clocking out for good?	the roof of the parking deck	3	1	2
+Q	Breakfast for two after her final shift, what was it?	a still-warm cheese Danish	3	1	2
+
+@	cornerlot
+1	When I finally got my own place, my sponsor came over with a folding chair and a screwdriver. We took the door off the hall closet. I couldn't stand hearing that latch click after all those nights sleeping in there at my ex's.
+2	My ex mailed me the last of my stuff in a box marked kitchen. I opened it at a meeting because I was scared of what I'd find. Just my grandmother's yellow quilt and a grocery store receipt from three summers ago.
+3	My sponsor asked if I'd take the keys and open up on Tuesdays. I said yes before I could talk myself out of it. First time I got there so early I set up all the folding chairs twice, once in rows and once in a circle.
+Q	What did we change in the new apartment to make me feel safer?	took the door off the hall closet	1	2	3
+Q	What tool did my sponsor bring along for the closet job?	a screwdriver	1	2	3
+Q	Where did I finally get up the nerve to look in the package?	at a meeting	2	1	3
+Q	Which family keepsake came back to me in the mislabeled carton?	my grandmother's yellow quilt	2	1	3
+Q	What did I say yes to for the Tuesday meetings?	take the keys and open up on Tuesdays	3	1	2
+Q	How did I end up arranging the seats after my nervous second try?	in a circle	3	1	2
+
+@	lanterns
+1	My first winter on the survey crew I had to mark a trail across the flats in the dark. I tied strips of my silver emergency blanket to the stakes. The whole way back they winked at me in the beam of my headlamp.
+2	I let the new guy stake out our tent while I checked the survey gear. Woke up with my cheek pressed against wet canvas and his wool hat frozen into a puddle. He'd pitched us in a dry creek bed during a thaw.
+3	I almost left the survey crew over the way they treated the new guy. Then the cook pulled me aside and said she'd walk too. We went to the foreman together and got the two worst ones split between shifts.
+Q	What did I sacrifice to make our route visible at night?	my silver emergency blanket	1	2	3
+Q	What were those makeshift reflectors hanging from out on the flats?	the stakes	1	2	3
+Q	Where had the rookie decided we should camp?	a dry creek bed	2	1	3
+Q	And the bit of his gear frozen solid come morning?	his wool hat	2	1	3
+Q	Who backed me up when I was ready to quit over the bullying?	the cook	3	1	2
+Q	How did the foreman deal with those bullies?	got the two worst ones split between shifts	3	1	2
+
+@	offcut
+1	I said I'd make the coffin myself, which sounded grand until I got to the handles. My sister brought me the brass ones off our old chest of drawers. They still had tiny flecks of that awful pink paint we chose as girls.
+2	My older sister wanted to be the one to tell the undertaker we'd made our own arrangements. I waited outside counting the drawers on an antique apothecary cabinet in the window. Forty-eight. I can still see every little label.
+3	I had a strip of walnut left from the coffin. For the first Christmas without Mam I made my sister a hair comb from it. She tucked it into her bun there and then and we had our dinner in front of the fire.
+Q	Where did we get the hardware for the casket I built?	our old chest of drawers	1	2	3
+Q	What colour from our childhood was still showing on the brass?	pink	1	2	3
+Q	Who did the talking when we went to see the funeral people?	My older sister	2	1	3
+Q	That cabinet outside the undertaker's, how many drawers again?	Forty-eight	2	1	3
+Q	What did I turn the last of that timber into for her?	a hair comb	3	1	2
+Q	What sort of wood did I use for the gift that first holiday without Mam?	walnut	3	1	2
+
+@	ties
+1	I'd been tying bow ties on paying customers for years. Come the morning of my own civil ceremony I couldn't get the ends even. My husband did it for me in the lift mirror between the lobby and the fourth floor.
+2	My husband wore the green velvet jacket I'd altered for him to his citizenship ceremony. He had me sew a loop into the lining for his dad's fountain pen. It leaked a little during the speeches and he wouldn't let me clean it.
+3	When I closed the alterations shop, a customer came in for one last bow tie lesson. Turned out he was recording my hands for his dad. He'd had a stroke and wanted to learn all over again. We went very slowly.
+Q	What couldn't I manage with my own wedding bow tie?	get the ends even	1	2	3
+Q	Where did we manage that last little adjustment on the way upstairs?	in the lift mirror	1	2	3
+Q	What was the extra bit I stitched inside his good jacket supposed to hold?	his dad's fountain pen	2	1	3
+Q	Which occasion did he wear the green velvet for after I took it in?	his citizenship ceremony	2	1	3
+Q	Why did the dad in that bow tie story need to relearn it?	a stroke	3	1	2
+Q	What did that last customer come in for?	one last bow tie lesson	3	1	2
+
+@	switchback
+1	I let my cousin plan the walk for once. Two hours in, he stopped at a bend in the track and put his hand flat on a gum tree. He'd brought me to the spot where his ute went over the edge the summer I was overseas.
+2	The year I came home from overseas my cousin refused to get in a car with anyone else driving. I got him to the reunion on the little passenger ferry. We had to walk the last mile in our good shoes.
+3	I ran into the bloke who'd hauled my cousin out of the wreck. He was selling raffle tickets at the footy and had no idea who I was. I bought the whole book and wrote his name on every stub.
+Q	What had happened at the bend he was so keen to show me?	his ute went over the edge	1	2	3
+Q	What did he touch when we got to the site of the crash?	a gum tree	1	2	3
+Q	No cars for him after the crash. How'd we reach the reunion?	the little passenger ferry	2	1	3
+Q	How far did we have to hoof it all dressed up?	the last mile	2	1	3
+Q	Where did I bump into the man who'd saved my cousin?	at the footy	3	1	2
+Q	How did I give his rescuer all my chances in the raffle?	wrote his name on every stub	3	1	2
+
+@	bottlebank
+1	I used to save all my empty jars for Nessa's marmalade. Last spring she sent the lot back filled with soil and one fat bean apiece. Said if I was going to mope on the balcony I might as well have something to watch.
+2	Nessa and I took our marmalade to the county show under a made-up name. Came third, which was fine till they called for Mrs Marmaduke Peal to collect a voucher for the garden centre. Neither of us could stand up for laughing.
+3	The first time I stayed over at Nessa's I woke to glass breaking outside. She'd put a row of empty jars along the garden wall to discourage the fox. The milkman had done for three with his elbow trying to reach the bell.
+Q	What did Nessa plant in each of my old jars?	one fat bean apiece	1	2	3
+Q	Where had she caught me sitting around feeling sorry for myself?	on the balcony	1	2	3
+Q	Our daft name for the marmalade competition, remember it?	Mrs Marmaduke Peal	2	1	3
+Q	What was the prize we were giggling too hard to claim?	a voucher for the garden centre	2	1	3
+Q	Who was responsible for the racket on my first morning at her place?	The milkman	3	1	2
+Q	Who were the jars on her wall meant to scare off?	the fox	3	1	2
+
+@	headcount
+1	We were down to nine singers by the time I took over the prison choir. I taught the basses to sign the refrain for Leon, who'd started losing his hearing. By the second verse even the screws were having a go.
+2	I promised Leon I'd be outside the gate on his last morning. He came out in a suit two sizes too big with a plastic bag of sheet music. All he wanted was to sit in the back of a bus and go round the whole route.
+3	I played the choir recording for Leon's mum in the care home. She kept asking me to turn it down. Thought I'd upset her till I heard her picking out a third part under her breath. Same lovely gravelly bottom notes as her boy.
+Q	Who did I teach to sign for Leon's sake?	the basses	1	2	3
+Q	How many voices left when I took the baton?	nine singers	1	2	3
+Q	Where on the bus did Leon want to sit after his release?	the back	2	1	3
+Q	What had he packed in that carrier bag on his way out?	sheet music	2	1	3
+Q	What did I catch his mum doing as I turned the volume down?	picking out a third part under her breath	3	1	2
+Q	Where did I take the tape so Leon's mother could hear them?	the care home	3	1	2
+
+@	middleseat
+1	My wife and I always booked the aisle seats across from each other. On our first flight with the baby we got split up and a woman in a sunflower scarf spent three hours peeling grapes for me while I nursed.
+2	I was flying back alone with our son when he lost his first tooth somewhere over Kansas. We folded it into the sick bag and the captain signed across the flap as an official witness. My wife still has it.
+3	Our son bought my wife and me a pair of plane tickets for our anniversary. First thing I checked was whether he'd remembered our funny seating arrangement. He had, right down to putting me on the left so I could hold her hand with my good arm.
+Q	What was that angel on my first flight with the baby wearing?	a sunflower scarf	1	2	3
+Q	What was she doing for me while I fed the little one?	peeling grapes for me	1	2	3
+Q	Where did that wobbly tooth finally come out?	somewhere over Kansas	2	1	3
+Q	Who certified the big event for our boy on the way home?	the captain	2	1	3
+Q	Which side of the aisle did our kid put me on for the anniversary trip?	on the left	3	1	2
+Q	Why the fuss about sitting on my wife's left?	hold her hand with my good arm	3	1	2
+
+@	ferns
+1	We hardly spoke the whole drive down to see the flat. Then Ash opened the bathroom door and there was a fern growing clean out of the plughole. We were still laughing when I handed the keys back to the agent.
+2	I'd been putting off telling Ash I wanted separate bedrooms. In the end I blurted it out in the lift at the estate agent's. He looked so relieved I nearly kissed him in front of the woman holding the floor plans.
+3	Ash gave me a spare key to his new flat with a little plastic fern on it. I kept it in the pocket of my work apron until the day he rang me in a panic because the dog had locked him out on the balcony.
+Q	What on earth got us laughing again at that viewing?	a fern growing clean out of the plughole	1	2	3
+Q	Which room put us off renting the place?	the bathroom	1	2	3
+Q	What was I nervous about asking for in our next place?	separate bedrooms	2	1	3
+Q	How did he take my confession in the lift?	He looked so relieved	2	1	3
+Q	Any chance I said where I kept Ash's spare?	the pocket of my work apron	3	1	2
+Q	Who managed to strand him outside his own place?	the dog	3	1	2
+
+@	linen
+1	Dad never said sorry out loud. The morning after that awful row about the house I found he'd ironed all my fitted sheets, right down into the elastic corners. I rang my sister and she said I'd got off lightly. He'd done her socks.
+2	My sister and I tossed a coin for Dad's old iron when we sold up. I called heads and lost. She gave me the little spray bottle shaped like a penguin as a consolation prize and I cried all the way home.
+3	I made a patchwork throw from Dad's work shirts for my sister. She sleeps with it inside out because I left the breast pockets on and she likes to tuck her feet in them. I wish I'd thought of that for mine.
+Q	How did the old man apologise to me over the house?	ironed all my fitted sheets	1	2	3
+Q	And what had he ironed for my sister by way of apology?	her socks	1	2	3
+Q	What did I call when we flipped for the iron?	heads	2	1	3
+Q	What did I come away with for losing the toss?	the little spray bottle shaped like a penguin	2	1	3
+Q	Where did she tuck her toes in that blanket I made?	the breast pockets	3	1	2
+Q	And what went into the patchwork after we lost him?	Dad's work shirts	3	1	2
+
+@	whitespace
+1	I put a tiny blue dot in the margin of every menu I'd printed for Freddie's. When I came out to my regulars I told them to order whatever had the dot. The kitchen sent out slices of the cake my girlfriend had made us.
+2	Freddie took me aside after closing and asked if he could put a picture of the two of us girls by the till. All the other staff had their wedding photos up there. I went home and proposed over cold pizza that night.
+3	I smuggled Freddie a piece of our wedding cake in a takeaway tub. He'd had to cover my shift when the new cook quit without notice. I stood at the pass in my veil and made him eat the icing rose.
+Q	What came out for anyone who ordered the blue dot?	slices of the cake my girlfriend had made us	1	2	3
+Q	How did I tip the regulars off to the secret dessert?	a tiny blue dot in the margin	1	2	3
+Q	What did my boss want to display next to the cash register?	a picture of the two of us girls	2	1	3
+Q	What were we eating when I finally popped the question?	cold pizza	2	1	3
+Q	Why did Freddie have to work my wedding?	the new cook quit without notice	3	1	2
+Q	Which bit did I insist he taste with me still in my bridal gear?	the icing rose	3	1	2
+
+@	halflight
+1	The first week I drove the night bus I kept seeing the same passenger at the terminus with a bunch of dandelions. Finally asked him who the lucky one was. He laughed and said he was taking them to his rabbit.
+2	I let a man with a rabbit in a basket ride all the way to the depot one night because he'd missed his stop twice. Turned out the poor thing was going for an operation and the man couldn't bring himself to get off at the vet's.
+3	They gave me flowers at the depot on my last night. I took them straight round to the woman who'd been leaving a flask of soup in the cab every Thursday for eleven winters. She'd never once put her name on it.
+Q	Who was the passenger with the flowers taking them to?	his rabbit	1	2	3
+Q	What kind of bouquet did that fellow keep turning up with?	a bunch of dandelions	1	2	3
+Q	Why did the chap with the basket keep going past his stop?	the poor thing was going for an operation	2	1	3
+Q	How far did I let the pair of them ride in the end?	all the way to the depot	2	1	3
+Q	What was she leaving in my cab on Thursdays?	a flask of soup	3	1	2
+Q	How many cold seasons had my mystery benefactor seen me through?	eleven winters	3	1	2
+
+@	practice
+1	I went to the pool at six every morning for five weeks before I worked up to putting my face in. The lifeguard would set a plastic lobster on the bottom step for me to say hello to. Daft, but it helped.
+2	The day I finally swam a length I was desperate to tell someone. Mum was the only one awake and she thought I'd said I'd swum the Channel. There was a bottle of fizz on my doorstep by lunchtime.
+3	I saw my old lifeguard at a charity swim and asked if he still used the lobster trick. He fished a tiny rubber octopus out of his pocket. Apparently the claws had been putting the little ones off.
+Q	What was waiting for me underwater while I got over my fear?	a plastic lobster	1	2	3
+Q	How long before I managed to dunk my head at those early swims?	five weeks	1	2	3
+Q	How far did Mum think I'd swum?	I'd swum the Channel	2	1	3
+Q	What arrived at my door thanks to that lovely misunderstanding?	a bottle of fizz	2	1	3
+Q	Why did he retire my old pool mascot?	the claws had been putting the little ones off	3	1	2
+Q	His new toy for nervous swimmers, what was it?	a tiny rubber octopus	3	1	2
+
+@	intermission
+1	My little brother came to my first show in drag wearing the suit I got married in. I knew it was mine from the burn on the left cuff. He stood right up front and tipped me a whole roll of quarters.
+2	I sat through my brother's entire wedding rehearsal with one false eyelash still glued to my collar. His future mother-in-law picked it off during the blessing and stuck it above her lip. Best mustache in the room.
+3	My ex sent flowers backstage on the anniversary of our divorce. Tucked in among the lilies was the tie I'd worn at our wedding, freshly pressed. I worked it into the second number as a belt for my silver dress.
+Q	How did I know whose suit he had on at my debut?	the burn on the left cuff	1	2	3
+Q	What did my brother tip me the first time I did drag?	a whole roll of quarters	1	2	3
+Q	Who spotted the bit of last night's makeup I'd missed before the rehearsal?	His future mother-in-law	2	1	3
+Q	Where had the stray lash been hiding all that time?	glued to my collar	2	1	3
+Q	Anything tucked in my divorce anniversary lilies?	the tie I'd worn at our wedding	3	1	2
+Q	How did I work that old wedding accessory into my act?	as a belt for my silver dress	3	1	2
+
+@	fields
+1	I finally asked Dee how she knew to come get me that night at the county line. She'd heard the train whistle in the background when I called and knew there was only one pay phone that close to the tracks.
+2	The first time I went back out to the county line sober I took a picture of the empty concrete pad where the phone booth used to be. Dee keeps it on the back of her sun visor with the date we both quit.
+3	Dee and I used to race the freight train to the county line in her mom's wagon. The day we finally beat it I got out and threw up in a field of sunflowers. She drove us home well under the limit.
+Q	What did Dee hear that gave me away that night?	the train whistle	1	2	3
+Q	How many phones were there that close to the tracks?	only one pay phone	1	2	3
+Q	What was left of the old place I used to call her from?	the empty concrete pad	2	1	3
+Q	Where did she tuck away my little roadside snapshot?	the back of her sun visor	2	1	3
+Q	That stupid race we finally won, whose car were we in?	her mom's wagon	3	1	2
+Q	Where did I lose my lunch after our big victory?	a field of sunflowers	3	1	2

@@ -7,6 +7,7 @@ import { memorySchema, recallLookupIndexes } from "./memory-schema.ts";
 import { browserAuthSchema } from "./browser-auth-schema.ts";
 import { installMemoryIndex, syncMemoryVectorBuckets } from "./memory-index.ts";
 import type { SQLiteDatabase } from "./sqlite.ts";
+import { insertReceipt, readRevision, shareReceipts } from "./recall-receipts.ts";
 import { currentResetEpoch } from "./reset-state.ts";
 import { fail, object, text, timestamp } from "./errors.ts";
 
@@ -80,10 +81,29 @@ export function patchedSQLite(version: string): boolean {
         (minor === 44 && patch >= 6)))
   );
 }
+// Workers inject DurableObjectSQLite. Load Bun only for local connections.
+function openLocal(path: string, create: boolean): SQLiteDatabase {
+  const { Database } = createRequire(import.meta.url)("bun:sqlite") as typeof import("bun:sqlite");
+  return new Database(path, { readwrite: true, create });
+}
+
 export class Store {
   db: SQLiteDatabase;
   sqlite_version: string;
   storage_kind: "sqlite_wal_single_node" | "cloudflare_durable_object_sqlite";
+  private writes = 0;
+  private receipts = 0;
+  private shared?: ReturnType<typeof shareReceipts>;
+  // Local changes and commits from a second WAL connection have different
+  // SQLite counters. Durable Objects use one injected connection. Completed
+  // recall receipts carry no knowledge and must not cancel concurrent reads.
+  readStamp() {
+    if (this.storage_kind === "cloudflare_durable_object_sqlite") return String(this.writes - this.receipts);
+    const joined = this.shared?.stamp(this.receipts);
+    if (joined !== undefined) return joined;
+    const row = this.one(readRevision);
+    return (row.local - this.receipts) + "/" + row.external;
+  }
   sqlite_wal_reset_fix:
     | "known_patched"
     | "upgrade_recommended"
@@ -92,13 +112,7 @@ export class Store {
     if (!database && path !== ":memory:") {
       mkdirSync(dirname(path), { recursive: true, mode: 0o700 });
     }
-    if (database) this.db = database;
-    else {
-      // Keep bun:sqlite out of the Cloudflare bundle. This branch is the normal
-      // Bun path; Workers always inject DurableObjectSQLite explicitly.
-      const { Database } = createRequire(import.meta.url)("bun:sqlite") as typeof import("bun:sqlite");
-      this.db = new Database(path, { create: true });
-    }
+    this.db = database ?? openLocal(path, true);
     this.storage_kind = database
       ? "cloudflare_durable_object_sqlite"
       : "sqlite_wal_single_node";
@@ -144,6 +158,11 @@ export class Store {
       initialized = runtime?.schema_version === SCHEMA_VERSION && runtime?.serving_index_version === 1;
     }
     if (!initialized) this.transaction(() => {
+      // Only pre-ownership schemas need inference from legacy event order.
+      // An absent owner in a live ledger is meaningful for out-of-order
+      // replies. Replaying those on reopen can give a reply control of
+      // another message's future event ID.
+      const rootsBackfillRequired = !this.one("SELECT 1 FROM sqlite_master WHERE type='table' AND name='memory_roots'");
       this.db.exec(schema);
       this.db.exec(memorySchema);
       for (const [table, column] of [["jobs", "reset_epoch"], ["memory_events", "reset_epoch"], ["memory_jobs", "reset_epoch"]] as const) {
@@ -155,19 +174,34 @@ export class Store {
       // This one-time backfill is redundant on every warm Durable Object
       // restart once the serving index marker exists; skipping it keeps the
       // first hosted pre-answer recall within the native latency budget.
-      const rootsBackfillRequired = !database || !this.one("SELECT 1 FROM memory_index_meta WHERE version=1");
       if (rootsBackfillRequired) this.db.exec(
-        "INSERT OR IGNORE INTO memory_roots SELECT e.workspace_id,r.value,e.id,CASE WHEN e.operation='delete' THEN e.accepted_at ELSE NULL END FROM memory_events e,json_each(e.roots_json) r ORDER BY e.accepted_at,e.rowid",
+        `INSERT OR IGNORE INTO memory_roots
+         SELECT e.workspace_id,r.value,e.id,CASE WHEN e.operation='delete' THEN e.accepted_at ELSE NULL END
+         FROM memory_events e,json_each(e.roots_json) r
+         WHERE e.role NOT IN ('assistant','inter_agent') OR NOT EXISTS
+           (SELECT 1 FROM json_each(e.causal_json) c WHERE c.value=r.value)
+         ORDER BY e.accepted_at,e.rowid`,
       );
       if (!database) this.db.exec(`PRAGMA user_version=${SCHEMA_VERSION}`);
     });
+    // Capture-time consent is independent of mutable host settings. Existing
+    // local and hosted rows stay off, including work still in the queue.
+    if (!this.all("PRAGMA table_info(memory_events)").some(row=>row.name==="companion_curation"))
+      this.db.exec("ALTER TABLE memory_events ADD COLUMN companion_curation INTEGER NOT NULL DEFAULT 0 CHECK(companion_curation IN (0,1))");
     // Reverse event lookups are needed even on initialized hosted stores. Do
-    // not rerun the large serving-index/roots backfill to add these two indexes.
+    // not rerun the large serving-index/roots backfill to add lookup indexes.
     this.db.exec(recallLookupIndexes);
     this.db.exec(browserAuthSchema);
     if (database) {
       this.db.exec("CREATE TABLE IF NOT EXISTS atlas_runtime_meta(singleton INTEGER PRIMARY KEY CHECK(singleton=1),schema_version INTEGER NOT NULL,serving_index_version INTEGER NOT NULL)");
       this.run("INSERT INTO atlas_runtime_meta VALUES(1,?,?) ON CONFLICT(singleton) DO UPDATE SET schema_version=excluded.schema_version,serving_index_version=excluded.serving_index_version", SCHEMA_VERSION, 1);
+    } else if (path !== ":memory:") {
+      try {
+        this.shared = shareReceipts(this.db, file => openLocal(file, false));
+      } catch (error) {
+        this.db.close();
+        throw error;
+      }
     }
   }
   all(sql: string, ...params: any[]): any[] {
@@ -177,17 +211,26 @@ export class Store {
     return this.db.query(sql).get(...params);
   }
   run(sql: string, ...params: any[]) {
+    if (sql === insertReceipt) {
+      const receipt = this.shared?.insert(params);
+      if (receipt) return receipt;
+    }
     const result = this.db.query(sql).run(...params);
-    // Durable Object SQLite has no application-defined SQL functions. Its FTS
-    // triggers remain native; maintain the small LSH projection at the one
-    // memory-insert boundary instead. Bun retains the original SQL triggers.
+    this.writes++;
+    if (sql === insertReceipt) {
+      if (this.storage_kind === "sqlite_wal_single_node" && result.changes !== 1)
+        throw new Error("Unable to record Atlas recall");
+      this.receipts++;
+    }
+    // Durable Object SQLite and some Bun versions lack application-defined
+    // SQL functions. Match installMemoryIndex's capability check exactly.
     if (
-      this.storage_kind === "cloudflare_durable_object_sqlite" &&
+      typeof this.db.function !== "function" &&
       /^\s*INSERT(?:\s+OR\s+\w+)?\s+INTO\s+memories\b/i.test(sql)
     )
       syncMemoryVectorBuckets(this, params[0]);
     else if (
-      this.storage_kind === "cloudflare_durable_object_sqlite" &&
+      typeof this.db.function !== "function" &&
       /^\s*UPDATE\s+memories\s+SET\s+embedding_json\s*=\s*\?\s*,\s*embedding_model\s*=\s*\?\s+WHERE\s+id\s*=\s*\?/i.test(sql)
     )
       syncMemoryVectorBuckets(this, params.at(-1));
@@ -209,6 +252,8 @@ export class Store {
   }
   close() {
     this.db.close();
+    this.shared?.close();
+    this.shared = undefined;
   }
   bootstrap(name: string) {
     return this.transaction(() => {

@@ -1,9 +1,172 @@
 // Additive schema-2 tables. Alpha tables/credentials retain their bytes and identities.
 // Run on existing hosted stores too, without replaying serving-index backfills.
+// Keep this literal identical in the query so SQLite can use the partial index.
+export const experienceFilter = "predicate IN ('shared_experience','expresses_feeling','feels','felt','expressed_gratitude','apologized','repaired_trust')";
+// Coarse literal lookups for changes in trust, repair, closeness and thanks.
+// An index hit only reserves a candidate slot. The speaker, context and
+// meaning still need verification. Version the index if its expression changes.
+const experiencePatterns = [
+  ["hurt", "broke", "betray", "ignore", "disregard", "lied", "let me down", "hate you", " at you",
+    "angry with you", "mad with you", "furious with you", "upset with you", "frustrated with you",
+    "in confidence", "t trust", "longer trust", "t feel like i can", "t feel i can", "no longer feel", "rely on you"],
+  ["forgiv", "apolog", "amends", "make up", "make it right", "make things", "good now", "okay now", "trust you again", "sorry"],
+  ["trust", "safe", "love you", "care about you", "close to you", "friend", "you mean", "count on you", "fond of you"],
+  ["thank", "grateful", "appreciate"],
+];
+function literals(words:string[],prefix=false) {
+  return words.map(w => "instr(lower(object),'" + w.replaceAll("'", "''") + "')" + (prefix ? "=1" : "")).join(" OR ");
+}
+function experienceCases(groups:string[][]) {
+  return groups.map((words,i)=>"WHEN " + literals(words) + " THEN " + (i+1)).join(" ");
+}
+export const experiencePattern = "CASE " + experienceCases(experiencePatterns) + " ELSE 0 END";
+const lossAndHarm = [
+  [" miss ", " missing ", "homesick", "died", "passed away", "funeral", "death", "dying", "lost my", "lost our",
+    "impermanence", "life is short", "life is finite", "nothing lasts", "nothing can last"],
+  ["bullying", "cruelty", "injustice", "harassment", "abuse", "humiliation", "discrimination", "racism"],
+];
+const concern = [
+  ["angry", "with anger", "furious", "frustrat", "annoyed", "irritated", "unfair", "hate", "abhor", "loathe", "despise", "disgusted",
+    "seething", "fuming", "outraged", "boiling with rage", "livid", "enraged", "infuriating", "not fair"],
+  ["griev", "mourn", "sad", "upset", "lonely", "alone", "ashamed", "embarrass", "vulnerab", "devastat", "overwhelm",
+    "miserable", "heartbroken", "dejected", "downhearted", "despondent", "inconsolable", "disappointed",
+    "exhausted", "misunderstood", "helpless", "powerless", "insecure", "crying", "depressed", "crushed"],
+  ["afraid", "scared", "anxious", "terrified", "panic", "nervous", "worri", "frightened", "petrified", "uneasy",
+    "on edge", "sick with worry", "bundle of nerves"],
+];
+const warmth = [
+  ["relie", "proud", "breathe again"],
+  ["joy", "thrilled", "excited", "ecstatic", "happy", "hopeful", "optimistic", "glad", "delight",
+    "over the moon", "cloud nine", "in awe", "elated", "on top of the world", "walking on air", " pleased", "jubilant", "exhilarated"],
+];
+const moodWords=[...lossAndHarm,...concern,...warmth];
+const earlier = ["i was ", "i felt ", "i remember feeling ", "i remember being ", "i had felt ", "i've felt ", "i’ve felt ", "i have felt "];
+const anotherSubject = [" i ", " i'm ", " i’m ", " i've ", " i’ve "];
+// Prefer a range of recent experiences to many more of the same kind.
+// Retrospective reports remain searchable by topic. No indexed family
+// supplies a signal without the ordinary read and attribution checks.
+export const experienceMood = "CASE WHEN (" + literals(earlier,true) + ") AND NOT (" + literals(anotherSubject) +
+  ") THEN NULL " + experienceCases(moodWords) + " END";
+export function underrepresentedMoods(passages:string[]) {
+  const count=moodWords.map(()=>0);
+  for (const text of passages) {
+    const lower=text.toLowerCase();
+    if (earlier.some(p=>lower.startsWith(p)) && !anotherSubject.some(p=>lower.includes(p))) continue;
+    const family=moodWords.findIndex(words=>words.some(w=>lower.includes(w)));
+    if (family>=0) count[family]++;
+  }
+  // When both sides are already represented, adding more of either can
+  // distort their balance. Still leave room for a distinct loss or harm.
+  const enough=(xs:number[])=>xs.reduce((sum,n)=>sum+n,0)>=2;
+  const mixed=enough(count.slice(0,-warmth.length)) && enough(count.slice(-warmth.length));
+  return count.flatMap((n,i)=>n<2 && (!mixed || i<lossAndHarm.length) ? [i+1] : []);
+}
+// Equality on one normalized family lets SQLite read the newest candidates
+// without sorting every preference or using the subject lookup for all facts.
+export function preferenceSQL(prefix:""|"m.") {
+  const label=`lower(replace(${prefix}predicate,' ','_'))`;
+  return {
+    eligible:`(${label} GLOB 'prefer*' OR ${label} GLOB 'asks*' OR ${label}='requests')`,
+    family:`CASE WHEN ${label} GLOB 'prefers_when_*' OR ${label} GLOB 'prefer_when_*' THEN 'conditional'
+      WHEN ${label} GLOB 'prefer*' THEN 'prefer*' ELSE ${label} END`,
+  };
+}
+// The index only locates possible withdrawals. Do not index a topic, the
+// outcome of an interpretation, or any private text. The first clause in
+// withdrawal() can begin with "actually", "I take" or "I withdraw". Include
+// non-ASCII forms conservatively, along with pruned events whose remaining
+// evidence needs review. Keep this in sync with the supported grammar.
+export function possibleWithdrawal(field:"content"|"s.excerpt") {
+  const start=`ltrim(${field},' .!?;')`;
+  const verb=`ltrim(substr(${start},2))`;
+  return `(${field} IS NULL OR (length(${field})<=360 AND (
+    unicode(${start})>127 OR lower(${start}) GLOB 'a*'
+    OR (lower(${start}) GLOB 'i*' AND (lower(${verb}) GLOB '[tw]*' OR unicode(${verb})>127))
+  ) AND (
+    length(CAST(${field} AS BLOB))<>length(${field})
+    OR ((instr(lower(${field}),'withdraw') OR (instr(lower(${field}),'take') AND instr(lower(${field}),'back')))
+      AND (instr(lower(${field}),'request') OR instr(lower(${field}),'preference')))
+  )))`;
+}
+// This partial index pairs the workspace with the implicit FTS rowid.
+// Version it if this list changes. Callers must exclude every name,
+// and their full exclusion list remains a separate query condition.
+export const postingExclusions = ["shared_experience","personal_moment","agent_favors",
+  "agent_opposes","agent_undecided","agent_values","support_preference"] as const;
+export const ordinaryPosting = "predicate NOT IN ('" + postingExclusions.join("','") + "')";
 export const recallLookupIndexes = `
+CREATE TABLE IF NOT EXISTS memory_view_exclusions (
+  memory_id TEXT NOT NULL,
+  event_pk TEXT NOT NULL,
+  operation TEXT NOT NULL CHECK(operation IN ('forget','revision','retention','reprocess')),
+  recorded_at TEXT NOT NULL,
+  PRIMARY KEY(memory_id,event_pk),
+  FOREIGN KEY(memory_id,event_pk) REFERENCES memory_supports(memory_id,event_pk) ON DELETE CASCADE
+);
+CREATE TABLE IF NOT EXISTS memory_preference_sources (
+  event_pk TEXT PRIMARY KEY REFERENCES memory_events(id) ON DELETE CASCADE,
+  withdrawal_key TEXT
+);
+CREATE TABLE IF NOT EXISTS memory_source_references (
+  event_pk TEXT NOT NULL REFERENCES memory_events(id) ON DELETE CASCADE,
+  source_pk TEXT NOT NULL REFERENCES memory_events(id) ON DELETE CASCADE,
+  PRIMARY KEY(event_pk,source_pk));
+CREATE INDEX IF NOT EXISTS memory_source_dependents ON memory_source_references(source_pk,event_pk);
 CREATE INDEX IF NOT EXISTS memory_job_event ON memory_jobs(event_pk,id);
 CREATE INDEX IF NOT EXISTS memory_head_event ON memory_heads(event_pk);
+CREATE INDEX IF NOT EXISTS memory_head_bare ON memory_heads(workspace_id,event_id);
+CREATE INDEX IF NOT EXISTS memory_head_qualified ON memory_heads(workspace_id,client_id||':'||event_id);
+CREATE INDEX IF NOT EXISTS memory_root_owner ON memory_roots(owner_event_pk,workspace_id);
+CREATE INDEX IF NOT EXISTS memory_feedback_outcome ON memory_feedback(outcome_event_pk);
+CREATE INDEX IF NOT EXISTS memory_conversation_event ON memory_events(workspace_id,agent_id,thread_id,reset_epoch,role,author_id);
+CREATE INDEX IF NOT EXISTS memory_curated_speaker ON memory_events(workspace_id,agent_id,role,author_id,occurred_at DESC,id)
+  WHERE operation='upsert' AND status='processed' AND companion_curation=1;
+CREATE INDEX IF NOT EXISTS memory_preference_withdrawal_v1 ON memory_events(workspace_id,agent_id,occurred_at DESC,client_id,event_id)
+  WHERE role='user' AND author_id='alex' AND operation='upsert'
+    AND status='processed' AND companion_curation=1 AND ${possibleWithdrawal("content")};
+CREATE INDEX IF NOT EXISTS memory_pending_reprocess ON memory_events(workspace_id,agent_id,occurred_at DESC,client_id,event_id)
+  WHERE status='pending' AND processed_at IS NOT NULL;
+CREATE INDEX IF NOT EXISTS memory_conversation_guest ON memory_events(workspace_id,agent_id,thread_id)
+  WHERE operation='upsert' AND role='user' AND author_id!='alex';
+CREATE INDEX IF NOT EXISTS memory_conversation_owner ON memory_events(workspace_id,agent_id,thread_id)
+  WHERE operation='upsert' AND role='user' AND author_id='alex';
+CREATE INDEX IF NOT EXISTS memory_conversation_visitor ON memory_events(workspace_id,agent_id,thread_id)
+  WHERE operation='upsert' AND role='assistant' AND json_extract(metadata_json,'$.conversation_audience')='thread';
+CREATE INDEX IF NOT EXISTS memory_alias_event_source ON memory_alias_sources(event_pk,workspace_id,scope,entity_id,alias);
+CREATE INDEX IF NOT EXISTS memory_alias_entity_source ON memory_alias_sources(workspace_id,scope,entity_id,alias,event_pk);
 CREATE INDEX IF NOT EXISTS memory_event_freshness ON memory_events(workspace_id,reset_epoch,agent_id,role,author_id,status,operation,accepted_at,occurred_at,processed_at,id);
+CREATE INDEX IF NOT EXISTS memory_change_replacement ON memory_changes(replacement_id,recorded_at) WHERE replacement_id IS NOT NULL;
+CREATE INDEX IF NOT EXISTS memory_support_event ON memory_supports(event_pk,memory_id);
+CREATE INDEX IF NOT EXISTS memory_event_freshness_open ON memory_events(workspace_id,reset_epoch,agent_id,role,author_id,status,operation,accepted_at,occurred_at,id)
+  WHERE operation='upsert' AND status IN ('pending','captured');
+CREATE INDEX IF NOT EXISTS memory_latest_accepted ON memory_events(workspace_id,reset_epoch,agent_id,accepted_at DESC,id);
+CREATE INDEX IF NOT EXISTS memory_latest_processed ON memory_events(workspace_id,reset_epoch,agent_id,processed_at DESC,id)
+  WHERE processed_at IS NOT NULL;
+CREATE INDEX IF NOT EXISTS memory_owner_accepted ON memory_events(workspace_id,reset_epoch,accepted_at DESC,id)
+  WHERE role='user' AND author_id='alex';
+CREATE INDEX IF NOT EXISTS memory_owner_processed ON memory_events(workspace_id,reset_epoch,processed_at DESC,id)
+  WHERE role='user' AND author_id='alex' AND processed_at IS NOT NULL;
+CREATE INDEX IF NOT EXISTS memory_ordinary_posting_v1 ON memories(workspace_id)
+  WHERE ${ordinaryPosting};
+CREATE INDEX IF NOT EXISTS memory_scope_recent ON memories(workspace_id,scope,recorded_from DESC,id) WHERE kind!='episode';
+CREATE INDEX IF NOT EXISTS memory_scope_episodes ON memories(workspace_id,scope,recorded_from DESC,id) WHERE kind='episode';
+CREATE INDEX IF NOT EXISTS memory_episode_predicate ON memories(workspace_id,scope,predicate,valid_from DESC,id)
+  WHERE kind='episode' AND derived=0;
+CREATE INDEX IF NOT EXISTS memory_episode_topic ON memories(workspace_id,scope,lower(subject),predicate,valid_from DESC,id)
+  WHERE kind='episode' AND derived=0;
+CREATE INDEX IF NOT EXISTS memory_experience_time ON memories(workspace_id,scope,valid_from DESC,id)
+  WHERE kind='episode' AND derived=0 AND ${experienceFilter};
+CREATE INDEX IF NOT EXISTS memory_experience_pattern_v1 ON memories(workspace_id,scope,(${experiencePattern}),valid_from DESC,id)
+  WHERE kind='episode' AND derived=0 AND ${experienceFilter};
+CREATE INDEX IF NOT EXISTS memory_experience_mood_v2 ON memories(workspace_id,scope,(${experienceMood}),valid_from DESC,id)
+  WHERE kind='episode' AND derived=0 AND ${experienceFilter} AND (${experienceMood}) IS NOT NULL;
+CREATE INDEX IF NOT EXISTS memory_owner_basics ON memories(workspace_id,scope,lower(subject),lower(replace(predicate,' ','_')),recorded_from DESC,id) WHERE kind!='episode';
+CREATE INDEX IF NOT EXISTS memory_owner_preferences_v1 ON memories(workspace_id,scope,(${preferenceSQL("").family}),valid_from DESC,id)
+  WHERE kind='assertion' AND derived=0 AND lower(subject)='alex' AND ${preferenceSQL("").eligible};
+CREATE INDEX IF NOT EXISTS memory_scope_priority ON memories(workspace_id,scope,importance DESC,recorded_from DESC,id);
+CREATE INDEX IF NOT EXISTS memory_subject_priority ON memories(workspace_id,scope,subject_id,importance DESC,id);
+CREATE INDEX IF NOT EXISTS memory_subject_reference ON memories(subject_id);
+CREATE INDEX IF NOT EXISTS memory_target_reference ON memory_entity_targets(entity_id) WHERE entity_id IS NOT NULL;
 `;
 export const memorySchema = `
 CREATE TABLE IF NOT EXISTS memory_bindings (principal_id TEXT PRIMARY KEY REFERENCES principals(id),workspace_id TEXT NOT NULL REFERENCES workspaces(id),agent_id TEXT NOT NULL,created_at TEXT NOT NULL);

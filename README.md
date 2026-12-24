@@ -2,6 +2,13 @@
 
 **Source-linked graph memory for agents, with durable jobs and a bounded context response.**
 
+For a conversational agent, start with the **[companion guide](docs/companion.md)**.
+The optional [TypeScript, Python and MCP adapters](plugins/atlas-companion/README.md)
+provide scoped recall, a changing simulated emotional state and revisable opinions.
+Run `bun run demo:companion` after install for a synthetic garden story with a
+disagreement, a repair and a deletion. [Evaluation notes](docs/companion-evaluation.md)
+cover what the host actually received and where it still missed.
+
 The Atlas is a standalone **0.1 alpha** with a Bun/SQLite self-hosted runtime and an Atlas-owned
 Cloudflare Worker/Durable Object runtime. An agent can ingest text, JSON or timestamped
 messages, supply explicit relationship assertions, retrieve evidence under a character budget, inspect

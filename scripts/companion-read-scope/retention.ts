@@ -1,0 +1,102 @@
+import assert from "node:assert/strict";
+import {fit} from "../companion-logistic.ts";
+import {retentionFeatures,scale,size} from "../../plugins/atlas-memory/scripts/retention-features.ts";
+import {unquotedSpeech} from "../../plugins/atlas-memory/scripts/visibility.ts";
+
+const labels=["other","pause","erase"];
+async function samples(){
+  const rows:{label:number,text:string}[]=[];
+  const include=async(file:string,sha:string,controls=false)=>{
+    const raw=(await Bun.file(import.meta.dir+"/"+file).text()).replaceAll("\r\n","\n");
+    assert.equal(Bun.SHA256.hash(raw,"hex"),sha);
+    for(const line of raw.trimEnd().split("\n")){
+      const [key,text,extra]=line.split("\t");
+      if(controls && key==="boundary")continue;
+      const label=controls ? 0 : labels.indexOf(key);
+      assert(label>=0 && text && extra===undefined);
+      rows.push({label,text:unquotedSpeech(text.replaceAll("\\n","\n"))});
+    }
+  };
+  await include("choices.tsv","cfdbdf18e49825b452886e9ced53ab118a255ad1af8ca99729e00edb95cd8ede");
+  await include("intent.tsv","26f8bcd9cc1ed8f702236124bfdaefbbd33d6812d57f307e9b09779147cb71cb",true);
+  await include("../companion-style-model/synthetic.tsv","0555c12a11e6c14b664fd8c40c2b5683600a63c3592fe500e28d8fa562ef10d0",true);
+  // Generate changes of direction and object. The inserted prepositions
+  // matter more than vocabulary shared with genuine recording requests.
+  for(const target of ["my last message","our conversation","my contact information","the chat history",
+      "the personal notes","what I told you","those saved facts","my profile","this memory"]) {
+    // Both directions can share the exact same object, and the
+    // speaker may state the desired result instead of naming a verb.
+    for (const text of [
+      "Do you mind keeping "+target+" out of your memory?",
+      "Please refrain from recording "+target+" while we speak.",
+      "Let's go without saving "+target+" this time.",
+      "If you can, I'd rather you didn't take notes on "+target,
+      "Could you keep "+target+" off the record?",
+      "I don't consent to "+target+" being retained",
+      "I need you not to memorize "+target+" later",
+      "No need for a new saved record of "+target,
+      "Make no notes about "+target,
+      "Please don't make a memory of "+target,
+      "Can we turn recording off while we discuss "+target+"?",
+    ]) rows.push({label:1,text:unquotedSpeech(text)});
+    for (const text of [
+      "Please remove "+target+" from memory.",
+      "I would like "+target+" permanently deleted.",
+      "Could you wipe "+target+"?",
+      "Can I have "+target+" cleared out?",
+      "Would you mind discarding "+target+"?",
+      "Take "+target+" out of your stored notes.",
+      "I'm asking you to forget "+target,
+      "Go ahead and erase "+target,
+      "I need "+target+" gone from memory",
+      "Everything you saved about "+target+" should be erased",
+      "Forget what I mentioned about "+target+" last year"
+    ]) rows.push({label:2,text:unquotedSpeech(text)});
+    const add=(line:string)=>rows.push({label:0,text:unquotedSpeech(line)});
+    for(const object of ["a monthly report","the school website","my memory card","this letter"]) {
+      add("Please don't save "+target+" to "+object);
+      add("Can you delete "+target+" from "+object);
+      add("Do not keep "+target+" on "+object);
+      add("Please don't write "+target+" into "+object);
+    }
+    for(const action of ["erase","remove","forget","delete"]) {
+      add("Please don't "+action+" "+target);
+      add("Explain how to "+action+" "+target);
+      add("My friend wants to "+action+" "+target);
+      add("What if you had to "+action+" "+target);
+    }
+    for(const action of ["saving","retaining","recording","remembering"]) {
+      add("Please never stop "+action+" "+target);
+      add("Have you considered "+action+" "+target);
+      add("Could you explain what "+action+" "+target+" means");
+    }
+    for (const action of ["reference","mention","consult","use"]) {
+      add("Please do not "+action+" "+target);
+      add("Could you avoid having to "+action+" "+target+" for this reply");
+    }
+  }
+  return rows;
+}
+export async function train(){
+  const rows=(await samples()).map(({label,text})=>{
+    const index=[0],values=[1];
+    for(const n of retentionFeatures(text)) {index.push(n+1); values.push(scale(n));}
+    const norm=Math.sqrt(6+values.reduce((s,v)=>s+v*v,0));
+    return {label,index,values:values.map(v=>v/norm)};
+  });
+  const width=size+1,epochs=72,average=9;
+  const weights=fit(rows,{labels:labels.length,width,epochs,step:.95,penalty:.008,average,seed:9821});
+  const rows8=labels.slice(1).map((_,i)=>{
+    const vals=Array.from({length:width},(_,j)=>(weights[j*labels.length+i+1]-weights[j*labels.length])/average);
+    const scale=Math.max(...vals.map(Math.abs))/127;
+    return [Number(scale.toFixed(9)),Buffer.from(vals.map(n=>Math.round(n/scale))).toString("base64")];
+  });
+  return "// Generated by scripts/companion-read-scope/retention.ts from synthetic English.\n"+
+    "export const contrasts:[number,string][]="+JSON.stringify(rows8)+";\n";
+}
+if(import.meta.main){
+  const output=await train();
+  if(Bun.argv[2]==="--emit") process.stdout.write(output);
+  else if(Bun.argv[2]==="--check") assert.equal(await Bun.file(import.meta.dir+"/../../plugins/atlas-memory/scripts/retention-weights.ts").text(),output);
+  else throw Error("Use --emit or --check");
+}

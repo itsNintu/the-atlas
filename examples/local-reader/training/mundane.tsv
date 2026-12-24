@@ -1,0 +1,452 @@
+# Synthetic episode passages and questions. Each group starts a numbered list of text fragments.
+# Q rows have a question, answer span (or -), first passage, then alternatives. Numbers join fragments in order.
+
+@	coat-check
+1	I borrowed Nessa's coat for the walk between the two halls. It was only when I got up to call the first number that I remembered I'd left a roll of raffle tickets in the inside pocket.
+2	Nessa could manage her overnight bag on the bus, but she asked me to take the striped canvas tote back to the flat for her. It was full of leftover programs.
+3	There were six navy coats hanging in the cloakroom. I knew Gil's by the crooked brass snap I'd put on the cuff last winter. He'd been meaning to get it fixed properly.
+4	I tried to hand Gil the big bag as he was leaving the hall. Turns out he was looking after it for his younger sister while she helped stack the chairs.
+Q	Remember what I left in Nessa's coat pocket?	a roll of raffle tickets	1	2	3
+Q	How could I tell which coat was Gil's?	the crooked brass snap	3	4	1
+Q	Which bag did Nessa ask me to carry home?	the striped canvas tote	2	1	4
+Q	Who was Gil keeping that big bag for?	his younger sister	4	3	2
+
+@	backyard-pottery
+1	I used to keep my unopened bags of clay in the shed. When the roof started leaking I moved the lot onto a low shelf in the laundry room and gave up on storing fresh clay out there.
+2	I don't like leaving my pots in plain sight while they're still taking shape. I put the unfinished ones in a covered tray under the workbench in the shed. Even my curious neighbor misses them there.
+3	I bought a little roller for the clay last month. Before that I was flattening it with a jam jar from the kitchen, which gave me a funny ridge at the edge of every slab.
+4	My signature used to be a mess of scratches on the bottoms of my pots. These days I press a little wooden star into each base as soon as I've trimmed it.
+Q	Why did I move the clay out of the shed?	the roof started leaking	1	2	3
+Q	In the shed, where do I stash pots I'm still working on?	under the workbench	2	1	4
+Q	What was I doing to the clay before I got a roller?	flattening it with a jam jar	3	4	1
+Q	What do I press into the bottoms of my pots now?	a little wooden star	4	3	2
+
+@	book-swap
+1	Ali had been talking about the insects on his porch. When I spotted the guide to local moths on the swap table I slipped it under the counter for him before the room filled up.
+2	Pam spent ages flipping through my stack of gardening books at the swap, but she left them all behind. She went home with a pocket atlas from the bottom shelf instead.
+3	I was dreading the walk home from the swap with all the leftover books. Ali came to the rescue and wheeled them all the way to my door in a folding wagon.
+4	I asked Pam for spare boxes to get my books to the swap. She didn't have any cardboard ones, so she lent me two lidded tubs from her camping gear.
+Q	Which book did I put aside for Ali at the swap?	the guide to local moths	1	2	3
+Q	So which book did Pam walk away with at the swap?	a pocket atlas	2	1	4
+Q	How did Ali get the books back to my place?	in a folding wagon	3	4	1
+Q	What did Pam lend me for moving the books?	two lidded tubs	4	3	2
+
+@	family-stitching
+1	I still turn the sock inside out and stretch it over a wooden egg, exactly the way my granddad showed me when he taught me to darn. We'd sit on the back steps together.
+2	When Gran showed me how to sew on buttons she didn't trust me with a real shirt. I practiced on an old pillowcase until I could make a tidy row unaided.
+3	I learned to knit socks at a class during my holiday. My first pair came out much smaller than planned, so I gave them to my goddaughter at the family reunion when I got back.
+4	My cousin wanted a handmade gift to wear to our big family reunion. I sewed a silver anchor onto my cousin's jacket so the cousins from the coast could find him in the crowd.
+Q	Which relative taught me to darn socks?	my granddad	1	2	3
+Q	Who got the socks I learned to knit on holiday?	my goddaughter	3	4	1
+Q	Back when I was learning to sew on buttons, what did I practice on?	an old pillowcase	2	1	4
+Q	What did I sew onto my cousin's jacket for the reunion?	a silver anchor	4	3	2
+
+@	quiet-commute
+1	I loved having the deck to myself on the early ferry. I stuck with it through the fare increase, but when they took out the bike rack I switched to the bridge route.
+2	I still catch the afternoon ferry back some days. I head straight for the stern and look for seals on the rocks just past the old lighthouse. There's usually at least one.
+3	I leave the house before the streetlights go out and cycle down to the river. Just past the bakery there's a long cobbled ramp I have to climb to get onto the bridge.
+4	The ride home along the bridge can leave me pretty wound up. Before I even get changed I water the window boxes. Those few minutes watching the soil soak it up help me relax.
+Q	What finally made me quit taking the early ferry?	they took out the bike rack	1	2	3
+Q	On the ferry ride home, what am I always trying to spot?	seals on the rocks	2	1	4
+Q	What comes right after the bakery on my morning bike ride?	a long cobbled ramp	3	4	1
+Q	How do I wind down after biking home?	I water the window boxes	4	3	2
+
+@	porch-concert
+1	Last year I had to miss Friday's porch concert for my niece's school play. Everyone figured I'd ask one of the music students to fill in. In the end I got our regular sound guy to play my bass parts, and apparently he knew every tune by heart.
+2	Last year I was on the bill. This time I was just hoping for a spot in the audience for the Friday porch show. I won a drawing at the corner shop for one of the folding chairs up front.
+3	Last year my niece asked me to join the pit band for her school play. I sat out the opening number because I wanted to watch her big entrance from the aisle.
+4	My niece graduated last summer, but I'm still on the volunteer list at her old school. At the spring play they had me showing folks to their seats until the lights went down.
+Q	Who covered for me at last year's Friday porch gig?	our regular sound guy	1	2	3
+Q	How did I get a seat for Friday's porch concert this year?	I won a drawing	2	1	4
+Q	Which song did I sit out at my niece's school play?	the opening number	3	4	1
+Q	What job did I have at the school play this spring?	showing folks to their seats	4	3	2
+
+@	canning-day
+1	For my plum jam I start with the chopped fruit in a heavy pot. Next comes lemon juice. I save the sugar for later, after the plums have softened a bit.
+2	I simmer the syrup on its own until the kitchen smells like winter. I always fish out the cinnamon sticks just before I slide in the pears. Otherwise they catch on the slices.
+3	I make plum jam in little batches as the different farms bring in their crops. I put the date on the side of each jar and write the name of the orchard on the lid.
+4	I store my pears in syrup behind the preserves on a high shelf. I can tell a pear jar from the others by feeling for a loop of twine around the neck, even standing on tiptoe in the dark.
+Q	When I make plum jam, what goes in right after the fruit?	lemon juice	1	2	3
+Q	What do I write on the lids of my plum jam?	the name of the orchard	3	4	1
+Q	Do you remember what I do just before adding the pears to my syrup?	fish out the cinnamon sticks	2	1	4
+Q	How do I tell my jars of pears apart by touch?	a loop of twine around the neck	4	3	2
+
+@	missing-wheel
+1	My market cart went over a curb and started pulling to one side. I checked both back wheels first. They were fine. The only wheel I ended up replacing was the front left one.
+2	There was a tear in the bottom of my market cart big enough to lose a potato through. I patched the lining with a scrap of denim from some jeans I'd turned into shorts.
+3	I figured I'd have to send my suitcase back to the maker over that wobbly wheel. On a whim I stopped in the market, and the man at the shoe stall fitted me a new wheel while I waited.
+4	I was hunting for the source of a rattle in my suitcase before the trip. The minute I pulled the lining away from the frame, a tiny green die dropped onto the floor.
+Q	Which wheel on my cart did I replace?	the front left one	1	2	3
+Q	What did I use to fix the lining of my market cart?	a scrap of denim	2	1	4
+Q	Who replaced the wobbly wheel on my suitcase for me?	the man at the shoe stall	3	4	1
+Q	What fell out when I pulled back the suitcase lining?	a tiny green die	4	3	2
+
+@	garden-watering
+1	Jo left me a picture of each of her ferns and a handwritten schedule for her trip. She asked me to water them every third morning and leave the curtains half open.
+2	The saucers I bought for my ferns all had hairline cracks. I use old pie plates under the pots now. They've kept the windowsill dry for a month.
+3	I volunteered to take care of Jo's plants on her trip. She made me promise not to touch the cactus by the sink. Her brother is taking that one to his office.
+4	I had a little cactus on my desk until last week. I moved it into the front room because my cat kept tipping it over to make space for his afternoon nap.
+Q	How often am I watering Jo's ferns while she's away?	every third morning	1	2	3
+Q	What did I put under my own ferns to catch drips?	old pie plates	2	1	4
+Q	Which of Jo's plants am I supposed to leave alone?	the cactus by the sink	3	4	1
+Q	Why did I move my cactus to the front room?	my cat kept tipping it over	4	3	2
+
+@	dinner-roles
+1	Basil was on rice duty and I had the whole stove to myself for the curry. I set aside a mild portion specially for Basil's dad before I stirred in the last spoonful of chili paste.
+2	Basil likes the toasted almonds in my holiday rice. He asked me to leave out the raisins in his share this time, so I mixed them in after I'd filled his bowl.
+3	I got a lot of compliments on the curry I carried into the potluck. I had to keep telling everyone that my upstairs neighbor cooked it and I just supplied the pot.
+4	I ran short of rice halfway through serving dinner. My neighbor came down with a fresh batch in a blue enamel saucepan that I still have to take back up.
+Q	Who did I make the mild curry for again?	Basil's dad	1	2	3
+Q	Who made the curry I brought to the potluck?	my upstairs neighbor	3	4	1
+Q	What did Basil ask me to leave out of his rice?	the raisins	2	1	4
+Q	What did my neighbor bring me the rice in?	a blue enamel saucepan	4	3	2
+
+@	theatre-keys
+1	I spent most of the rehearsal looking for the spare prop room key. It was inside a hollow book on the director's desk, right where the last stage manager used to hide it.
+2	I won't be at the theater over the weekend. I've lent my regular prop room key to the costume designer so she can try out a few hats with the new outfits.
+3	I locked up the dressing room after rehearsal and put the key on a hook behind the mirror in the hall. I wanted the early shift to be able to let themselves in.
+4	It's a nuisance trying every key on the master ring when I need to get into the dressing room in a hurry. I marked the right one with a dab of purple paint yesterday.
+Q	Where did I find the spare key to the prop room?	inside a hollow book	1	2	3
+Q	Who has my usual prop room key for the weekend?	the costume designer	2	1	4
+Q	Where did I put the dressing room key after rehearsal?	on a hook behind the mirror	3	4	1
+Q	Which mark tells me I've got the dressing room key on the master ring?	a dab of purple paint	4	3	2
+
+@	foster-pups
+1	I was supposed to hand both puppies back on Sunday. I'd grown so attached to the one with white eyebrows that I ended up adopting him. His brother went home with a teacher across town.
+2	I hadn't seen my old running coach in years. Then she turned up at my door with two puppies in a laundry basket and asked if I could foster them for a week. She volunteers at the shelter now.
+3	I erased most of the blurry pictures from my first week fostering kittens. The one thing I kept was a recording of their purrs that I made late one night while they were sleeping on my chest.
+4	I was wearing my foster volunteer shirt at a pottery sale when a woman stopped me to ask about adopting a cat. That was how I met the person who wound up taking both kittens.
+Q	Which pup did I keep after the foster week?	the one with white eyebrows	1	2	3
+Q	Who brought me the puppies to foster?	my old running coach	2	1	4
+Q	What did I keep from the kittens' first week here?	a recording of their purrs	3	4	1
+Q	Where did I meet the woman who took in both kittens?	at a pottery sale	4	3	2
+
+@	night-class
+1	I really liked the teacher in the Monday drawing class. The reason I switched nights was that my shift started ending later. By the time I made it across town they'd already put the model stand away.
+2	Our Monday dance group fell apart when the hall closed. I missed having a regular excuse to get moving with other people, so I signed up for a lunchtime walking club at work.
+3	I've put my drawing classes on hold for the summer. I still practice hands in motion at home, usually by watching my housemates cook or deal cards and making quick sketches on the backs of old envelopes.
+4	The people below me could hear every heel strike when I practiced my dance steps in the kitchen. I started going over the routines in socks on a rug instead. That solved the noise problem.
+Q	What got me to switch out of the Monday drawing class?	my shift started ending later	1	2	3
+Q	Which bit of drawing do I still practice at home?	hands in motion	3	4	1
+Q	What did I switch to when my Monday dance class folded?	a lunchtime walking club	2	1	4
+Q	How did I practice my dance steps without bothering the people downstairs?	in socks on a rug	4	3	2
+
+@	camera-borrowing
+1	Tomi wanted to borrow the fancy camera for the coast outing. I was using that one for a portrait, so I lent him my little red compact and a pouch to clip on his belt.
+2	My own camera was still at the repair shop when the parade came through town. I borrowed my aunt Vera's for the afternoon and took almost a whole roll of pictures from her balcony.
+3	The light coming through the studio window was a bit harsh for my portrait session. Tomi agreed to lend me a folding reflector, and I dropped it back with him after lunch.
+4	Vera had such a good view of the parade from her place. As a thank you for letting me set up there I mailed her a print of the drummers in their new uniforms.
+Q	Tomi borrowed one of my cameras for that outing. Which one?	my little red compact	1	2	3
+Q	Whose camera was I using for the parade?	my aunt Vera's	2	1	4
+Q	What did I borrow from Tomi for my portrait session?	a folding reflector	3	4	1
+Q	Can you remind me what I sent Vera after the parade?	a print of the drummers	4	3	2
+
+@	bread-route
+1	When I started the Saturday bread route I always dropped off the first crate at the hostel by the canal. The owner liked to get breakfast laid out before the boats left.
+2	My Saturday route has been backwards since the bakery got that big breakfast order. These days my first delivery is to the station cafe and I save the waterfront stops for last.
+3	Back when the bakery was just getting going I went round town on a cargo trike every Sunday picking up the empty trays from the weekend deliveries. I could only fit six at a time.
+4	I finally have my Sundays free again. We leave a second stack of trays at each stop over the weekend, and the driver collects them on Monday when she drops the fresh bread off.
+Q	Where was my first stop on the old Saturday bread route?	the hostel by the canal	1	2	3
+Q	Where does my Saturday bread run start these days?	the station cafe	2	1	4
+Q	How did I use to collect the empty bread trays on Sundays?	on a cargo trike	3	4	1
+Q	What happens to the bread trays now that I have Sundays off?	the driver collects them on Monday	4	3	2
+
+@	station-meetups
+1	Lou had only seen me on a tiny video screen. For our first meeting at the station I told him to look for me in a yellow rain cape, even if the sun was out.
+2	Lou's phone was nearly dead when we got to the fair. He told me to go and wait by the cider press if we lost each other in the crowd. Good thing we had a plan.
+3	I thought I'd recognize Dee right away when I got off the train. In the end I only spotted her in the crowd because she was carrying a cello and nobody else was.
+4	Dee and I agreed to meet at the gate to the fair. I got stuck in traffic and she went on ahead. I finally caught up with her in the sheep tent just before the judging began.
+Q	What did I say I'd be wearing when I met Lou at the station?	a yellow rain cape	1	2	3
+Q	How did I pick Dee out of the crowd at the station?	she was carrying a cello	3	4	1
+Q	Where did Lou tell me to wait if we got separated at the fair?	by the cider press	2	1	4
+Q	Where did I actually catch up with Dee at the fair?	in the sheep tent	4	3	2
+
+@	dish-routine
+1	I have a system for getting all the dishes onto my tiny rack at home. I wash the cutting boards first and stand them up along the sides. Then the plates have something solid to lean against.
+2	At home I dry the glasses while the dish towel is still fresh. I always finish with the big soup pot because wiping around the bottom leaves the towel absolutely soaked.
+3	The cafe gets such a mountain of dishes after lunch. Before I wash anything I sort the cutlery into bins. It's much easier to find the little spoons that way.
+4	My first job at the cafe was drying mugs for the afternoon crowd. Once they were dry I stacked them by color so the servers could match them to the saucers at a glance.
+Q	What goes on the drying rack first when I wash up at home?	the cutting boards	1	2	3
+Q	What's the very last thing I dry at home?	the big soup pot	2	1	4
+Q	At the cafe, what do I do before I start washing dishes?	sort the cutlery into bins	3	4	1
+Q	What did I say I did after drying the cafe mugs?	I stacked them by color	4	3	2
+
+@	radio-memory
+1	I used to think Mum picked my name out of a book. She told me when we did that family radio interview that she'd named me after her oldest brother, who moved abroad before I was born.
+2	My sister and I got talking about names on the radio. Her middle name comes from a village on the coast where our parents spent their first winter together in a rented cottage.
+3	The host sounded awfully familiar with our family stories in that radio interview. There's a good reason for that. We use different surnames, but he's my stepdad and I grew up in his house.
+4	I asked my sister how she knew the editor who cut our interview down for the radio. It turns out they shared a dorm room during their first year at art school.
+Q	Which relative was I named after on Mum's side?	her oldest brother	1	2	3
+Q	Where did my sister's middle name come from?	a village on the coast	2	1	4
+Q	How am I related to the guy who hosted our radio interview?	he's my stepdad	3	4	1
+Q	How does my sister know the woman who edited the interview?	they shared a dorm room	4	3	2
+
+@	paint-mix
+1	I brought home half a dozen paint cards for the front door. I was happy to try any of them except tomato red. That was the one shade I knew would clash with the brick.
+2	We'd been using mismatched wooden chairs around the kitchen table for years. I tried three shades of blue on the undersides of the seats and settled on deep teal for the whole set.
+3	It's hard to tell what a door will look like from a square of paper in the shop. I leaned a painted piece of plywood against the front step for a day before I bought a full tin.
+4	I wanted the kitchen table to stand up to wet cups without turning too glossy. I tested the new finish on the inside of a table leg where nobody would notice if it came out wrong.
+Q	What color did I rule out for the front door?	tomato red	1	2	3
+Q	Before I bought a whole tin, how did I check the door color outside?	a painted piece of plywood	3	4	1
+Q	Which color did I finally pick for the kitchen chairs?	deep teal	2	1	4
+Q	Where did I test my finish for the kitchen table?	on the inside of a table leg	4	3	2
+
+@	packing-mixup
+1	In the morning rush I grabbed a lunch bag from the fridge without checking the tag. I took Rina's green one by mistake and was halfway to work before I noticed the keychain.
+2	Rina found my lunch bag still in the fridge when she was leaving for work. To save my salad from going to waste she sent it over with a courier who was already headed my way.
+3	I helped pack up at the end of Rina's birthday picnic. I somehow took the host's wool blanket home instead of my own, even though mine has my initials sewn into one corner.
+4	I still had the spare blanket Rina lent me for the overnight bus trip. On my way back from the park yesterday I dropped it off at her studio and stayed for tea.
+Q	Which of our lunch bags did I take by accident?	Rina's green one	1	2	3
+Q	How did Rina get my lunch bag to me?	she sent it over with a courier	2	1	4
+Q	What did I take home by mistake after Rina's picnic?	the host's wool blanket	3	4	1
+Q	How did I get Rina's spare blanket back to her?	I dropped it off at her studio	4	3	2
+
+@	reading-bets
+1	I put six novels on my list for June, which was a little ambitious with the house move. I started them all but finished just four by the last day of the month.
+2	Min and I made a bet about my June reading list. I came up short, so I owed her a homemade cherry pie. She came along to the market to help me pick the fruit.
+3	After my June experiment I decided I needed a lot more time for the next batch of novels. I gave myself eight weeks to finish them, with no rules about how much to read each day.
+4	I wasn't planning to put another wager on my reading list until Min offered me a ride in her sailboat if I finished the next batch on time. Now I'm reading on the bus again.
+Q	How many novels did I actually finish in June?	just four	1	2	3
+Q	What did I owe Min for losing our June reading bet?	a homemade cherry pie	2	1	4
+Q	How long did I give myself for the next batch of novels?	eight weeks	3	4	1
+Q	If I win the next reading bet, what did Min promise me?	a ride in her sailboat	4	3	2
+
+@	phone-photos
+1	I spent the rainy weekend scanning pictures of Dad as a young man. I called the folder Before the Beard because I barely recognized him without all that hair on his chin.
+2	I keep an album called Tiny Adventures on my phone for snapshots of my kids doing ordinary things like riding the bus or counting change. I like those better than posed pictures.
+3	The backs of Dad's prints were completely blank. I was able to date them after all by matching each shot to its negative and reading the year on the edge of the film strip.
+4	I've been making little prints of the kids' photos for their grandparents. As soon as the prints arrive I pencil the month on the back of each one before it gets mixed into the pile.
+Q	That folder of Dad's old photos, what did I call it?	Before the Beard	1	2	3
+Q	Where did I find the year for Dad's old photos?	on the edge of the film strip	3	4	1
+Q	What's the album on my phone for photos of my own kids called?	Tiny Adventures	2	1	4
+Q	How do I keep track of when the kids' paper photos were taken?	I pencil the month on the back	4	3	2
+
+@	woodshop-lessons
+1	My woodshop class is clear across town. I moved to the evening slot because the morning bus was canceled, and I didn't fancy changing trains twice to get there before breakfast.
+2	I was worried the woodshop would charge me for changing times halfway through the term. Luckily a retired florist on the waiting list took my morning place right away.
+3	The wood supplied in my evening class was perfectly good. I started bringing in offcuts from home because I wanted to match the kitchen shelves I'd already built.
+4	I made a little oak tray for my first woodshop project. My brother wanted it for his desk, but I'd already promised it to the friend who got me into the class. I gave it to her at our next lesson.
+Q	What did I say made me switch to the evening woodshop slot?	the morning bus was canceled	1	2	3
+Q	Who took my old morning spot in the woodshop?	a retired florist	2	1	4
+Q	Why did I start taking my own wood to the evening class?	I wanted to match the kitchen shelves	3	4	1
+Q	Who did I give my first woodshop project to?	the friend who got me into the class	4	3	2
+
+@	pool-routine
+1	I used to go straight from the office to the pool. Now that I'm working from home I swim during my lunch break and eat at my desk afterward.
+2	They move the slow lane around to make room for lessons at my pool. Right before I get in I check the lane signs so I don't end up racing the swim team by accident.
+3	In my office days I had a long commute. The only time I could fit in a run was before the sun came up, so I wore a bright vest over my shirt.
+4	The minute I get home from a run I hang my shoes on the porch to air out. I learned that trick from a friend who also has a very small apartment.
+Q	When do I go for a swim now that I work from home?	during my lunch break	1	2	3
+Q	What did I say I do before getting into the pool?	I check the lane signs	2	1	4
+Q	When did I use to run back when I worked at the office?	before the sun came up	3	4	1
+Q	What do I do as soon as I get back from a run?	hang my shoes on the porch	4	3	2
+
+@	music-repairs
+1	Cal took a look at my fiddle during the rehearsal break. He couldn't do anything about the old strings on the spot, but he did fix the loose chin rest for me.
+2	Cal was busy tuning his mandolin when I noticed the strap on his case was coming apart. I had my little sewing kit with me and stitched it back together before he finished.
+3	My usual music store was shut for renovations when I needed new strings for the fiddle. I took it to a shop across from the mill that mostly sells guitars.
+4	I wanted a wider strap for my instrument case to spread the weight on long walks. I bought one at the folk festival from a woman who weaves them on a little loom.
+Q	Which part of my fiddle did Cal fix?	the loose chin rest	1	2	3
+Q	Where did I take my fiddle to get new strings?	a shop across from the mill	3	4	1
+Q	What did I fix for Cal while he was tuning up?	the strap on his case	2	1	4
+Q	Where was it I picked up the new strap for my own case?	at the folk festival	4	3	2
+
+@	train-seating
+1	I reserved a window seat for myself on the train out. As soon as we saw the first field of cows I gave it up to my little nephew and spent the rest of the trip leaning over him.
+2	I could barely lift my big suitcase onto the train for the journey out. There was no way it was going overhead, so I stowed it in the rack by the door.
+3	There were plenty of empty window seats on the return train, even in the quiet car. I chose the aisle because I wanted to stretch my legs whenever the trolley wasn't coming through.
+4	The platform at my home station is a long step down from the train. As I was getting off on the return trip, a drummer from the next car lifted my big suitcase down for me.
+Q	Who got the window seat I booked on the way there?	my little nephew	1	2	3
+Q	Where did I put the big suitcase on the outbound train?	in the rack by the door	2	1	4
+Q	Why did I take an aisle seat on the trip back?	I wanted to stretch my legs	3	4	1
+Q	Who helped me get my big suitcase off the train on the way home?	a drummer from the next car	4	3	2
+
+@	spare-room
+1	I used to have a pair of bunk beds in the spare room for my cousins' visits. I gave them away to make space for a desk when I started working from home.
+2	The chair in my new spare room office is surprisingly comfortable, but my favorite thing about working in there is the view of the pear tree. I can see right into a nest from my desk.
+3	Before I had a room of my own to work in, I set up in the kitchen every morning. My desk was an ironing board with a bit of cardboard on top to keep my mouse level.
+4	Since I moved my work stuff out of the kitchen we've been able to put in a much bigger table. The best part for me is having room to roll out dough without moving everything else first.
+Q	What was in my spare room before I turned it into an office?	a pair of bunk beds	1	2	3
+Q	What's my favorite bit of the new spare room office?	the view of the pear tree	2	1	4
+Q	What did I use for a desk when I worked in the kitchen?	an ironing board	3	4	1
+Q	What do I like best about our kitchen now?	having room to roll out dough	4	3	2
+
+@	race-day
+1	I signed up to help at the halfway point of the race. My friends took care of the water and I stood just beyond them handing out orange wedges from a big mixing bowl.
+2	When I ran my first race I was expecting a paper certificate for finishing. One of the volunteers put a painted wooden medal around my neck instead. I've still got it hanging in the kitchen.
+3	I was working the halfway station when I saw my old piano teacher come running up the hill in a bright orange headband. I hadn't seen him since my last recital.
+4	I could hear someone shouting my name as I rounded the last corner of my first race. It was the twins from next door waiting at the finish with a sign they'd made out of a cereal box.
+Q	What was I handing out at the halfway point of the race?	orange wedges	1	2	3
+Q	Who did I spot running as I was working the halfway station?	my old piano teacher	3	4	1
+Q	At my very first race, what did they give me for finishing?	a painted wooden medal	2	1	4
+Q	Who was waiting for me at the finish line the first time I raced?	the twins from next door	4	3	2
+
+@	coffee-orders
+1	For years I picked up a plain black coffee for Ren on my way through the station. Now I get him an iced oat latte from the kiosk, even when it's snowing.
+2	Ren usually beats me to the station on Tuesdays. He knows I skip coffee before rehearsals, so he brings me hot milk with honey from the kiosk while I save us seats.
+3	Ren got into the habit of adding ground cardamom to my morning coffee at home. I liked it at first but got tired of the taste, so I asked him to stop and he did.
+4	We were out of sugar one morning and I sweetened Ren's coffee with a little maple syrup. He liked it so much that's how I make it for him at home now.
+Q	What do I get for Ren at the kiosk these days?	an iced oat latte	1	2	3
+Q	What drink does Ren bring me from the kiosk?	hot milk with honey	2	1	4
+Q	What did Ren stop putting in my coffee at home?	ground cardamom	3	4	1
+Q	How do I sweeten Ren's coffee when I make it myself?	with a little maple syrup	4	3	2
+
+@	seed-exchange
+1	I opened the fat envelope Lark sent me expecting a birthday card. Inside was a little packet of purple beans she'd saved from last summer's crop for me to plant this spring.
+2	Lark liked the striped sunflowers I grew along the fence last year. I saved a handful of their seeds, folded them into a paper packet and mailed them to her last week.
+3	I went to the seed swap at the library with my heart set on sweet corn. All the corn was gone by the time I got there, so I came away with dwarf snap peas.
+4	I grew more lemon cucumbers than I could possibly eat last summer. I saved the seeds from a few ripe ones and took ten packets to the library swap to share with other gardeners.
+Q	Which seeds did I get from Lark in the mail?	purple beans	1	2	3
+Q	What kind of seeds did I post to Lark?	striped sunflowers	2	1	4
+Q	What seeds did I get from the library swap?	dwarf snap peas	3	4	1
+Q	Which plants did I save seeds from to share at the library swap?	lemon cucumbers	4	3	2
+
+@	market-changes
+1	For a while I thought I'd never leave the indoor market. I had a corner stall with great light and a little shelf built into the wall. Then the hall started closing at noon. Most of my customers come after lunch, so that was what finally pushed me outside.
+2	I lasted two Saturdays on the open corner of the outdoor market. The foot traffic was great, but the wind kept blowing my cards away and I had to move closer to the wall.
+3	I sold hand-printed cards at the indoor market for three summers. I hung a string of paper fish over the stall to catch people's eyes from the entrance.
+4	My new outdoor stall is a bit tucked away. I've found a great way to get people to stop, though. I draw portraits of their dogs on little scraps of paper while they look at the cards.
+Q	What made me stop renting a stall indoors?	the hall started closing at noon	1	2	3
+Q	What did I use to hang above my indoor stall to draw people in?	a string of paper fish	3	4	1
+Q	Why did I give up my first outdoor pitch?	the wind kept blowing my cards away	2	1	4
+Q	How do I get folks to notice my stall outdoors now?	I draw portraits of their dogs	4	3	2
+
+@	borrowed-voices
+1	When I tell the kids the story about the bear looking for his lost lunch, I use my uncle Pete's voice for the bear. It's a low rumble that makes the windows buzz if I get it right.
+2	My daughter wanted to help tell the bear story last night. I let her do the squeaky little mouse who finds the sandwich under a leaf. She gave him a terrible case of the hiccups.
+3	Nobody in the audience would ever guess it, but I based the singing baker in my puppet show on the bus driver I had as a kid. He sang the name of every stop, even in the rain. I just swapped the street names for different kinds of bread.
+4	My daughter didn't want a speaking part in the puppet show. I put her in charge of making the thunder with a sheet of cardboard behind the curtain.
+Q	Whose voice did I use for the bear in my bedtime story?	my uncle Pete's	1	2	3
+Q	Which part of the bear story did I get my daughter to do?	the squeaky little mouse	2	1	4
+Q	Who did I base the baker in my puppet show on?	the bus driver I had as a kid	3	4	1
+Q	What job did my daughter do for my puppet show?	making the thunder	4	3	2
+
+@	weekend-chores
+1	When I get bathroom duty on Saturday I always take down the shower curtain first. That way I can throw it in with the towels before anyone claims the washing machine.
+2	I don't mind doing the mirror and the sink, but I can't stand scrubbing the tub. My flatmate took that job off my hands in exchange for me doing her share of the vacuuming.
+3	I clean the kitchen from the windows toward the door. The very last thing I do is wipe the fridge handles, since somebody always comes in for a snack while I'm working.
+4	My flatmate took on the weekly grocery run after I sold my car. I agreed to handle emptying the compost bin for her since I pass the garden heap on my way out every day.
+Q	What did I say I do first when it's my turn to clean the bathroom?	take down the shower curtain	1	2	3
+Q	Which bathroom job did I trade away to my flatmate?	scrubbing the tub	2	1	4
+Q	What do I do last when I clean the kitchen?	wipe the fridge handles	3	4	1
+Q	Which kitchen job did I agree to take over from my flatmate?	emptying the compost bin	4	3	2
+
+@	wrong-stop
+1	I was on the tram heading to the puppet museum for a talk about stage costumes. I got so caught up in my crossword that I missed the stop and rode clear to the river.
+2	I took the bus to meet my sketch group at the hospital gardens. That was my stop, anyway. I nodded off against the window and woke up outside a shopping center two towns over.
+3	By the time I realized I'd gone too far on the tram I was practically at the terminus. There was a long wait for the next one back, so I walked along the towpath instead. I only missed the first few minutes of the talk.
+4	I called the sketch group from the shopping center after sleeping through my stop. They were about to break for lunch and my drawing partner drove out to pick me up.
+Q	Where was I trying to go when I missed my stop on the tram?	the puppet museum	1	2	3
+Q	How did I get back after going too far on the tram?	I walked along the towpath	3	4	1
+Q	Where did I mean to get off that time I fell asleep on the bus?	the hospital gardens	2	1	4
+Q	Who came to get me after I slept through my bus stop?	my drawing partner	4	3	2
+
+@	envelope-budget
+1	I let myself spend a little on used books without keeping track of every purchase. I put fifteen dollars in the book envelope on the first of each month and stop shopping when it's empty.
+2	In December I count up whatever's left in my secondhand book envelope. I donate it to the reading room where I used to spend my afternoons after school.
+3	It's a long time until the pottery fair in September. I put seven dollars a week into a separate envelope so I'll have enough saved for a matching set of bowls.
+4	I came home from last year's pottery fair with enough money left in my envelope for another mug. I bought a train pass with it instead and spent the next month exploring the little towns along the line.
+Q	How much do I put aside for secondhand books each month?	fifteen dollars	1	2	3
+Q	What happens to money left in my book envelope at the end of the year?	I donate it to the reading room	2	1	4
+Q	How much am I saving each week for the pottery fair?	seven dollars	3	4	1
+Q	Last year's pottery fair left me some spare cash. How did I spend it?	I bought a train pass	4	3	2
+
+@	laundry-order
+1	My hand-knit sweaters get so heavy when they're wet. I start the drying process by rolling them in a towel to get the extra water out. Only after that do I lay them flat and shape them.
+2	The sweater I made for my brother had sleeves so long they hung off the sides of my drying rack. I ended up drying it on a mesh screen stretched between two chairs in the guest room.
+3	I don't iron my everyday shirts anymore. I just pull them out of the washer, give each one a good shake and hang them up while they're still damp.
+4	I asked my brother how he managed to pack so few shirts for a long trip. He told me to wash one every night and hang them from the shower rail in the hotel bathroom.
+Q	How do I get the water out of my sweaters before I shape them?	rolling them in a towel	1	2	3
+Q	How did I dry that sweater I made for my brother?	on a mesh screen	2	1	4
+Q	What do I do to the shirts right before I hang them up?	give each one a good shake	3	4	1
+Q	What's the trick my brother taught me for drying shirts away from home?	hang them from the shower rail	4	3	2
+
+@	birthday-swap
+1	I'd planned to give Pia a sketchbook for her birthday until I saw the stack of empty ones on her desk. I gave her a box of watercolor pencils instead, and she tried them out on the wrapping paper.
+2	I told Pia about the cake and even let her see the guest list for her birthday. The bit I kept secret was the rooftop picnic. She thought we were eating in the kitchen until I led everyone upstairs.
+3	Pia remembered how much I liked lying on the grass and watching the sky. For my birthday she gave me a book of cloud pictures with little notes about where each one was taken.
+4	Pia wanted the destination of my birthday outing to be a surprise. I managed to keep from looking at the tickets, but her chatty cousin let it slip when he asked me to bring him a postcard from the aquarium.
+Q	I changed my mind about Pia's birthday gift. What did I end up giving her?	a box of watercolor pencils	1	2	3
+Q	What did Pia give me on my birthday?	a book of cloud pictures	3	4	1
+Q	What part of Pia's birthday party did I keep a secret from her?	the rooftop picnic	2	1	4
+Q	Who let slip where Pia was taking me for my birthday?	her chatty cousin	4	3	2
+
+@	choir-switch
+1	I joined the choir just before the winter concert and started out singing second soprano. I could barely read the music, so I stood between two people who knew the whole program by heart.
+2	I tried singing alto for a few rehearsals to fill a gap while someone was away. I ended up moving to that section for good because the lower notes felt more comfortable, especially at the end of a long rehearsal.
+3	Before the choir took over my evenings I played a battered cornet in a brass band. It belonged to the band and I had to give it back when I left.
+4	I loved the summer parades with the brass band and I still miss the other players. I quit because rehearsals moved to another town and there wasn't a train back that late.
+Q	Which part did I sing when I first joined the choir?	second soprano	1	2	3
+Q	Why did I move into the alto section?	the lower notes felt more comfortable	2	1	4
+Q	What did I play in the band before I got into singing?	a battered cornet	3	4	1
+Q	What made me leave the brass band?	rehearsals moved to another town	4	3	2
+
+@	spilled-paint
+1	I dropped an open paint can in the hall and stained the old floorboards. I did manage to save the runner from my grandmother by grabbing one end and rolling it up before the puddle reached it.
+2	I scrubbed my canvas shoes for an hour after knocking over that can of paint in the hall. They dried stiff as boards. I finally gave in and bought a new pair.
+3	I tipped an ink bottle over while addressing envelopes at my desk. The envelopes were a total loss, but the wedding invitations were safe in a box on the windowsill. I was so relieved.
+4	I thought I'd have to go all the way downtown to find replacement envelopes after that ink spill at my desk. I got lucky and found the right size at the newsstand in the arcade.
+Q	When I spilled paint in the hall, what did I manage to save?	the runner from my grandmother	1	2	3
+Q	What did I end up replacing after the hall paint spill?	my canvas shoes	2	1	4
+Q	What escaped the ink spill on my desk?	the wedding invitations	3	4	1
+Q	Where did I buy new envelopes after spilling the ink?	the newsstand in the arcade	4	3	2
+
+@	visiting-friends
+1	I had Marta from choir sleeping on my foldout couch for a week while the painters were doing her flat. She got up before me every morning to make coffee.
+2	I lent my spare bike to our new conductor from choir for her weekend camping trip. She brought it back with a handful of pine needles still stuck in the basket.
+3	When it was my turn to have the apartment painted I packed a bag and went to stay with a couple I know from chess club. They taught me a new opening over breakfast.
+4	Both my bikes have tiny wheels and I wanted something bigger for my camping trip. After our club meeting I borrowed a bike from my usual chess partner and left him my folding bike to get to work.
+Q	Which of my friends stayed with me while her place was getting painted?	Marta from choir	1	2	3
+Q	Who did I stay with while my place was being painted?	a couple I know from chess club	3	4	1
+Q	Who from choir borrowed my spare bike for the camping weekend?	our new conductor	2	1	4
+Q	Who at chess club lent me a bike for my camping trip?	my usual chess partner	4	3	2
+
+@	farm-shift
+1	I had a little list for my first morning helping at the farm. I fed the two old donkeys first, went straight on to the hens, and finished up with the rabbits just as the school bus pulled in.
+2	I was halfway down the farm drive at the end of my shift when I remembered my last job. I went back to the henhouse and collected a basket of brown eggs for the kitchen.
+3	I run the morning shift at the farm on Wednesdays these days. Once I've finished feeding the rabbits I open the gate for visitors. There's almost always a family waiting on the other side.
+4	I had tea in the rabbit shed while I was filling out the farm log at the end of my shift. I left my green thermos on the windowsill and had to go back the next day for it.
+Q	Which animals did I feed before the hens on my first farm shift?	the two old donkeys	1	2	3
+Q	What did I collect from the henhouse before going home?	a basket of brown eggs	2	1	4
+Q	What do I do after feeding the rabbits now that I run the morning shift?	open the gate for visitors	3	4	1
+Q	Remind me, what did I leave behind in the rabbit shed after my shift?	my green thermos	4	3	2
+
+@	off-season
+1	We got back from the last camping trip of the season just ahead of the rain. I cleaned the little stove and put it away in the cupboard over the fridge until spring.
+2	I tore the kitchen apart looking for my camping stove before our first spring trip. Someone had moved it over the winter. I finally found it in the hall closet under a pile of beach towels.
+3	I don't like leaving my sleeping bag stuffed into its little sack all winter. I spread it out, wrapped it loosely in a cotton sheet and put it on top of the wardrobe.
+4	I shook out my sleeping bag for our first trip in the spring and a postcard from the mountains fluttered onto the floor. I'd forgotten I tucked it in there on our last night away.
+Q	Where did I put the camping stove away for the winter?	in the cupboard over the fridge	1	2	3
+Q	Where did I find the stove when I went to pack for the first trip in spring?	under a pile of beach towels	2	1	4
+Q	What did I wrap my sleeping bag in for winter storage?	a cotton sheet	3	4	1
+Q	What was tucked inside my sleeping bag when I unpacked it in spring?	a postcard from the mountains	4	3	2
+
+@	upstairs-noise
+1	For weeks I thought the morning tapping overhead was someone practicing a dance routine. Then I went upstairs to return a parcel and saw what was really making the noise. It was a terrier chasing a wooden ball across the bare floor.
+2	My downstairs neighbor asked if I could hold off on moving furniture until after breakfast. That's what she thought the noise was. I had to show her the rowing machine I use every morning before work.
+3	I can hear every note when the folks upstairs practice piano in the evenings. I quite enjoy it during dinner, so I only asked them to finish by nine when I start getting ready for bed.
+4	The people downstairs were very nice about hearing me play the same tune over and over on my keyboard at night. I switched to headphones for evening practice so they could watch their shows in peace.
+Q	That tapping I kept hearing upstairs every morning, what was it?	a terrier chasing a wooden ball	1	2	3
+Q	What did I ask the folks upstairs to do about their evening piano practice?	finish by nine	3	4	1
+Q	What did my downstairs neighbor think I was doing early in the morning?	moving furniture	2	1	4
+Q	How did I quiet my evening practice for the people below me?	I switched to headphones	4	3	2
+
+@	map-project
+1	I drew my first little map of the neighborhood for our new mail carrier. The house numbers jump all over the place and I wanted to help her find the cottages behind the old dairy.
+2	I had all the houses in the right places on my neighborhood map, but I was guessing at the names of the smaller lanes. The person who helped me correct them was the barber on the corner.
+3	I made a trail map for the hiking group with places to refill bottles marked in blue. We were planning a long day out and I didn't want anyone carrying more water than they needed.
+4	Everyone liked the first draft of my map at the hiking group meeting. Their only request was that I show the steepest stretches of the trail, so I added a row of little triangles along those sections.
+Q	Who did I draw that first map of the neighborhood for?	our new mail carrier	1	2	3
+Q	Who helped me get the street names right on my neighborhood map?	the barber on the corner	2	1	4
+Q	What did I mark in blue on the map I made for the hiking group?	places to refill bottles	3	4	1
+Q	Any idea what the hiking group wanted me to add to my trail map?	the steepest stretches	4	3	2
+
+@	late-arrivals
+1	I left home a full hour early for Noor's talk and still missed the introduction. I went to the wrong campus, and by the time I worked out where the lecture was she was already on her second slide.
+2	I told Noor I was sorry I'd missed the start of her talk. After everyone else left she recorded a short recap on my phone so I could catch up on the train home.
+3	I was halfway through the first poem when Noor slipped into the back of the bookshop. She told me later that a parade blocked her street just as she was setting off for my reading.
+4	Noor arrived late to my reading and missed the part she'd been looking forward to. We sat on a bench behind the bookshop afterward and I read the first poem again just for her.
+Q	Why did I miss the start of Noor's talk?	I went to the wrong campus	1	2	3
+Q	What did Noor do for me after I missed part of her talk?	she recorded a short recap	2	1	4
+Q	What held Noor up on the way to my reading?	a parade blocked her street	3	4	1
+Q	How did I let Noor catch up on the bit of my reading she missed?	I read the first poem again	4	3	2

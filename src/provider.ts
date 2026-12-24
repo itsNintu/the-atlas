@@ -44,6 +44,7 @@ export class OpenAICompatible implements ExtractionProvider {
     let response: Response;
     try {
       response = await fetch(base.replace(/\/$/, "") + path, {
+        verbose:false,
         method: "POST",
         redirect: "manual",
         headers: {

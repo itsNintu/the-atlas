@@ -1,3 +1,7 @@
+import { needsRecallContext, personalQuestion, timelineRequest, type PersonalQuestion } from './recall-query.ts';
+import { relativeQuestion } from './recall-kinship.ts';
+import { describedActor } from './recall-specificity.ts';
+
 // Bounded, source-qualified entity/relation vocabulary shared by graph reads and recall.
 // This is deliberately an open triple model: unknown predicates/types remain valid.
 export const ENTITY_TYPE_PREDICATES = new Set(['is_a','instance_of','entity_type','has_type','type']);
@@ -12,7 +16,8 @@ const TYPE_ALIASES:Record<string,string>={
 const TYPE_PARENTS:Record<string,string[]>={dog:['pet'],cat:['pet']};
 export function canonicalEntityType(value:string){const n=norm(value);return TYPE_ALIASES[n]??n;}
 function withParents(types:Iterable<string>){const out=new Set<string>();for(const type of types){if(!type)continue;out.add(type);for(const parent of TYPE_PARENTS[type]??[])out.add(parent);}return [...out];}
-const FAMILY=new Set(['is_married_to','married_to','spouse_of','partner_of','parent_of','has_child','child_of','son_of','daughter_of','has_sibling','sibling_of','brother_of','sister_of','family_member','member_of_family']);
+const SIBLINGS=new Set(['has_sibling','has_brother','has_sister','sibling_of','brother_of','sister_of']);
+const FAMILY=new Set(['is_married_to','married_to','spouse_of','partner_of','parent_of','has_child','child_of','son_of','daughter_of','has_parent','has_mother','has_father',...SIBLINGS,'family_member','member_of_family']);
 const WORK_ROLE=new Set(['job_title','role','current_role','occupation','works_at','works_for','works_in','typically_works_with','is_interviewing_for','employed_by','employer','company','current_company']);
 const WORK_COMPANY=new Set(['on_trial_with','on_work_trial_with','trial_with','works_at','works_for','employed_by','employer','company','current_company','interviewing_with','interviewed_with','completed_interviews_with','received_offer_from','offer_from','worked_at','has_final_call_with','plans_work_trial_with','planned_work_trial_with','discussing_compensation_with','expects_work_trial_with','expects_remote_work_trial_with','expects_future_onsite_with']);
 const WORK_PROJECT=new Set(['maintains','builds','building','develops','developing','working_on','leads','leading','contributes_to','active_project','has_project','current_project','project','aspires_to_build']);
@@ -21,7 +26,7 @@ const WORK_DECISION=new Set(['decision','has_decision','active_decision','decide
 const LANGUAGES=new Set(['knows_basic','speaks','language','languages','fluent_in','reads']);
 const VEHICLES=new Set(['drives','owns_vehicle','has_car','has_motorcycle','motorcycle','vehicle']);
 const OWNERSHIP=new Set(['owns','owner_of','has','possesses']);
-const NAME=new Set(['name','named','called','has_name','pet_name']);
+const NAME=new Set(['name','named','called','has_name','pet_name','preferred_name','goes_by','nickname']);
 export type PredicateSignature={topics:string[];facet?:string;subjectTypes:string[];objectTypes:string[];ownership:boolean;typeRelation:boolean};
 export function predicateSignature(predicate:string):PredicateSignature{
  const p=norm(predicate),dynamic=/^has_(dog|cat|pet)$/.exec(p)?.[1];
@@ -34,11 +39,11 @@ export function predicateSignature(predicate:string):PredicateSignature{
   objectTypes:dynamic?[canonicalEntityType(dynamic)]:family?['person']:WORK_COMPANY.has(p)?['organization']:workProject?['project']:[],
   ownership:OWNERSHIP.has(p)||Boolean(dynamic),typeRelation:ENTITY_TYPE_PREDICATES.has(p)};
 }
-function textTopics(value:string){
+export function textTopics(value:string){
  // Functional health wording is not a request for the person's work domain.
  const t=tokens(value.replace(/\bworking\s+(?:as expected|properly|correctly|well|fine|at all)\b/gi,'')),has=(words:string[])=>words.some(w=>t.has(w)),topics:string[]=[];
  if(has(['pet','pets','dog','dogs','doggo','doggos','puppy','puppies','cat','cats','kitty','kitten','kittens']))topics.push('pet');
- if(has(['family','spouse','wife','husband','married','child','children','son','daughter','sibling','siblings','brother','sister','parent','parents']))topics.push('family');
+ if(has(['family','spouse','wife','husband','married','child','children','son','daughter','sibling','siblings','brother','sister','parent','parents','mother','father','mom','mum','dad']))topics.push('family');
  if(has(['work','working','building','developing','job','jobs','employment','employer','company','companies','business','role','roles','responsibility','responsibilities','decision','decisions','goal','goals','objective','objectives','interview','interviews','interviewing','offer','offers','trial','remote','onsite','compensation','relocation','travel']))topics.push('work');
  if(has(['language','languages','speak','speaks','fluent']))topics.push('language');
  if(has(['car','cars','vehicle','vehicles','motorcycle','motorcycles','bike','bikes']))topics.push('vehicle');
@@ -54,56 +59,94 @@ export function memoryEntityInfo(m:any,explicitSubject:string[]=[],explicitObjec
  return {subjectTypes,objectTypes,topics:[...topics],signature,objectEntity};
 }
 export type RecallMode='narrow'|'domain'|'profile'|'general';
-export type RecallPlan={mode:RecallMode;topics:string[];recentTopics:string[];entityTypes:string[];requiredType?:string;facets:string[];owner?:string;topicShift:boolean;includeHistory:boolean;context:string[]};
-const CONTEXT_REFERENCE=/\b(?:it|its|she|he|her|his|they|them|their|that|this|those|these|same|former|latter|back to)\b/i;
+export type RecallPlan={mode:RecallMode;topics:string[];recentTopics:string[];entityTypes:string[];requiredType?:string;facets:string[];owner?:string;question?:PersonalQuestion;relative?:ReturnType<typeof relativeQuestion>;actor?:ReturnType<typeof describedActor>;topicShift:boolean;includeHistory:boolean;context:string[]};
+// Current employment is narrower than the company facet, which also covers
+// interviews, historical stages, proposed trials and unaccepted offers.
+export const PERSONAL_FIELDS = {
+  employer: ['employer','current_employer','company','current_company','works_for','works_at','employed_by','employed_at','workplace','work_location'],
+  occupation: ['job','job_title','role','current_role','occupation','profession','works_as'],
+  language: ['speaks','language','languages','fluent_in','native_language'],
+  residence: ['lives_in','lives_at','resides_in','resides_at','based_in','current_city','residence'],
+  allergy: ['allergic_to','allergy','allergies','has_allergy','has_allergies','has_allergy_to','not_allergic_to','no_known_allergies'],
+  attitude: ['likes','dislikes','enjoys','prefers','loves','hates','avoids','preference'],
+  favorite: ['favorite','favourite','preferred','preference'],
+};
+const NOT_OWNER = new Set(
+  'what where when why how who whose it he she here there that let today yesterday tomorrow name spouse husband wife child son daughter brother sister sibling mom mum dad mother father parent'.split(' ')
+);
+function possessiveOwner(query: string) {
+  // Contractions can precede the actual possessor ("What's Ana's cat's name?").
+  for (const match of query.matchAll(/([\p{L}][\p{L}\p{M}\p{N}_-]*(?:['’][\p{L}\p{M}]+)*)['’]s(?![\p{L}\p{M}\p{N}])/giu)) {
+    let label = match[1];
+    if (NOT_OWNER.has(label.toLowerCase()) || ['dog','cat','pet','vehicle'].includes(canonicalEntityType(label))) continue;
+    // Preserve contiguous proper names. Treating "Ana María" as "María"
+    // would silently select someone else's property.
+    if (/^\p{Lu}/u.test(label)) {
+      const preceding = query.slice(0, match.index).trimEnd().split(/\s+/).slice(-4).reverse();
+      for (const part of preceding) {
+        if (!/^\p{Lu}[\p{L}\p{M}-]*$/u.test(part) || /^(?:is|are|did|does|has|do|can|about|and|or|remember|please|tell|my|ask|of|on|for)$/i.test(part) || NOT_OWNER.has(part.toLowerCase())) break;
+        label = part + ' ' + label;
+      }
+    }
+    return label;
+  }
+}
 function queryFacets(query:string){
  const q=query.normalize('NFKC').toLowerCase().replaceAll('_',' '),facets:string[]=[];
  if(/\b(?:spouse|wife|husband|married)\b/.test(q))facets.push('spouse');
  if(/\b(?:child|children|son|daughter)\b/.test(q))facets.push('child');
+ if(/\b(?:parent|parents|mother|father|mum|mom|dad)\b/.test(q))facets.push('parent');
  if(/\b(?:sibling|siblings|brother|sister)\b/.test(q))facets.push('sibling');
  if(/\brelationship\s+with\b/.test(q))facets.push('relationship');
  if(/\b(?:name|named|called)\b/.test(q))facets.push('name');
  if(/\b(?:breed|species)\b/.test(q))facets.push('breed');
  if(/\b(?:color|colour)\b/.test(q))facets.push('color');
- if(/\b(?:birthday|birth_date|born|age)\b/.test(q))facets.push('birth');
- if(/\b(?:owner|owns|belongs_to)\b/.test(q))facets.push('owner');
- if(/\b(?:responsibility|responsibilities|duties|responsible_for)\b/.test(q))facets.push('responsibility');
+ if(/\b(?:birthdays?|birth ?date|date of birth|birth ?place|place of birth|born|age|how old)\b/.test(q))facets.push('birth');
+ if(/\b(?:owner|owns|belongs to)\b/.test(q))facets.push('owner');
+ if(/\b(?:responsibility|responsibilities|duties|responsible for)\b/.test(q))facets.push('responsibility');
  if(/\b(?:decision|decisions|goal|goals|objective|objectives|priority|priorities)\b/.test(q))facets.push('decision');
  if(/\b(?:company|employer)\b/.test(q))facets.push('company');
- if(/\b(?:job_title|role|occupation)\b/.test(q))facets.push('role');
- if(/\b(?:project|projects|working_on|building|developing|maintains)\b/.test(q))facets.push('project');
+ if(/\b(?:job title|role|occupation)\b/.test(q))facets.push('role');
+ if(/\b(?:project|projects|working on|building|developing|maintains)\b/.test(q))facets.push('project');
  return [...new Set(facets)];
 }
-export function analyzeRecallQuery(query:string,recent:string[]=[]):RecallPlan{
- const q=query.normalize('NFKC'),lower=q.toLowerCase(),topics=textTopics(q),recentTopics=[...new Set(recent.flatMap(textTopics))];
- const profile=/\b(?:what do you know about me|tell me (?:everything |more )?about me|who am i|my (?:profile|background|details)|summari[sz]e me)\b/i.test(q);
+export function analyzeRecallQuery(query:string,recent:string[]=[],self?:string):RecallPlan{
+ const q=query.normalize('NFKC'),topics=textTopics(q),recentTopics=[...new Set(recent.flatMap(textTopics))];
+ const profile=/\b(?:what do you (?:know|remember) about me|tell me (?:everything |more )?about me|my (?:profile|background|details)|summari[sz]e me)\b|\bwho am i(?: again)?\s*[?.!]*$/i.test(q);
  const facets=queryFacets(q),workOverview=topics.includes('work')&&(/\b(?:talk about work|currently working|current (?:work|projects?|role|goals?|decisions?)|work details|what am i working on|active (?:projects?|goals?|decisions?)|work overview)\b/i.test(q)||!facets.length&&/\b(?:tell me about|what'?s happening in|discuss)\b/i.test(q));
  const types=[...new Set([...tokens(q)].map(canonicalEntityType).filter(t=>['dog','cat','pet','person','vehicle'].includes(t)))];
  const requiredType=types.includes('dog')?'dog':types.includes('cat')?'cat':types.includes('vehicle')?'vehicle':types.includes('pet')?'pet':undefined;
- const ownerMatch=/\b([\p{L}][\p{L}\p{N}_-]*)['’]s\b/iu.exec(q),ownerCandidate=ownerMatch?.[1];
- const owner=ownerCandidate&&!['what','who','whose','dog','doggos','doggo','cat','kitty','pet','name'].includes(ownerCandidate.toLowerCase())?ownerCandidate:undefined;
+ const relationship=Boolean(requiredType)||facets.some(f=>['parent','spouse','sibling','child'].includes(f));
+ const possessive=possessiveOwner(q),relative=relativeQuestion(q,self,possessive);
+ const question=relative ? relative.question : personalQuestion(q,self,possessive,relationship);
+ const owner=relative?relative.owner:question?question.owner:possessive??(/\b(?:my|mine|(?:am|was|do|did|have|can|should) i)\b/i.test(q)?self:undefined);
  const shiftMarker=/\b(?:back to|let'?s talk about|switch(?:ing)? to|change(?:d)? topic|instead)\b/i.test(q);
- const topicShift=Boolean(topics.length&&(shiftMarker||(recentTopics.length&&!topics.some(t=>recentTopics.includes(t)))));
- const includeHistory=/\b(?:former|formerly|previous|past|first job|used to|history|used_to)\b/i.test(q);
- const needsContext=CONTEXT_REFERENCE.test(q)||!topics.length&&tokens(q).size<=6;
+ const topicShift=Boolean(topics.length&&(shiftMarker||(!question?.pronoun&&recentTopics.length&&!topics.some(t=>recentTopics.includes(t)))));
+ const includeHistory=Boolean(relative?.former || question?.past || timelineRequest(q))||/\b(?:former|formerly|previous|past|first job|used to|history|used_to)\b/i.test(q);
+ const needsContext=!question?.antecedent&&needsRecallContext(q);
  const context=!topicShift&&needsContext?recent.filter((message,index)=>{
-  if(!topics.length)return true;const mt=textTopics(message);return !mt.length||mt.some(t=>topics.includes(t))||index===recent.length-1&&facets.length>0;
+  if(!topics.length||question?.pronoun)return true;const mt=textTopics(message);return !mt.length||mt.some(t=>topics.includes(t))||index===recent.length-1&&facets.length>0;
  }):[];
- const contextTopics=recent.map(textTopics).reverse().find(t=>t.length)??[];
- const mode:RecallMode=profile?'profile':workOverview||topics.includes('work')&&!facets.length?'domain':facets.length&&topics.length?'narrow':facets.some(f=>['name','breed','color','birth','owner','relationship'].includes(f))?'narrow':facets.length&&contextTopics.length?'narrow':'general';
+ const contextTopics=context.map(textTopics).reverse().find(t=>t.length)??[];
+ const mode:RecallMode=profile?'profile':question||relative?'narrow':workOverview||topics.includes('work')&&!facets.length?'domain':facets.length&&topics.length?'narrow':facets.some(f=>['name','breed','color','birth','owner','relationship'].includes(f))?'narrow':facets.length&&contextTopics.length?'narrow':'general';
  const contextTypes=types.length?types:context.length?[...new Set([...tokens(context.join(' '))].map(canonicalEntityType))]:[];
  const inheritedType=requiredType??contextTypes.find(t=>['dog','cat','vehicle','pet'].includes(t));
- return {mode,topics:topics.length?topics:context.length?contextTopics:[],recentTopics,entityTypes:types,requiredType:inheritedType,facets,owner,topicShift,includeHistory,context};
+ const actor = mode === 'general' ? describedActor(q) : undefined;
+ return {mode,topics:topics.length?topics:context.length?contextTopics:[],recentTopics,entityTypes:types,requiredType:inheritedType,facets,owner,question,relative,actor,topicShift,includeHistory,context};
 }
 export function recallQueryExpansion(plan:RecallPlan){
- const terms=new Set<string>();
+ if(plan.relative)return [plan.owner,...plan.relative.terms,...(plan.question ? PERSONAL_FIELDS[plan.question.field] : [])].join(' ');
+ if(plan.question&&!plan.question.linked)return [plan.owner,plan.question.coOwner,...PERSONAL_FIELDS[plan.question.field]].join(' ');
+ const terms=new Set<string>(plan.actor?.actions);
  if(plan.topics.includes('pet'))for(const term of ['pet','pets','dog','doggo','doggos','puppy','cat','kitty','kitten','has_pet','has_dog','has_cat','owns','name','named','called'])terms.add(term);
- if(plan.topics.includes('family'))for(const term of ['family','married','is_married_to','spouse','wife','husband','parent','parent_of','child','sibling','has_sibling','member_of_family'])terms.add(term);
+ if(plan.topics.includes('family'))for(const term of ['family','married','is_married_to','spouse','wife','husband','parent','parent_of','child','child_of','son_of','daughter_of','has_parent','has_mother','has_father','sibling',...SIBLINGS,'member_of_family'])terms.add(term);
  if(plan.topics.includes('work'))for(const term of ['work','job','job_title','role','employment','employed_by','employer','company','business','project','projects','maintains','builds','develops','working_on','responsibility','responsibilities','responsible_for','decision','active_decision','goal','objective','priority'])terms.add(term);
  if(plan.topics.includes('language'))for(const term of ['language','languages','speaks','knows_basic','fluent_in'])terms.add(term);
  if(plan.topics.includes('vehicle'))for(const term of ['vehicle','car','motorcycle','bike','drives','owns_vehicle'])terms.add(term);
  if(plan.facets.includes('company'))for(const term of ['company','employer','interviewing_with','completed_interviews_with','received_offer_from','offer','interviews'])terms.add(term);
- if(plan.facets.includes('name'))for(const term of ['name','named','called','has_name'])terms.add(term);
+ if(plan.facets.includes('name'))for(const term of ['name','named','called','has_name','goes_by','nickname'])terms.add(term);
+ if(plan.facets.includes('birth'))for(const term of ['birthday','birth_date','date_of_birth','born','birthplace','place_of_birth','age'])terms.add(term);
+ if(plan.facets.includes('color'))for(const term of ['color','colour'])terms.add(term);
  for(const facet of plan.facets)terms.add(facet);
  if(plan.owner)terms.add(plan.owner);
  return [...terms].join(' ');
@@ -113,7 +156,8 @@ export function directNameAnswer(m:any,plan:RecallPlan,info:MemoryEntityInfo){
  if(!plan.facets.includes('name'))return false;
  if(plan.owner&&norm(m.subject)!==norm(plan.owner))return false;
  const p=norm(m.predicate),sig=info.signature;
-  if (NAME.has(p))return !plan.owner&&Boolean(plan.requiredType)&&typeMatches(info.subjectTypes,plan.requiredType);
+ if(NAME.has(p))return plan.requiredType?!plan.owner&&typeMatches(info.subjectTypes,plan.requiredType):true;
+ if(!plan.requiredType)return false;
  if(!sig.ownership&&!sig.topics.includes('pet'))return false;
  // Generic ownership needs explicit type evidence; has_dog/has_cat carries its own.
  if(!sig.topics.includes('pet')&&!info.objectTypes.length)return false;
@@ -125,14 +169,15 @@ export function matchesRequestedFacet(m:any,plan:RecallPlan,info:MemoryEntityInf
   if(facet==='name')return directNameAnswer(m,plan,info);
   if(facet==='responsibility'||facet==='project'||facet==='role'||facet==='company'||facet==='decision')return info.signature.facet===facet;
   const p=norm(m.predicate);
-  if(plan.owner&&['spouse','child','sibling','relationship'].includes(facet)&&norm(m.subject)!==norm(plan.owner))return false;
+  if(plan.owner&&['spouse','child','parent','sibling','relationship'].includes(facet)&&norm(m.subject)!==norm(plan.owner))return false;
   if(facet==='spouse')return ['is_married_to','married_to','spouse_of','partner_of'].includes(p);
   if(facet==='child')return ['parent_of','has_child'].includes(p);
-  if(facet==='sibling')return ['has_sibling','sibling_of','brother_of','sister_of'].includes(p);
+  if(facet==='parent')return ['child_of','daughter_of','son_of','has_parent','has_mother','has_father'].includes(p);
+  if(facet==='sibling')return SIBLINGS.has(p);
   if(facet==='relationship')return FAMILY.has(p)||WORK_COMPANY.has(p)||p==='hopes_to_transition_to'||/^trial_duration_(?:at|with)_/.test(p);
-  if(facet==='breed')return /breed|species/.test(p);
-  if(facet==='color')return /color|colour/.test(p);
-  if(facet==='birth')return /birth|birthday|age/.test(p);
+  if(facet==='breed')return /(?:^|_)(?:breed|species)(?:_|$)/.test(p);
+  if(facet==='color')return /(?:^|_)colou?r(?:_|$)/.test(p);
+  if(facet==='birth')return /(?:^|_)(?:birth|birthday|birthdate|birthplace|born|age)(?:_|$)/.test(p);
   if(facet==='owner')return info.signature.ownership||/owner/.test(p);
   return false;
  });

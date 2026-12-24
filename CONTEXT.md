@@ -1,5 +1,48 @@
 # Current project context
 
+## 2026-12-24 Companion alpha in this checkout
+
+The [companion guide](docs/companion.md) covers the TypeScript and Python message
+loops, read-only stdio bridge, HTTP MCP and Claude Code hooks. Start with
+`bun run demo:companion` for a 19-scene synthetic walkthrough. The emotional
+state, including affection and concern about an ending, is simulated. Earlier
+opinions and changes of mind need surviving, attributed evidence.
+
+The host controls speaker verification, audience, capture and whether to expose
+personal details. Keep history withheld when the audience is uncertain.
+The optional local reader and embeddings are off by default. The
+[evaluation](docs/companion-evaluation.md) separates retrieval from the host's
+answer. The [local checks](docs/measurements.md) cover synthetic data.
+This checkout has not been deployed. Production extraction and host-specific
+behavior still need verification in the target installation.
+
+### Continuing in a fresh workspace
+
+Use the branch containing this entry. Read [AGENTS.md](AGENTS.md) and the
+[companion contract](docs/contract.md#companion-hosts) before changing behavior.
+With Bun 1.4.4, the following checks need no provider credentials or saved data.
+
+```sh
+bun install --frozen-lockfile
+bun run check
+bun run demo:companion
+bun test
+bun run test:e2e
+```
+
+For a retrieval baseline, run `bun --no-env-file examples/local-reader/measure.ts off stories`.
+The [reader guide](examples/local-reader/README.md) covers rebuilding the optional
+adapter from the committed synthetic curriculum. Weights, credentials and local
+databases stay outside Git. The [evaluation notes](docs/companion-evaluation.md#what-the-whole-lookup-costs)
+record the comparison. Track both missing and extra sources when changing recall.
+
+The next integration check is a supervised trial with a chosen host and a
+separate test workspace. Verify speaker and audience handling, inspect the
+worker's actual extraction decisions and test correction and forgetting.
+For retrieval work, start with questions that combine a personal incident
+with an earlier assistant opinion. Verify that removing either source leaves
+the remaining answer grounded and keeps nearby incidents out.
+
 ## 2026-11-24 MCP and Claude Code plugin - deployed
 
 Worker `99670c52-fdda-409b-b62c-e5cb1929f71e` (PR 1), then a protected operations restart: `/mcp` returned

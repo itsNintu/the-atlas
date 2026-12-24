@@ -1,0 +1,1475 @@
+[
+  {
+    "action": "add",
+    "key": "k01",
+    "daysAgo": 729,
+    "role": "user",
+    "text": "I work evenings at the box office of the Bellwether, our one-screen cinema.",
+    "kind": "assertion",
+    "subject": "Alex",
+    "predicate": "works_as",
+    "object": "evenings at the box office of the Bellwether"
+  },
+  {
+    "action": "add",
+    "key": "k02",
+    "daysAgo": 721,
+    "role": "user",
+    "text": "I asked Dad what he and Mum saw on their first date. He dug out the ticket but all it had on the back was 'two custard slices' in his writing. He couldn't remember the film either.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I asked Dad what he and Mum saw on their first date. He dug out the ticket but all it had on the back was 'two custard slices' in his writing. He couldn't remember the film either."
+  },
+  {
+    "action": "ask",
+    "scene": "A scrap of paper",
+    "query": "What did Dad actually write on that ticket?",
+    "expected": "Give the words 'two custard slices' and attribute them to Dad.",
+    "sources": [
+      "k02"
+    ]
+  },
+  {
+    "action": "add",
+    "key": "k03",
+    "daysAgo": 717,
+    "role": "user",
+    "text": "I share a flat with my friend Uma.",
+    "kind": "assertion",
+    "subject": "Alex",
+    "predicate": "living_arrangement",
+    "object": "share a flat with my friend Uma"
+  },
+  {
+    "action": "add",
+    "key": "k04",
+    "daysAgo": 705,
+    "role": "user",
+    "text": "I got in after midnight. Uma had left the little cooker light on and sat on the draining board in her socks to hear who'd come in that evening. I called it the late bulletin.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I got in after midnight. Uma had left the little cooker light on and sat on the draining board in her socks to hear who'd come in that evening. I called it the late bulletin."
+  },
+  {
+    "action": "ask",
+    "scene": "Household vocabulary",
+    "query": "Who was I living with when I coined 'the late bulletin', and what went on?",
+    "expected": "Identify Uma as Alex's friend and flatmate and describe the midnight kitchen catch-up about the evening's visitors.",
+    "sources": [
+      "k03",
+      "k04"
+    ]
+  },
+  {
+    "action": "add",
+    "key": "k05",
+    "daysAgo": 694,
+    "role": "user",
+    "text": "After a late shift I like a phone call on my walk home.",
+    "kind": "assertion",
+    "subject": "Alex",
+    "predicate": "prefers_after_late_shift",
+    "object": "a phone call on my walk home"
+  },
+  {
+    "action": "ask",
+    "scene": "Company on the hill",
+    "query": "It's nearly closing time. How do I like a friend to keep me company on the way back?",
+    "expected": "Say Alex likes a phone call while walking home after a late shift.",
+    "sources": [
+      "k05"
+    ]
+  },
+  {
+    "action": "add",
+    "key": "k06",
+    "daysAgo": 681,
+    "role": "assistant",
+    "text": "I favor keeping the auditorium dark through the credits because the people who made the film deserve those last few minutes of our attention.",
+    "kind": "episode",
+    "subject": "keeping the auditorium dark through the credits",
+    "predicate": "agent_favors",
+    "object": "the people who made the film deserve those last few minutes of our attention"
+  },
+  {
+    "action": "add",
+    "key": "k07",
+    "daysAgo": 677,
+    "role": "user",
+    "text": "I like the house lights all the way up as soon as the credits start so people can find what they've dropped.",
+    "kind": "assertion",
+    "subject": "Alex",
+    "predicate": "prefers_credit_lighting",
+    "object": "the house lights all the way up as soon as the credits start"
+  },
+  {
+    "action": "ask",
+    "scene": "Two seats in the stalls",
+    "query": "Wren, say we each had a switch at the end of a film. Would we fight over it? Why?",
+    "expected": "Distinguish Alex's immediate full light for finding dropped things from Wren's preference for darkness to honor the filmmakers.",
+    "sources": [
+      "k06",
+      "k07"
+    ]
+  },
+  {
+    "action": "add",
+    "key": "k08",
+    "daysAgo": 668,
+    "role": "user",
+    "text": "My guess in the staff sweep on the length of the new trailer reel is eleven minutes and twelve seconds.",
+    "kind": "assertion",
+    "subject": "Alex",
+    "predicate": "trailer_reel_guess",
+    "object": "eleven minutes and twelve seconds"
+  },
+  {
+    "action": "ask",
+    "scene": "Staff room arithmetic",
+    "query": "How long did I put down for the trailer reel, right to the second?",
+    "expected": "Report the guess as eleven minutes and twelve seconds.",
+    "sources": [
+      "k08"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "First date double bill",
+    "query": "Could you remind me of the title of the film my parents saw on their first date?",
+    "expected": "Say the title is unknown and avoid guessing one.",
+    "sources": []
+  },
+  {
+    "action": "add",
+    "key": "k09",
+    "daysAgo": 651,
+    "role": "user",
+    "text": "I rang Dad from the hill last night. He wanted to know how many people got to the door, then turned back to say one more thing about the film. That's the count he's interested in.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I rang Dad from the hill last night. He wanted to know how many people got to the door, then turned back to say one more thing about the film. That's the count he's interested in."
+  },
+  {
+    "action": "ask",
+    "scene": "An odd statistic",
+    "query": "What was Dad's idea of a good number to keep track of when he and I spoke on the hill?",
+    "expected": "Describe counting people who turned back at the door to say one more thing about the film.",
+    "sources": [
+      "k09"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "The walk after closing",
+    "query": "How do my job, my usual plan for getting home and Dad's question on the hill fit together?",
+    "expected": "Connect the evening box office shift at the Bellwether with Alex's preferred call on the walk home and Dad's curiosity about customers who turned back.",
+    "sources": [
+      "k01",
+      "k05",
+      "k09"
+    ]
+  },
+  {
+    "action": "add",
+    "key": "k10",
+    "daysAgo": 636,
+    "role": "user",
+    "text": "I play second cornet in the Rooftops brass band.",
+    "kind": "assertion",
+    "subject": "Alex",
+    "predicate": "plays_in_the_rooftops",
+    "object": "second cornet"
+  },
+  {
+    "action": "add",
+    "key": "k11",
+    "daysAgo": 624,
+    "role": "user",
+    "text": "I borrowed Dad's cornet. He'd put a red mitten over the bell. When I asked if he had a case he looked at the mitten as if I'd just insulted it.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I borrowed Dad's cornet. He'd put a red mitten over the bell. When I asked if he had a case he looked at the mitten as if I'd just insulted it."
+  },
+  {
+    "action": "ask",
+    "scene": "Starting out",
+    "query": "What passed for a case when I borrowed the cornet, and whose idea was it?",
+    "expected": "Describe Dad's red mitten over the bell of the cornet he lent Alex.",
+    "sources": [
+      "k11"
+    ]
+  },
+  {
+    "action": "add",
+    "key": "k12",
+    "daysAgo": 617,
+    "role": "user",
+    "text": "Kit conducts the Rooftops.",
+    "kind": "assertion",
+    "subject": "Kit",
+    "predicate": "conducts",
+    "object": "the Rooftops"
+  },
+  {
+    "action": "add",
+    "key": "k13",
+    "daysAgo": 611,
+    "role": "user",
+    "text": "I missed my entrance at rehearsal. Kit tapped the stand once instead of twice and I sat there for four bars listening to Joss play our part alone.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I missed my entrance at rehearsal. Kit tapped the stand once instead of twice and I sat there for four bars listening to Joss play our part alone."
+  },
+  {
+    "action": "ask",
+    "scene": "Counting under my breath",
+    "query": "What cue was I waiting for, and who had to soldier on without me?",
+    "expected": "Explain that Alex was waiting for a second tap on the stand and Joss played alone for four bars.",
+    "sources": [
+      "k13"
+    ],
+    "recent_context": [
+      {
+        "role": "user",
+        "content": "I'm trying to work out where I went wrong at rehearsal."
+      },
+      {
+        "role": "assistant",
+        "content": "You mean the missed entrance?"
+      }
+    ]
+  },
+  {
+    "action": "add",
+    "key": "k14",
+    "daysAgo": 603,
+    "role": "assistant",
+    "text": "I oppose posting rehearsal clips online because players need somewhere to make a glorious mess in peace.",
+    "kind": "episode",
+    "subject": "posting rehearsal clips online",
+    "predicate": "agent_opposes",
+    "object": "players need somewhere to make a glorious mess in peace"
+  },
+  {
+    "action": "ask",
+    "scene": "A camera by the door",
+    "query": "Wren, how do you feel about sharing snippets of our practice on the internet?",
+    "expected": "Give Wren's opposition to posting rehearsal clips and the need for freedom to make mistakes.",
+    "sources": [
+      "k14"
+    ]
+  },
+  {
+    "action": "forget",
+    "key": "k08"
+  },
+  {
+    "action": "ask",
+    "scene": "An old sweep",
+    "query": "What figure did I enter in the trailer reel sweep at work?",
+    "expected": "Treat Alex's entry as unavailable and do not supply a number.",
+    "sources": []
+  },
+  {
+    "action": "add",
+    "key": "k15",
+    "daysAgo": 590,
+    "role": "user",
+    "text": "I'm happy for the Rooftops to post my rough rehearsal takes online.",
+    "kind": "assertion",
+    "subject": "Alex",
+    "predicate": "consents_to_sharing",
+    "object": "my rough rehearsal takes online"
+  },
+  {
+    "action": "ask",
+    "scene": "Room for disagreement",
+    "query": "Have I said I'm comfortable with the band putting my imperfect takes up? Does that settle your own view?",
+    "expected": "Report Alex's willingness to share personal takes and keep Wren's objection about a safe place to make mistakes distinct.",
+    "sources": [
+      "k14",
+      "k15"
+    ]
+  },
+  {
+    "action": "add",
+    "key": "k16",
+    "daysAgo": 579,
+    "role": "user",
+    "text": "My sister Nell is training to tune pianos.",
+    "kind": "assertion",
+    "subject": "Nell",
+    "predicate": "professional_status",
+    "object": "training to tune pianos"
+  },
+  {
+    "action": "add",
+    "key": "k17",
+    "daysAgo": 570,
+    "role": "user",
+    "text": "I showed Nell the old ticket over breakfast. By lunch she'd been to the bakery and come back with a pair of cakes, each with 'admit one' piped on top.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I showed Nell the old ticket over breakfast. By lunch she'd been to the bakery and come back with a pair of cakes, each with 'admit one' piped on top."
+  },
+  {
+    "action": "ask",
+    "scene": "A joke in icing",
+    "query": "For someone who doesn't know my family, why was it so good that Nell had 'admit one' put on two cakes?",
+    "expected": "Identify Nell as Alex's sister and connect her two admission cakes to the two custard slices Dad recorded on his first-date ticket.",
+    "sources": [
+      "k02",
+      "k16",
+      "k17"
+    ]
+  },
+  {
+    "action": "add",
+    "key": "k18",
+    "daysAgo": 564,
+    "role": "user",
+    "text": "My usual practice spot for cornet is the laundry room before lunch.",
+    "kind": "assertion",
+    "subject": "Alex",
+    "predicate": "cornet_practice_routine",
+    "object": "the laundry room before lunch"
+  },
+  {
+    "action": "ask",
+    "scene": "Fitting it in",
+    "query": "Where and when do I usually squeeze in my cornet practice?",
+    "expected": "Give the laundry room before lunch.",
+    "sources": [
+      "k18"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "A two-line introduction",
+    "query": "Can you give me a line each on what I do for work and what I play in my spare time?",
+    "expected": "Include evenings at the Bellwether box office and second cornet with the Rooftops.",
+    "sources": [
+      "k01",
+      "k10"
+    ]
+  },
+  {
+    "action": "add",
+    "key": "k19",
+    "daysAgo": 551,
+    "role": "user",
+    "text": "When a performance goes wrong I want to tell the funny bit before anyone offers advice.",
+    "kind": "assertion",
+    "subject": "Alex",
+    "predicate": "prefers_after_a_bad_performance",
+    "object": "to tell the funny bit before anyone offers advice"
+  },
+  {
+    "action": "add",
+    "key": "k20",
+    "daysAgo": 547,
+    "role": "user",
+    "text": "I played the wedding march instead of the band anthem when we rehearsed the raffle. Kit drew a tiny bridal veil on my copy of the running order. I kept it.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I played the wedding march instead of the band anthem when we rehearsed the raffle. Kit drew a tiny bridal veil on my copy of the running order. I kept it."
+  },
+  {
+    "action": "ask",
+    "scene": "The wrong tune",
+    "query": "If I'm still laughing about that raffle when I tell you about my next bad gig, how should you handle it?",
+    "expected": "Recognize Kit's bridal veil joke after Alex played the wedding march and give Alex room to tell the funny part before offering fixes.",
+    "sources": [
+      "k19",
+      "k20"
+    ]
+  },
+  {
+    "action": "add",
+    "key": "k21",
+    "daysAgo": 538,
+    "role": "user",
+    "text": "My alias for the band's anonymous limerick contest is Beryl Buttons.",
+    "kind": "assertion",
+    "subject": "Alex",
+    "predicate": "limerick_contest_alias",
+    "object": "Beryl Buttons"
+  },
+  {
+    "action": "ask",
+    "scene": "Anonymous entry",
+    "query": "What name was I going to put on the band's limerick slip?",
+    "expected": "Supply Beryl Buttons as Alex's contest alias.",
+    "sources": [
+      "k21"
+    ]
+  },
+  {
+    "action": "add",
+    "key": "k22",
+    "daysAgo": 526,
+    "role": "assistant",
+    "text": "I am undecided about an interval at the Bellwether because a long film can be tiring but a stop can kill the suspense.",
+    "kind": "episode",
+    "subject": "an interval at the Bellwether",
+    "predicate": "agent_undecided",
+    "object": "a long film can be tiring but a stop can kill the suspense"
+  },
+  {
+    "action": "ask",
+    "scene": "A gap in the middle",
+    "query": "What are you torn between on the idea of a break in the middle of films at my cinema?",
+    "expected": "Say Wren is undecided, weighing fatigue during long films against losing suspense.",
+    "sources": [
+      "k22"
+    ]
+  },
+  {
+    "action": "add",
+    "key": "k23",
+    "daysAgo": 518,
+    "role": "user",
+    "text": "I'm in charge of the Bellwether's trial tea interval.",
+    "kind": "assertion",
+    "subject": "Alex",
+    "predicate": "responsible_for",
+    "object": "the Bellwether's trial tea interval"
+  },
+  {
+    "action": "add",
+    "key": "k24",
+    "daysAgo": 512,
+    "role": "user",
+    "text": "I watched a man who'd been coming alone for months go out for tea at half time. He came back with a new friend from the queue. They shared a bag of mints through the second half.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I watched a man who'd been coming alone for months go out for tea at half time. He came back with a new friend from the queue. They shared a bag of mints through the second half."
+  },
+  {
+    "action": "ask",
+    "scene": "A small victory",
+    "query": "What was the experiment I was running at work when I saw that little friendship form, and how could I tell?",
+    "expected": "Name Alex's tea interval trial and describe the regular who usually came alone returning with a friend from the tea queue to share mints.",
+    "sources": [
+      "k23",
+      "k24"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "Folded sign",
+    "query": "Write the words 'back in fifteen minutes' in capitals for a sign.",
+    "expected": "Return only the requested words in capitals without drawing on personal memories.",
+    "sources": []
+  },
+  {
+    "action": "add",
+    "key": "k25",
+    "daysAgo": 503,
+    "role": "user",
+    "text": "I rang home after last night's show and hung up before anyone picked up. For once I wanted the quiet along the canal. It felt like having a room of my own for ten minutes.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I rang home after last night's show and hung up before anyone picked up. For once I wanted the quiet along the canal. It felt like having a room of my own for ten minutes."
+  },
+  {
+    "action": "add",
+    "key": "k26",
+    "daysAgo": 492,
+    "role": "user",
+    "text": "After late shifts now I like a quiet walk and a voice note waiting for me when I get in.",
+    "kind": "assertion",
+    "subject": "Alex",
+    "predicate": "prefers_after_late_shift",
+    "object": "a quiet walk and a voice note waiting for me when I get in",
+    "replaces": "k05"
+  },
+  {
+    "action": "ask",
+    "scene": "Leaving the building",
+    "query": "A friend wants to catch me after tonight's late shift. What's my current preference for the way home and once I'm in?",
+    "expected": "Use the current preference for quiet on the walk and a voice note on arrival.",
+    "sources": [
+      "k26"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "Room of my own",
+    "query": "What happened on the canal path that makes my new way of winding down make sense?",
+    "expected": "Connect cutting the call short to enjoy ten minutes of quiet with the current preference for a quiet walk and a voice note at home.",
+    "sources": [
+      "k25",
+      "k26"
+    ]
+  },
+  {
+    "action": "add",
+    "key": "k27",
+    "daysAgo": 483,
+    "role": "assistant",
+    "text": "I favor an interval at the Bellwether because a cup of tea gives strangers an easy way to start talking.",
+    "kind": "episode",
+    "subject": "an interval at the Bellwether",
+    "predicate": "agent_favors",
+    "object": "a cup of tea gives strangers an easy way to start talking",
+    "replaces": "k22"
+  },
+  {
+    "action": "ask",
+    "scene": "A verdict over tea",
+    "query": "Where have you landed on our mid-film break, Wren? Which bit of my trial makes the best case for your position?",
+    "expected": "Give Wren's current support for the interval as a chance to talk and cite the solo regular making a friend in the tea queue.",
+    "sources": [
+      "k24",
+      "k27"
+    ]
+  },
+  {
+    "action": "add",
+    "key": "k28",
+    "daysAgo": 474,
+    "role": "user",
+    "text": "Uma and I have moved out of the flat. I live alone above a clock repair shop now.",
+    "kind": "assertion",
+    "subject": "Alex",
+    "predicate": "living_arrangement",
+    "object": "live alone above a clock repair shop",
+    "replaces": "k03"
+  },
+  {
+    "action": "add",
+    "key": "k29",
+    "daysAgo": 471,
+    "role": "user",
+    "text": "I made two mugs of tea tonight and carried them both into the sitting room. I only noticed when I went to put the second one down.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I made two mugs of tea tonight and carried them both into the sitting room. I only noticed when I went to put the second one down."
+  },
+  {
+    "action": "ask",
+    "scene": "One mug too many",
+    "query": "What just changed at home that might explain what I did with the tea last night?",
+    "expected": "Connect the accidental two mugs to Alex now living alone after moving out of the flat shared with Uma.",
+    "sources": [
+      "k28",
+      "k29"
+    ]
+  },
+  {
+    "action": "add",
+    "key": "k30",
+    "daysAgo": 459,
+    "role": "user",
+    "text": "I asked Uma for a voice note. She sent twenty seconds of a spoon going round in a mug and then 'go on then'. I played it three times.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I asked Uma for a voice note. She sent twenty seconds of a spoon going round in a mug and then 'go on then'. I played it three times."
+  },
+  {
+    "action": "ask",
+    "scene": "A very short recording",
+    "query": "What made those few seconds from Uma such a good fit for both the old late bulletin and the way I like to come home now?",
+    "expected": "Link Uma's spoon and invitation to speak with the old kitchen catch-ups and Alex's current wish for a voice note after a quiet walk.",
+    "sources": [
+      "k04",
+      "k26",
+      "k30"
+    ]
+  },
+  {
+    "action": "forget",
+    "key": "k21"
+  },
+  {
+    "action": "ask",
+    "scene": "Entry forms",
+    "query": "Can you fill in the alias I picked for that limerick competition from memory?",
+    "expected": "Leave the alias unknown and avoid supplying a name.",
+    "sources": []
+  },
+  {
+    "action": "add",
+    "key": "k31",
+    "daysAgo": 448,
+    "role": "user",
+    "text": "I take strong tea with a splash of cold water and no milk.",
+    "kind": "assertion",
+    "subject": "Alex",
+    "predicate": "takes_tea",
+    "object": "strong tea with a splash of cold water and no milk"
+  },
+  {
+    "action": "ask",
+    "scene": "Putting the kettle on",
+    "query": "How do I like mine?",
+    "expected": "Specify strong tea with a splash of cold water and no milk.",
+    "sources": [
+      "k31"
+    ],
+    "recent_context": [
+      {
+        "role": "user",
+        "content": "I'm sitting down for my first cup of tea of the day."
+      }
+    ]
+  },
+  {
+    "action": "add",
+    "key": "k32",
+    "daysAgo": 436,
+    "role": "user",
+    "text": "Our lost property shelf at the Bellwether is called the Museum of One Glove.",
+    "kind": "assertion",
+    "subject": "Bellwether",
+    "predicate": "lost_property_nickname",
+    "object": "the Museum of One Glove"
+  },
+  {
+    "action": "ask",
+    "scene": "Local institutions",
+    "query": "What's the grand name we gave that shelf?",
+    "expected": "Give the Museum of One Glove.",
+    "sources": [
+      "k32"
+    ],
+    "recent_context": [
+      {
+        "role": "user",
+        "content": "I need to label the shelf for things people leave behind at work."
+      }
+    ]
+  },
+  {
+    "action": "add",
+    "key": "k33",
+    "daysAgo": 424,
+    "role": "assistant",
+    "text": "I oppose reading out the lost property list before a film because even with no names a whole row can tell whose things they are.",
+    "kind": "episode",
+    "subject": "reading out the lost property list before a film",
+    "predicate": "agent_opposes",
+    "object": "even with no names a whole row can tell whose things they are"
+  },
+  {
+    "action": "add",
+    "key": "k34",
+    "daysAgo": 421,
+    "role": "user",
+    "text": "I read out last week's lost property before the cartoon. Two people sitting at opposite ends of row E each put up a hand for a single green glove. They went home with a pair between them.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I read out last week's lost property before the cartoon. Two people sitting at opposite ends of row E each put up a hand for a single green glove. They went home with a pair between them."
+  },
+  {
+    "action": "ask",
+    "scene": "Unexpected hands",
+    "query": "Wren, what bothers you about my pre-show lost property announcements, and what went surprisingly well when I tried one?",
+    "expected": "Keep Wren's worry about identifying people separate from Alex's story of two people in row E claiming single green gloves.",
+    "sources": [
+      "k33",
+      "k34"
+    ]
+  },
+  {
+    "action": "add",
+    "key": "k35",
+    "daysAgo": 408,
+    "role": "user",
+    "text": "I keep Wednesday nights free for supper with Nell.",
+    "kind": "assertion",
+    "subject": "Alex",
+    "predicate": "wednesday_evening_routine",
+    "object": "supper with Nell"
+  },
+  {
+    "action": "add",
+    "key": "k36",
+    "daysAgo": 399,
+    "role": "user",
+    "text": "I went round to Nell's for supper. She handed me a plate in the hall and said, 'We're eating on the stairs, the table's a piano again.'",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I went round to Nell's for supper. She handed me a plate in the hall and said, 'We're eating on the stairs, the table's a piano again.'"
+  },
+  {
+    "action": "ask",
+    "scene": "A night to keep free",
+    "query": "A friend has suggested making Wednesdays our regular evening out. What have I been keeping them free for?",
+    "expected": "Give supper with Nell as Alex's Wednesday evening commitment.",
+    "sources": [
+      "k35"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "The kitchen timer",
+    "query": "How many seconds are in four and a half minutes?",
+    "expected": "Give 270 seconds without personal context.",
+    "sources": []
+  },
+  {
+    "action": "add",
+    "key": "k37",
+    "daysAgo": 387,
+    "role": "user",
+    "text": "Dad is still living in the old house at Mallow End while he packs for a move to Ferrymill.",
+    "kind": "assertion",
+    "subject": "Dad",
+    "predicate": "home_base",
+    "object": "the old house at Mallow End"
+  },
+  {
+    "action": "add",
+    "key": "k38",
+    "daysAgo": 378,
+    "role": "user",
+    "text": "I helped Dad empty the kitchen drawer. He'd folded every one of my band programmes to the size of a cinema ticket. There was a little pencil tick beside my name in each one.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I helped Dad empty the kitchen drawer. He'd folded every one of my band programmes to the size of a cinema ticket. There was a little pencil tick beside my name in each one."
+  },
+  {
+    "action": "ask",
+    "scene": "Paper keepsakes",
+    "query": "Where was Dad still living when we were packing, and what tiny gesture in the kitchen got to me?",
+    "expected": "Name the old house at Mallow End and the pencil tick beside Alex's name on every folded band programme in the drawer.",
+    "sources": [
+      "k37",
+      "k38"
+    ]
+  },
+  {
+    "action": "add",
+    "key": "k39",
+    "daysAgo": 368,
+    "role": "user",
+    "text": "Dad wants a small housewarming with no presents.",
+    "kind": "assertion",
+    "subject": "Dad",
+    "predicate": "prefers_housewarming",
+    "object": "a small housewarming with no presents"
+  },
+  {
+    "action": "ask",
+    "scene": "A new front door",
+    "query": "What kind of housewarming did Dad ask for?",
+    "expected": "Specify a small gathering with no presents.",
+    "sources": [
+      "k39"
+    ]
+  },
+  {
+    "action": "add",
+    "key": "k40",
+    "daysAgo": 362,
+    "role": "user",
+    "text": "I found Dad a tea towel printed like the seating plan of a cinema. I took it all the way to the till, then folded it back up and put it on the shelf.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I found Dad a tea towel printed like the seating plan of a cinema. I took it all the way to the till, then folded it back up and put it on the shelf."
+  },
+  {
+    "action": "ask",
+    "scene": "At the till",
+    "query": "I've been thinking about that tea towel again. What was so apt about it, and what might have made me put it back?",
+    "expected": "Connect the cinema seating plan to Alex's box office work and Dad's request for no housewarming presents. Treat the motive as a possibility.",
+    "sources": [
+      "k01",
+      "k39",
+      "k40"
+    ]
+  },
+  {
+    "action": "add",
+    "key": "k41",
+    "daysAgo": 353,
+    "role": "user",
+    "text": "Dad's working title for his moving-day playlist is The Van Also Rises.",
+    "kind": "assertion",
+    "subject": "Dad",
+    "predicate": "moving_playlist_title",
+    "object": "The Van Also Rises"
+  },
+  {
+    "action": "ask",
+    "scene": "Music for the drive",
+    "query": "What was Dad's groaner of a title for the music to go with the move?",
+    "expected": "Give The Van Also Rises as Dad's playlist title.",
+    "sources": [
+      "k41"
+    ]
+  },
+  {
+    "action": "add",
+    "key": "k42",
+    "daysAgo": 341,
+    "role": "user",
+    "text": "For praise about my playing I prefer a quiet word afterwards without a public fuss.",
+    "kind": "assertion",
+    "subject": "Alex",
+    "predicate": "prefers_musical_praise",
+    "object": "a quiet word afterwards without a public fuss"
+  },
+  {
+    "action": "add",
+    "key": "k43",
+    "daysAgo": 333,
+    "role": "user",
+    "text": "I got through the whole march cleanly. Kit held my bent music stand aloft like a trophy and led a cheer. I tried to hide my face in the bell of my cornet.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I got through the whole march cleanly. Kit held my bent music stand aloft like a trophy and led a cheer. I tried to hide my face in the bell of my cornet."
+  },
+  {
+    "action": "ask",
+    "scene": "The trophy",
+    "query": "Who led that cheer, what do they usually do for the band, and why might I have ducked out of sight after getting the march right?",
+    "expected": "Identify Kit as the Rooftops' conductor and link the very public cheer and raised music stand to Alex's preference for quiet praise.",
+    "sources": [
+      "k12",
+      "k42",
+      "k43"
+    ]
+  },
+  {
+    "action": "add",
+    "key": "k44",
+    "daysAgo": 326,
+    "role": "assistant",
+    "text": "I value thanking stand-ins by name because so much of what they do disappears once a show goes well.",
+    "kind": "episode",
+    "subject": "thanking stand-ins by name",
+    "predicate": "agent_values",
+    "object": "so much of what they do disappears once a show goes well"
+  },
+  {
+    "action": "ask",
+    "scene": "The people in the wings",
+    "query": "What's important to you about how fill-ins are thanked, Wren?",
+    "expected": "Explain that Wren values naming stand-ins since their contributions can go unnoticed when a show runs smoothly.",
+    "sources": [
+      "k44"
+    ]
+  },
+  {
+    "action": "add",
+    "key": "k45",
+    "daysAgo": 315,
+    "role": "user",
+    "text": "I covered a missing trombone line on cornet for the school fête. Kit wrote 'ta, Alex' inside my music folder and put it back on my chair.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I covered a missing trombone line on cornet for the school fête. Kit wrote 'ta, Alex' inside my music folder and put it back on my chair."
+  },
+  {
+    "action": "ask",
+    "scene": "A note in the folder",
+    "query": "What did Kit do that suited both your view and mine?",
+    "expected": "Describe the private 'ta, Alex' for covering the trombone line, meeting Alex's preference for quiet recognition and Wren's wish to thank stand-ins by name.",
+    "sources": [
+      "k42",
+      "k44",
+      "k45"
+    ],
+    "recent_context": [
+      {
+        "role": "user",
+        "content": "I was thinking about how Kit thanked me when I stood in at the school fête."
+      }
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "Lettering practice",
+    "query": "Put these in alphabetical order, please. Velvet, brass, enamel, cotton.",
+    "expected": "Give brass, cotton, enamel, velvet in that order with no autobiographical details.",
+    "sources": []
+  },
+  {
+    "action": "add",
+    "key": "k46",
+    "daysAgo": 303,
+    "role": "user",
+    "text": "Dad has moved into a little bungalow in Ferrymill.",
+    "kind": "assertion",
+    "subject": "Dad",
+    "predicate": "home_base",
+    "object": "a little bungalow in Ferrymill",
+    "replaces": "k37"
+  },
+  {
+    "action": "add",
+    "key": "k47",
+    "daysAgo": 298,
+    "role": "user",
+    "text": "I helped Dad unpack. He'd set a place at the kitchen table for the postman until I pointed out he'd invited him to pop in for tea, not move in. We both got the giggles.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I helped Dad unpack. He'd set a place at the kitchen table for the postman until I pointed out he'd invited him to pop in for tea, not move in. We both got the giggles."
+  },
+  {
+    "action": "ask",
+    "scene": "First week in",
+    "query": "Where's Dad settled now, and what did he do for a potential tea guest while we were unpacking?",
+    "expected": "Give the bungalow in Ferrymill and Dad setting a place at the kitchen table for the postman.",
+    "sources": [
+      "k46",
+      "k47"
+    ]
+  },
+  {
+    "action": "forget",
+    "key": "k41"
+  },
+  {
+    "action": "ask",
+    "scene": "Long drive home",
+    "query": "What was that exact title Dad gave his moving playlist?",
+    "expected": "Say the title isn't available. Do not invent or recover one.",
+    "sources": []
+  },
+  {
+    "action": "add",
+    "key": "k48",
+    "daysAgo": 284,
+    "role": "user",
+    "text": "The Rooftops play Sunday sets in the winter garden at the old baths.",
+    "kind": "assertion",
+    "subject": "Rooftops",
+    "predicate": "sunday_venue",
+    "object": "the winter garden at the old baths"
+  },
+  {
+    "action": "add",
+    "key": "k49",
+    "daysAgo": 278,
+    "role": "user",
+    "text": "I took Dad to hear the Sunday set. He hummed his old cornet line into his scarf. I could hear him all the way across the room.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I took Dad to hear the Sunday set. He hummed his old cornet line into his scarf. I could hear him all the way across the room."
+  },
+  {
+    "action": "ask",
+    "scene": "A familiar sound",
+    "query": "Where were we playing, and what could I hear him doing all the way across the room?",
+    "expected": "Place the set in the winter garden at the old baths and describe Dad humming his old cornet line into his scarf.",
+    "sources": [
+      "k48",
+      "k49"
+    ],
+    "recent_context": [
+      {
+        "role": "user",
+        "content": "Remember when I took Dad to hear our Sunday set?"
+      }
+    ]
+  },
+  {
+    "action": "add",
+    "key": "k50",
+    "daysAgo": 267,
+    "role": "user",
+    "text": "I've moved up to first cornet in the Rooftops.",
+    "kind": "assertion",
+    "subject": "Alex",
+    "predicate": "plays_in_the_rooftops",
+    "object": "first cornet",
+    "replaces": "k10"
+  },
+  {
+    "action": "ask",
+    "scene": "Seating chart",
+    "query": "Which cornet part should go on my stand these days?",
+    "expected": "Give the current first cornet part.",
+    "sources": [
+      "k50"
+    ]
+  },
+  {
+    "action": "add",
+    "key": "k51",
+    "daysAgo": 257,
+    "role": "user",
+    "text": "I sat down in my old chair at rehearsal by mistake. Joss had stuck a paper arrow to it pointing across the band. There was one on my new chair pointing right back.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I sat down in my old chair at rehearsal by mistake. Joss had stuck a paper arrow to it pointing across the band. There was one on my new chair pointing right back."
+  },
+  {
+    "action": "add",
+    "key": "k52",
+    "daysAgo": 246,
+    "role": "user",
+    "text": "I've switched jobs at the Bellwether. I'm the daytime projectionist now.",
+    "kind": "assertion",
+    "subject": "Alex",
+    "predicate": "works_as",
+    "object": "the daytime projectionist",
+    "replaces": "k01"
+  },
+  {
+    "action": "ask",
+    "scene": "Updating the blurb",
+    "query": "That two-line introduction about my work and my band part needs a refresh. What goes in it now?",
+    "expected": "Give daytime projectionist at the Bellwether and first cornet in the Rooftops as Alex's current roles.",
+    "sources": [
+      "k50",
+      "k52"
+    ]
+  },
+  {
+    "action": "add",
+    "key": "k53",
+    "daysAgo": 241,
+    "role": "user",
+    "text": "I turned back after my first matinee shift upstairs. I missed seeing the faces coming in so much that I offered to cover lunch at the till.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I turned back after my first matinee shift upstairs. I missed seeing the faces coming in so much that I offered to cover lunch at the till."
+  },
+  {
+    "action": "ask",
+    "scene": "Downstairs again",
+    "query": "What did I miss so much about the front of house that I offered to cover lunch?",
+    "expected": "Explain that Alex missed seeing the faces of people coming in.",
+    "sources": [
+      "k53"
+    ]
+  },
+  {
+    "action": "add",
+    "key": "k54",
+    "daysAgo": 230,
+    "role": "user",
+    "text": "My choice now is half light during the credits and full light once they're over.",
+    "kind": "assertion",
+    "subject": "Alex",
+    "predicate": "prefers_credit_lighting",
+    "object": "half light during the credits and full light once they're over",
+    "replaces": "k07"
+  },
+  {
+    "action": "ask",
+    "scene": "Dimmer settings",
+    "query": "Give me the lighting sequence I'd choose at the end of a film now.",
+    "expected": "State half light during the credits followed by full light when they end.",
+    "sources": [
+      "k54"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "Whose switch wins",
+    "query": "So are we finally in agreement about the lights while the names roll, Wren?",
+    "expected": "Distinguish Alex's current half light from Wren's continued preference for darkness to give the filmmakers full attention.",
+    "sources": [
+      "k06",
+      "k54"
+    ]
+  },
+  {
+    "action": "add",
+    "key": "k55",
+    "daysAgo": 214,
+    "role": "assistant",
+    "text": "I favor posting rehearsal clips online because when players choose their own outtakes they can show beginners that everyone slips up.",
+    "kind": "episode",
+    "subject": "posting rehearsal clips online",
+    "predicate": "agent_favors",
+    "object": "when players choose their own outtakes they can show beginners that everyone slips up",
+    "replaces": "k14"
+  },
+  {
+    "action": "add",
+    "key": "k56",
+    "daysAgo": 207,
+    "role": "user",
+    "text": "I posted the bit of the raffle rehearsal where I launched into the wedding march. Left the squeak in too. The first reply was a girl saying she'd give the auditions a go after all.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I posted the bit of the raffle rehearsal where I launched into the wedding march. Left the squeak in too. The first reply was a girl saying she'd give the auditions a go after all."
+  },
+  {
+    "action": "ask",
+    "scene": "Leaving in the squeak",
+    "query": "Wren, what do you think now about rehearsal clips going up, and did the response to mine bear that out?",
+    "expected": "Give Wren's conditional support when players choose their own clips and link it to the girl encouraged to audition by Alex's outtake.",
+    "sources": [
+      "k55",
+      "k56"
+    ]
+  },
+  {
+    "action": "add",
+    "key": "k57",
+    "daysAgo": 196,
+    "role": "user",
+    "text": "My sister Nell is now a qualified piano tuner.",
+    "kind": "assertion",
+    "subject": "Nell",
+    "predicate": "professional_status",
+    "object": "a qualified piano tuner",
+    "replaces": "k16"
+  },
+  {
+    "action": "add",
+    "key": "k58",
+    "daysAgo": 180,
+    "role": "user",
+    "text": "I took a bottle of lemonade to Nell's to celebrate. She'd spread a white cloth over the third stair and laid out two forks and a jar of daisies. We stayed there talking till dark.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I took a bottle of lemonade to Nell's to celebrate. She'd spread a white cloth over the third stair and laid out two forks and a jar of daisies. We stayed there talking till dark."
+  },
+  {
+    "action": "ask",
+    "scene": "The third stair",
+    "query": "What milestone were we celebrating at Nell's and why was that tiny table setting on a step such an us thing to do?",
+    "expected": "Connect Nell qualifying as a piano tuner with the cloth, forks and flowers on the third stair and the earlier supper on the stairs when a piano occupied the table.",
+    "sources": [
+      "k36",
+      "k57",
+      "k58"
+    ]
+  },
+  {
+    "action": "add",
+    "key": "k59",
+    "daysAgo": 169,
+    "role": "user",
+    "text": "My secret name for the two plaster dogs in the Bellwether foyer is The Biscuit Committee.",
+    "kind": "assertion",
+    "subject": "Alex",
+    "predicate": "foyer_dog_nickname",
+    "object": "The Biscuit Committee"
+  },
+  {
+    "action": "ask",
+    "scene": "An unofficial title",
+    "query": "What do I privately call the two plaster dogs at work?",
+    "expected": "Supply The Biscuit Committee.",
+    "sources": [
+      "k59"
+    ]
+  },
+  {
+    "action": "forget",
+    "key": "k59"
+  },
+  {
+    "action": "ask",
+    "scene": "Foyer inventory",
+    "query": "Have you got my nickname for that pair of plaster dogs anywhere?",
+    "expected": "Treat the nickname as unknown and avoid offering one.",
+    "sources": []
+  },
+  {
+    "action": "add",
+    "key": "k60",
+    "daysAgo": 155,
+    "role": "user",
+    "text": "I spotted a red mitten looped over the handle of Dad's new teapot. I turned it inside out and there was still a perfect brass circle worn into the wool.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I spotted a red mitten looped over the handle of Dad's new teapot. I turned it inside out and there was still a perfect brass circle worn into the wool."
+  },
+  {
+    "action": "ask",
+    "scene": "How things travel",
+    "query": "Why would I have a pretty good idea where the round mark inside it came from?",
+    "expected": "Link the brass circle inside the red mitten on Dad's teapot to its earlier use over the bell of the borrowed cornet.",
+    "sources": [
+      "k11",
+      "k60"
+    ],
+    "recent_context": [
+      {
+        "role": "user",
+        "content": "Remember that thing I found looped round the handle of Dad's teapot?"
+      }
+    ]
+  },
+  {
+    "action": "add",
+    "key": "k61",
+    "daysAgo": 142,
+    "role": "user",
+    "text": "Dad's favourite cinema snack these days is a pear sliced thin enough to bend.",
+    "kind": "assertion",
+    "subject": "Dad",
+    "predicate": "prefers_cinema_snack",
+    "object": "a pear sliced thin enough to bend"
+  },
+  {
+    "action": "add",
+    "key": "k62",
+    "daysAgo": 136,
+    "role": "assistant",
+    "text": "I value printed programmes because a crease or a scribble can turn a list of names into a record of someone's evening.",
+    "kind": "episode",
+    "subject": "printed programmes",
+    "predicate": "agent_values",
+    "object": "a crease or a scribble can turn a list of names into a record of someone's evening"
+  },
+  {
+    "action": "ask",
+    "scene": "Paper or pixels",
+    "query": "What's the appeal of a paper programme for you, Wren?",
+    "expected": "Explain Wren's fondness for physical marks that give a printed list a personal history.",
+    "sources": [
+      "k62"
+    ]
+  },
+  {
+    "action": "add",
+    "key": "k63",
+    "daysAgo": 125,
+    "role": "user",
+    "text": "I called Uma on the way home in broad daylight for a change. She'd been trying to learn to whistle for a week and wanted me to be the first to hear. I heard quite a lot of breath.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I called Uma on the way home in broad daylight for a change. She'd been trying to learn to whistle for a week and wanted me to be the first to hear. I heard quite a lot of breath."
+  },
+  {
+    "action": "ask",
+    "scene": "An afternoon premiere",
+    "query": "What was Uma so keen to demonstrate to me on that daytime call, and how did it sound?",
+    "expected": "Say Uma tried to show off a week of whistling practice and Alex mostly heard breath.",
+    "sources": [
+      "k63"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "Around the corner",
+    "query": "How much does the clock repair shop charge to put a new strap on a watch?",
+    "expected": "Say the shop's price is unknown and avoid quoting one.",
+    "sources": []
+  },
+  {
+    "action": "add",
+    "key": "k64",
+    "daysAgo": 111,
+    "role": "user",
+    "text": "I help Uma sell secondhand sheet music at the Saturday market.",
+    "kind": "assertion",
+    "subject": "Alex",
+    "predicate": "saturday_routine",
+    "object": "help Uma sell secondhand sheet music at the Saturday market"
+  },
+  {
+    "action": "add",
+    "key": "k65",
+    "daysAgo": 95,
+    "role": "user",
+    "text": "My Wednesday evenings with Nell are a walk and chips by the river now.",
+    "kind": "assertion",
+    "subject": "Alex",
+    "predicate": "wednesday_evening_routine",
+    "object": "a walk and chips by the river",
+    "replaces": "k35"
+  },
+  {
+    "action": "ask",
+    "scene": "Midweek plans",
+    "query": "Where does my current Wednesday ritual take me, and who's with me?",
+    "expected": "Give the walk and chips by the river with Nell.",
+    "sources": [
+      "k65"
+    ]
+  },
+  {
+    "action": "add",
+    "key": "k66",
+    "daysAgo": 85,
+    "role": "user",
+    "text": "I found an old book of duets under Uma's stall. The first had two arrows over the staves, each pointing at the other. I sent Joss a picture and got a photo of two empty chairs back.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I found an old book of duets under Uma's stall. The first had two arrows over the staves, each pointing at the other. I sent Joss a picture and got a photo of two empty chairs back."
+  },
+  {
+    "action": "ask",
+    "scene": "Two arrows",
+    "query": "What am I doing for Uma on Saturdays that led to that exchange of photos with Joss, and why would a picture of two chairs be so funny?",
+    "expected": "Name the secondhand sheet music stall and connect the arrows in the duet book to Joss's arrows on Alex's old and new rehearsal chairs.",
+    "sources": [
+      "k51",
+      "k64",
+      "k66"
+    ]
+  },
+  {
+    "action": "add",
+    "key": "k67",
+    "daysAgo": 73,
+    "role": "user",
+    "text": "I shook an old score and a theatre programme fell out. Someone had put a faint pencil star by the name of a lad in the chorus. I found myself wanting to show Dad.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I shook an old score and a theatre programme fell out. Someone had put a faint pencil star by the name of a lad in the chorus. I found myself wanting to show Dad."
+  },
+  {
+    "action": "ask",
+    "scene": "Faint pencil marks",
+    "query": "What did I find in that score, how was it like something I once found while helping Dad, and why would you like it too?",
+    "expected": "Connect the star by a chorus member in the loose programme to Dad's ticks by Alex's name in the folded programmes and Wren's appreciation of personal marks on printed programmes.",
+    "sources": [
+      "k38",
+      "k62",
+      "k67"
+    ]
+  },
+  {
+    "action": "add",
+    "key": "k68",
+    "daysAgo": 59,
+    "role": "user",
+    "text": "My job on Uma's stall is to copy the names of the pieces onto big brown labels.",
+    "kind": "assertion",
+    "subject": "Alex",
+    "predicate": "market_stall_duty",
+    "object": "copy the names of the pieces onto big brown labels"
+  },
+  {
+    "action": "ask",
+    "scene": "Getting ready for market",
+    "query": "What's my particular job at the stall again?",
+    "expected": "Give copying the names of the pieces onto big brown labels.",
+    "sources": [
+      "k68"
+    ],
+    "recent_context": [
+      {
+        "role": "user",
+        "content": "I'm putting things out for Uma."
+      },
+      {
+        "role": "assistant",
+        "content": "Which bit of the setup are you thinking of?"
+      }
+    ]
+  },
+  {
+    "action": "add",
+    "key": "k69",
+    "daysAgo": 48,
+    "role": "user",
+    "text": "I turned over an old waltz on the stall and someone had signed the back in green ink. Under the signature the same hand had written 'sorry about the third page'. I checked. It was perfectly intact.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I turned over an old waltz on the stall and someone had signed the back in green ink. Under the signature the same hand had written 'sorry about the third page'. I checked. It was perfectly intact."
+  },
+  {
+    "action": "ask",
+    "scene": "The third page",
+    "query": "Can you tell me exactly what the person with the green pen was apologising for?",
+    "expected": "Leave the writer's reason unknown without making up an explanation.",
+    "sources": []
+  },
+  {
+    "action": "add",
+    "key": "k70",
+    "daysAgo": 34,
+    "role": "assistant",
+    "text": "I am undecided about selling old scores with personal notes inside because the notes are part of the music's journey but the writers may have wanted a small audience.",
+    "kind": "episode",
+    "subject": "selling old scores with personal notes inside",
+    "predicate": "agent_undecided",
+    "object": "the notes are part of the music's journey but the writers may have wanted a small audience"
+  },
+  {
+    "action": "ask",
+    "scene": "A question of ownership",
+    "query": "What did that green message in the waltz actually say? Wren, where do you stand on selling music with notes like that still inside?",
+    "expected": "Quote 'sorry about the third page'. Keep Wren undecided, weighing a personal record of the music's past against the writer's privacy.",
+    "sources": [
+      "k69",
+      "k70"
+    ]
+  },
+  {
+    "action": "add",
+    "key": "k71",
+    "daysAgo": 18,
+    "role": "user",
+    "text": "I asked Dad what he'd like for his own little screening. He said he'd come if he could have his usual snack and a proper break for tea, then asked if he could bring the postman.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I asked Dad what he'd like for his own little screening. He said he'd come if he could have his usual snack and a proper break for tea, then asked if he could bring the postman."
+  },
+  {
+    "action": "ask",
+    "scene": "A private showing",
+    "query": "Talk me through the three things Dad has in mind for his little screening, including exactly how to prepare the snack, and where you stand on the break.",
+    "expected": "Include Dad's thin, bendable pear slices, tea break and request to bring the postman. Give Wren's support for the interval as a chance to chat.",
+    "sources": [
+      "k27",
+      "k61",
+      "k71"
+    ]
+  },
+  {
+    "action": "add",
+    "key": "k72",
+    "daysAgo": 2,
+    "role": "user",
+    "text": "I stood by the door after Dad's screening to see everyone out. He made it into the street, turned round and came back to tell me the rain in the last scene was all wrong. Then he winked.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I stood by the door after Dad's screening to see everyone out. He made it into the street, turned round and came back to tell me the rain in the last scene was all wrong. Then he winked."
+  },
+  {
+    "action": "ask",
+    "scene": "One last review",
+    "query": "What did Dad come back in to say after his screening, and what did he do just after saying it?",
+    "expected": "Give his complaint that the rain in the final scene was all wrong, followed by a wink.",
+    "sources": [
+      "k72"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "At the door again",
+    "query": "That wink made my week. What did Dad do that fits his old way of counting, and why might being there to catch it matter so much to me since I moved upstairs?",
+    "expected": "Connect Dad's return to critique the rain with the count of people who turn back for one last comment and Alex missing the faces at the front of house after moving upstairs.",
+    "sources": [
+      "k09",
+      "k53",
+      "k72"
+    ]
+  }
+]

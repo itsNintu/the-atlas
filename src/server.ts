@@ -1,14 +1,20 @@
+import { configuredReader } from "./local-reader.ts";
 import { setting, databasePath } from "./config.ts";
 import { Store } from "./store.ts";
 import { App } from "./app.ts";
 import { Worker } from "./worker.ts";
-import { MemoryWorker } from "./memory.ts";
+import { MemoryWorker, memoryTokens } from "./memory.ts";
 import { SCHEMA_VERSION } from "./schema.ts";
 
+const reader=configuredReader();
 const store = new Store(databasePath());
 const app = new App(store),
   worker = new Worker(store),
   memoryWorker = new MemoryWorker(store);
+if (reader) app.memory.reader=reader;
+// Pay the one-time BPE construction cost before readiness on the persistent
+// server. Worker imports and offline commands keep their lazy initialization.
+memoryTokens("");
 const server = Bun.serve({
   hostname: setting("HOST") ?? "127.0.0.1",
   port: Number(setting("PORT") ?? 8787),

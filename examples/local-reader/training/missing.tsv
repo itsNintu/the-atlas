@@ -1,0 +1,1922 @@
+# Synthetic episode passages and questions. Each group starts a numbered list of text fragments.
+# Q rows have a question, answer span (or -), first passage, then alternatives. Numbers join fragments in order.
+
+@	moment-tarts
+1	Effie stood on my doorstep balancing a batch of lemon tarts and wondering if she could use my oven.
+2	I told her she'd be sharing it with a loaf of rye.
+3	Being her first call left me ridiculously pleased with myself.
+4	The minute she put the tray down, the smallest tart tipped over and lost its filling.
+5	My neighbor Effie arrived with a tray of lemon tarts and asked to borrow my oven for ten minutes.
+6	I knew it was her from the little tune she taps on the glass.
+7	This was the first time Effie had come to me for a favor.
+8	Effie put the tray down with the smallest tart right on the edge.
+9	I called my reply out to her through the screen door from the hall.
+10	Even before I opened the door, I was sure it was Effie outside.
+Q	How did I feel about being the neighbor Effie came to for oven space?	ridiculously pleased with myself	1 2 3 4	5 6 2 4	1 2 7 4
+Q	What happened to the smallest tart when Effie set the tray down in my kitchen?	tipped over and lost its filling	5 3 4	1 2 3	5 3 8
+Q	What did I say back when Effie asked to use my oven?	she'd be sharing it with a loaf of rye	1 6 2	5 6 3	1 6 9
+Q	How did I recognize Effie before I opened the door for the tarts?	the little tune she taps on the glass	5 6	1 4	5 10
+
+@	moment-purple-laces
+1	Cal had his purple skate laces in his hand at the rink when he asked me about our old trick.
+2	I'd chosen that color because it matched his first team jersey.
+3	I'd picked out those purple laces myself.
+4	To keep the ends clear I tucked the loops under the tongue of each skate.
+5	At the indoor rink my brother Cal asked if I remembered the trick with the purple laces on his skates.
+6	As soon as I stepped through the gate, Cal skated backward in a neat little circle.
+7	My answer was that I could do it with my eyes shut.
+8	Cal was facing me on the ice as I came through the gate.
+9	I had to repeat my answer about the trick over all the music.
+10	The ends of Cal's laces nearly reached the ice before I dealt with them.
+Q	Why had I picked purple when I bought Cal his skate laces?	it matched his first team jersey	1 2	1 3	1 4
+Q	What skating move did Cal make just after I got through the gate?	skated backward in a neat little circle	5 2 6	5 2 7	5 2 8
+Q	What was my answer to Cal's question about the old skate trick?	that I could do it with my eyes shut	5 7 4 6	5 2 4 6	5 9 4 6
+Q	How did I keep the ends of Cal's laces out of the way on the ice?	tucked the loops under the tongue of each skate	1 7 4	1 7 10	1 7 6
+
+@	moment-kettle
+1	The whistling kettle I took to the repair cafe made a sound like a goose when Devi tested it.
+2	I wanted to fix it because it was the last thing I had from our cabin.
+3	In front of all those strangers I felt a flash of real embarrassment.
+4	When she asked for my verdict on the new sound, I said it was more of a train now.
+5	Everyone in the cafe could hear my kettle clear across the room.
+6	Devi gave my old kettle a trial run at the repair cafe and out came that familiar goose noise.
+7	Devi wrapped the jaws of her pliers in cloth before easing the whistle off.
+8	Devi asked me what the new sound reminded me of and cupped a hand to her ear.
+9	The whistle came off without a single scratch despite a stubborn patch of rust.
+10	I'd gone out of my way to take the old kettle in for repair that day.
+Q	What went through me when everyone at the cafe heard my kettle?	a flash of real embarrassment	1 2 3 4	1 2 5 4	6 2 7 4
+Q	What comparison did I offer when Devi asked how the repaired kettle sounded?	it was more of a train now	6 7 4	6 7 8	1 3 7
+Q	How did Devi get the whistle off my kettle without scratching it?	wrapped the jaws of her pliers in cloth	1 7	1 9	6 2
+Q	Why did I bother taking my noisy kettle in for repair?	it was the last thing I had from our cabin	6 2 3	6 10 3	1 3 4
+
+@	moment-hammock
+1	Amir leaned out over the back balcony and asked to join me in the hammock where I was reading.
+2	A few minutes later Amir appeared with a saucer of sliced peaches for me.
+3	I'd been using a long blade of grass to mark my place.
+4	Amir had something for me hidden behind his back when he came down.
+5	I called up that the weight limit was one person and a cat.
+6	What drew me to that spot was the breeze coming through the gap in the fence.
+7	I called my answer up to him loud enough for the whole building to hear.
+8	I was reading in the hammock behind our building when Amir called down to ask if there was room for two.
+9	I'd had my pick of spots to read on the lawn at the back of my building.
+10	I had my place marked at the top of the very next page.
+Q	What did Amir bring down for me when he came out to the hammock?	a saucer of sliced peaches	1 2	1 3	1 4
+Q	What did I call back to Amir about sharing the hammock?	the weight limit was one person and a cat	1 5 6	1 7 6	1 2 6
+Q	Why did I choose that spot behind the building to read that afternoon?	the breeze coming through the gap in the fence	8 3 6	8 3 9	8 3 5
+Q	What had I been using as a bookmark in the hammock?	a long blade of grass	8 3 5 2	8 5 2 6	8 10 5 2
+
+@	moment-bell-pepper
+1	While I was chopping peppers for supper, my niece Lou held up a green one and said it had a face.
+2	The rest I sliced into thin rings for supper.
+3	I left that one intact overnight so my sister could see it before work.
+4	That green one stayed whole on the kitchen counter until morning.
+5	At my kitchen counter Lou found a face in a green pepper I'd put aside for that night's supper.
+6	I agreed and said he looked a lot like our mail carrier.
+7	The second I gave Lou a marker she drew spectacles around the bumps.
+8	She had the cap off before I'd even finished handing over the marker.
+9	I gave Lou my best guess as to who that face might belong to.
+10	I cut up all the other peppers on our big wooden board.
+Q	Why did I keep the green pepper whole until the next morning?	my sister could see it before work	1 2 3	1 2 4	5 6 2
+Q	What did Lou do with the pepper the moment I handed her a marker?	drew spectacles around the bumps	5 6 7 3	5 6 8 3	1 6 2 3
+Q	Whom did I say the pepper looked like when Lou pointed out its face?	he looked a lot like our mail carrier	1 6	1 9	5 7
+Q	How did I cut up the other peppers for dinner with Lou?	sliced into thin rings	5 7 2	1 7 3	5 7 10
+
+@	moment-river-steps
+1	My friend Gus wanted to know if I'd sing on the river steps with him while we waited for the ferry.
+2	I said he'd have to give me the first note.
+3	I kept time by drumming my heels against the stone.
+4	I answered him in a whisper with my hand over my mouth.
+5	On the steps by the ferry landing Gus asked me to sing a little something with him until our boat came.
+6	When the queue started forming behind us, a wonderful sense of mischief came over me.
+7	The instant we could see the ferry, Gus took a bow toward the river.
+8	Gus was looking out across the water when the ferry came into view.
+9	People started lining up behind us in twos and threes.
+10	Gus kept the beat with his index finger.
+Q	What did I say Gus would need to do if I was going to sing with him?	he'd have to give me the first note	1 2 3	1 4 3	5 3 6
+Q	What gesture did Gus make when I caught sight of our ferry?	took a bow toward the river	5 7	1 2	5 8
+Q	How did I feel when people lined up behind us at the landing?	a wonderful sense of mischief came over me	1 2 6	5 3 7	1 2 9
+Q	How did I keep the beat on the steps by the ferry?	drumming my heels against the stone	5 3 6 7	5 10 6 7	1 2 6 7
+
+@	moment-lunch-stamps
+1	I found Aunt Bea at the dining table with my school lunch cards spread out, curious about the little stamped stars.
+2	Bea sorted them by the color of the stripe down the side.
+3	Aunt Bea was sorting my old lunch cards at her dining table when she asked where the star stamps came from.
+4	I told her a star meant I'd tried a new vegetable.
+5	By the time Bea finished sorting there were four stacks on the table.
+6	The sight of my handwriting on the cards made me fiercely homesick for our old apartment.
+7	I recognized my childhood handwriting as soon as I saw the cards.
+8	Once she finished, I tied the stacks together with kitchen string.
+9	Bea thought the stars meant I'd been on time for a whole week.
+10	Bea patted the top of each stack when she finished sorting my cards.
+Q	What feature did Bea use to sort my old lunch cards?	by the color of the stripe down the side	1 2	3 4	1 5
+Q	What was my first feeling on seeing those cards at Bea's table?	fiercely homesick for our old apartment	3 6 2	3 7 2	1 2 8
+Q	What did I tell Bea the stars on my lunch cards meant?	a star meant I'd tried a new vegetable	1 4 8	1 6 8	1 9 8
+Q	How did I bundle up the cards after Bea finished sorting them?	tied the stacks together with kitchen string	3 4 6 8	3 4 6 10	3 4 6 2
+
+@	moment-milk-crate
+1	I was lugging a milk crate of books up to the attic when Vic asked why I was going up backward.
+2	I explained that I could rest the crate on each step.
+3	Vic managed the door with the crook of one elbow despite having an armful of laundry.
+4	As I lifted out the last paperback I found a flat envelope of old photo negatives underneath.
+5	Getting it all the way up there gave me a completely disproportionate sense of triumph.
+6	Vic said it looked much harder to go up the stairs that way.
+7	Vic spotted me backing up the attic stairs with a crate full of paperbacks and asked about my odd technique.
+8	The climb took five minutes and the crate was finally upstairs.
+9	I got down to the very last paperback at the bottom of the crate.
+10	Vic was carrying an armful of laundry and still managed to open the attic door.
+Q	What reason did I give Vic for going backward with my books?	I could rest the crate on each step	1 2 3 4	1 3 4 5	1 6 3 4
+Q	How did I feel once the crate was finally upstairs?	a completely disproportionate sense of triumph	7 2 5	1 2 4	7 2 8
+Q	What did I find just under the books when I emptied the crate?	a flat envelope of old photo negatives	7 4 5	7 9 5	7 2 3
+Q	How did Vic open the attic door for me with both hands full?	with the crook of one elbow	1 3	1 10	7 5
+
+@	moment-gold-mug
+1	At breakfast Sian pointed to the gold rim of my chipped mug and asked if I'd ever give it up.
+2	I told her I'd retire it to the windowsill with the little succulents.
+3	Sian was studying my battered gold-rimmed mug over breakfast and wanted to know whether I could part with it.
+4	Sian added a spoonful of condensed milk to her cold coffee.
+5	Sian suggested retiring it to her office.
+6	I'd made that chip myself knocking it against the faucet.
+7	When I reached for the jam my spoon slid off the saucer into my slipper.
+8	My spoon was on the saucer just before I reached for the jam.
+9	Sian drank her cold coffee from a blue cup.
+10	That chip in the rim came courtesy of yours truly several breakfasts ago.
+Q	Where did I say the chipped mug would go if I stopped using it?	the windowsill with the little succulents	1 2	3 4	1 5
+Q	What happened to my spoon as I reached across the breakfast table for the jam?	slid off the saucer into my slipper	3 2 6 7	3 2 6 8	1 2 6 4
+Q	What did Sian add to her cold coffee over breakfast with my chipped mug?	a spoonful of condensed milk	3 4 7	3 9 7	1 6 7
+Q	How had I chipped my gold-rimmed mug in the first place?	knocking it against the faucet	1 6 4	1 10 4	3 2 7
+
+@	moment-yellow-taxi
+1	I got into a yellow cab outside the fabric shop and the driver asked whether the enormous roll was a carpet.
+2	I'd gone for a cab because the tram workers were on strike.
+3	Taking a cab home was a departure from my usual routine after fabric shopping.
+4	I told him it was going to be a backdrop for a puppet show.
+5	To get it inside I fed one end through the gap between the front seats.
+6	As soon as the door clicked shut, he turned down a very loud baseball game.
+7	I could see the driver in the mirror when I finally got the door shut.
+8	Outside the fabric store my taxi driver took one look at the roll in my arms and guessed it was a rug.
+9	The driver took a guess and asked if it was for a set of curtains.
+10	It took two attempts to get the whole roll inside the cab.
+Q	What problem with public transit made me take a cab from the fabric store?	the tram workers were on strike	1 2	1 3	1 4
+Q	What was the driver's next move once I had the cab door shut?	turned down a very loud baseball game	1 5 6	1 5 7	8 5 2
+Q	What did I tell the cab driver I was making with the roll?	it was going to be a backdrop for a puppet show	8 4 6 2	8 5 6 2	8 9 6 2
+Q	How did I fit the long roll into the taxi?	fed one end through the gap between the front seats	8 4 5	1 4 6	8 4 10
+
+@	moment-vinyl-booth
+1	The clerk at the record shop waved me over to the listening booth and asked if I knew the pianist.
+2	I recognized him by that low hum between the chords.
+3	I told the clerk he used to fill in at my dance class.
+4	For the length of that track I felt lighter than I had in weeks.
+5	I was in the little listening booth at the record store when the clerk asked whether I recognized the pianist.
+6	On getting the headphones back, the clerk slipped a postcard into the record sleeve.
+7	The clerk told me he knew the man at the piano from his own school days.
+8	By the third bar I was pretty sure I knew whose playing I was hearing.
+9	The headphones had a strip of tape around the cord when I handed them back.
+10	For nearly three minutes I stood there listening to the track from beginning to end.
+Q	What connection did I tell the clerk I had to the piano player?	he used to fill in at my dance class	1 2 3 4	5 2 4 6	1 2 7 4
+Q	What clue gave the pianist away to me in the record shop?	that low hum between the chords	5 2 3	5 3 4	5 8 3
+Q	What did the clerk do when I handed the headphones back?	slipped a postcard into the record sleeve	5 6	5 9	1 2
+Q	How did the music in the booth make me feel?	lighter than I had in weeks	1 4 6	1 10 6	1 3 6
+
+@	moment-kite-dog
+1	I spent Saturday on the common with Kit, trying to fly a red kite while her dog chased the kite's tail.
+2	I'd made the tail extra long to stop the kite spinning.
+3	Kit got her dog busy hunting for treats in the grass.
+4	When Kit asked about height I shouted all the way to the moon.
+5	Kit and I took our red kite to the common on Saturday and her dog went after the tail.
+6	The second Kit took over, the kite dipped behind the bandstand.
+7	Kit kept the dog occupied long enough for me to get the kite up.
+8	Kit asked how high to go twice.
+9	That long tail took me all morning.
+10	I handed Kit the line with the red kite straight above our heads.
+Q	How did Kit distract her dog while I got the kite up?	hunting for treats in the grass	1 2 3 4	5 2 4 6	1 2 7 4
+Q	What did I shout when Kit asked how high to let it go?	all the way to the moon	5 3 4	5 3 8	5 2 3
+Q	Why did I give the kite such a long tail in the first place?	to stop the kite spinning	5 2 6	1 4 6	5 9 6
+Q	What happened to the kite right after I let Kit take the line?	dipped behind the bandstand	1 6	1 3	1 10
+
+@	moment-patio-tiles
+1	I was on the back step with Dad when he announced he'd cracked the design on the patio.
+2	Dad said he could see a flock of little flying geese.
+3	I mentioned that the previous owner had done the whole job alone.
+4	I said I could see a row of triangles in one bit of the pattern.
+5	Dad sat beside me on the back step and said he'd finally figured out the pattern in our patio tiles.
+6	I'd gone out on the step to let the kitchen floor dry.
+7	Dad reckoned the tile layer was local.
+8	To test his theory I looked at a photo of the patio upside down.
+9	I decided to check his theory for myself while we still had good light.
+10	I already had my usual spot on the step when Dad came out to join me.
+Q	What shape did Dad tell me he saw in the patio pattern?	a flock of little flying geese	1 2 3	1 4 3	5 3 6
+Q	What did I say to Dad about who laid the tiles?	the previous owner had done the whole job alone	5 2 3 6	5 2 7 6	1 2 8 6
+Q	How did I check Dad's theory about the tile pattern?	looked at a photo of the patio upside down	5 8	1 3	5 9
+Q	Why was I sitting on the back step before Dad joined me?	to let the kitchen floor dry	1 8 6	1 8 10	5 2 8
+
+@	moment-crooked-cake
+1	My partner Jules set a lopsided birthday cake in front of me and asked which side I wanted for myself.
+2	I put in a request for the tall end with the extra icing.
+3	It turned out one of the oven racks was tilted.
+4	Seeing the work Jules put in left me too moved to speak for a minute.
+5	Later Jules worked out what had given my birthday cake its peculiar slope.
+6	There was a definite slope to the cake Jules made for my birthday, and I got first choice of sides.
+7	With the knife missing, we used a length of plain dental floss.
+8	I could see just how much work had gone into my birthday cake.
+9	I pointed to my chosen side while Jules was still counting the candles.
+10	Our first knife-free attempt was a disaster.
+Q	What made the birthday cake Jules baked for me come out crooked?	one of the oven racks was tilted	1 2 3 4	1 2 5 4	6 2 4 7
+Q	How did I feel seeing what Jules had baked me?	too moved to speak for a minute	6 4 7	1 2 7	6 8 7
+Q	Which side of my birthday cake did I ask Jules for?	the tall end with the extra icing	6 2 3	1 3 4	6 9 3
+Q	What did we use to cut my cake when we couldn't find a knife?	used a length of plain dental floss	1 7	1 10	6 3
+
+@	moment-bottle-cap
+1	A boy called Ben had a bottle cap whirling on my washing machine while I waited for the rinse to finish.
+2	Ben got it going with a snap of his thumb against his middle finger.
+3	In the launderette I caught a kid named Ben spinning a bottle cap on top of my washer during the rinse.
+4	When he asked what to call the game, I suggested laundry roulette.
+5	Ben could get the cap spinning fast enough to blur the lettering on top.
+6	The moment the last spin started the cap shot into a basket of clean socks.
+7	I gave him my spare caps so he could challenge his brothers.
+8	The cap was still on my machine just before the final spin.
+9	I left the last of my bottle caps with Ben on the way out.
+10	Ben wanted to call the game Washer Spin.
+Q	How did Ben get the cap to spin so quickly on my washer?	with a snap of his thumb against his middle finger	1 2	3 4	1 5
+Q	What happened to the cap when my washer went into its final spin?	shot into a basket of clean socks	3 2 6 7	1 2 4 7	3 2 8 7
+Q	Why did I give Ben my spare bottle caps as I left the launderette?	so he could challenge his brothers	1 4 7	1 2 6	1 4 9
+Q	What did I suggest when Ben asked me for a name for the game?	laundry roulette	3 4 6	3 10 6	3 6 7
+
+@	moment-pears
+1	My roommate Hana held out two bruised pears at the kitchen sink and wanted a ruling on whether to keep them.
+2	I voted for cooking them down into pancake syrup.
+3	To judge how ripe they were she pressed gently beside the stems.
+4	I offered up an idea for using the pears while Hana turned them over.
+5	Hana had a pair of bruised pears by the sink and asked me if they were worth saving.
+6	Being treated as the resident expert made me a little smug.
+7	Under the pears in the sink I spotted the missing plug from my travel mug.
+8	I got a good look at the bottom of the sink when Hana lifted out the pears.
+9	Hana checked both pears for ripeness, starting with the smaller one.
+10	As a rule it was Hana who got the last word in our kitchen.
+Q	What use did I propose for the bruised pears?	cooking them down into pancake syrup	1 2 3	1 4 3	5 3 6
+Q	What did I spot in the sink after Hana lifted the pears out?	the missing plug from my travel mug	5 2 6 7	1 2 3 6	5 2 6 8
+Q	How did Hana test the pears for ripeness in front of me?	pressed gently beside the stems	1 3 7	5 2 7	1 9 7
+Q	How did I feel about being asked for a ruling in the kitchen?	a little smug	5 6	5 10	1 7
+
+@	moment-wind-chime
+1	Across the alley Rita was taking down her bamboo wind chime when I heard her ask if it kept me awake.
+2	I told her I usually slept right through it.
+3	To reach the high hook she stood on a wooden box from the fruit stall.
+4	Rita admitted it sometimes kept her awake.
+5	From across the alley Rita held up her bamboo wind chime and asked how I was sleeping.
+6	That hollow clacking always brought back childhood summers on my uncle's porch.
+7	As for taking it down, she said the cord had started to fray.
+8	Rita went on to tell me what had actually prompted her to take it down.
+9	I'd heard a sound just like the bamboo chime as a child.
+10	From my window I could see her hands just reaching that high hook.
+Q	What did I tell Rita about hearing her chime at night?	I usually slept right through it	1 2 3	1 4 3	5 6 7
+Q	What reason did Rita give me for taking the wind chime down?	the cord had started to fray	5 2 6 7	5 2 6 8	1 2 3 6
+Q	Which childhood hangout did the sound of the bamboo chime bring back for me?	childhood summers on my uncle's porch	1 6	5 3	1 9
+Q	How did Rita reach the high hook I could see from across the alley?	stood on a wooden box from the fruit stall	5 3 7	1 2 7	5 10 7
+
+@	moment-blue-vase
+1	Perry looked at the blue vase I'd won at his school and put in a request to keep fish in it.
+2	For the trip home I wrapped the vase in my son's spare sweatshirt.
+3	Hearing my number called made me giddy as a kid on a snow day.
+4	The second it touched the table Perry peered through the glass at his own fingers.
+5	Perry stood on a chair to watch me bring the vase over to the table.
+6	I won a blue vase in the school raffle and my son Perry promptly asked if we could put fish in it.
+7	I proposed a little forest of celery tops instead of fish.
+8	I made it all the way home with the vase intact despite the bumpy ride.
+9	They called my number twice before I made my way up to the front.
+10	Perry said we could put one big fish in it or a pair of little ones.
+Q	What did Perry do when I finally set the blue vase on the table?	peered through the glass at his own fingers	1 2 3 4	1 2 3 5	6 7 2 3
+Q	How did I get the blue vase home in one piece?	wrapped the vase in my son's spare sweatshirt	6 7 2	6 7 8	1 7 4
+Q	How did I feel when they read out my raffle number?	giddy as a kid on a snow day	6 3 4	6 2 4	6 9 4
+Q	What alternative to fish did I offer Perry for my raffle vase?	a little forest of celery tops	1 7	1 10	1 3
+
+@	moment-trail-post
+1	Omar and I stopped where the pine trail split, and he wanted to know how much faith I had in the leaning sign.
+2	I told him I'd trust the map over that thing.
+3	Omar signaled his choice by laying his walking stick along the path.
+4	As we moved off, my hat caught on a low twig.
+5	Omar said he was quite happy to go where the sign pointed.
+6	I had picked this walk for the chance to hear woodpeckers.
+7	At a fork in the pine trail my cousin Omar showed me a crooked sign and asked if I trusted it.
+8	Of the three walks in the guide I'd picked the pine trail the night before.
+9	I had my old canvas hat on as we left the fork in the trail.
+10	He made his choice of path clear to me from a few feet away.
+Q	What did I say to Omar about trusting the trail sign?	I'd trust the map over that thing	1 2 3 4	1 5 3 4	1 6 3 4
+Q	Why had I picked the pine trail for our walk?	the chance to hear woodpeckers	7 2 6	7 2 8	7 2 3
+Q	What happened to my hat just as we left the fork?	caught on a low twig	7 4	1 2	7 9
+Q	How did Omar show me which path he preferred at the fork?	laying his walking stick along the path	1 6 3	7 6 4	1 6 10
+
+@	moment-paper-birds
+1	I came back from lunch to find a row of paper birds on my desk and Len asking if I'd noticed anything new.
+2	I answered that the flock needed a little pond.
+3	Before heading home I moved them to the top of my filing cabinet.
+4	Len thought the desk needed a birdhouse.
+5	After lunch Len quizzed me about the change to my desk with its new flock of paper birds.
+6	Len had given the wings a shine by rubbing them with the back of a spoon.
+7	That tiny surprise left me feeling seen on a very lonely day.
+8	The shine Len had managed to get on those paper wings was quite something.
+9	It was the first surprise anyone had left on my desk at the new office.
+10	I moved the birds off my desk just before I called it a day.
+Q	What did I say was missing when Len asked about the changes to my desk?	the flock needed a little pond	1 2 3	1 4 3	5 6 7
+Q	How had Len made the wings on the birds on my desk look so shiny?	by rubbing them with the back of a spoon	5 6 2 7	1 2 7 3	5 8 2 7
+Q	How did the lunchtime surprise at my desk leave me feeling?	seen on a very lonely day	1 7	1 9	5 3
+Q	Where did I move the paper birds before going home that evening?	the top of my filing cabinet	5 6 3	1 6 2	5 6 10
+
+@	moment-orchard-token
+1	When I checked in at the orchard for apple picking, the woman with the wooden tokens asked about my visit last fall.
+2	While I picked, I wore it on the string of my sun hat.
+3	When I offered it back at closing time the woman let me keep it as a souvenir.
+4	The token was good for a ride back on the tractor.
+5	I checked for my token each time I emptied my bag of apples.
+6	A woman at the pick-your-own orchard handed me a wooden token and asked if I'd been there last autumn.
+7	I told her I'd spent the whole visit hiding from the rain.
+8	One side of the little disk had the name of the farm on it.
+9	By the time I went to return the token the woman was shutting up the booth.
+10	The woman remembered last autumn as the busiest picking season she'd seen.
+Q	Where did I keep the orchard token while I was picking apples?	wore it on the string of my sun hat	1 2 3	1 4 3	1 5 3
+Q	Why did the orchard give me a wooden token?	good for a ride back on the tractor	6 7 4 2	1 7 2 3	6 7 8 2
+Q	How did the woman respond when I offered the orchard token back at closing time?	the woman let me keep it as a souvenir	1 3	1 9	6 7
+Q	What did I tell the woman about my last autumn at the orchard?	I'd spent the whole visit hiding from the rain	6 7 4	6 4 2	6 10 4
+
+@	moment-train-sleeve
+1	On the overnight train a tap on my arm turned out to be the person beside me asking about some music.
+2	The instant it fell silent my seatmate reached into the overhead rack for a pillow.
+3	My seatmate on the night train tapped my sleeve and quietly asked whether I could hear the music too.
+4	While the tune lasted I felt a lovely sense of calm.
+5	My seatmate still had a hand on my sleeve when the music cut out.
+6	I tracked down the source by walking down the aisle until it got louder.
+7	My seatmate figured the music was coming from the far end of the carriage.
+8	I said it sounded like a lullaby my dad used to whistle.
+9	The music went on for quite a few minutes over the rumble of the train.
+10	My seatmate said it could be the start of a film we both knew.
+Q	What was my seatmate's first move when the music stopped?	reached into the overhead rack for a pillow	1 2	3 4	1 5
+Q	How did I work out where the train music was coming from?	by walking down the aisle until it got louder	3 6 2	3 7 2	1 8 2
+Q	How did the music on the night train affect my mood?	a lovely sense of calm	3 6 8 4	3 6 8 9	1 6 8 2
+Q	What did I tell my seatmate the melody sounded like?	a lullaby my dad used to whistle	1 8 4	1 10 4	3 6 4
+
+@	moment-singed-apron
+1	Mae took one look at my apron at sewing circle and wanted to know if the toaster was responsible again.
+2	I confessed to Mae that I'd leaned over a birthday candle.
+3	At the end Mae wanted to borrow it to copy the cut of the pockets.
+4	At the end Mae asked to borrow the apron just until the next meeting.
+5	I brought my singed apron to the sewing circle and Mae asked if I'd had another run-in with the toaster.
+6	Over the scorch mark I sewed a patch shaped like a pear.
+7	To my surprise I was quite fond of being teased by Mae.
+8	Mae told the others about the time my last apron got caught in a toaster.
+9	I chose bright colors for covering the burn.
+10	Being teased about that toaster was practically a tradition with Mae and me.
+Q	Why did Mae want to borrow my apron at the end of sewing circle?	to copy the cut of the pockets	1 2 3	1 2 4	5 2 6
+Q	What did I tell Mae had actually singed the apron?	I'd leaned over a birthday candle	1 2 7	1 8 7	5 7 3
+Q	What shape did I choose for the patch over the burn on my apron?	sewed a patch shaped like a pear	5 6	5 9	1 7
+Q	What feeling surprised me while Mae was teasing me about the toaster?	quite fond of being teased by Mae	5 6 7 3	1 2 6 3	5 6 10 3
+
+@	moment-chair-race
+1	Our office chair race was about to start when my teammate Jon leaned over and asked what our strategy was.
+2	I'd marked ours with a bright sock over each armrest.
+3	Right at the start a wheel snagged on a loose bit of carpet.
+4	At our last-place finish Jon was delighted to have a story for his kids.
+5	Our rivals marked theirs with red tape.
+6	In the last moments before the office chair race Jon asked me how we were going to win.
+7	My advice was to take the corners nice and wide.
+8	I went over to Jon with our last-place ribbon and a paper cup of water.
+9	Three chairs including mine were lined up behind the tape at the start.
+10	Jon was in favor of saving our energy for the last straight.
+Q	How did I mark our chair so we could tell it apart?	with a bright sock over each armrest	1 2 3 4	1 5 3 4	6 7 3 4
+Q	How did my teammate Jon take our last-place finish in the chair race?	delighted to have a story for his kids	1 7 4	1 7 2	1 7 8
+Q	What went wrong with my chair as soon as the race started?	a wheel snagged on a loose bit of carpet	6 2 3	6 2 4	6 2 9
+Q	What strategy did I pitch to Jon for the chair race?	take the corners nice and wide	6 7	6 10	1 3
+
+@	moment-moon-cookies
+1	At our street party I caught Iris studying my crescent cookies and she asked if I'd meant to make moons.
+2	I explained they were meant to be little boats.
+3	For the curve I cut each circle twice with a juice glass.
+4	I had to try a couple of times to get the same curve on every cookie.
+5	Iris came up to my plate of curved cookies at the block party and wondered if the moon shapes were deliberate.
+6	Iris balanced the two halves on her upper lip when she found a broken one.
+7	I held half the batch back for the volunteers on cleanup duty.
+8	Half my cookies were on the table and the rest were in a tin under my chair.
+9	It was Iris who spotted the broken cookie at the bottom of my pile.
+10	Iris guessed I'd been thinking of moons.
+Q	How did I get the curve in the cookies I brought to the party?	cut each circle twice with a juice glass	1 2 3	1 2 4	5 2 6
+Q	Why did I leave half the cookies off the party table?	for the volunteers on cleanup duty	1 7	5 3	1 8
+Q	What did Iris do with the broken cookie on my plate?	balanced the two halves on her upper lip	5 6 7	5 9 7	1 2 7
+Q	What did I tell Iris the crescents were supposed to be?	they were meant to be little boats	5 2 3 6	1 3 6 7	5 10 3 6
+
+@	moment-loaner-bike
+1	At the bike shop I got a mint green loaner and a question from the mechanic about my experience with the brakes.
+2	I told the mechanic I'd tried them on my grandmother's bike in the village.
+3	The mechanic rolled out a mint green loaner bike and asked me if I'd ever used brakes like those before.
+4	On my return the mechanic handed me a clip to hold my trouser leg back.
+5	The mechanic said half the town had learned on bikes with the same brakes.
+6	On the first lap I found myself ridiculously proud of my balance.
+7	The mechanic was back behind the counter by the time I finished the lap.
+8	To get the fit right I lowered the saddle by two finger widths.
+9	The first lap took me past two bakeries.
+10	The mechanic stood beside me while I checked the height on the loaner.
+Q	Where did I say I'd tried those brakes before the loaner bike?	my grandmother's bike in the village	1 2	3 4	1 5
+Q	What did the mechanic give me when I got back from that first lap?	a clip to hold my trouser leg back	3 2 6 4	3 2 6 7	1 2 8 6
+Q	What emotion did I notice on my first lap with the green bike?	ridiculously proud of my balance	1 8 6	3 2 8	1 8 9
+Q	How did I adjust the loaner for my height?	lowered the saddle by two finger widths	3 8 4	3 10 4	1 6 4
+
+@	moment-theater-pair
+1	The usher at the little theater asked if my mother and I minded sitting apart for the first act.
+2	I said it was fine as long as Mum got an aisle seat.
+3	I'd picked that play because her old piano teacher was in the cast.
+4	As soon as the lights came up I made a beeline for the ice cream cart.
+5	Mum told the usher she was happy to move if he could find us seats.
+6	At the tiny theater an usher wanted to split me and Mum up until the interval.
+7	During the first act Mum got my attention by fluttering the corner of her program.
+8	I could just make out Mum on the other side of the house during the first act.
+9	I'd bought our tickets for that play nearly six weeks before opening night.
+10	I was still in my seat with my coat in my lap when the interval lights came on.
+Q	What condition did I give the usher for splitting us up?	as long as Mum got an aisle seat	1 2 3	1 4 3	1 5 3
+Q	How did Mum signal to me during the first act?	by fluttering the corner of her program	6 7	6 8	6 3
+Q	Why had I taken Mum to that particular play?	her old piano teacher was in the cast	6 2 4 3	6 2 4 9	1 2 7 4
+Q	Where did I head the moment the theater lights came up for the interval?	made a beeline for the ice cream cart	1 7 4	6 2 7	1 7 10
+
+@	moment-window-herbs
+1	I was thinning out my window box when the man downstairs called up to ask what smelled so good.
+2	To send him a sprig I lowered it in a paper cup on a string.
+3	I was making room in the box for a batch of seedlings from school.
+4	He cleared a space on his sill for the sprig I was sending down.
+5	A man from the floor below caught me working on my window box and asked me about the lovely smell.
+6	Talking between floors like that made me feel like part of the building at last.
+7	I told him he was smelling the lemon thyme.
+8	We spoke between floors often enough for me to know his voice by then.
+9	He said it smelled like his childhood garden.
+10	I'd started thinning the plants at the end of the box nearest the street.
+Q	How did I pass a sprig down to the man below my window?	lowered it in a paper cup on a string	1 2	1 3	1 4
+Q	What did that conversation across floors do for my sense of belonging?	feel like part of the building at last	5 2 6	1 7 2	5 2 8
+Q	Which plant did I tell the neighbor he was smelling?	the lemon thyme	5 7 3	5 3 6	5 9 3
+Q	Why was I thinning out the plants in my window box?	for a batch of seedlings from school	1 7 3 6	5 7 2 6	1 7 10 6
+
+@	moment-bowling-name
+1	At the bowling alley my friends put an old nickname of mine on the scoreboard and asked whether I remembered it.
+2	I explained that I'd earned it by falling asleep in a canoe.
+3	They made the long name fit by leaving out all the vowels.
+4	My friends used every last space on the screen to fit the nickname in.
+5	My old nickname popped up on the bowling screen and the others wanted to know if it rang a bell.
+6	On the roll right after that I knocked down just the two outside pins.
+7	Seeing the name up there made me miss my brother terribly.
+8	The name filled the top line of the screen in big green letters.
+9	One of the guys was sure I'd got the name on a school trip.
+10	It was already my turn to roll again when the new name came up.
+Q	What did my friends leave out to squeeze my nickname onto the scoreboard?	all the vowels	1 2 3	1 2 4	5 2 6
+Q	How did I feel seeing my old nickname up on the bowling screen?	miss my brother terribly	5 7	1 2	5 8
+Q	What origin story did I give my friends for the bowling nickname?	I'd earned it by falling asleep in a canoe	5 2 7 6	1 7 6 3	5 9 7 6
+Q	What happened on my very next roll after the nickname appeared?	knocked down just the two outside pins	1 6 3	1 10 3	5 7 3
+
+@	moment-leaky-cooler
+1	Water was dripping out of my picnic cooler on the bus when the person opposite offered to help.
+2	I'd packed three tubs of homemade mango ice cream for the picnic.
+3	For the puddle underneath my seat I used the spare T-shirt in my backpack.
+4	As we hit the roundabout the cooler slid into the seat in front.
+5	My picnic cooler started leaking on the bus and a passenger across the aisle asked if I needed a hand.
+6	I asked them to hold my bag while I checked the lid.
+7	My cooler was on the floor between my shoes as we approached the roundabout.
+8	The passenger wondered aloud if getting the driver's attention might help.
+9	By then the puddle had spread under my seat almost to the aisle.
+10	I'd packed the cooler almost to bursting.
+Q	What happened to my cooler the instant the bus reached the roundabout?	slid into the seat in front	1 2 3 4	5 6 2 3	1 2 3 7
+Q	What did I ask the passenger to do about the leaking cooler?	hold my bag while I checked the lid	5 6 4	1 3 4	5 8 4
+Q	How did I dry the puddle under my bus seat?	used the spare T-shirt in my backpack	5 6 3	5 6 9	1 2 4
+Q	What had I packed in the cooler for the picnic?	three tubs of homemade mango ice cream	1 2	1 10	5 6
+
+@	moment-missing-pencil
+1	I went looking for my good drawing pencil halfway through sketching a pear on the kitchen counter.
+2	I finally saw it in the reflection on the kettle.
+3	I picked that particular pear for the strange angle of its stem.
+4	Halfway through a sketch of the pear in my kitchen I realized my favorite pencil had gone missing.
+5	To keep the pear from rolling I sat it in a jar lid.
+6	I picked the pear from our fruit bowl.
+7	My first reaction was irritation at myself for losing another one.
+8	It took some fiddling to get the pear to stay still on the counter.
+9	I was halfway through shading a leaf when I realized the pencil was gone.
+10	The overhead light was on and I still couldn't see that pencil.
+Q	Why had I chosen the pear as a subject for my sketch?	for the strange angle of its stem	1 2 3	4 2 5	1 2 6
+Q	How did I keep the pear still while I drew it?	sat it in a jar lid	4 7 5	1 3 7	4 7 8
+Q	What was my first reaction on realizing the pencil was gone?	irritation at myself for losing another one	1 7	1 9	4 2
+Q	How did I finally spot my drawing pencil that day?	in the reflection on the kettle	4 2 3 5	4 10 3 5	1 3 7 5
+
+@	moment-grass-stain
+1	I had my interview trousers on and my shoes tied when I spotted a green patch on one knee.
+2	I'd gotten the stain kneeling next to a neighbor's puppy in the park.
+3	To hide the mark I kept my portfolio across my knees.
+4	Until I saw the stain I'd been worried about mispronouncing the interviewer's name.
+5	The green patch was about the size of the palm of my hand.
+6	On the morning of my job interview I discovered a grass stain on the knee of my only good trousers.
+7	First thing back home I put those trousers to soak in the sink.
+8	I had a whole other worry on my mind before I spotted that green patch.
+9	At home there were leaves on my cuffs too.
+10	The day before was the only time I'd worn those trousers since washing them.
+Q	How did I hide the stain for the interview?	kept my portfolio across my knees	1 2 3 4	1 2 5 4	6 2 4 7
+Q	What worry was on my mind before I noticed my green knee?	mispronouncing the interviewer's name	1 3 4	1 3 8	6 2 3
+Q	What did I do first when I got home from the interview?	put those trousers to soak in the sink	6 7	6 9	1 4
+Q	How had I picked up the grass stain before my interview?	kneeling next to a neighbor's puppy in the park	6 2 7	1 3 7	6 10 7
+
+@	moment-dew-web
+1	Just after sunrise I came across an enormous spiderweb strung between the two handles of my garden cart.
+2	For a darker backdrop I draped my coat over a chair behind the cart.
+3	I'd gone out early with the cart to collect fallen plums before the wasps arrived.
+4	Just as I put the camera away, a striped spider crept out from under a handle.
+5	I was about to move my garden cart at dawn when I noticed a huge web stretched across the handles.
+6	I could make out every strand thanks to hundreds of tiny drops of dew.
+7	I still had a clear view of the cart while I was packing up my camera.
+8	I tried a few different backgrounds before I got the dark one I wanted.
+9	Getting the garden cart out was the first thing on my list that morning.
+10	I could see even the thinnest strands of that web from a good distance.
+Q	What came into view as I was putting my camera away by the cart?	a striped spider crept out from under a handle	1 2 3 4	5 6 2 3	1 2 3 7
+Q	How did I get a dark background for my photo of the web?	draped my coat over a chair behind the cart	1 2	1 8	1 4
+Q	Why did I need the garden cart that early?	to collect fallen plums before the wasps arrived	5 6 3	5 6 9	1 6 2
+Q	What made the spiderweb so easy for me to see at sunrise?	hundreds of tiny drops of dew	5 6 4	5 3 4	5 10 4
+
+@	moment-bean-sprout
+1	A bean I'd pushed into a pot on the fire escape had finally sprouted by the time I came home on Friday.
+2	Just before dark I turned the pot halfway around.
+3	I planted a single bean to see if the old packet was still any good.
+4	It was nearly dark Friday when I went out to check the pot again.
+5	I got home Friday to the first bit of green poking out of my bean pot on the fire escape.
+6	It was such a small thing but I felt a ridiculous rush of hope.
+7	Without a ruler handy I lined it up against the edge of a postage stamp.
+8	That was the only bean I'd planted from the packet in my kitchen drawer.
+9	I managed to get a rough measure of the sprout before I found the ruler.
+10	I could see that first little shoot without even opening the kitchen window.
+Q	How did I reposition the bean pot just before dark on Friday?	turned the pot halfway around	1 2	1 3	1 4
+Q	Why had I planted just one bean on the fire escape?	to see if the old packet was still any good	5 3 6 2	1 7 6 2	5 8 6 2
+Q	How did I measure the first sprout without a ruler?	lined it up against the edge of a postage stamp	1 3 7	1 3 9	5 3 6
+Q	How did I feel seeing that first green shoot in my pot?	a ridiculous rush of hope	5 7 6	5 7 2	5 7 10
+
+@	moment-sock-drawer
+1	There was an old concert ticket caught in the lining of my sock drawer when I cleared it out on Sunday.
+2	I identified the show from the date I'd penciled on the back.
+3	Once I'd smoothed out the fold I slid the ticket into my diary.
+4	I pressed the ticket flat on the bed with the heel of my hand.
+5	I emptied my sock drawer onto the bed on Sunday and found a folded concert ticket stuck to the lining.
+6	What I'd gone looking for was a spare key to the bike shed.
+7	The first thing I remembered was the drummer playing in his socks.
+8	I still remembered most of that concert.
+9	The print was badly faded but I did figure out which concert it was from.
+10	I made sure to look all the way at the very back of the drawer.
+Q	Where did I put the concert ticket once I'd flattened it out?	slid the ticket into my diary	1 2 3	1 2 4	5 6 2
+Q	Which part of that concert came back to me first?	the drummer playing in his socks	5 7	5 8	1 2
+Q	How did I tell which concert the faded ticket was for?	the date I'd penciled on the back	5 6 2 7	5 6 7 3	5 6 9 7
+Q	What was I actually hunting for when I emptied my sock drawer?	a spare key to the bike shed	1 6 3	1 7 3	1 10 3
+
+@	moment-bridge-echo
+1	On my run by the canal I heard an odd echo under the footbridge that made me stop midstride.
+2	The culprit turned out to be a loose plank on the walkway above.
+3	I was on the canal path because my usual route was blocked by a street fair.
+4	The canal route meant adding another mile to my usual morning run.
+5	The sound of something echoing beneath the canal bridge stopped me halfway through my morning run.
+6	To test the sound I stamped twice and waited for an answer.
+7	When I set off again my breathing fell into a steady three-step rhythm.
+8	The echo had almost exactly the rhythm of my feet on the path.
+9	I paid close attention to my breathing for the first few yards after the stop.
+10	The noise was loudest under the bridge.
+Q	Why did I have to leave my usual running route for the canal that morning?	my usual route was blocked by a street fair	1 2 3	1 2 4	5 6 2
+Q	How did I check whether the echo was coming from my own feet?	stamped twice and waited for an answer	1 6 7	1 8 7	1 3 7
+Q	What did I notice about my breathing when I started running again?	fell into a steady three-step rhythm	5 6 3 7	1 6 2 3	5 6 3 9
+Q	What was making the noise I heard under the footbridge?	a loose plank on the walkway above	5 2	5 10	5 7
+
+@	moment-soup-splash
+1	I splashed bright orange soup on a page of my borrowed library book just as I reached the last chapter.
+2	I got most of it up by blotting the page with a coffee filter.
+3	As soon as the soup hit the paper I felt sick with guilt.
+4	I'd brought the book to dinner because the reading group was meeting in an hour.
+5	A dot of soup had hit the word for a flower I'd never heard of.
+6	I was starting the final chapter of a library novel when a little wave of orange soup landed on the page.
+7	When I showed her, the librarian said at least it wasn't beet soup.
+8	I showed the librarian the orange mark as soon as I reached the desk.
+9	I rarely took a library book near food but that evening I made an exception.
+10	Most of the soup came off but a pale orange patch stayed behind.
+Q	What was my immediate feeling when the soup hit the book?	sick with guilt	1 2 3	1 2 4	1 2 5
+Q	What did the librarian say when I showed her the orange mark?	at least it wasn't beet soup	6 4 3 7	6 2 4 3	6 4 3 8
+Q	Why had I taken my library book to the dinner table?	the reading group was meeting in an hour	1 4	6 7	1 9
+Q	How did I get the worst of the soup off the page?	by blotting the page with a coffee filter	6 2 7	1 3 7	6 10 7
+
+@	moment-dawn-mattress
+1	By the time I woke in the spare room at my cousin's place there was no air left in my mattress.
+2	A second earlier I'd been dreaming I was paddling a boat through a mall.
+3	When I told my cousin, she said the cat owed me an apology.
+4	I woke up on the floor of my cousin's spare room with the air mattress completely flat beneath me.
+5	I'd stayed over to help her move a piano the next morning.
+6	I mentioned the mattress to my cousin over our first cup of tea.
+7	The dream was still fresh in my mind.
+8	I found the leak by brushing soapy water over the seams.
+9	It took me nearly twenty minutes to find the tiny leak in that mattress.
+10	It was the first time I'd stayed overnight at my cousin's since the holidays.
+Q	What was my cousin's response when I mentioned the flat mattress?	the cat owed me an apology	1 2 3	4 2 5	1 2 6
+Q	What had I been dreaming right before I woke on the floor?	I was paddling a boat through a mall	1 2	1 7	4 8
+Q	How did I find the leak in the spare air mattress?	by brushing soapy water over the seams	4 8 5	1 3 5	4 9 5
+Q	Why had I slept over at my cousin's that night?	to help her move a piano the next morning	4 8 3 5	4 8 3 10	1 8 2 3
+
+@	moment-receipt-song
+1	Standing at my ironing board I found a few lines of a song scrawled on the back of a grocery receipt.
+2	I knew the handwriting by the tiny circles above every lowercase i.
+3	The song took me right back to a long drive home after my sister's wedding.
+4	I pulled a receipt from a shirt pocket while ironing and saw song lyrics written on the back.
+5	The melody came back when I tapped the words out on the ironing board.
+6	It took me one look at the writing to know who'd left the note.
+7	When the ironing was done I pinned the receipt to the corkboard.
+8	The song brought back a memory from a good ten years earlier.
+9	I'd kept the receipt out of the way until the ironing was finished.
+10	I could recall the words a good while before I got the tune back.
+Q	How did I recognize whose writing was on the receipt?	the tiny circles above every lowercase i	1 2 3	4 5 3	1 6 3
+Q	What memory did the song on that old receipt bring up for me?	a long drive home after my sister's wedding	4 5 3 7	4 2 5 7	4 5 8 7
+Q	What did I do with the receipt when I was done ironing?	pinned the receipt to the corkboard	4 7	1 3	4 9
+Q	How did I recover the tune for those lines on the receipt?	tapped the words out on the ironing board	1 2 5	1 2 7	1 2 10
+
+@	moment-pool-cap
+1	I was already in the shallow water before I found out my swimming cap was the wrong way around.
+2	I figured it out when I spotted the care label in the mirror.
+3	When the lifeguard asked, I said I was starting a new fashion.
+4	I was there early to get a lane all to myself.
+5	At the shallow end of the pool I managed to put my swim cap on inside out without realizing it.
+6	Once I knew, I was more amused than embarrassed.
+7	I'd arrived at the pool a full hour earlier than my usual time.
+8	It took until my second visit to the shallow end to notice the problem.
+9	The lifeguard asked about my cap twice.
+10	I knew about the cap by the time the morning swimming class came in.
+Q	Why was I at the pool so much earlier than usual that day?	to get a lane all to myself	1 2 3 4	5 2 3 6	1 2 3 7
+Q	What visual clue gave away that I was wearing my swim cap inside out?	when I spotted the care label in the mirror	1 2 4	5 3 4	1 8 4
+Q	What did I say when the lifeguard asked about the cap?	I was starting a new fashion	5 3 6	1 2 6	5 9 6
+Q	How did I feel once I knew about the cap?	more amused than embarrassed	5 6	5 10	1 4
+
+@	moment-radio-cough
+1	I was halfway through my first local radio interview when the host said I sounded just like my mother.
+2	I told her we'd fooled quite a few people on the phone.
+3	The host said she and her sister had very similar voices too.
+4	The host stopped in the middle of my first radio interview to say she could hear my mother in my voice.
+5	As soon as we wrapped, the host put on a recording of the town brass band.
+6	Being compared to Mum on the air made me unexpectedly proud.
+7	To signal I needed a moment to cough I drew a big pause sign in the air.
+8	The host had shown me a hand signal for wrapping up an answer before the show.
+9	Mum was going to hear the comparison on the evening repeat of the interview.
+10	The host had played a short piano piece right before my interview.
+Q	What did I say back to the host about sounding like my mother?	we'd fooled quite a few people on the phone	1 2	1 3	4 5
+Q	How did I let the host know I needed a break to cough?	drew a big pause sign in the air	4 6 7 5	1 2 6 5	4 6 8 5
+Q	How did that comparison land with me during the broadcast?	unexpectedly proud	4 2 6	4 2 9	1 2 7
+Q	What did the host play right after my interview?	put on a recording of the town brass band	1 7 5	4 6 7	1 7 10
+
+@	moment-shoe-box
+1	Del was sure he'd found his childhood marbles when we unearthed a shoebox in the back of his cupboard.
+2	I offered to bet him the last slice of apple pie on his guess.
+3	To get it down we hooked the lid with an umbrella handle.
+4	I helped Del clear out a cupboard and he swore the old shoebox in the back was full of marbles.
+5	Inside we found a nest of tangled kite string.
+6	I was lending Del a hand so he could get the cupboard painted before Saturday.
+7	The box was just out of reach.
+8	Del offered to let me shake the box before I placed my bet.
+9	A marble was drawn on the lid.
+10	Del had already emptied two other cupboards when I arrived to help.
+Q	How did Del and I get that shoebox down from the top shelf?	hooked the lid with an umbrella handle	1 2 3	4 5 6	1 2 7
+Q	What did I offer to bet when Del said the box held marbles?	the last slice of apple pie	4 2 6	4 8 6	1 6 3
+Q	What did Del and I actually find inside his old shoebox?	a nest of tangled kite string	4 5	1 2	4 9
+Q	Why was I helping Del empty his cupboard?	so he could get the cupboard painted before Saturday	1 5 6 3	1 5 10 3	4 5 2 3
+
+@	moment-tuning-break
+1	My cello teacher put her bow down and said the passage I'd been practicing finally sounded like a conversation.
+2	I asked her which voice she thought was winning the argument.
+3	The change I'd made at home was singing one part before playing it.
+4	The very next thing she gave me was a two-octave scale in short, detached notes.
+5	She asked whether I'd imagined a conversation while practicing at home.
+6	Her remark left me quietly elated for the rest of the lesson.
+7	My teacher had demonstrated that passage both slowly and at full speed in class.
+8	The first time I played straight through the passage in class, my teacher said my cello sounded like two people talking.
+9	The last thing we'd played before the passage was a duet in a minor key.
+10	My teacher sounded pleased with the comparison.
+Q	What did I ask my cello teacher when she compared the music to a conversation?	which voice she thought was winning the argument	1 2 3 4	1 5 3 4	1 3 6 4
+Q	What change had I made to the way I practiced the cello passage?	singing one part before playing it	1 3	1 2	1 7
+Q	What did my teacher have me play immediately after that passage?	a two-octave scale in short, detached notes	8 6 4	8 3 6	8 6 9
+Q	How did I take my teacher's comment about the cello sounding like voices?	quietly elated for the rest of the lesson	8 2 6	8 2 4	8 2 10
+
+@	moment-quilt-square
+1	At the family picnic my aunt Rosa said a yellow square in the quilt under us came from my baby clothes.
+2	Rosa identified the fabric as the lining of my first winter coat.
+3	Finding my own little piece of the quilt made me feel surprisingly connected to everyone there.
+4	Some of the other relatives had spotted pieces of their childhood in the quilt too.
+5	We were sitting on a quilt at the picnic when Aunt Rosa pointed out a yellow square from my baby clothes.
+6	I told Rosa I remembered the way it scratched under my chin.
+7	In the photo for my sister I added a tiny arrow with my phone.
+8	I took the picture for my sister with the yellow square right at the bottom.
+9	Rosa had made a neighboring blue square from one of my cousin's shirts.
+10	Rosa remembered the fabric fading in the wash.
+Q	How did I feel about finding a piece of my childhood in the quilt?	feel surprisingly connected to everyone there	1 2 3	1 2 4	5 2 6
+Q	What did I add to the quilt photo to mark the square for my sister?	added a tiny arrow with my phone	5 7	5 8	1 2
+Q	Which item of my baby clothing did Rosa say the square came from?	the lining of my first winter coat	1 2 6 7	5 6 3 7	1 9 6 7
+Q	What did I say I remembered about that yellow fabric?	the way it scratched under my chin	5 6 3	5 10 3	1 3 7
+
+@	moment-new-sign
+1	I stood across from the corner shop at the owner's request because she thought her new painted sign was leaning.
+2	I called back that the window frame was the crooked bit.
+3	The owner of my corner store said the new hand-painted sign was crooked and asked me to stand across the street.
+4	All I'd gone in for was a packet of sewing needles.
+5	The owner called over to say the sign looked worse from the doorway.
+6	I checked the angle against the edge of a postcard held at arm's length.
+7	The shop owner had already checked the angle with a little bubble level.
+8	As the lights changed a double-decker bus blocked my view completely.
+9	There were only two cars between me and the sign just before the lights changed.
+10	I'd stopped there on my way to catch the bus.
+Q	What did I tell the shop owner looked crooked from across the street?	the window frame was the crooked bit	1 2	3 4	1 5
+Q	How did I check the angle of the new shop sign?	against the edge of a postcard held at arm's length	3 6 4	3 7 4	1 4 8
+Q	What happened to my view of the sign when the traffic lights changed?	a double-decker bus blocked my view completely	1 2 8	1 2 9	3 2 6
+Q	What had I gone to the corner store to buy that day?	a packet of sewing needles	3 6 4 8	1 2 6 8	3 6 10 8
+
+@	moment-potato-row
+1	Grandad watched me digging up our first row of potatoes and declared there was buried treasure in that patch.
+2	To avoid spearing the potatoes I started digging well out to either side.
+3	My very first forkful turned up a green glass button with two holes.
+4	I said I'd spend my share on a tractor with a radio.
+5	He'd saved the last plant for me because it was the one I'd put in myself.
+6	Grandad had found a tiny coin in the next row the day before.
+7	I was lifting potatoes with Grandad beside me when he announced there was treasure under the first row.
+8	Grandad left the last plant alone while he gathered up the loose potatoes.
+9	Grandad wanted a new gate with his share.
+10	Grandad carried his fork flat over his shoulder on the way to the patch.
+Q	What turned up in my first forkful of soil besides potatoes?	a green glass button with two holes	1 2 3	1 4 5	1 2 6
+Q	Why had Grandad left the last potato plant for me?	it was the one I'd put in myself	7 4 3 5	7 4 3 8	7 4 2 3
+Q	What did I say I'd buy if we found treasure in the potato patch?	a tractor with a radio	1 4	1 9	1 2
+Q	How did I keep from piercing the potatoes with my fork?	started digging well out to either side	7 2 5	7 3 5	7 10 5
+
+@	moment-tin-train
+1	My nephew Bo lined up empty tins along the hall and announced that his train was ready for passengers.
+2	For a ticket I gave him an expired bus pass.
+3	Bo gave his first passenger a paper ticket.
+4	Bo had a whole train of empty tins running down my hallway and he said it was time to board.
+5	He'd linked the tins with loops of blue painter's tape.
+6	When he asked for my destination I said the last stop before the sea.
+7	As soon as the door swung in the last two cars rolled under the bench.
+8	Bo told me the first train of the day was going to the moon.
+9	He'd lined up all the big tins first with a few short ones at the back.
+10	The back of the train came almost to my front door before I opened it.
+Q	What did I hand Bo in place of a train ticket?	an expired bus pass	1 2	1 3	4 5
+Q	What did I say when Bo asked where I was traveling?	the last stop before the sea	4 6 5	1 2 7	4 8 5
+Q	How did Bo join the tins together on my hall floor?	with loops of blue painter's tape	1 5 7	4 6 7	1 9 7
+Q	What happened to Bo's train the minute I opened the front door?	the last two cars rolled under the bench	4 2 6 7	1 2 6 5	4 2 6 10
+
+@	moment-blurry-portrait
+1	Ev described herself as a person in a dream after one look at the blurry portrait I'd taken of her.
+2	Hearing her describe it that way made me less anxious about showing the other shots.
+3	As soon as I said it was hers, Ev propped it against the sugar bowl.
+4	Ev sounded amused when she described the effect of the blur.
+5	When I showed Ev my first portrait on film, she said the blur made her look like somebody in a dream.
+6	I admitted I'd focused on the curtains by mistake.
+7	The print was still in my hands when I told her she could have it.
+8	I'd asked her to sit for me because she could keep a straight face for ages.
+9	Ev had asked me to take a picture of her dog the week before.
+10	Ev admitted she'd moved during the shot.
+Q	How did I feel when Ev described the dreamlike effect?	less anxious about showing the other shots	1 2 3	1 4 3	5 6 3
+Q	What did Ev do with the print when I said she could keep it?	propped it against the sugar bowl	5 6 2 3	5 6 2 7	1 6 2 8
+Q	Why did I ask Ev to sit for my first portrait?	she could keep a straight face for ages	1 8	5 3	1 9
+Q	What did I admit to Ev about the blur in her portrait?	I'd focused on the curtains by mistake	5 6 8	5 10 8	1 2 8
+
+@	moment-chalk-score
+1	My sister wanted her landing on the line counted and wiped out our chalk score on the pavement.
+2	I suggested one free touch of the line per turn.
+3	Once my chalk was gone we kept score with piles of pebbles.
+4	I used up the rest of my chalk writing our names above the squares.
+5	I got the squares even by tracing around a pizza box.
+6	Watching her erase our score left me indignant for about ten seconds.
+7	My younger sister crossed out our hopscotch score and insisted that a landing on the chalk line should count.
+8	My sister was quite cross by the time she got to erasing the score.
+9	My sister proposed counting every landing except ones completely outside the square.
+10	My sister colored the numbers with pink chalk.
+Q	What did we use to keep score once I ran out of chalk?	with piles of pebbles	1 2 3	1 2 4	1 5 6
+Q	How did I feel when my sister rubbed out the score?	indignant for about ten seconds	7 6	1 2	7 8
+Q	What compromise did I offer my sister about touching the chalk?	one free touch of the line per turn	7 2 5	7 9 5	7 5 3
+Q	How had I drawn the hopscotch squares so evenly?	by tracing around a pizza box	1 5 6 3	1 10 6 3	7 2 6 3
+
+@	moment-garden-gate
+1	Sanjay from next door claimed he knew my arrival time every evening from the sound of the garden gate.
+2	I joked it saved me the cost of a burglar alarm.
+3	Sanjay put the sound down to the loose ring on the latch.
+4	My neighbor Sanjay said he could tell when I got home just by the noise my garden gate made.
+5	That week I was late getting home because I was practicing with the community choir.
+6	Sanjay said it saved him buying a clock.
+7	My neighbor had been going to bed early the week I kept getting in late.
+8	For a quiet test run I wedged in a scrap of felt.
+9	Sanjay stood by his kitchen window listening while I tried to quiet the gate.
+10	Sanjay said the church gate had a squeak in the bottom hinge.
+Q	What did I joke the noisy gate was saving me money on?	a burglar alarm	1 2 3	4 3 5	1 6 3
+Q	Why had I been coming home so late the week of the gate conversation?	I was practicing with the community choir	4 2 5	4 2 7	1 3 8
+Q	How did I quiet the gate for a test run?	wedged in a scrap of felt	4 8	4 2	4 9
+Q	What part of my gate did Sanjay say made the distinctive sound?	the loose ring on the latch	1 3 8 5	1 2 8 5	1 10 8 5
+
+@	moment-bread-end
+1	I asked the baker at her market stall where all the heels of the sandwich loaves ended up.
+2	I asked because my freezer was full of the same odds and ends.
+3	When she offered a taste of the new loaf, I asked if I could have the crust.
+4	The customer ahead of me declined a taste of the new loaf.
+5	For the walk back she rolled my loaf in brown paper and tied it with twine.
+6	She told me they went into a savory bread pudding.
+7	I asked the baker at the market what she did with the ends of loaves left over from making sandwiches.
+8	She trimmed the crusts off every morning.
+9	The woman behind me was curious about the heels because she kept chickens.
+10	The baker put my change in a little dish while I waited for my bread.
+Q	What did I say when the baker offered me a taste of her new loaf?	if I could have the crust	1 2 3	1 2 4	1 2 5
+Q	What did the market baker tell me she made from the bread ends?	they went into a savory bread pudding	1 6 5	7 5 3	1 8 5
+Q	Why was I curious about the baker's leftover bread?	my freezer was full of the same odds and ends	7 2	7 9	1 6
+Q	How did the baker pack my bread for the walk home?	rolled my loaf in brown paper and tied it with twine	7 6 5 3	7 6 10 3	7 6 2 3
+
+@	moment-porch-light
+1	From my spot in the drive I rang Ruth about the way the porch light kept going dark and coming back.
+2	Before dialing I tried to get her attention by flashing my bike light at the kitchen.
+3	Ruth had been trying to get my attention by waving from the upstairs window.
+4	I called my sister Ruth from the driveway to ask why the porch light was blinking on and off.
+5	Ruth explained that a moth kept setting off the sensor.
+6	The second I hung up, Ruth opened the door in her bright yellow robe.
+7	Out there in the dark I felt oddly peaceful.
+8	Ruth said it had started after supper.
+9	I could still hear Ruth moving around inside as I ended the call.
+10	Ruth admitted the dark driveway gave her the creeps on her own.
+Q	How did I try to get Ruth's attention before I called her?	by flashing my bike light at the kitchen	1 2	1 3	4 5
+Q	What explanation did Ruth give me for the blinking porch light?	a moth kept setting off the sensor	1 5 6	1 7 6	1 8 6
+Q	What did Ruth do next after I ended the call from the drive?	opened the door in her bright yellow robe	4 5 7 6	4 5 7 9	4 5 2 7
+Q	How did I feel about waiting in the dark drive that night?	oddly peaceful	4 2 7	1 2 6	4 2 10
+
+@	moment-jacket-zip
+1	On our way to the playground I asked my little boy why he had zipped his jacket all the way over his chin.
+2	When the zipper jammed I worked the lining loose with a hairpin.
+3	The moment we got there he made straight for the little rope bridge.
+4	His own tugs on that zipper got nowhere.
+5	I stopped on the path to the playground to ask my son about the jacket zipped up to his nose.
+6	He said he was practicing being a turtle.
+7	Before we crossed the road I asked him to count the red cars with me.
+8	Before crossing the road he asked me if we could try the swings.
+9	He told me he could get the zipper even higher if he tried.
+10	My son was already at a run when we reached the playground gate.
+Q	How did I get his jacket zipper unstuck?	worked the lining loose with a hairpin	1 2 3	1 4 3	5 6 3
+Q	What did I ask him to do before we crossed the road to the playground?	count the red cars with me	1 6 7	5 6 2	1 6 8
+Q	What answer did my son give for hiding his chin in his jacket?	he was practicing being a turtle	5 6 2 7	5 9 2 7	1 2 7 3
+Q	What did my son run to first when we arrived at the playground?	made straight for the little rope bridge	5 3	5 10	1 7
+
+@	moment-busker-tin
+1	Outside the station I got talking to a busker about the battered little tin beside his foot and its role in his act.
+2	By the last tune I was positively cheerful about the day ahead.
+3	The busker looked tired toward the end.
+4	I could stay for the whole set because my train was running forty minutes late.
+5	I asked the busker outside the station whether the dented tin by his boot was really part of the performance.
+6	In his demonstration he rocked the tin back and forth with his heel.
+7	He told me it held dried peas for a rattling sound.
+8	The busker had time for one last set before he had to get to work.
+9	He played a little tune on the guitar while I waited to see him use the tin.
+10	He said it once held peppermints.
+Q	What surprised me about my own mood by the end of the performance?	positively cheerful about the day ahead	1 2	1 3	1 4
+Q	Why did I have time to stay for the busker's whole set?	my train was running forty minutes late	5 6 4	1 7 6	5 6 8
+Q	How did the busker play the tin when he showed me?	rocked the tin back and forth with his heel	5 7 6 4	5 7 4 2	5 7 9 4
+Q	What did the busker tell me was in the tin during his act?	dried peas for a rattling sound	1 7 2	1 10 2	5 6 2
+
+@	moment-wedding-chair
+1	At Nina's wedding a chair tied with a ribbon by the dance floor caught my eye and I asked her about it.
+2	When it slipped I fixed it with a pin from my corsage.
+3	At the first notes of the waltz I held out my hand to my dad.
+4	The idea of dancing in front of all those guests left me a bundle of nerves.
+5	I asked my cousin Nina at her wedding why there was a chair with a ribbon around it by the dance floor.
+6	Nina told me the chair was reserved for her old ballroom teacher.
+7	Even Nina's double knot had slipped.
+8	Nina was halfway across the dance floor when the band began the waltz.
+9	Nina seemed perfectly at ease dancing in front of all her guests.
+10	Nina said the chairs near the door were being saved for the band.
+Q	How did I help Nina secure the ribbon when it started slipping?	with a pin from my corsage	1 2 3 4	5 6 3 4	1 7 3 4
+Q	What did I do the instant the band struck up the first waltz?	held out my hand to my dad	1 3	5 2	1 8
+Q	How did I feel about dancing in front of Nina's guests?	a bundle of nerves	5 6 4	1 6 3	5 6 9
+Q	Who did Nina tell me the ribboned chair was being saved for?	her old ballroom teacher	5 6 2	1 2 4	5 10 2
+
+@	moment-cabinet-key
+1	The little key in the library's card cabinet caught my eye and I asked the librarian if I could examine it.
+2	The librarian said the key once opened the town's first book return box.
+3	Before going I left her a sketch of the key from both sides.
+4	I asked the librarian for a closer look at the tiny brass key on display in the old card cabinet.
+5	It interested me because I had an identical one on my key ring.
+6	She said the big iron key beside it used to open the front door.
+7	I read the tiny number through a magnifier meant for maps.
+8	The librarian had to tilt the key sideways to see the number herself.
+9	The librarian was interested in the key because of the local history exhibit.
+10	She left me gloves on the counter.
+Q	What did the librarian tell me the little brass key used to open?	the town's first book return box	1 2 3	4 5 3	1 6 3
+Q	How did I get a good look at the number on the little key?	through a magnifier meant for maps	4 7	1 2	4 8
+Q	Why was I so interested in the brass key in the library?	I had an identical one on my key ring	4 2 5	4 2 9	1 7 3
+Q	What did I leave with the librarian when I was done examining the key?	a sketch of the key from both sides	1 5 7 3	4 2 5 7	1 5 7 10
+
+@	moment-mended-net
+1	Dad and I were putting up the badminton net under the pears when I asked about the patch in the middle.
+2	On my side I looped a luggage strap around the trunk.
+3	My opening serve landed in the birdbath.
+4	I insisted on using my left hand to give Dad a fighting chance.
+5	Dad gave all the credit for the repair to the twins from next door.
+6	Dad took a few practice shots first.
+7	I asked my dad who had fixed the hole in the old badminton net we hung between the pear trees.
+8	Dad secured his end of the net to a branch with a bit of clothesline.
+9	Dad wanted to play left-handed because his right wrist was stiff.
+10	Dad gave my uncle credit for finding the net at a yard sale.
+Q	What happened to my first serve once we had the net up?	landed in the birdbath	1 2 3 4	1 5 2 4	1 2 6 4
+Q	How did I attach my end of the net to the pear tree?	looped a luggage strap around the trunk	7 5 2	7 5 8	7 5 4
+Q	Why did I insist on playing left-handed that afternoon?	to give Dad a fighting chance	7 3 4	1 2 3	7 3 9
+Q	Who did Dad tell me had mended our badminton net?	the twins from next door	1 5	1 10	7 3
+
+@	moment-diner-pie
+1	Before ordering at the all-night diner I asked our server how the pie on the chalkboard got its name.
+2	She said a regular had named it after his fishing boat.
+3	I'd picked the diner for its view of the freight yard.
+4	She told me the name of the diner came from a long-gone train depot.
+5	In the late-night diner the name of the pie on the board struck me as odd, so I asked our server about it.
+6	On my first bite I thought it tasted just like a toasted marshmallow.
+7	My friend had suggested the place next door for its big booths.
+8	My friend and I split the slice by taking turns eating from opposite ends.
+9	My friend said the first bite tasted a little like coffee.
+10	The server brought us a second plate.
+Q	What story did the server tell me about the name of the diner pie?	a regular had named it after his fishing boat	1 2	1 3	1 4
+Q	Why had I chosen the diner for our late meal?	for its view of the freight yard	5 6 3	5 6 7	5 8 6
+Q	What did I think of the pie's very first bite?	it tasted just like a toasted marshmallow	5 8 6 3	5 8 9 3	5 2 8 3
+Q	How did I split the slice with my friend at the diner?	by taking turns eating from opposite ends	1 2 8	1 2 10	1 2 6
+
+@	moment-purple-raincoat
+1	On the way out of the museum I asked my friend Ken if he had seen my purple raincoat.
+2	I picked mine out at the desk by the crooked patch on the cuff.
+3	My real worry was losing the photo strip in the inside pocket.
+4	As soon as I got it back I turned both sleeves the right way out.
+5	When we reached the museum exit I turned to Ken to ask if he'd come across my purple raincoat.
+6	Ken said he'd last seen it over my arm in the fossil room.
+7	Ken had already gone for the car when I got my coat back.
+8	Ken left his coat near the entrance.
+9	The attendant told the two coats apart by the different names on the tags.
+10	Ken was worried about his car keys while we were looking for my coat.
+Q	What did I do right after I got my raincoat back?	turned both sleeves the right way out	1 2 3 4	5 6 2 3	1 2 3 7
+Q	Where did Ken tell me he'd last seen my coat?	over my arm in the fossil room	5 6 4	1 2 4	5 8 4
+Q	How did I tell my raincoat from the other purple one at the desk?	the crooked patch on the cuff	5 6 2	5 6 9	1 3 4
+Q	What was I worried about losing along with my raincoat?	the photo strip in the inside pocket	1 3	1 10	5 6
+
+@	moment-pocket-watch
+1	At the flea market I asked a stallholder to show me how the little pocket watch with the cracked face worked.
+2	The chime of that watch gave me a pang of longing for home.
+3	I spotted a cracked pocket watch at the market and asked the man at the stall for a demonstration.
+4	When he asked for a guess, I said it looked old enough to be my grandfather's.
+5	The seller seemed especially fond of the sound the watch made.
+6	I'd singled it out because the crack looked like a bolt of lightning.
+7	For the chime he pushed a tiny slide on the side of the case.
+8	The seller had put that watch out front because it drew a crowd.
+9	He pressed the top button to open it.
+10	The seller asked me to guess its age before he showed me the back of the watch.
+Q	What feeling did the chime of that pocket watch give me?	a pang of longing for home	1 2	3 4	1 5
+Q	Why did I want to see that particular watch up close?	the crack looked like a bolt of lightning	1 4 6	3 7 4	1 4 8
+Q	How did the seller make the pocket watch chime for me?	pushed a tiny slide on the side of the case	3 7 2	1 6 2	3 9 2
+Q	What did I say when the seller asked me to guess the age of the watch?	it looked old enough to be my grandfather's	3 7 4 6	1 7 6 2	3 7 10 6
+
+@	moment-porch-box
+1	I was sitting in the doorway of my new flat with books spilling out of a torn box on my very first night there.
+2	Sitting there on the threshold I felt relieved to be on my own.
+3	I got them upstairs in several trips with a pillowcase.
+4	When my friend checked in I texted back that the books had unpacked themselves.
+5	On my first evening in the new place a box of books split open in the doorway and I sat down beside it.
+6	The first one I picked up was a pocket guide to shore birds.
+7	Getting those books upstairs took ten minutes.
+8	The threshold was just wide enough to sit on with the books around my feet.
+9	My friend sent a picture of her stacked boxes with a message asking how I was doing.
+10	The book nearest my foot was a red atlas with a torn spine.
+Q	How did I manage to carry the loose books upstairs?	in several trips with a pillowcase	1 2 3 4	5 2 6 4	1 2 7 4
+Q	What feeling caught me off guard as I sat among those books in my new place?	relieved to be on my own	1 2 6	1 8 6	5 6 4
+Q	What did I text my friend when she asked how the move was going?	that the books had unpacked themselves	5 4	5 9	1 3
+Q	What was the first book I reached for when the box split?	a pocket guide to shore birds	5 3 6	5 3 10	1 2 3
+
+@	moment-night-kitchen
+1	I found my flatmate Jo sitting on the kitchen floor at midnight saying she didn't want to talk about her day.
+2	Right after I put the radio on low, Jo started tapping out the rhythm on the tiles.
+3	What put me at ease was the familiar smell of her peppermint tea.
+4	When I went for water at midnight, Jo sat on the kitchen floor and said she'd rather skip talking about her day.
+5	Without a word I sat beside her and held out my hand.
+6	Jo said the company put her at ease.
+7	When she asked about keeping me awake I said I was having trouble sleeping anyway.
+8	Jo asked if she was keeping me up and checked the time on the stove.
+9	She gave me a tiny nod as I came through the kitchen door.
+10	I found a station playing old jazz and set the volume low.
+Q	What made me feel at ease in the kitchen with Jo?	the familiar smell of her peppermint tea	1 2 3	4 5 2	1 2 6
+Q	What did I say when Jo asked if she was keeping me up?	I was having trouble sleeping anyway	4 5 7	1 5 3	4 5 8
+Q	How did I let Jo know I was available without saying anything?	sat beside her and held out my hand	1 5 7 3	4 7 2 3	1 9 7 3
+Q	What did Jo do just after I put the radio on low?	started tapping out the rhythm on the tiles	4 2	4 10	1 7
+
+@	moment-vet-blanket
+1	At the animal clinic I sat with my elderly cat asleep under a blanket while the receptionist called the next name.
+2	When I asked about the wait the receptionist told me a litter of puppies had arrived unexpectedly.
+3	In the waiting room at the vet my old cat slept under his blanket and I listened for our name.
+4	With my phone at home I went by the clock reflected in the fish tank.
+5	The receptionist apologized to a couple by the door for the long delay.
+6	The moment the vet said his name one ear popped out from under the blanket.
+7	The blanket still covered him from nose to tail just before the vet called his name.
+8	I'd picked that blanket because it still smelled of his favorite chair.
+9	I'd gone back for that particular blanket just before leaving for the clinic.
+10	I'd left my phone at home and the receptionist kept checking her own watch.
+Q	What did the receptionist tell me when I asked about the delay?	a litter of puppies had arrived unexpectedly	1 2	3 4	1 5
+Q	How did my sleeping cat react when the vet finally called his name?	one ear popped out from under the blanket	3 4 6	3 4 7	1 8 4
+Q	Why had I brought that particular blanket to the vet?	it still smelled of his favorite chair	3 8 6	3 2 6	3 9 6
+Q	How did I keep track of the time in the clinic without my phone?	the clock reflected in the fish tank	1 8 4 2	1 8 2 6	1 8 10 2
+
+@	moment-blue-cardigan
+1	I wore Mum's old blue cardigan to the family lunch and my brother said he hadn't seen it since she died.
+2	I told him I'd found it folded inside her sewing basket.
+3	Wearing it around everyone was a comfort I hadn't expected.
+4	When he saw the label, my brother took a close-up to send to our aunt.
+5	My brother put his glasses on before I showed him the label.
+6	At lunch with my family I had Mum's blue cardigan on for the first time since she died, and my brother noticed it.
+7	I'd fixed the worn elbows with soft patches cut from an old skirt.
+8	He'd found Mum's scarf behind a door.
+9	My brother said it was comforting for him to see that cardigan again.
+10	Mum had darned both cuffs with a slightly darker blue thread years ago.
+Q	What did my brother do after I showed him the label inside the cardigan?	took a close-up to send to our aunt	1 2 3 4	1 2 3 5	6 2 3 7
+Q	Where did I tell my brother I'd found Mum's blue cardigan?	folded inside her sewing basket	6 2 7	1 3 4	6 8 7
+Q	How did I feel wearing Mum's cardigan around the whole family?	a comfort I hadn't expected	1 3	6 7	1 9
+Q	How had I repaired the worn elbows on Mum's cardigan?	with soft patches cut from an old skirt	6 7 4	6 10 4	1 2 4
+
+@	moment-late-voicemail
+1	Dad had just been to his first writing group and I played his voicemail from that evening a second time.
+2	I replayed it to catch a word he said over a passing truck.
+3	He said he'd shared a poem about the smell of wet cement.
+4	He said the woman next to him had read a story about a clock.
+5	When I rang back I offered to type up his handwritten drafts.
+6	I listened twice to a message my dad left after his first evening at the neighborhood writing group.
+7	Dad offered to read me his latest poem.
+8	By the end his voice sounded almost breathless with excitement.
+9	He sounded rather formal in the first few seconds of the message.
+10	There was just enough time for a second listen before I had to catch my bus.
+Q	What did Dad tell me he'd read aloud to his writing group?	a poem about the smell of wet cement	1 2 3	1 2 4	1 2 5
+Q	What did I offer to do when I called Dad back about his writing group?	type up his handwritten drafts	6 3 5	6 3 7	6 2 8
+Q	How did Dad sound to me at the end of his voicemail?	almost breathless with excitement	1 8	1 9	1 3
+Q	Why did I play Dad's message about his writing group twice?	to catch a word he said over a passing truck	6 2 8 5	6 10 8 5	6 3 8 5
+
+@	moment-exam-orange
+1	My daughter came home from her last exam carrying an orange and said she wanted ten minutes to herself.
+2	When she asked if I wanted to hear about it I said only the parts she wanted to tell.
+3	She told me the orange was a present from the school crossing guard.
+4	During the wait I was restless enough to climb the walls.
+5	She told me she'd carried the orange all the way home in her hand.
+6	After her final exam my daughter walked in with an orange and asked me for ten minutes alone.
+7	I spent those ten minutes pairing up socks on the back porch.
+8	After ten minutes she came out and asked whether I wanted to hear about her exam.
+9	My daughter spent the ten minutes in her room with the door pulled to.
+10	I could hear her moving around upstairs.
+Q	How did my daughter say she'd gotten the orange she brought home from her exam?	a present from the school crossing guard	1 2 3 4	1 2 5 4	6 7 2 4
+Q	What did I say when she finally asked if I wanted to know about the exam?	only the parts she wanted to tell	6 7 2	1 7 4	6 7 8
+Q	How did I spend the ten minutes my daughter asked for after her exam?	pairing up socks on the back porch	1 7 3	6 2 3	1 9 3
+Q	How did I feel during the ten minutes my daughter wanted to herself?	restless enough to climb the walls	6 4	1 3	6 10
+
+@	moment-running-pal
+1	Halfway up the hill I broke into a walk, to the relief of my usual running partner Tess.
+2	For our next run I suggested starting from the other side of the hill.
+3	When she was ready to run Tess gave me two taps on the shoulder.
+4	I slowed to a walk on the hill and my running buddy Tess said she was glad I'd made the first move.
+5	I'd slowed because there was grit working its way into my shoe.
+6	I let Tess know I was ready to run by rolling my shoulders back.
+7	Hearing that she was relieved made me a lot less self-conscious.
+8	Tess said she'd wanted to walk because she was out of breath.
+9	Tess said she was glad somebody had finally been willing to slow down.
+10	Tess suggested we try an earlier start on our next run up the hill.
+Q	How did Tess let me know when she was ready to start running again?	gave me two taps on the shoulder	1 2 3	4 5 2	1 2 6
+Q	Why did I switch to walking halfway up that hill?	there was grit working its way into my shoe	4 5 3 7	4 8 3 7	1 2 3 7
+Q	How did Tess's relief about walking make me feel?	a lot less self-conscious	1 5 7	4 5 3	1 5 9
+Q	What did I suggest to Tess about our next run on the hill?	starting from the other side of the hill	4 2	4 10	1 7
+
+@	moment-flower-jar
+1	My friend Luz came over after my last shift at the hotel with a jam jar full of flowers from her yard.
+2	With that last shift behind me I felt more lost than free.
+3	The last shift had ended a couple of hours before I saw Luz.
+4	On the day I finished work at the hotel for good Luz brought me garden flowers in a jam jar.
+5	Luz said the flowers were for my first weekend off in a year.
+6	I told her I'd miss the night porter's terrible jokes most of all.
+7	Luz said she'd miss meeting me in the lobby for a late coffee.
+8	To prevent a water ring I slid a cork coaster underneath.
+9	The jam jar was dripping down the sides by the time I got it to the table.
+10	Luz had picked the flowers before work.
+Q	How was I actually feeling once my last hotel shift was over?	more lost than free	1 2	1 3	4 5
+Q	What did I say I would miss most about the hotel?	the night porter's terrible jokes	1 5 6	1 5 7	1 8 2
+Q	How did I keep the jar from leaving a ring on the table?	slid a cork coaster underneath	4 6 8 2	1 5 6 2	4 6 9 2
+Q	What upcoming milestone did Luz say the flowers from her yard were celebrating for me?	my first weekend off in a year	4 5 8	4 6 8	4 10 8
+
+@	moment-spare-chair
+1	There was one empty chair beside me at my first book club and a woman set her bag on it.
+2	I asked her if she was saving the seat for someone.
+3	At my first meeting of the neighborhood book club a woman put her bag on the spare chair next to me.
+4	By way of introduction she showed me her name on the library card in her bag.
+5	She mentioned another spare chair opposite me.
+6	The instant I finished my paragraph the group burst into a lively debate about the dog.
+7	I introduced myself to her as the new tenant above the bakery.
+8	Going in, I was nervous I'd read the wrong translation.
+9	Before we began, the woman confessed she was nervous about leading the discussion.
+10	The group was looking down at their books as I read the last line of my paragraph.
+Q	What did I say to the woman about the chair with her bag on it?	if she was saving the seat for someone	1 2	3 4	1 5
+Q	How did the woman introduce herself to me at my first book club?	showed me her name on the library card in her bag	3 2 4 6	3 2 7 6	1 2 8 6
+Q	What was I nervous about before the book club discussion started?	I'd read the wrong translation	1 4 8	3 4 6	1 4 9
+Q	What did the group do immediately after I finished reading my paragraph?	burst into a lively debate about the dog	3 8 6	1 2 8	3 8 10
+
+@	moment-piano-bench
+1	I sat next to my father on the piano bench while he tried to remember the end of a song from his schooldays.
+2	When he got it right he said his music teacher could rest easy now.
+3	That tune brought back my first ride to school on Dad's handlebars.
+4	Dad and I shared the piano bench as he searched for the last few notes of an old school song.
+5	I helped by humming the last bar in a lower key.
+6	Dad said the song brought back the smell of the old assembly hall.
+7	I chose the bench so I could see his fingers from the same angle.
+8	Dad tried starting the song over himself.
+9	There was a chair free next to the piano but I squeezed onto the bench with Dad.
+10	I told him his music teacher would have been impressed with that ending.
+Q	What memory of my own came back during the school song?	my first ride to school on Dad's handlebars	1 2 3	4 5 2	1 2 6
+Q	How did I help Dad find the last notes of his school song?	humming the last bar in a lower key	1 5 7	1 7 3	1 8 7
+Q	Why did I sit on the piano bench with Dad instead of pulling up a chair?	so I could see his fingers from the same angle	4 5 7 3	4 5 9 3	1 5 2 3
+Q	What did Dad say to me when he got the ending right?	his music teacher could rest easy now	4 2	4 7	4 10
+
+@	moment-snow-footprints
+1	Just before breakfast I noticed a tidy trail of tiny footprints through the fresh snow on my balcony.
+2	I took a picture with a teaspoon beside the prints for scale.
+3	As I swung the door open a drift from the roof buried half the trail.
+4	I opened the balcony curtains before breakfast to find a line of little tracks pressed into the new snow.
+5	I sent the photo to my old roommate because she used to draw animal tracks for a museum.
+6	My first shot was badly overexposed.
+7	I worked out which way the animal went from the direction the little claws pointed.
+8	One end of the trail was at the railing and the other was by my chair.
+9	My old roommate was the first person I sent the picture to that morning.
+10	The whole trail was still intact when I reached for the balcony door.
+Q	What did I use for scale in my photo of those tiny footprints?	a teaspoon beside the prints	1 2 3	4 5 3	1 6 3
+Q	How did I figure out which way the tracks on my balcony went?	the direction the little claws pointed	1 7	1 8	4 3
+Q	Why did I send the picture of the tracks to my old roommate?	she used to draw animal tracks for a museum	4 2 5	4 2 9	1 7 2
+Q	What happened to the snow prints when I opened the balcony door?	a drift from the roof buried half the trail	4 7 5 3	1 7 2 5	4 7 5 10
+
+@	moment-water-glass
+1	Halfway through my toast at my sister's engagement dinner I knocked over a water glass with my elbow.
+2	When all eyes turned to the table I could feel my cheeks burning.
+3	I had a clear view of my face in the mirror just behind the table.
+4	I sent a glass of water flying with my elbow while giving a toast at my sister's engagement dinner.
+5	My sister lifted her plate over her head as the water spread.
+6	To get back into the toast I said that was the part where I make a splash.
+7	We dried the pages under the hand dryer in the restroom.
+8	We used all the paper napkins to mop the table before tackling my damp pages.
+9	My sister was holding her plate in both hands just before I tipped the glass.
+10	My sister suggested I pick the toast back up from the story about the train.
+Q	What sensation did I notice in my face when everyone looked at the wet table?	my cheeks burning	1 2	1 3	4 5
+Q	How did we dry the pages of my toast at the restaurant?	under the hand dryer in the restroom	4 6 7	1 6 2	4 6 8
+Q	How did my sister react physically when I tipped the glass?	lifted her plate over her head	1 5 2 7	4 6 2 7	1 9 2 7
+Q	What did I say to get my toast going again after the spill?	that was the part where I make a splash	4 5 6	4 5 10	1 5 7
+
+@	moment-chess-park
+1	In the park a man at the chess tables offered to show me the move that had cost me the game.
+2	I picked him because he was the only one playing without a clock.
+3	I asked him to start three moves before the mistake.
+4	He said he liked playing newcomers because of their unpredictable moves.
+5	After I lost at the park chess tables the fellow across from me offered to go over my crucial mistake.
+6	He traced the loss to my early swap of knights.
+7	He said his own biggest mistake had been moving his queen too soon.
+8	To save the position I sketched the pieces on the back of a bus ticket.
+9	He offered to replay the whole game.
+10	He took a picture of the board for the friends he played with on Tuesdays.
+Q	Why had I picked him for a game in the park?	he was the only one playing without a clock	1 2	1 3	1 4
+Q	Which move did the man say had cost me our chess game?	my early swap of knights	5 6 2	5 7 2	5 8 2
+Q	What did I ask for when he offered to go over my game?	to start three moves before the mistake	5 3 8	5 9 8	5 6 8
+Q	How did I record the position on the chessboard for later?	sketched the pieces on the back of a bus ticket	1 6 3 8	1 6 3 2	1 6 3 10
+
+@	moment-lemon-salt
+1	Fran took a mouthful of the lemonade I'd accidentally made with salt in place of sugar.
+2	Fran spat it neatly into a flowerpot after that first sip.
+3	I promised her she'd get first pick of the ice pops.
+4	Fran made me promise something before she agreed to try another batch.
+5	I mistook salt for sugar while making lemonade with my cousin Fran and she took a sip before I could stop her.
+6	I'd mixed them up because someone had switched the lids on the jars.
+7	Fran had done the same thing camping.
+8	With the second batch I tasted a spoonful over the sink before serving.
+9	Fran watched me stir the second batch from her seat on the counter.
+10	Fran had the glass in both hands as she took that first sip.
+Q	What did I promise Fran after she tried the salty lemonade?	she'd get first pick of the ice pops	1 2 3	1 2 4	5 2 6
+Q	How had I got the salt and sugar mixed up?	someone had switched the lids on the jars	5 6	5 7	1 8
+Q	How did I make sure the second batch was sweet before serving it?	tasted a spoonful over the sink	5 6 3 8	5 6 3 9	1 2 6 3
+Q	What did Fran do with the mouthful of salty lemonade I gave her?	spat it neatly into a flowerpot	1 2 8	5 3 8	1 10 8
+
+@	moment-garden-bench
+1	I brought the homemade bench out to Grandpa's garden and he found the seat a touch low for his liking.
+2	For a strength test he bounced on the middle with both feet off the ground.
+3	While he tried it out I was aching for a word of praise.
+4	Grandpa was in a playful mood when he first sat on the bench.
+5	My grandpa ran his hand along the bench I'd made for his garden and said the seat was a little low.
+6	I took the shape of the backrest from the arch over his rose bushes.
+7	I offered to add wooden blocks under the legs.
+8	I'd tested the bench with two heavy bags of potting soil before delivery.
+9	Grandpa said we might try a pad on top of the seat.
+10	Grandpa thought the backrest looked a bit like his neighbor's garden gate.
+Q	What was I feeling while Grandpa tried the bench for the first time?	aching for a word of praise	1 2 3	1 2 4	5 2 6
+Q	How did Grandpa test the strength of my bench?	bounced on the middle with both feet off the ground	1 7 2 6	5 7 6 3	1 7 8 6
+Q	What did I offer to do when Grandpa said the bench was low?	to add wooden blocks under the legs	5 7	1 3	5 9
+Q	What part of Grandpa's garden inspired my design for the backrest?	the arch over his rose bushes	5 6 3	1 7 2	5 10 3
+
+@	moment-online-call
+1	During our video call about my new flat Pia's picture stuck with one eyebrow halfway up her forehead.
+2	At first I thought she disapproved of the rent.
+3	I knew it was stuck when I heard her sneeze without seeing her move.
+4	When I told her about that face she said I should draw it on a moving announcement.
+5	My best friend Pia froze on the screen with one eyebrow raised just as I told her about my new apartment.
+6	First thing on reconnecting I showed her the view from the bathroom window.
+7	I had just shown Pia the kitchen and was waiting to hear her opinion.
+8	Pia realized my picture had frozen when the fan behind me stopped turning.
+9	I told Pia she looked just like our old art teacher with that expression.
+10	The last thing I'd shown her before the picture froze was the kitchen.
+Q	What did I assume Pia thought of my apartment before I realized the picture was frozen?	she disapproved of the rent	1 2 3 4	5 3 4 6	1 7 3 4
+Q	How did I confirm the picture of Pia had frozen?	I heard her sneeze without seeing her move	1 3	1 8	5 2
+Q	What did Pia say when I described the face she'd been making?	I should draw it on a moving announcement	5 4 6	1 3 6	5 9 6
+Q	What was the first thing I showed Pia once the picture came back?	the view from the bathroom window	5 2 6	1 2 4	5 2 10
+
+@	moment-hall-trumpet
+1	I was taking the bins out when a trumpet started playing scales in the upstairs hall of my building.
+2	When he apologized I said he was welcome to play at my birthday party.
+3	Once I went through the front door only the highest notes carried through.
+4	The player apologized for the racket and promised to finish before lunchtime.
+5	On my way downstairs with the trash I heard someone practicing trumpet scales in the hall above me.
+6	I went straight back up to fetch the recycling I'd forgotten.
+7	I recognized the player from the laugh between the high notes.
+8	The caretaker headed upstairs to look for a window somebody had left open.
+9	The trumpet was loud enough to fill the stairwell as I reached the front door.
+10	The sound came from down the hall.
+Q	What did I tell the trumpet player when he apologized for the racket?	he was welcome to play at my birthday party	1 2	1 3	1 4
+Q	Why did I head back upstairs after putting the bins out?	to fetch the recycling I'd forgotten	5 6 2	1 7 2	5 8 2
+Q	Which trumpet notes could I still hear once I went through the front door?	only the highest notes carried through	5 7 3 6	5 7 6 2	5 7 9 6
+Q	How did I tell who was playing trumpet upstairs?	the laugh between the high notes	1 7 3	5 3 6	1 10 3
+
+@	moment-pier-queue
+1	Waiting in line for chips on the pier, I watched a gull swoop down and snatch my brother's paper napkin.
+2	My brother called after it to come back for the cutlery.
+3	I watched it land on the red roof of the ticket booth.
+4	Another customer shouted at it to stop.
+5	To guard my chips I folded the bag down to a narrow slit.
+6	There were three other gulls perched on the railing just above the chip stand.
+7	A seagull made off with my brother's napkin while we were in the queue at the chip stand on the pier.
+8	At the sight of the theft I laughed so hard my eyes watered.
+9	My brother kept his chips safe by eating under the awning.
+10	My brother jumped a foot in the air as the napkin disappeared.
+Q	What did my brother shout after the gull that took his napkin?	to come back for the cutlery	1 2 3	1 4 3	1 5 3
+Q	Where did I see the gull land with the stolen napkin?	on the red roof of the ticket booth	1 3	1 6	7 8
+Q	How did I protect my chips from the gulls on the pier?	folded the bag down to a narrow slit	7 5 8	1 2 8	7 9 8
+Q	What was my physical reaction to the napkin theft?	laughed so hard my eyes watered	7 2 5 8	7 2 5 10	7 2 5 3
+
+@	moment-archive-dust
+1	The envelope I opened at the town archives contained a pencil drawing of the house where I grew up.
+2	What gave it away was the crooked star cut into the porch rail.
+3	Seeing it in those faint pencil lines gave me a sharp ache for my old room.
+4	At the town archives I pulled a sketch from a brown envelope and recognized my childhood home.
+5	I asked the archivist whether the artist had signed any other sketches.
+6	The artist had drawn the house in faint pencil except for a darker patch of roof.
+7	I was there to trace the route of an old tram line.
+8	The archivist asked me if I knew who had built the house.
+9	The man at my table was after a photo of his dad's old shop.
+10	The archivist recognized the house by the street number on the envelope.
+Q	What feeling did I get on seeing our house drawn in pencil?	a sharp ache for my old room	1 2 3	4 2 5	1 2 6
+Q	What did I ask the archivist once I recognized the house?	whether the artist had signed any other sketches	4 5	1 7	4 8
+Q	Why had I gone to the archives that afternoon?	to trace the route of an old tram line	4 7 5 3	1 2 5 3	4 9 5 3
+Q	How did I recognize our old house in the drawing?	the crooked star cut into the porch rail	1 2 7	4 7 3	1 10 7
+
+@	moment-lemon-tree
+1	The day I was handing my little lemon tree over to a friend it opened its first flower indoors.
+2	I'd agreed to give it away because my new windows faced a brick wall.
+3	At the handover I asked for a photo of the first ripe lemon.
+4	My friend had been looking for a lemon tree to fill a gap in her conservatory.
+5	A blossom opened on my indoor lemon tree on the same morning I was due to give it to a friend.
+6	For the journey I placed a tall cardboard collar around the branches.
+7	My friend cleared a spot by the sunny door for the flowering tree.
+8	Under the circumstances that first flower made me a little jealous of my friend.
+9	My friend was thrilled about the first blossom opening on delivery day.
+10	She asked for my notes on watering.
+Q	What was it about my new place that made me agree to give away the lemon tree?	my new windows faced a brick wall	1 2 3	1 4 3	5 6 3
+Q	How did I protect the new flower on the way to my friend's house?	placed a tall cardboard collar around the branches	5 6	5 7	1 8
+Q	How did I feel seeing the first flower on the day of the handover?	a little jealous of my friend	1 2 6 8	1 2 6 9	5 2 6 3
+Q	What did I ask my friend to send me when I handed over the tree?	a photo of the first ripe lemon	5 3 8	1 2 8	5 10 8
+
+@	moment-pool-table
+1	In the back room of the pub I sank the black ball while my teammate Val was away getting drinks.
+2	Back with the drinks, Val asked who won and I said we owed the other team a round.
+3	Val told me the other team had won the last time she'd played them.
+4	Val had gone to the bar when I pocketed the black on the pool table in the back room.
+5	I was using Val's cue because the tip had fallen off mine.
+6	I got the black in off the side cushion.
+7	My opponent gave the table a little round of applause.
+8	A spectator in the doorway whistled when the black went in.
+9	I'd put the striped ball in with a straight shot just before trying the black.
+10	Val liked the length of her cue.
+Q	What did I say when Val came back and asked who won?	we owed the other team a round	1 2	1 3	4 5
+Q	How did my opponent react to the black going in?	gave the table a little round of applause	4 6 2 7	1 6 2 5	4 6 2 8
+Q	How did I manage that shot on the black while Val was gone?	off the side cushion	4 6 5	4 9 5	1 2 7
+Q	Why was I playing with Val's cue at the pub that night?	the tip had fallen off mine	1 7 5	4 6 7	1 7 10
+
+@	moment-sticky-envelope
+1	My brother and I had the invitations ready to go but the flaps on the envelopes just wouldn't stick.
+2	My brother suggested adding a dress code of slippers only for a laugh.
+3	I'd chosen them for the tiny stars printed inside.
+4	On my second count I spotted two addressed to the same uncle.
+5	On the first count my brother noticed one envelope had no stamp.
+6	What finally worked was a strip of gold tape on each flap.
+7	I was trying to seal a stack of invitations with my brother when we discovered the envelopes had lost their stick.
+8	I suggested putting a joke about the weather on the invitations.
+9	I'd picked the invitations because the lettering looked like my dad's handwriting.
+10	We tried a damp sponge first but the envelopes sprang right back open.
+Q	What did I notice as I counted the sealed envelopes a second time?	two addressed to the same uncle	1 2 3 4	1 2 3 5	1 6 2 3
+Q	What did my brother suggest we put on the invitations as a joke?	a dress code of slippers only	7 2 4	7 8 4	1 3 4
+Q	What decoration made me choose those envelopes for the invitations?	for the tiny stars printed inside	7 6 3	7 6 9	7 6 4
+Q	How did we finally seal my invitations?	a strip of gold tape on each flap	1 6	1 10	7 2
+
+@	moment-long-elevator
+1	I was riding up to the hair salon when the elevator stalled and a child next to me began counting.
+2	He told me he was trying to beat his record for counting backward.
+3	The moment it moved again the ceiling fan rattled back to life.
+4	The lift stopped between floors on my way to a haircut and a little boy started counting aloud beside me.
+5	To let the salon know I sent a voice message through their booking app.
+6	He told me he'd learned to count in two languages at school.
+7	By the time I got to the salon I was past caring about being late.
+8	The stylist was apologetic about the delay when I finally reached her chair.
+9	I used the intercom to tell the building manager which lift had stopped.
+10	The little boy was counting loudly just before we started moving again.
+Q	What reason did the boy give me for counting in the lift?	he was trying to beat his record for counting backward	1 2 3	4 5 3	1 6 3
+Q	How did I feel about the delay by the time I reached the salon?	past caring about being late	4 7	4 8	1 3
+Q	How did I tell the salon I was stuck between floors?	sent a voice message through their booking app	1 2 5	4 2 7	1 2 9
+Q	What happened inside my lift the moment it began moving again?	the ceiling fan rattled back to life	4 5 3 7	4 5 10 7	1 2 5 7
+
+@	moment-birdbath-ice
+1	My daughter and I found the garden birdbath frozen solid while we were filling the feeders before school.
+2	When she tried to stand it up the disk split cleanly in two.
+3	My daughter had both mittens on the disk as she tried to set it upright.
+4	I took it out front so we could see the sunrise through it.
+5	We were putting out birdseed before school when my daughter showed me the ice covering the whole birdbath.
+6	I said it looked like a record made out of glass.
+7	My daughter thought the ice looked like a giant clear pancake.
+8	We freed the disk by pouring warm water around the rim.
+9	A spoon barely moved the ice.
+10	My daughter took the birdseed out front for the feeder by the gate.
+Q	What happened when my daughter tried to set the ice on edge?	the disk split cleanly in two	1 2	1 3	1 4
+Q	What did I tell my daughter the ice reminded me of?	a record made out of glass	5 6 4	5 7 4	1 8 4
+Q	How did we get the disk of ice out of my birdbath?	by pouring warm water around the rim	1 8 6	1 9 6	5 6 2
+Q	Why did I bring the disk of ice round to the front garden?	so we could see the sunrise through it	5 8 4 2	5 8 6 2	5 8 10 2
+
+@	moment-accordion-lesson
+1	One quiet afternoon I took Ollie up on a first accordion lesson outside his shop.
+2	Before I tried the keys he tapped the pattern on the back of my hand.
+3	Getting through that first tune left me ready to play for the whole street.
+4	After I learned the notes Ollie counted the beats aloud for me.
+5	Afterward I told Ollie my left shoulder was sore.
+6	I agreed to let our neighbor Ollie give me an accordion lesson on the steps outside his shop one slow afternoon.
+7	What won me over was his promise of a song in five minutes.
+8	Ollie told me his hands often ached after a long practice.
+9	Ollie said he'd taken up accordion himself to play at family weddings.
+10	Ollie was beaming by the time I got through the tune.
+Q	How did Ollie show me the rhythm before I touched the keys?	tapped the pattern on the back of my hand	1 2 3	1 4 3	1 5 3
+Q	What did I tell Ollie hurt after the lesson?	my left shoulder was sore	1 5	6 7	1 8
+Q	What persuaded me to try the accordion with Ollie?	his promise of a song in five minutes	6 7 2 5	6 2 5 3	6 9 2 5
+Q	What was I ready to do after getting through my first accordion tune?	ready to play for the whole street	6 7 3	6 7 10	1 7 2
+
+@	moment-garden-map
+1	The first shower of the afternoon made the ink run on my garden map for the newcomers at the allotments.
+2	The first thing to wash away was the dotted path to the water tap.
+3	I drew the map because two newcomers dug up the wrong potatoes.
+4	By the end of the shower the names of all the plots were hard to read.
+5	I drew a map of our vegetable beds for the new plot holders and the ink ran as soon as it rained.
+6	At the end of the afternoon they gave me a little bag of red onion sets.
+7	For the second map I sealed both sides with clear shelf liner.
+8	I'd given the new gardeners a handful of spare plant markers at lunchtime.
+9	The new gardeners had asked for a list of tools to bring on their first day.
+10	The first map was on heavy paper.
+Q	What part of my first map disappeared first in the rain?	the dotted path to the water tap	1 2 3	1 4 3	5 3 6
+Q	What did the new gardeners give me at the end of the afternoon?	a little bag of red onion sets	5 7 6	5 7 8	1 7 3
+Q	Why had I drawn a map for the new gardeners?	two newcomers dug up the wrong potatoes	1 2 3 6	5 7 2 6	1 2 9 6
+Q	How did I make the replacement garden map stand up to rain?	sealed both sides with clear shelf liner	5 7	1 2	5 10
+
+@	moment-bathroom-song
+1	Through the bathroom wall came an encore of the very last line of the song I'd been singing in the shower.
+2	Next I sang the beginning of our school anthem.
+3	I'd been practicing for a karaoke night with my coworkers.
+4	I had just finished singing in the shower when I heard somebody through the wall sing the last line back.
+5	I worked it out from the way my sister stretched out the last word.
+6	Before that song I'd been singing a jingle from a cereal commercial.
+7	Knowing I had an audience made me a bit shy all of a sudden.
+8	I'd thought I was the only person awake when I started singing.
+9	The last time I'd practiced like that was for a school concert years ago.
+10	The fan nearly drowned out the words.
+Q	What did I sing next after I heard the last line coming back?	the beginning of our school anthem	1 2 3	4 5 3	1 6 3
+Q	How did I feel about being heard singing in the shower?	a bit shy all of a sudden	1 7	4 3	1 8
+Q	What event was I practicing for when I sang in the shower?	a karaoke night with my coworkers	4 5 2 3	4 5 2 9	1 5 2 7
+Q	How did I work out who sang back to me through the wall?	the way my sister stretched out the last word	4 5 7	4 10 7	1 2 7
+
+@	moment-kitten-bed
+1	Our kitten passed up the little box bed I'd made him and settled down in the middle of my suitcase.
+2	Once he'd chosen his spot I moved the box next to my desk.
+3	I'd left the suitcase open because I was sorting winter things for a clothes swap.
+4	On my first attempt to retrieve a shirt he grabbed the sleeve with both paws.
+5	I made our new kitten a bed in a shoebox and he chose to sleep in my open suitcase instead.
+6	I made the shoebox cozy by lining it with an old fleece hat.
+7	I'd first kept the shoebox by my bed.
+8	He was fast asleep on the shirt when I first reached into the suitcase.
+9	The suitcase had a soft pile of clean laundry in it when he climbed in.
+10	I'd left the shoebox lid off so the kitten could climb in easily.
+Q	What did I do with the shoebox once the kitten picked the suitcase?	moved the box next to my desk	1 2 3 4	5 6 3 4	1 7 3 4
+Q	How did the kitten react when I first tried to pull out a shirt?	he grabbed the sleeve with both paws	5 6 4	5 6 8	1 6 2
+Q	How did I make the shoebox cozy for my new kitten?	by lining it with an old fleece hat	1 6	1 9	5 3
+Q	Why was my suitcase still open on the floor for the kitten?	I was sorting winter things for a clothes swap	5 2 3	1 2 4	5 2 10
+
+@	moment-cafe-translation
+1	Over coffee my friend Sol asked me to translate the handwritten sign hanging in the window of the shop next door.
+2	I told him the owner was out getting married.
+3	As soon as I translated it Sol took a picture to send to his fiancé.
+4	Sol had already finished his coffee before I gave him the translation.
+5	Sol and I were outside a cafe and he wanted my help reading the notice in the neighboring shop window.
+6	I'd learned to read it by trading letters with a cousin abroad.
+7	I'd asked to sit outside to keep an eye on my bike.
+8	Sol said he liked to sit out there and watch the world go by.
+9	Sol guessed the sign meant the shop was going out of business.
+10	Sol had picked up a few words of the language on holiday as a kid.
+Q	What did Sol do right after I gave him the translation?	took a picture to send to his fiancé	1 2 3	1 2 4	5 2 6
+Q	Why had I picked the seats outside the cafe?	to keep an eye on my bike	5 7	5 8	1 2
+Q	What did I tell Sol the handwritten shop sign said?	the owner was out getting married	5 2 6 7	5 9 6 7	1 6 3 7
+Q	How had I learned to read the language on the sign?	by trading letters with a cousin abroad	1 6 3	5 3 7	1 10 3
+
+@	moment-fridge-magnet
+1	One of my fridge magnets fell into the dog's water bowl while I was pinning up our grocery list.
+2	I fished it out with the metal handle of a whisk.
+3	I put the list there so the whole household could add requests.
+4	I'd tried scooping the magnet up with my fingers but it kept slipping away.
+5	Just as the magnet fell the shopping list fluttered down behind the fridge.
+6	I usually pinned the recycling calendar there to remind us about pickup days.
+7	At the splash my dog came skidding around the corner.
+8	I was putting the shopping list on the refrigerator when a magnet dropped straight into the water dish below.
+9	The dog had been asleep in the hall right up until the splash.
+10	I'd had the list up against the freezer door before the magnet fell.
+Q	How did I fish the magnet out of the water bowl?	with the metal handle of a whisk	1 2	1 3	1 4
+Q	Why was I putting a shopping list on the fridge that day?	so the whole household could add requests	1 5 3	1 5 6	1 5 7
+Q	What did my dog do at the sound of the splash?	came skidding around the corner	8 2 7	8 2 5	8 2 9
+Q	What happened to my grocery list when the magnet dropped?	fluttered down behind the fridge	8 5 7 3	8 10 7 3	8 2 7 3
+
+@	moment-soap-sculpture
+1	The bar of soap I'd carved at day camp got a compliment from the counselor on what she took to be a duck.
+2	I kept the soap steady on a square of damp towel.
+3	The moment I lifted the finished piece a corner broke off the front.
+4	At camp my counselor looked at the lump of soap I'd been carving and said it was a lovely duck.
+5	I had to tell her it was supposed to be a racing car.
+6	My counselor wore rubber gloves to keep hold of her soap while carving.
+7	Inside I was absolutely tickled by the mix-up.
+8	The soap was still in one piece as I got my fingers around it.
+9	The counselor seemed genuinely happy with what she thought was a duck.
+10	She told me the boy at my side had set out to carve a dog.
+Q	How did I keep the soap from slipping while I carved it?	on a square of damp towel	1 2 3	4 5 3	1 6 3
+Q	What happened to my soap carving as soon as I picked it up?	a corner broke off the front	4 5 2 3	1 5 2 7	4 5 2 8
+Q	What was my private reaction to the counselor's guess?	absolutely tickled by the mix-up	1 7	1 9	4 3
+Q	What did I tell the counselor I'd actually tried to carve?	it was supposed to be a racing car	4 5 7	4 10 7	1 2 7
+
+@	moment-chalkboard-menu
+1	One of our regulars spotted soup among the sweets on the chalkboard menu I'd written at work.
+2	I told her it came with a scoop of vanilla on request.
+3	When I fixed the board I put lemon sponge cake in that spot.
+4	I took a photo first to send to a friend who collects menu mistakes.
+5	At the cafe where I work a regular pointed out that I'd accidentally put a soup on the dessert board.
+6	I'd copied it over after skipping a line on the chef's list.
+7	She told me the soup sounded better than any of the desserts.
+8	The dessert just above the soup was a pear tart with cream.
+9	The regular took her own picture of the board for her husband.
+10	The chef had left the soup off yesterday's list by mistake.
+Q	What did I say to the regular who spotted my menu mistake?	it came with a scoop of vanilla on request	1 2 3 4	5 6 3 4	1 7 3 4
+Q	Which dessert took the soup's place when I fixed the board?	lemon sponge cake	5 6 3	1 6 4	5 6 8
+Q	Why did I take a photo of the board before changing it?	to send to a friend who collects menu mistakes	1 4	1 9	5 2
+Q	How had I ended up writing soup on the dessert board?	after skipping a line on the chef's list	5 2 6	1 2 3	5 2 10
+
+@	moment-torn-pocket
+1	I reached into my coat for bus fare and felt a coin slipping through a hole in the pocket lining.
+2	When I explained, the driver said I could pay when I got off.
+3	With the growing line at my back I felt desperate to disappear.
+4	While riding I held the tear closed with a binder clip.
+5	I got it out by rolling it along the seam to the tear.
+6	I used a bit of thread for a proper repair once I was home.
+7	A coin went straight through the lining of my coat pocket as I was digging around for change at the bus stop.
+8	The person behind me suggested asking the driver about paying by card.
+9	I could feel the coin under my fingers all the way at the bottom of the coat.
+10	The driver looked entirely unbothered by the queue stretching down the pavement.
+Q	What did I use for a temporary fix to my pocket on the bus?	with a binder clip	1 2 3 4	1 5 2 3	1 2 3 6
+Q	What did the bus driver tell me when I explained the problem?	I could pay when I got off	1 5 2	7 5 3	1 5 8
+Q	How did I work the coin back out of my coat?	by rolling it along the seam to the tear	7 5	1 4	7 9
+Q	How did I feel about the queue forming behind me at the bus door?	desperate to disappear	7 3 4	7 10 4	7 2 4
+
+@	moment-beach-comb
+1	A green comb poked out of the beach right by my towel just as Dia and I settled down at low tide.
+2	On the back I noticed a tiny pair of initials scratched into the plastic.
+3	Before I left we handed the comb in at the lifeguard hut.
+4	At low tide my friend Dia and I found a bright green comb sticking out of the sand beside our towels.
+5	In my version the owner had left in a hurry to catch the ice cream van.
+6	For a while we left the comb drying on a rock beside our towels.
+7	Dia imagined the owner had been swept off on a great sea voyage.
+8	Dia uncovered it by trickling seawater over the sand.
+9	I nudged the comb with driftwood.
+10	The front of the comb had a little row of raised flowers along the top.
+Q	Where did we turn the comb in before I left the beach?	handed the comb in at the lifeguard hut	1 2 3	4 5 2	1 2 6
+Q	What did I imagine had happened to the owner of the comb?	had left in a hurry to catch the ice cream van	4 5 3	4 7 3	1 8 2
+Q	How did Dia uncover the comb by my towel without touching it?	by trickling seawater over the sand	4 8	4 9	1 3
+Q	What did I notice on the back of the comb Dia and I found?	a tiny pair of initials scratched into the plastic	1 8 5 2	1 8 5 10	4 8 5 3
+
+@	moment-clay-bowl
+1	I went to pick up my first bowl at the studio and found a pink finish where I'd expected brown.
+2	I'd had brown in mind to match my grandfather's old teapot.
+3	The very first thing I served in it was a handful of cherries.
+4	At the pottery studio I learned that the glaze on my first bowl had come out pink instead of brown.
+5	My teacher said I'd used the wrong pot of glaze.
+6	Out in daylight I was quite taken with the pink.
+7	I had tested three different shades of brown on tiles before making the bowl.
+8	My teacher had tried a new glazing technique on her own pink bowl.
+9	My teacher liked the color best under the lights inside the studio.
+10	I had planned to serve soup in it long before I saw the finished bowl.
+Q	Why had I wanted a brown bowl originally?	to match my grandfather's old teapot	1 2 3	4 5 6	1 7 3
+Q	What explanation did my pottery teacher give for the pink glaze?	I'd used the wrong pot of glaze	4 5 6 2	4 8 6 2	1 6 2 3
+Q	How did I feel about the color once I saw the bowl in daylight?	quite taken with the pink	4 6	4 9	1 3
+Q	What was the first thing I served in my new bowl?	a handful of cherries	1 5 3	1 5 10	4 5 2
+
+@	moment-diy-haircut
+1	My housemate took a long look at the fringe I'd cut in our bathroom and offered to even it up for me.
+2	I said I'd give it a day before deciding.
+3	My housemate offered a trim before work.
+4	After I took scissors to my own bangs in the bathroom my housemate volunteered to straighten them out.
+5	I did it myself because I'd lost a bet with my cousin.
+6	Seeing all that hair in the sink I felt a sudden stab of regret.
+7	My housemate usually cut her own hair to save a little money.
+8	For that first cut I used the tops of my glasses as a guide.
+9	The back of the bathroom sink was covered with short dark hair.
+10	For the last few snips I'd watched the shape in the bathroom mirror.
+Q	What did I say to my housemate's offer to fix my haircut?	I'd give it a day before deciding	1 2	1 3	4 5
+Q	Why did I cut my hair myself that morning?	I'd lost a bet with my cousin	4 5 6	4 7 6	1 8 6
+Q	How did I feel seeing all that hair in the sink after my haircut?	a sudden stab of regret	1 8 5 6	4 2 8 5	1 8 5 9
+Q	How had I decided where to make the first cut in my fringe?	used the tops of my glasses as a guide	4 2 8	4 2 10	1 2 6
+
+@	moment-dropped-page
+1	A sheet of music fell from my stand during orchestra rehearsal and the player beside me kept right on going.
+2	The page came loose because the spring on my clip had snapped.
+3	When I finally picked it up she gave me a solemn little salute.
+4	Last week the wind took my neighbor's page.
+5	I got to the end by reading over my neighbor's shoulder.
+6	As the last note died the conductor asked me if I needed a clothespin.
+7	I lost a page off my music stand in the middle of rehearsal while the woman next to me played on.
+8	Before we started the conductor asked the percussion section to play a little softer.
+9	My stand partner was turning her own page as I bent down to get mine.
+10	I'd memorized the very first line on the missing page the night before.
+Q	What had loosened the page on my music stand?	the spring on my clip had snapped	1 2 3	1 4 3	1 5 3
+Q	What did the conductor ask me as soon as the piece ended?	if I needed a clothespin	1 6	7 2	1 8
+Q	How did my stand partner react when I finally picked up the page?	gave me a solemn little salute	7 5 2 3	1 5 2 6	7 5 2 9
+Q	How did I follow the last few bars when my sheet music fell?	by reading over my neighbor's shoulder	7 5 6	7 6 3	7 10 6
+
+@	moment-carrot-cupcake
+1	Hal dropped off a single carrot cupcake at my desk, apparently the last one standing from his first try at baking.
+2	The first flavor I picked up was fresh ginger.
+3	In return I promised to bring him a cutting from my mint plant.
+4	Hal thought the cinnamon was the first thing you'd taste.
+5	My coworker Hal brought a carrot cupcake to my desk and said it was the only survivor of his first baking attempt.
+6	Hal said the pan tipped over as he slid it out.
+7	I shared it with Hal by cutting straight down through the paper wrapper.
+8	Hal had brought an extra napkin to use if we decided to share.
+9	Hal said he'd used up every carrot in his kitchen on that batch.
+10	Hal promised the next batch would have twice as much frosting.
+Q	What was the first flavor I noticed in Hal's cupcake?	fresh ginger	1 2 3	1 4 3	5 6 7
+Q	How did I divide the cupcake so Hal could try it too?	by cutting straight down through the paper wrapper	5 7	5 8	5 3
+Q	How did Hal explain why there was just one cupcake for me?	the pan tipped over as he slid it out	1 6 7 2	1 7 2 3	1 9 7 2
+Q	What did I promise Hal in return for the cupcake?	to bring him a cutting from my mint plant	5 6 3	5 6 10	1 6 2
+
+@	moment-wrong-platform
+1	I was waiting with my bag on the wrong side of the tracks when my train came into the station.
+2	I made it across in time through the tunnel by the ticket office.
+3	I'd trusted the number printed on an old ticket in my pocket.
+4	At the station I realized my train was pulling in across the tracks from the platform where I'd been waiting.
+5	In my seat at last I felt almost lightheaded with relief.
+6	Another passenger had relied on an announcement about a platform change.
+7	Just as I reached the door the conductor gave me a thumbs-up.
+8	The station attendant pointed out the footbridge when I asked about getting across.
+9	My seatmate looked a little anxious about the departure time.
+10	The conductor was looking down the platform in my direction as I approached.
+Q	What had convinced me I was on the right platform at first?	the number printed on an old ticket in my pocket	1 2 3	4 2 5	1 2 6
+Q	How did I get to the other platform in time for my train?	through the tunnel by the ticket office	1 2 3 5	4 3 7 5	1 8 3 5
+Q	How did I feel once I sat down after the platform mix-up?	almost lightheaded with relief	4 7 5	4 7 9	1 3 7
+Q	What gesture did the conductor make just as I arrived at the train door?	gave me a thumbs-up	4 7	1 2	4 10
+
+@	moment-apricot-jam
+1	My aunt brought me a jar of apricot jam at the bus stop and warned me the lid was on tight.
+2	I told her I had a whole drawer of gadgets for that.
+3	At home I finally got it open with a wide rubber band around the lid.
+4	I met my aunt by the bus shelter and she gave me homemade apricot jam with a warning about the stubborn lid.
+5	I tried the jam first on a corner of warm flatbread.
+6	She told me she usually asked the neighbor upstairs to open stubborn lids.
+7	She picked the bus stop because our routes crossed there at noon.
+8	I liked that stop for the long bench and the shade from the trees.
+9	My first try at home with a dish towel didn't get me anywhere.
+10	My aunt likes her jam on a slice of hot toast with lots of butter.
+Q	What did I tell my aunt about dealing with tight lids?	I had a whole drawer of gadgets for that	1 2 3	4 3 5	1 6 3
+Q	Why did my aunt choose the bus stop to hand over the jam?	our routes crossed there at noon	4 5 7	1 2 5	4 5 8
+Q	How did I finally get the apricot jam open at home?	with a wide rubber band around the lid	4 3	1 7	4 9
+Q	What did I spread the jam on for my first taste?	on a corner of warm flatbread	1 2 5 7	1 2 10 7	4 2 3 7
+
+@	moment-sunday-walk
+1	After weeks apart, my sister and I finally walked our old Sunday route and stopped at the empty lot where the bakery used to be.
+2	I told her I'd saved my coins for the little almond cakes in silver cups.
+3	We'd missed all those Sundays because our work schedules stopped lining up.
+4	For the picture we held up a paper bag with the old logo.
+5	She'd saved her pocket money for a bread roll after school.
+6	My sister and I were out for our first Sunday walk together in weeks when we reached the site of the old bakery.
+7	She said she could still smell the burnt sugar on the morning buns.
+8	I took a picture with the empty lot between us and the row of shops behind it.
+9	I could almost smell the strong coffee they served at the old bakery.
+10	We'd given up our Saturday swims the year before because the pool closed.
+Q	What did I tell my sister I used to save my pocket money for at the bakery?	the little almond cakes in silver cups	1 2 3 4	1 5 3 4	6 7 3 4
+Q	What did we hold up in the photo I took at the site of the old bakery?	held up a paper bag with the old logo	1 7 4	6 7 2	1 7 8
+Q	When we reached the empty lot on our walk, what did my sister say she could still smell?	the burnt sugar on the morning buns	6 7	6 9	1 3
+Q	Why had my sister and I missed so many of our Sunday walks?	our work schedules stopped lining up	6 2 3	6 2 10	1 2 4
+
+@	moment-book-return
+1	Alec opened the book I'd just returned to him and discovered I'd written my groceries on the last blank page.
+2	He said my list was missing a brand new copy of his book.
+3	I told him I'd forgotten to put eggs on the list.
+4	When I took a borrowed novel back to my friend Alec, he found a grocery list in my handwriting on the last page.
+5	I knew he was kidding from the twitch in his left cheek.
+6	I explained I'd thought it was my own copy.
+7	Back home I ordered him a secondhand replacement.
+8	Before leaving I offered to erase the list for him.
+9	Alec once scribbled in a library book himself.
+10	Alec usually raised one eyebrow when he was about to tell a story.
+Q	What did Alec say I should add to my shopping list?	a brand new copy of his book	1 2	1 3	4 5
+Q	Once I got home, what did I do about the page I'd written on?	ordered him a secondhand replacement	4 6 5 7	4 6 5 8	1 6 2 5
+Q	What explanation did I give Alec for writing in his book?	I'd thought it was my own copy	4 6 2	4 9 2	1 2 7
+Q	How did I know Alec was teasing me about the list?	the twitch in his left cheek	1 5 7	1 10 7	4 6 7
+
+@	moment-plant-sale
+1	A parent at the school plant sale was the first to catch my mix-up between the basil and mint trays.
+2	I said she'd just saved a lot of people from some unusual pasta.
+3	Once we sorted the herbs, I stuck a labeled wooden spoon into each tray.
+4	I'd originally put my name down to take money at the gate.
+5	A neighbor had volunteered to look after the herb table at first.
+6	On my first morning helping at the school plant sale I mixed up the trays of basil and mint and a parent noticed.
+7	She spotted it from the shape of the mint leaves.
+8	She said she knew as soon as she saw the two trays.
+9	The parent sorted the trays onto separate tables before I labeled them.
+10	I usually told the herbs apart by smelling a crushed leaf.
+Q	What had I volunteered to do at the sale originally?	to take money at the gate	1 2 3 4	1 2 3 5	6 7 2 3
+Q	What did I say when the parent pointed out my mix-up?	she'd just saved a lot of people from some unusual pasta	6 2	6 8	1 4
+Q	How did I mark the trays after we sorted them out?	stuck a labeled wooden spoon into each tray	6 7 3	6 7 9	1 7 2
+Q	What tipped the parent off to my mistake at the plant sale?	from the shape of the mint leaves	1 7 4	6 3 4	1 10 4
+
+@	moment-rope-swing
+1	I walked my son down to the rope swing at the creek and he said he wanted to watch for a while.
+2	I told him we had all afternoon.
+3	When he was ready he handed me his glasses and nodded.
+4	When he swung out I was surprised by how much I wanted a turn myself.
+5	One of the other kids told him he could go next if he liked.
+6	I'd been looking forward to showing him how to skip flat stones.
+7	At the creek my son told me he'd like to see other kids on the rope swing before deciding about a turn.
+8	He said he was surprised by how calm he felt out over the water.
+9	He'd been hoping to show me where he saw a turtle last summer.
+10	I gave him a little wave to let him know I was watching.
+Q	What did I tell my son when he said he wanted to watch the swing first?	we had all afternoon	1 2 3 4	1 5 3 4	1 6 3 4
+Q	What surprised me about my feelings when he finally swung out over the water?	how much I wanted a turn myself	7 6 4	7 2 6	7 6 8
+Q	What had I been looking forward to showing him at the creek?	how to skip flat stones	7 6	7 9	7 3
+Q	How did my son signal that he was ready for a turn?	handed me his glasses and nodded	1 2 3	1 2 4	1 2 10
+
+@	moment-green-scarf
+1	At the station my oldest friend wrapped a green scarf around my neck and told me I could return it next winter.
+2	It smelled of the cedar chest in her mother's hall.
+3	For the first few minutes on the train I wrote her a postcard on my knee.
+4	She said she'd brought a spare because she'd seen the forecast for my stop.
+5	Before I boarded the train my old friend lent me a green scarf and named next winter as the return date.
+6	I told her she'd have to come visit to get it back.
+7	I'd packed extra gloves because I knew the heaters on the train were unreliable.
+8	She said it still had a hint of soap from the last wash.
+9	My friend spent those first few minutes walking along the platform toward the exit.
+10	She said she had plenty of other scarves to last her till winter.
+Q	Why did my friend say she'd brought an extra scarf to the station?	she'd seen the forecast for my stop	1 2 3 4	5 6 2 3	1 2 3 7
+Q	What did the smell of that green scarf remind me of?	the cedar chest in her mother's hall	5 6 2	1 6 3	5 6 8
+Q	How did I spend the first few minutes of the train ride after that goodbye?	wrote her a postcard on my knee	1 3	1 9	5 4
+Q	What did I say back about waiting until next winter to return the scarf?	she'd have to come visit to get it back	5 6 4	5 10 4	1 2 4
+
+@	moment-apple-skin
+1	I woke my roommate on Sunday with a whole apple peel dangling from my hand in one long piece.
+2	The trick was turning the apple and keeping the knife still.
+3	It mattered because my grandpa used to do it for me every Sunday.
+4	Back in the kitchen I made a little batch of apple fritters with cinnamon.
+5	My roommate had learned to peel apples like that as a kid.
+6	Half asleep he muttered that the parade could wait until nine.
+7	I'd considered making an apple tart earlier in the week.
+8	One Sunday morning I peeled an apple in one unbroken strip for the first time and woke my roommate to show him.
+9	He'd asked me the night before to let him sleep in until nine.
+10	I'd started at the stem both times I'd tried and failed the day before.
+Q	Why was getting the peel off in one piece such a big deal to me?	my grandpa used to do it for me every Sunday	1 2 3	1 2 4	1 2 5
+Q	What did I make with the apple once I'd shown off the peel?	a little batch of apple fritters with cinnamon	1 6 4	1 6 7	1 3 6
+Q	What did my roommate mumble when I showed him the apple peel?	that the parade could wait until nine	8 6	8 9	8 2
+Q	How did I manage to get the apple skin off in a single strip?	turning the apple and keeping the knife still	8 2 3 4	8 10 3 4	8 3 6 4
+
+@	moment-rain-check
+1	My friend Valeria canceled our long-planned lunch by voice message and asked if I'd still be free later in the week.
+2	She explained that her washing machine had flooded the kitchen.
+3	I proposed Thursday just after noon for our new date.
+4	The time before this we'd canceled because of my extra shift.
+5	I got a voice note from Valeria postponing our lunch and asking if we could meet a few days later.
+6	In reply I offered to bring her a container of the dumplings she likes.
+7	At the news I felt relieved to have an hour to myself.
+8	Valeria sounded sorry to be canceling after so much planning.
+9	Valeria said she had a free hour on Wednesday afternoon.
+10	She'd offered to bring me a book when we first arranged our lunch.
+Q	What did Valeria give me as the reason for canceling our lunch?	her washing machine had flooded the kitchen	1 2 3	1 4 3	5 6 3
+Q	How did I feel when I heard Valeria was canceling our lunch date?	relieved to have an hour to myself	1 7	1 8	1 3
+Q	Which day did I suggest when Valeria asked about meeting later in the week?	Thursday just after noon	5 6 3 7	5 6 9 7	1 2 6 7
+Q	What did I offer to bring Valeria in my reply to her cancellation?	a container of the dumplings she likes	5 2 6	5 2 7	5 2 10
+
+@	moment-garden-party
+1	I found a lemon drawn on a garden party invitation that my new neighbor had pushed under the door.
+2	I accepted with a drawing of a lime under her door.
+3	As soon as I stepped into the garden my nerves melted away.
+4	My new neighbor invited me to a garden party by slipping a drawing of a lemon under my door.
+5	She'd drawn the lemon in honor of her tree's first fruit.
+6	My neighbor looked nervous when I first stepped into the garden.
+7	When I asked what to bring she said a chair and my worst sun hat.
+8	I'd seen her sketching citrus fruit for a painting the week before.
+9	I told her I could bring a bowl of potato salad if she needed it.
+10	The neighbor upstairs accepted by sticking a note to the mailboxes.
+Q	What did I notice about my mood as soon as I went into the garden?	my nerves melted away	1 2 3	4 2 5	1 2 6
+Q	Why was there a lemon on my invitation?	in honor of her tree's first fruit	4 5 7	4 8 7	1 7 3
+Q	What did my neighbor say when I asked what to bring?	a chair and my worst sun hat	1 5 7 3	4 2 5 3	1 5 9 3
+Q	How did I let my neighbor know I was coming to the garden party?	with a drawing of a lime under her door	4 2	4 10	1 7
+
+@	moment-last-puzzle
+1	Dad and I were one piece short of finishing the puzzle on my dining table when he declared it missing.
+2	To prove it was there I ran a ruler under the edges of the puzzle.
+3	When I fitted it in we did our old double high five.
+4	When I was a kid we'd always end a puzzle with a cup of cocoa.
+5	Just as we got down to the last gap in the jigsaw on my dining table, Dad announced we'd lost a piece.
+6	I finally spotted it stuck to the underside of Dad's mug.
+7	Dad suggested a square of cardboard colored to match.
+8	I thought we could use a corner of the picture on the box.
+9	Dad swept the floor under the table with his foot looking for the missing piece.
+10	I checked under the tablecloth twice without turning anything up.
+Q	How did we celebrate when I put the last piece in?	did our old double high five	1 2 3	1 2 4	5 2 6
+Q	What did Dad suggest to me as a substitute for the missing puzzle piece?	a square of cardboard colored to match	1 7	5 3	1 8
+Q	How did I try to prove to Dad that the puzzle piece was still on the table?	ran a ruler under the edges of the puzzle	5 2 7 6	1 7 6 3	5 9 7 6
+Q	Where did I finally spot the missing puzzle piece?	stuck to the underside of Dad's mug	5 6 3	1 2 7	5 10 3
+
+@	moment-parked-canoe
+1	My landlord spotted the upturned canoe I'd borrowed out on the grass and asked me about the chances of a flood.
+2	I moved it onto the grass on my own by rolling it over two short logs.
+3	The minute I lifted one end a very dusty cat strolled out.
+4	I had a borrowed canoe upside down on the lawn when my landlord asked whether I was expecting a flood.
+5	I told him he could book a seat for two biscuits.
+6	A friend helped me unload the canoe onto the driveway when I arrived.
+7	I could hear a bit of a rustle in the grass before I lifted the canoe.
+8	I'd borrowed it for a photo shoot with the rowing club.
+9	He offered to throw in a life jacket with next month's rent.
+10	The landlord had borrowed one years earlier for a weekend of fishing.
+Q	How did I get the canoe onto the lawn by myself?	by rolling it over two short logs	1 2 3	4 5 3	1 6 3
+Q	What came out from under the canoe the minute I raised one end?	a very dusty cat strolled out	4 3	4 7	1 8
+Q	What was my comeback to the landlord's joke about a flood?	he could book a seat for two biscuits	4 5 8 2	4 9 8 2	1 8 2 3
+Q	Why had I borrowed a canoe in the first place?	for a photo shoot with the rowing club	1 5 8	1 5 10	4 5 2
+
+@	moment-laundry-rain
+1	A shower caught me with half the washing on the line and my dad at the far end of the yard.
+2	For the dry half I flipped an empty washtub over the pile.
+3	When he proposed another try I said the dryer could have this round.
+4	Dad reckoned we could give the line another try after lunch.
+5	I was midway through hanging up laundry at Dad's when rain swept across the yard toward us.
+6	Dad rescued the quilt from my old room first.
+7	Inside I cracked up at a single wet sock clinging to Dad's back.
+8	I went for the pillowcases first when the first few drops hit.
+9	Dad started laughing at my hair as soon as we got back inside.
+10	Dad brought the wet half into the porch to hang on a rack.
+Q	What did I say when Dad asked if we should try hanging it all out again?	the dryer could have this round	1 2 3	1 2 4	5 6 2
+Q	Which item did Dad rescue for me first as the rain started?	the quilt from my old room	5 6 7	1 2 7	5 8 7
+Q	What made me laugh once we were back inside with the laundry?	a single wet sock clinging to Dad's back	1 7	1 9	1 3
+Q	How did I save the dry half of my laundry from the downpour?	flipped an empty washtub over the pile	5 6 2 3	5 6 3 7	5 6 10 3
+
+@	moment-reading-glasses
+1	My mother tried on my new reading glasses and announced she could finally see what I'd been talking about.
+2	She noticed one arm sat higher than the other.
+3	I asked her to try the fine print on a seed packet.
+4	I picked them because they folded into a case the size of a pen.
+5	Right after she took them off Mum polished the lenses with her scarf.
+6	Mum handed me a receipt to read when it was my turn.
+7	Mum said she'd chosen hers to match her favorite handbag.
+8	I let Mum try my readers and she said she finally understood what I meant about the view through them.
+9	I'd noticed the color of the frames looked different in daylight.
+10	Mum was still looking in the mirror when she reached for the frames.
+Q	What did I ask Mum to read to test the glasses?	the fine print on a seed packet	1 2 3 4	1 2 4 5	1 2 6 4
+Q	Why had I picked that pair of reading glasses?	because they folded into a case the size of a pen	1 3 4	1 3 7	8 2 3
+Q	What did Mum notice about the frames of my glasses?	one arm sat higher than the other	8 2 5	1 3 5	8 9 5
+Q	What did Mum do just after she took my readers off?	polished the lenses with her scarf	8 5	8 4	8 10
+
+@	moment-wild-rice
+1	I was on the phone with Farah about my move when wild rice started bubbling over the edge of my saucepan.
+2	Farah picked up on the hiss coming through the phone.
+3	When she offered to call later I said we could keep talking on speaker.
+4	That week what I missed most was the little knot of people at my bus stop.
+5	A pan of wild rice boiled over on the stove while I was telling my friend Farah about my first week in town.
+6	After the call I loosened the starch with a hot wet cloth laid over it.
+7	I could see the steam rising well before I said anything to Farah.
+8	Farah said she missed the little grocery store we used to walk to.
+9	Farah said she could ring me again in half an hour if that helped.
+10	I wiped the counter with a dry towel while we were still talking.
+Q	How did Farah know something was wrong before I mentioned the rice?	the hiss coming through the phone	1 2 3 4	5 3 6 4	1 7 3 4
+Q	What was I missing most about my old neighborhood that first week?	the little knot of people at my bus stop	5 4	5 8	1 6
+Q	What did I say when Farah asked whether she should call back?	we could keep talking on speaker	1 3 6	1 9 6	1 2 4
+Q	How did I get the dried starch off the stove after our call?	with a hot wet cloth laid over it	5 2 6	5 2 3	5 2 10
+
+@	moment-photo-strip
+1	I was helping my cousin Lyle clean his car when a strip of photo booth pictures slipped out of the sun visor.
+2	I picked myself out by the gap between my front teeth.
+3	To flatten the strip I left it inside a heavy road atlas overnight.
+4	Seeing us that young gave me a sudden sense of how much time had gone by.
+5	A row of tiny portraits fell from the visor into my lap while I was cleaning out Lyle's car.
+6	Lyle said we'd been celebrating the end of our swimming lessons.
+7	Lyle spotted himself by the baseball cap he wore all summer.
+8	Lyle said he felt ancient looking at those pictures of us.
+9	I'd guessed the pictures were from a birthday party at the arcade.
+10	Lyle tried rolling it the other way.
+Q	How did I recognize myself in the faded photo booth pictures?	the gap between my front teeth	1 2 3 4	5 6 3 4	1 7 3 4
+Q	What was my first feeling seeing the two of us in the old photos?	a sudden sense of how much time had gone by	1 6 4	1 6 8	1 6 3
+Q	What did Lyle tell me we were celebrating in those pictures?	the end of our swimming lessons	5 2 6	1 2 4	5 2 9
+Q	What did I do to straighten the curled strip of pictures?	left it inside a heavy road atlas overnight	5 3	5 2	5 10
+
+@	moment-small-stage
+1	The first word of my poem came from a woman in the back row when I got stuck at the open mic.
+2	She knew the opening because she'd been in my writing workshop.
+3	I told her she'd just earned a share of my applause.
+4	I chose that night because my brother was in town to hear me.
+5	I froze on the little stage at open mic night and a woman at the back called out the first word of my poem.
+6	As I got going again my fingers finally stopped shaking.
+7	The host thanked the woman for helping me out.
+8	The woman's own hands were folded neatly.
+9	I knew the last reader's poem because it was printed in the program.
+10	The woman at the back said she'd come along to support a friend.
+Q	What did I say to the woman who gave me the first word?	she'd just earned a share of my applause	1 2 3 4	5 2 6 4	1 2 7 4
+Q	What did my hands do once I started reading the poem again?	my fingers finally stopped shaking	5 3 6	5 3 8	1 2 3
+Q	How did the woman know my poem well enough to prompt me?	she'd been in my writing workshop	5 2 6	5 9 6	5 6 4
+Q	Why had I signed up to read at that particular open mic?	my brother was in town to hear me	1 4	1 10	1 3
+
+@	moment-message-bottle
+1	My daughter wanted to put a note in a bottle at the beach so we sat down together and wrote one.
+2	I suggested asking what the moon looked like where they lived.
+3	For her signature she drew a fish wearing her glasses.
+4	We wrote a message at the beach after my daughter came up with the idea of putting it in a bottle.
+5	We kept it on my shelf to open on her next birthday.
+6	I signed my part with the initials I use on my sketches.
+7	My daughter wanted to ask the finder what their favorite shell looked like.
+8	Right before I corked it she slipped in a single blue bead.
+9	I'd kept old postcards on that shelf so I could reread them over breakfast.
+10	A rolled note was already sitting in the bottle when I reached for the cork.
+Q	How did my daughter sign her part of our beach note?	drew a fish wearing her glasses	1 2 3	4 2 5	1 2 6
+Q	What did I suggest we ask whoever found our note?	what the moon looked like where they lived	4 2 3 5	4 7 3 5	1 3 5 8
+Q	Why did we decide to keep the bottle on my shelf?	to open on her next birthday	1 5 8	1 9 8	4 3 8
+Q	Besides the note, what did my daughter tuck into the bottle just before I corked it?	slipped in a single blue bead	4 8	4 10	1 2
+
+@	moment-museum-bench
+1	When I asked for a rest halfway through our museum visit Una found me a seat facing a painting of the sea.
+2	I told her the waves sounded in my head like a roomful of people tearing paper.
+3	Her offer to stay as long as I wanted made me feel looked after.
+4	Una said she could sit there all day.
+5	Una pointed out a pair of boots floating upside down.
+6	Una imagined the waves sounding like a train going through a tunnel.
+7	I said I needed a break at the art museum and my friend Una led me to a bench in front of a seascape.
+8	I asked to stop because my new shoes were rubbing my heels.
+9	I pointed out a smudge that looked like a dog on the shore.
+10	Una said she'd been ready for a break after all the crowds in the first gallery.
+Q	How did I feel when Una offered to sit there as long as I liked?	feel looked after	1 2 3	1 2 4	1 5 2
+Q	What did I say the waves in the painting sounded like in my head?	a roomful of people tearing paper	1 5 2 3	1 5 6 3	7 5 8 3
+Q	What detail in the seascape did Una point out to me from the bench?	a pair of boots floating upside down	7 5 8	7 9 8	7 8 3
+Q	Why had I asked for a break at the museum?	my new shoes were rubbing my heels	7 8	1 2	7 10
+
+@	moment-brown-bag
+1	On my first day working at the bakery I brought a paper lunch bag with a joke from my partner across the top.
+2	The joke was about a loaf applying for a raise.
+3	One of my new coworkers told a joke about a bun missing its bus.
+4	My partner packed me a brown bag lunch for my first shift at the bakery and wrote a joke on the flap.
+5	To preserve the writing I tore off the flap and tucked it in my wallet.
+6	By lunch I was overwhelmed by all the new names.
+7	After reading the joke I texted my partner a request for a joke every Friday.
+8	My partner had wrapped the sandwiches separately in waxed paper.
+9	My supervisor seemed pretty relaxed by the time we took our lunch break.
+10	My partner texted me a reminder to take a proper lunch break.
+Q	What was the joke on my lunch bag about?	a loaf applying for a raise	1 2	1 3	4 5
+Q	How did I make sure the writing on the bag survived lunch?	tore off the flap and tucked it in my wallet	4 5 6	1 7 6	4 8 6
+Q	How was I feeling by lunchtime on my first bakery shift?	overwhelmed by all the new names	1 2 7 6	4 2 5 7	1 2 7 9
+Q	What did I text my partner after I read the lunch bag?	a request for a joke every Friday	4 5 7	4 5 10	1 2 6
+
+@	moment-bakery-bells
+1	I met my friend Asha under the striped awning just as the church bells drowned out her greeting.
+2	She told me she'd been saying how much shorter my hair looked.
+3	We'd chosen the awning because it was visible from both bus stops.
+4	Asha came up to me beneath the striped awning and the sound of church bells swallowed her first few words.
+5	When they fell quiet the first sound I heard was a dog finishing one long howl.
+6	The shopkeeper said she liked the awning because it kept the afternoon sun out.
+7	Before the bells started I could hear the shopkeeper sweeping the pavement.
+8	I signaled that I couldn't hear her by cupping both hands behind my ears.
+9	I'd tried to warn her there was a leak in the awning above us.
+10	Asha pointed to the church to show me where the sound was coming from.
+Q	Why did Asha and I pick that particular awning as our meeting place?	it was visible from both bus stops	1 2 3	4 2 5	1 2 6
+Q	What was the first thing I heard once the bells stopped?	a dog finishing one long howl	1 5	1 7	4 8
+Q	What did Asha tell me she'd been trying to say over the bells?	how much shorter my hair looked	4 2 8	4 9 8	1 8 3
+Q	How did I signal to Asha that I couldn't hear her greeting?	by cupping both hands behind my ears	4 8 5 3	4 10 5 3	1 2 5 3
+
+@	moment-red-thread
+1	My grandmother took one look at the red thread around my finger and asked what I was trying to remember.
+2	I told her it was a reminder to collect my shoes from the cobbler.
+3	I managed the knot by holding one end between my teeth.
+4	When I asked for a better method she showed me the list inside her glasses case.
+5	Gran used to tie thread around a finger to remind herself to pay the milkman.
+6	Gran spotted the bit of red thread I'd tied to my finger and wanted to know what it was for.
+7	I picked red because it stood out against my gray gloves.
+8	Before I asked for her advice Gran wanted to know if I owned a notebook.
+9	Gran's sister used to tie hers.
+10	Gran liked blue thread best for the sewing she did in the evenings.
+Q	What errand did I tell Gran the red thread was meant to remind me of?	to collect my shoes from the cobbler	1 2 3	1 3 4	1 5 3
+Q	What did Gran do after I asked whether she had a better way to remember things?	showed me the list inside her glasses case	6 7 4	6 2 7	6 7 8
+Q	How did I get the thread tied with only one hand free?	by holding one end between my teeth	6 2 3 4	6 2 9 4	1 2 7 4
+Q	Why did I use red thread for my reminder?	because it stood out against my gray gloves	1 7	6 3	1 10

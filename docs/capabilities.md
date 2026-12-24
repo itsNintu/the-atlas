@@ -1,20 +1,116 @@
 # Capability map
 
+## Companion support in this checkout
+
+[Run the local example or connect a host](companion.md). The companion extension is
+opt-in. These are source capabilities. Deployment to a running service and automatic
+activation on a particular agent are separate steps.
+
+| Capability | What a host can rely on | Limits |
+|---|---|---|
+| Recall before a reply | One budget for sourced facts and optional cues. A recent exchange can disambiguate the question. | Current wording, indexing, audience, grants and budget affect coverage. A worker may still be processing new conversation. |
+| [Previous exchange](companion-evaluation.md#what-a-previous-exchange-can-change) | A short conversation can leave an explicit request for a personal review open. A possible speaker change can suppress history. | The local English check can miss changes or misread ordinary conversation. A trusted host must verify the speaker and audience. |
+| [Invited follow-up](companion.md#hearing-how-it-went) | A verified owner can invite a question about an upcoming or recent event. One private source can supply the event and mixed feelings. | Requires personal details and a complete report under 14 days old. Limited English wording. A later update can suppress the match. No inference of a result or scheduled check-in. |
+| [Picking up a project](companion.md#picking-up-a-project) | A private owner can recover a recent stopping point and a stated next step, each linked to a dated message. The clients can ask which project the speaker means. | Requires details and a complete recent account. Ambiguity, newer work, pending updates and unfamiliar wording can leave the answer empty. No task tracking or inference of completion. |
+| Recognition of a personal experience | Selected passages have a source. A related event is presented as a possibility. Some English requests for a name, category, direction or count require evidence for the detail. | Requires a verified owner and details enabled. Similar incidents, multiple speakers and indirect questions can defeat selection. The [detail checks](companion-evaluation.md#does-the-source-contain-the-detail) showed no improvement on one held-back set. |
+| Supportive conversation | Recognizes requests to listen, practical help, celebration, conflicting feelings, accountability, an ending or a boundary. A host can suggest a one-turn style. | Automatic interpretation is primarily English. A safety cue is a direction to the host and cannot assess actual danger. |
+| Drowsiness at the wheel | A short English report of driving and struggling to stay awake can trigger a [local notice](companion.md#urgent-help-and-memory-controls) in both host clients, without a model reply. | Requires enabled cues and enough budget. The wording can miss danger or misread a scene. Hosts must handle urgent needs directly. |
+| [Questions about secrecy](companion.md#urgent-help-and-memory-controls) | The example loops can answer a short invitation to share a secret or password locally, without a lookup, model call or capture on that turn. | Limited English recognition. Hosts must handle actual credentials, consent, sensitive follow-ups and mixed requests separately. |
+| [Urgent notices](companion.md#urgent-help-and-memory-controls) | For certain direct reports of physical danger the TypeScript and Python example loops display fixed guidance before generation and skip recording. | Requires a successful read, enabled cues and enough tokens. Hosts must offer urgent help independently. The stdio tool returns only untrusted text. |
+| Cautious listening | With explicit owner details, a surviving report of hurt can change how the agent offers to listen or suggests checking an answer. The reply omits the incident. | English cues only. A prior report cannot establish present distrust. The host controls the actual answer. |
+| Remembered support | A direct report of discouragement can use an earlier request about feeling down. An immediate request to listen or suggest a step takes priority. A short question about a preference can retrieve its source without applying it. | Requires a verified owner with details enabled. Reports keep the specific feeling and require one unambiguous action. Indirect wording, competing requests or insufficient budget can leave the answer open. |
+| Advice on a personal decision | Repeated reactions to the timing of advice can suggest acknowledging a goal first or offering an option sooner. The reply keeps its ordinary guidance about the decision. | Requires a private owner read with details enabled and two distinct reports at least a day apart. Only some short English choices about work, moving, study or relationships qualify. A conflicting reaction, standing request or unresolved concern can block the suggestion. |
+| Questions with history withheld | A short English direction to leave out history can still allow a direct answer about the assistant, including a distinction between simulated concern and actual fear. | A specific cue requires a clear current question and enough budget. Ambiguous wording can leave the answer to the host. Recording remains a separate decision. |
+| [Drafting a message](../plugins/atlas-companion/README.md#prepare-a-shorter-drafting-prompt) | A short English drafting request with a length limit or detail to omit can withhold history and suggest giving only the requested wording. | An optional local preview can separate some omitted details. The cue can miss indirect or mixed requests. The host sees the original text and can still repeat private details. Check the draft before sharing. |
+| Personal questions about harm or friendship | Some short English reports of being hit or having no friends can prompt a gentle reply with history withheld. The wording alone contributes no curiosity to later visits. | The check can miss indirect accounts or misread context. It cannot establish motive, feeling or current danger. Capture remains a separate host decision. |
+| Self-contained questions | Some short English quiz questions and weekday calculations bypass history on protected reads, even with cues off. | Explicit personal questions can still use ordinary recall. Wording matters. Use the host veto when history must stay out. |
+| Casual conversation | Some short invitations to chat, requests for company or a new joke and topic changes can bypass history on protected reads. | English phrasing and the whole request matter. Session starts use their own selection rules. |
+| Relationship over time | Recomputes immediate reactions, slower mood, trust, familiarity, affection, tension and repair from eligible exchanges. Can explain some changes from dated sources. | A bounded sample can miss earlier experiences. A date on record cannot establish first contact. There is no continuous inner life between calls. |
+| Changes in closeness | An explicit report of distance can temper a familiar welcome. Uncertainty about trust keeps that question open. The [message loops](../plugins/atlas-companion/README.md#saving-a-change-in-trust-or-closeness) can submit a private owner's separately approved statement even when the reply uses no history. | Only certain short English statements qualify. By default the loops skip withheld turns. Later readings depend on complete, approved owner messages in the bounded sample. |
+| Curiosity in ordinary conversation | Two earlier observations can encourage one optional example or comparison about the current detail. Both sources stay available to the host. | Requires a verified owner with details enabled. A small English vocabulary covers some natural phenomena, materials and everyday objects. Ambiguous wording can pass or miss the check. The host must prioritize practical and safety needs. |
+| Playful greetings and cheers | Two direct reports of enjoying different jokes can suggest a lighter reply to a plain hello or emphatic win. One objection or ambiguous response can suspend it. | The feedback check requires a verified owner, personal details, a clear turn and room in the budget. English wording and a 24-candidate limit constrain coverage. It supplies no permission to tease or reuse the jokes. |
+| Personal relationship history | A direct question can surface dated user reports about trust, affection, distance or a conflict. A later concern or denial can remain visible. | Requires a verified owner with details enabled. English wording, complete messages and a bounded search limit coverage. Silence cannot establish repair. |
+| Earlier assistant reactions | Some direct English questions can retrieve dated, attributed paraphrases of how the assistant described concern, trust, objections or an apology. The clients preserve denials, distinguish conduct from the person and flag messages with identical timestamps. A question explicitly comparing the speakers can check reports of care or trust on both sides. | Requires a verified owner with details enabled, complete original messages and sufficient room for the selected reports. A missing or ambiguous prompt can block a reply. Indirect language, role assignments and longer stories can be missed. Earlier words establish no present emotion or mutual understanding. |
+| Simulated love, anger and aversion | Repeated user evidence over time can increase warmth. Frustration and strong objection to harmful conduct can coexist with care. | The assistant cannot make the user reciprocate by professing love. Aversion gives no license to target the person. |
+| Fear of ending and change | Can distinguish some questions about a human life from questions about the assistant’s modeled concern over loss of continuity. Can recognize a possible last conversation. | English cues can miss indirect wording or misread metaphors. A suggestion supplies no evidence of fear. No subjective suffering, incentive to preserve itself, request for money or authority to prevent shutdown. The host still needs to supervise generated replies. |
+| A working opinion | Separates an assistant's own reasoned view, the user's preference and a counterargument. Can compare the assistant’s earlier and later statements while keeping the current balance of reasons separate. | Needs relevant, approved reasons. Repetition and pressure alone supply no independent argument. |
+| [Scripted opinions](contract.md#earlier-role-assignments) | An earlier instruction can rule out a staged answer even after the instruction is erased. Independent statements can still supply a view or value. | Limited English checks. An older answer can still be misread when its original prompt or the authority to evaluate it was already lost. |
+| [Following up on an opinion](../plugins/atlas-companion/README.md#following-up-on-an-opinion) | Both example loops can resolve “What would change your mind?” with a receipt for the last delivered exchange. Atlas rechecks the original sources before delivery. | Requires a private verified owner, details, capture, curation and zero embedding wait. Covers a few short English forms on the next turn within five minutes. Reasons still require eligible stored evidence. |
+| A new judgment | An assistant’s earlier values can inform a new view. The TypeScript and Python clients distinguish a single user report from the assistant’s reasons and flag an unspecified effect. | Requires a verified owner with details enabled. Literal English matching can miss relevant values. The host can still invent outcomes or a prior stance. |
+| Checking a prior reply | A direct question about a topic can retrieve one dated assistant stance and its reason for paraphrase. | Requires an owner with details enabled and a current, unambiguous, original message. There is no transcript search or guarantee of the exact words. |
+| Control | Presentation, owner detail and permission to curate new messages are separate. A read has no power to delete, disable or save a message. | Hosts must honor requests in their capture path. Previously captured data remains subject to existing retention, deletion and correction rules. |
+| Audience changes and recording pauses | The TypeScript and Python conversation helpers can cancel earlier turns, require confirmed withholding and suppress capture. The host can veto recording locally. [Some short requests in other languages](contract.md#host-negotiation-and-turn-packets) can also restrict a protected lookup or pause capture. | The host has to enforce this across restarts and clear earlier model context. Rules and a small classifier trained on synthetic English can miss a request or pause capture by mistake. A read cannot delete messages or change settings. A request already sent can commit. |
+| Optional local comparison | A small set of approved accounts or titles can be compared for a verified owner. A weak result can be withheld. | Requires explicit operator and personal opt-in, the local Bun server and a separate trusted process. Even a losing option can contain private material. |
+
+Use the [TypeScript client](../plugins/atlas-companion/README.md), the
+[Python client](../plugins/atlas-companion/python.md), the
+[read-only stdio bridge](../plugins/atlas-companion/stdio.md) or the
+[HTTP contract](contract.md#companion-hosts). Keep the original messages and
+receipts at the host. A tool-only agent can skip recall. For consistent use invoke
+the client before generation and deliver only the allowed background to the model.
+Capture original visible communications separately. Never ingest tool events, automatic
+notices, rendered memory blocks or unpublished model drafts.
+
+The [stdio setup command](../plugins/atlas-companion/stdio.md#connect-one-conversation)
+prints a launcher and writes one private configuration after verifying
+the agent and workspace. Hosts retain control of installation and capture.
+The stdio bridge can read a private agent credential file from local or hosted
+provisioning. In this mode it checks the agent, speaker and optional workspace
+before the first query. Inline credentials keep their original behavior.
+
+The [agent connection check](companion.md#check-the-connection) reports the bound
+speaker, worker and native provider configuration, reported provider holds and
+the last 100 jobs for the agent. It also tests a synthetic guest lookup. A
+successful check alone cannot show that a provider works or verify extraction.
+
+[Lookup measurements](companion-evaluation.md#what-the-whole-lookup-costs)
+compare the default search, local embeddings, a local reader and both
+services together. They include the TypeScript client and in-process MCP.
+[Evaluation results](companion-evaluation.md) distinguish source selection from the
+quality of real replies on synthetic conversations. Practical open work includes
+improving identification of the correct event when several accounts overlap,
+retrieving all parts of a long question, recognizing subtler changes of tone, and
+testing extraction and replies with each deployment's actual provider and host.
+The [local English classifier](../scripts/companion-style-model/README.md) can only
+suggest guidance for one turn. It cannot create or select evidence.
+The separate [draft checker](../scripts/companion-draft-model/README.md)
+can flag pressure to stay, invented obligations and other concerns in short
+English replies about the assistant. It runs in the host, can miss mistakes
+and should never delay urgent help or a request to stop.
+
 ## Claude Code plugin (`plugins/atlas-memory`)
 
-The repository is also a Claude Code plugin marketplace. The `atlas-memory` plugin ports the Hermes
-adapter's lifecycle to Claude Code hooks: `UserPromptSubmit` makes one bounded native-v1 recall and
-adds the packet as context; `Stop`/`SessionEnd` read Claude Code's own transcript and deliver only
-typed human prompts (`origin.kind: human`, minus injected reminders and complete machine-form
-command/notification prefixes) and assistant reply text through a durable local SQLite outbox
-(`client_id: claude-code`, identity+revision committed before delivery, identical replay). Tool
-calls/results, thinking, sidechains, meta entries and synthetic messages are never captured. It
-bundles the MCP server with a `headersHelper` that reads the private credential file and marks
-capture as automatic, which hides `remember` and `forget`. Scripted sessions are not captured. Boundaries: no recall-use feedback; no deletion tool for hook-captured messages; resumed sessions
-are captured from their start; slash-command
-arguments are not captured; Bun is required on each host. Covered by `tests/claude-code-plugin.test.ts`.
+The [plugin](../plugins/atlas-memory/README.md) runs one bounded `native-v1`
+recall at `UserPromptSubmit`. `Stop` and `SessionEnd` read the transcript and queue
+typed human prompts and assistant replies in a durable local SQLite outbox before
+delivery. Resuming a session can capture earlier turns. The plugin excludes thinking,
+tool calls and results, injected reminders, command wrappers, scripted prompts
+and automatic notices. Automatic mode hides the manual write and deletion tools.
+No hook supplies recall-use feedback.
 
-## Remote MCP adapter (deployed 2026-11-24)
+The [local pause](../plugins/atlas-memory/README.md#pause-atlas-for-a-private-session)
+holds pending entries and stops future scans for a marked session ID in that
+data directory. Some direct English opt-outs can mark a whole session on a
+prompt or transcript scan, even with both companion features off. Use the explicit
+setting before private work. Start a fresh session to resume. Changing settings cannot revoke
+an existing MCP connection.
+
+`companion` and `companion_curation` default to false. With either on, guests
+receive only confirmed thread-scoped context. The prompt hook requires an explicit
+owner setting for wider recall. MCP owner access additionally requires the server
+mapping. The local outbox preserves original attribution, audience, curation and
+destination across edits and retries. Review legacy outbox identities before adopting
+them. Bun is required on the host. See [hook tests](../tests/claude-code-plugin.test.ts).
+
+## Remote MCP adapter
+
+The original adapter shipped on 2026-11-24. The companion features described
+here are verified in this checkout. Check the [host handshake](contract.md#host-negotiation-and-turn-packets)
+before relying on them on a remote server. A protected guest receives only
+thread-scoped recall and cannot use `graph`. With automatic host capture,
+`remember` and `forget` are unavailable to the model. A legacy client without
+host headers still uses the original agent protocol. Do not give a model raw
+credentials or let an untrusted user set host headers or conversation IDs.
 
 `POST /mcp` is a stateless MCP Streamable HTTP endpoint (JSON responses, no server-initiated SSE)
 served by the same App/Worker. It is a thin client of the existing `/v1` API and mirrors the
@@ -369,6 +465,12 @@ Actual local HTTP/query/embedding measurements and sample outputs are in
 `reports/dreaming-source.json`. They separate first-request serving, warm samples, embedding and
 service time. Native adapter/full-path activation and observation are **separate downstream work**;
 this source implementation is not a claim that the running production process has loaded it.
+
+Multiple local Store instances in one JavaScript isolate can read the same
+WAL file concurrently. A shared receipt writer prevents those reads from
+invalidating one another. Other commits, including receipts from another
+process, and some checkpoints can still produce a retryable
+`memory_source_changed` response. See the [delivery tests](../tests/companion-wal.test.ts).
 
 SQLite is still single-node. Forget cannot unsend provider requests, erase backups or already
 returned consumer copies; credential redaction is not perfect DLP. Approximate semantic retrieval,

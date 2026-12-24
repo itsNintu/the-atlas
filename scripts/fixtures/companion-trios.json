@@ -1,0 +1,1878 @@
+[
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 90,
+    "key": "t01a",
+    "text": "For market day I took the first ferry out to the island. I spent the whole crossing on the top deck watching a seal bob up beside us.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "For market day I took the first ferry out to the island. I spent the whole crossing on the top deck watching a seal bob up beside us."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 89,
+    "key": "t01b",
+    "text": "I felt anxious all the way on the last ferry out to the island for market day. I'd left my stall money on the kitchen counter.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I felt anxious all the way on the last ferry out to the island for market day. I'd left my stall money on the kitchen counter."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 88,
+    "key": "t01c",
+    "text": "I caught the first ferry back from the island after market day and sat below deck mending a broken strap on my basket.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I caught the first ferry back from the island after market day and sat below deck mending a broken strap on my basket."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 87,
+    "key": "t02a",
+    "text": "I squeezed under Robin's umbrella in the line outside the concert hall before the show. I felt shy until we started comparing our awful seats.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I squeezed under Robin's umbrella in the line outside the concert hall before the show. I felt shy until we started comparing our awful seats."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 86,
+    "key": "t02b",
+    "text": "I held my umbrella over Robin before the show outside the concert hall and caught the edge of it on a poster. I was mortified when the poster ripped.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I held my umbrella over Robin before the show outside the concert hall and caught the edge of it on a poster. I was mortified when the poster ripped."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 85,
+    "key": "t02c",
+    "text": "I huddled under Robin's umbrella after the show outside the concert hall. We stayed by the doors to hear the trumpet player warming down.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I huddled under Robin's umbrella after the show outside the concert hall. We stayed by the doors to hear the trumpet player warming down."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 84,
+    "key": "t03a",
+    "text": "I baked a pear pie for my aunt Bea in her old square pan. I was delighted that the pastry came out with little ridges from the dents.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I baked a pear pie for my aunt Bea in her old square pan. I was delighted that the pastry came out with little ridges from the dents."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 83,
+    "key": "t03b",
+    "text": "I used Aunt Bea's round pan for a pear pie and cut a tiny chimney out of foil to keep the juice from spilling over the sides.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I used Aunt Bea's round pan for a pear pie and cut a tiny chimney out of foil to keep the juice from spilling over the sides."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 82,
+    "key": "t03c",
+    "text": "I baked a plum pie for Aunt Bea in her square pan. I had to put a baking sheet underneath it to catch all the purple drips.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I baked a plum pie for Aunt Bea in her square pan. I had to put a baking sheet underneath it to catch all the purple drips."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 81,
+    "key": "t04a",
+    "text": "I took my brown boots to the shoe repair stall near the station for new heels. To my relief the cobbler matched the height of the old ones exactly.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I took my brown boots to the shoe repair stall near the station for new heels. To my relief the cobbler matched the height of the old ones exactly."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 80,
+    "key": "t04b",
+    "text": "I dropped my black boots at the shoe repair stall near the station for new heels and picked a softer rubber so I'd make less noise in the hallway.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I dropped my black boots at the shoe repair stall near the station for new heels and picked a softer rubber so I'd make less noise in the hallway."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 79,
+    "key": "t04c",
+    "text": "At the shoe repair stall near the station I had the soles of my brown boots replaced. I got a free tin of polish for waiting an extra day.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "At the shoe repair stall near the station I had the soles of my brown boots replaced. I got a free tin of polish for waiting an extra day."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 78,
+    "key": "t05a",
+    "text": "I helped patch a flat on Dan's bike before our ride along the canal. We found the hole by dipping the tube into a bucket of water.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I helped patch a flat on Dan's bike before our ride along the canal. We found the hole by dipping the tube into a bucket of water."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 77,
+    "key": "t05b",
+    "text": "I was grateful when Dan helped me fix a flat on my bike before our ride along the canal. He lent me a pump small enough to fit in my pocket.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I was grateful when Dan helped me fix a flat on my bike before our ride along the canal. He lent me a pump small enough to fit in my pocket."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 76,
+    "key": "t05c",
+    "text": "I patched a flat on Dan's bike after our ride along the canal and pulled a sliver of green glass out of the front tire.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I patched a flat on Dan's bike after our ride along the canal and pulled a sliver of green glass out of the front tire."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 75,
+    "key": "t06a",
+    "text": "I posed with my twin Liv in the photo booth at the fair. We wore matching paper crowns and I sneezed just as the last flash went off.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I posed with my twin Liv in the photo booth at the fair. We wore matching paper crowns and I sneezed just as the last flash went off."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 74,
+    "key": "t06b",
+    "text": "I tried on a pair of giant sunglasses with my twin Liv in the photo booth at the fair. I loved how our reflections made it look like there were four of us.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I tried on a pair of giant sunglasses with my twin Liv in the photo booth at the fair. I loved how our reflections made it look like there were four of us."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 73,
+    "key": "t06c",
+    "text": "At the fair my cousin Mo and I wore matching paper crowns in the photo booth. We folded the strip in half and each kept two pictures.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "At the fair my cousin Mo and I wore matching paper crowns in the photo booth. We folded the strip in half and each kept two pictures."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 72,
+    "key": "t07a",
+    "text": "I coaxed Pepper, the cat I was looking after, out from under the bed at breakfast by flicking a shoelace back and forth.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I coaxed Pepper, the cat I was looking after, out from under the bed at breakfast by flicking a shoelace back and forth."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 71,
+    "key": "t07b",
+    "text": "I finally got Pepper the cat out from under the bed at supper by tapping a spoon against her bowl. I'd been worried she'd go hungry.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I finally got Pepper the cat out from under the bed at supper by tapping a spoon against her bowl. I'd been worried she'd go hungry."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 70,
+    "key": "t07c",
+    "text": "I found Pepper the cat behind the curtains at breakfast with a dead moth in her mouth. I felt queasy when she dropped it on my toes.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I found Pepper the cat behind the curtains at breakfast with a dead moth in her mouth. I felt queasy when she dropped it on my toes."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 69,
+    "key": "t08a",
+    "text": "I showed Nell how to steady a lump of clay at the pottery wheel. I suggested she brace both elbows against her knees the way my teacher taught me.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I showed Nell how to steady a lump of clay at the pottery wheel. I suggested she brace both elbows against her knees the way my teacher taught me."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 68,
+    "key": "t08b",
+    "text": "I was struggling to steady my clay at the pottery wheel when Nell showed me how to slow the spin by easing my foot off the pedal.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I was struggling to steady my clay at the pottery wheel when Nell showed me how to slow the spin by easing my foot off the pedal."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 67,
+    "key": "t08c",
+    "text": "I showed Nell how to steady a clay bowl while she painted a design on it at the pottery bench. We tucked a twisted towel around the bottom.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I showed Nell how to steady a clay bowl while she painted a design on it at the pottery bench. We tucked a twisted towel around the bottom."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 66,
+    "key": "t09a",
+    "text": "I emptied the dryer at the laundromat on Birch Street and found my white shirts covered in blue streaks. A ballpoint pen had leaked in the heat.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I emptied the dryer at the laundromat on Birch Street and found my white shirts covered in blue streaks. A ballpoint pen had leaked in the heat."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 65,
+    "key": "t09b",
+    "text": "I pulled the white shirts from a dryer at the laundromat on Lake Street and found a missing collar button in the lint trap.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I pulled the white shirts from a dryer at the laundromat on Lake Street and found a missing collar button in the lint trap."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 64,
+    "key": "t09c",
+    "text": "I felt ridiculous at the laundromat on Birch Street when I pulled my white sheets out of the dryer and a pair of striped boxers fell out in front of everyone.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I felt ridiculous at the laundromat on Birch Street when I pulled my white sheets out of the dryer and a pair of striped boxers fell out in front of everyone."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 63,
+    "key": "t10a",
+    "text": "I moved the mint on my balcony from the railing into the shade after the leaves curled at the edges. I used a stool to keep the pot off the hot tiles.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I moved the mint on my balcony from the railing into the shade after the leaves curled at the edges. I used a stool to keep the pot off the hot tiles."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 62,
+    "key": "t10b",
+    "text": "I moved the basil on my balcony from the railing into the shade and snipped off the flowers. I put the cuttings in an empty jam jar.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I moved the basil on my balcony from the railing into the shade and snipped off the flowers. I put the cuttings in an empty jam jar."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 61,
+    "key": "t10c",
+    "text": "I moved the mint on my balcony back into the sun because a slug had chewed through the stems by the wall. I was annoyed at losing half the plant.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I moved the mint on my balcony back into the sun because a slug had chewed through the stems by the wall. I was annoyed at losing half the plant."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 60,
+    "key": "t11a",
+    "text": "I sent my sister a voice note meant for the cousins' group chat about our family reunion. I was relieved when she offered to take care of the seating chart.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I sent my sister a voice note meant for the cousins' group chat about our family reunion. I was relieved when she offered to take care of the seating chart."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 59,
+    "key": "t11b",
+    "text": "I sent the cousins' group chat a voice note meant for my sister about our family reunion. I got six thumbs up for my impression of Dad's laugh.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I sent the cousins' group chat a voice note meant for my sister about our family reunion. I got six thumbs up for my impression of Dad's laugh."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 58,
+    "key": "t11c",
+    "text": "I sent my sister a voice note meant for Dad about our family reunion. I blushed when she asked if I always called him Captain.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I sent my sister a voice note meant for Dad about our family reunion. I blushed when she asked if I always called him Captain."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 57,
+    "key": "t12a",
+    "text": "During the early morning swim at the outdoor pool I lost my goggles. A lifeguard found them wedged behind the ladder in the deep end.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "During the early morning swim at the outdoor pool I lost my goggles. A lifeguard found them wedged behind the ladder in the deep end."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 56,
+    "key": "t12b",
+    "text": "I lost my goggles at the indoor pool during the early morning swim. I recognized them on the lost property shelf by a spot of yellow paint.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I lost my goggles at the indoor pool during the early morning swim. I recognized them on the lost property shelf by a spot of yellow paint."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 55,
+    "key": "t12c",
+    "text": "I was furious with myself for losing my goggles at the outdoor pool during the evening swim. I had left them on the hood of my car.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I was furious with myself for losing my goggles at the outdoor pool during the evening swim. I had left them on the hood of my car."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 54,
+    "key": "t13a",
+    "text": "I opened a mystery novel I'd just borrowed from the library and found a pressed pansy between the pages. I kept it in a little glass frame.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I opened a mystery novel I'd just borrowed from the library and found a pressed pansy between the pages. I kept it in a little glass frame."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 53,
+    "key": "t13b",
+    "text": "I was about to return a mystery novel to the library when I spotted my grocery list in the spine. I'd been looking for it all morning.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I was about to return a mystery novel to the library when I spotted my grocery list in the spine. I'd been looking for it all morning."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 52,
+    "key": "t13c",
+    "text": "I flipped through a travel guide I'd just borrowed from the library and found a pressed daisy marking a page about a lighthouse walk.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I flipped through a travel guide I'd just borrowed from the library and found a pressed daisy marking a page about a lighthouse walk."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 51,
+    "key": "t14a",
+    "text": "I drew a treasure map for Theo's backyard treasure hunt, and he found the prize under a pile of bricks. I was so proud of the tiny compass I drew in the corner.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I drew a treasure map for Theo's backyard treasure hunt, and he found the prize under a pile of bricks. I was so proud of the tiny compass I drew in the corner."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 50,
+    "key": "t14b",
+    "text": "I followed Theo's treasure map around the backyard and dug up an old lunch box full of marbles. I counted twenty blue ones.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I followed Theo's treasure map around the backyard and dug up an old lunch box full of marbles. I counted twenty blue ones."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 49,
+    "key": "t14c",
+    "text": "I followed Theo's treasure map around the attic but missed a turn at the old suitcase. I found the prize in a rolled rug on my second try.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I followed Theo's treasure map around the attic but missed a turn at the old suitcase. I found the prize in a rolled rug on my second try."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 48,
+    "key": "t15a",
+    "text": "I asked Suri for a trim at the salon the day before our graduation. I hated how short my bangs looked until she brushed them to one side.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I asked Suri for a trim at the salon the day before our graduation. I hated how short my bangs looked until she brushed them to one side."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 47,
+    "key": "t15b",
+    "text": "I went back to Suri at the salon the day after our graduation for a trim. We saved a lock of my long hair for my grandmother.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I went back to Suri at the salon the day after our graduation for a trim. We saved a lock of my long hair for my grandmother."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 46,
+    "key": "t15c",
+    "text": "I gave Suri a trim in my bathroom the day before our graduation and used a wide strip of masking tape to mark a straight line across the back.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I gave Suri a trim in my bathroom the day before our graduation and used a wide strip of masking tape to mark a straight line across the back."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 45,
+    "key": "t16a",
+    "text": "I sold a red lamp at the spring church rummage sale in the morning. I knocked two dollars off because the buyer pointed out a crack in the base.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I sold a red lamp at the spring church rummage sale in the morning. I knocked two dollars off because the buyer pointed out a crack in the base."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 44,
+    "key": "t16b",
+    "text": "At the summer church rummage sale I bought a red lamp in the morning. I was thrilled to find a spare bulb taped inside the shade.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "At the summer church rummage sale I bought a red lamp in the morning. I was thrilled to find a spare bulb taped inside the shade."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 43,
+    "key": "t16c",
+    "text": "I sold a red lamp at the fall church rummage sale in the afternoon and wrapped the shade in yesterday's sports pages so the buyer could carry it home.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I sold a red lamp at the fall church rummage sale in the afternoon and wrapped the shade in yesterday's sports pages so the buyer could carry it home."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 42,
+    "key": "t17a",
+    "text": "We pitched our tent on the ridge at dusk and found one pole was missing. I propped up the low end with my walking stick.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "We pitched our tent on the ridge at dusk and found one pole was missing. I propped up the low end with my walking stick."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 41,
+    "key": "t17b",
+    "text": "I woke up in our tent on the ridge at dawn to a tapping sound. A crow was pecking at the shiny ends of the tent poles.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I woke up in our tent on the ridge at dawn to a tapping sound. A crow was pecking at the shiny ends of the tent poles."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 40,
+    "key": "t17c",
+    "text": "We pitched our tent beside the creek at dusk and found the poles still wet. I spread them on a flat rock to dry while we ate.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "We pitched our tent beside the creek at dusk and found the poles still wet. I spread them on a flat rock to dry while we ate."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 39,
+    "key": "t18a",
+    "text": "I gave Nan a hint for the last clue across in the Sunday crossword. I hummed the tune she used to play on the piano.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I gave Nan a hint for the last clue across in the Sunday crossword. I hummed the tune she used to play on the piano."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 38,
+    "key": "t18b",
+    "text": "I needed a hint from Nan for the last clue across in the Sunday crossword. She pointed to a jar of olives on the table.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I needed a hint from Nan for the last clue across in the Sunday crossword. She pointed to a jar of olives on the table."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 37,
+    "key": "t18c",
+    "text": "I gave Nan a hint for the last clue down in the Sunday crossword by making a noise like a donkey. I felt silly when the waiter heard me.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I gave Nan a hint for the last clue down in the Sunday crossword by making a noise like a donkey. I felt silly when the waiter heard me."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 36,
+    "key": "t19a",
+    "text": "I flew the striped kite with my nephew Ezra at the beach and the tail tore off. We tied on three knotted handkerchiefs to replace it.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I flew the striped kite with my nephew Ezra at the beach and the tail tore off. We tied on three knotted handkerchiefs to replace it."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 35,
+    "key": "t19b",
+    "text": "I was disappointed when the spotted kite I flew with Ezra at the beach nose-dived into a sandcastle. We stayed to help rebuild the tallest tower.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I was disappointed when the spotted kite I flew with Ezra at the beach nose-dived into a sandcastle. We stayed to help rebuild the tallest tower."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 34,
+    "key": "t19c",
+    "text": "I flew the striped kite with Ezra at the park and the line snapped. A boy on a scooter brought it back from the far end of the field.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I flew the striped kite with Ezra at the park and the line snapped. A boy on a scooter brought it back from the far end of the field."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 33,
+    "key": "t20a",
+    "text": "I realized I'd been charged twice for avocados at the supermarket while I was still at the checkout. The cashier gave me my change in quarters.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I realized I'd been charged twice for avocados at the supermarket while I was still at the checkout. The cashier gave me my change in quarters."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 32,
+    "key": "t20b",
+    "text": "I noticed a double charge for avocados on my supermarket receipt once I got home. I circled both prices with a purple crayon before calling the store.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I noticed a double charge for avocados on my supermarket receipt once I got home. I circled both prices with a purple crayon before calling the store."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 31,
+    "key": "t20c",
+    "text": "I spotted a double charge for peaches on my supermarket receipt once I got home. I felt vindicated when the manager sent me a refund and a handwritten apology.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I spotted a double charge for peaches on my supermarket receipt once I got home. I felt vindicated when the manager sent me a refund and a handwritten apology."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 30,
+    "key": "t21a",
+    "text": "I spoke in favor of extending the morning quiet hours at our building meeting in June. I read out a letter from the night nurse upstairs.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I spoke in favor of extending the morning quiet hours at our building meeting in June. I read out a letter from the night nurse upstairs."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 29,
+    "key": "t21b",
+    "text": "At our building meeting in July I spoke against shortening the evening quiet hours. I played a recording of chairs scraping across the floor overhead.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "At our building meeting in July I spoke against shortening the evening quiet hours. I played a recording of chairs scraping across the floor overhead."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 28,
+    "key": "t21c",
+    "text": "I spoke in favor of shortening the morning quiet hours at our building meeting in August so the children downstairs could practice piano before school. I was nervous about the vote.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I spoke in favor of shortening the morning quiet hours at our building meeting in August so the children downstairs could practice piano before school. I was nervous about the vote."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 27,
+    "key": "t22a",
+    "text": "At the open mic in the pub basement I forgot the punch line to my joke about a parrot that could talk. I felt awful until a woman in front shouted it out for me.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "At the open mic in the pub basement I forgot the punch line to my joke about a parrot that could talk. I felt awful until a woman in front shouted it out for me."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 26,
+    "key": "t22b",
+    "text": "At the open mic in the upstairs lounge at the pub I told a joke about a parrot that could talk. My squeaky microphone got a bigger laugh than the ending.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "At the open mic in the upstairs lounge at the pub I told a joke about a parrot that could talk. My squeaky microphone got a bigger laugh than the ending."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 25,
+    "key": "t22c",
+    "text": "I tried a joke about a goldfish at the open mic in the pub basement. I did the whole thing with my cheeks puffed out and nearly ran out of breath.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I tried a joke about a goldfish at the open mic in the pub basement. I did the whole thing with my cheeks puffed out and nearly ran out of breath."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 24,
+    "key": "t23a",
+    "text": "I beat Jules by one point in our first game of bowling on Friday. I was secretly pleased when he asked me to show him how I curved the ball.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I beat Jules by one point in our first game of bowling on Friday. I was secretly pleased when he asked me to show him how I curved the ball."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 23,
+    "key": "t23b",
+    "text": "I lost to Jules by one point in our first game of bowling on Sunday. I put a star next to his name on the score sheet.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I lost to Jules by one point in our first game of bowling on Sunday. I put a star next to his name on the score sheet."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 22,
+    "key": "t23c",
+    "text": "I lost to Jules by one point in our second game of bowling on Friday and bought him a root beer float to settle our bet.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I lost to Jules by one point in our second game of bowling on Friday and bought him a root beer float to settle our bet."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 21,
+    "key": "t24a",
+    "text": "I covered Priya's opening shift at the hotel desk so she could meet her brother's flight. I had to wake the cook when the breakfast trays didn't come up.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I covered Priya's opening shift at the hotel desk so she could meet her brother's flight. I had to wake the cook when the breakfast trays didn't come up."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 20,
+    "key": "t24b",
+    "text": "I felt guilty that Priya had to cover my opening shift at the hotel desk so I could take my car in for repairs. I brought her a box of dates as a thank-you.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I felt guilty that Priya had to cover my opening shift at the hotel desk so I could take my car in for repairs. I brought her a box of dates as a thank-you."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 19,
+    "key": "t24c",
+    "text": "I covered Priya's overnight shift at the hotel desk and spent two hours looking for the owner of a violin left in the lobby.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I covered Priya's overnight shift at the hotel desk and spent two hours looking for the owner of a violin left in the lobby."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 18,
+    "key": "t25a",
+    "text": "I shoveled snow off Mr Bell's driveway before the plow came through. I piled it along the hedge and he brought me a cup of cocoa.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I shoveled snow off Mr Bell's driveway before the plow came through. I piled it along the hedge and he brought me a cup of cocoa."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 17,
+    "key": "t25b",
+    "text": "I shoveled snow off Mr Bell's driveway after the plow came through. I felt terrible when I buried his little stone frog under a bank of snow.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I shoveled snow off Mr Bell's driveway after the plow came through. I felt terrible when I buried his little stone frog under a bank of snow."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 16,
+    "key": "t25c",
+    "text": "I went outside to help Mr Bell shovel my driveway after the plow came through. We used a dustpan to clear the narrow gap alongside my fence.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I went outside to help Mr Bell shovel my driveway after the plow came through. We used a dustpan to clear the narrow gap alongside my fence."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 15,
+    "key": "t26a",
+    "text": "I helped Lani carry her sofa up the back stairs to her apartment. We took the feet off to get it round the bend on the second floor.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I helped Lani carry her sofa up the back stairs to her apartment. We took the feet off to get it round the bend on the second floor."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 14,
+    "key": "t26b",
+    "text": "I helped Lani carry her sofa down the back stairs from her apartment and we slid it on an old quilt to protect the wood.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I helped Lani carry her sofa down the back stairs from her apartment and we slid it on an old quilt to protect the wood."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 13,
+    "key": "t26c",
+    "text": "On moving day I helped Lani carry her sofa up the front stairs to her new apartment. I felt a little foolish when the neighbor pointed out the freight elevator.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "On moving day I helped Lani carry her sofa up the front stairs to her new apartment. I felt a little foolish when the neighbor pointed out the freight elevator."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 12,
+    "key": "t27a",
+    "text": "I read a poem at Jo's wedding rehearsal and stumbled over the bride's middle name. I wrote it out the way it sounded on my cuff.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I read a poem at Jo's wedding rehearsal and stumbled over the bride's middle name. I wrote it out the way it sounded on my cuff."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 11,
+    "key": "t27b",
+    "text": "I read a poem at Jo's wedding ceremony and got choked up halfway through. A squeeze of my hand from the bride got me to the last line.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I read a poem at Jo's wedding ceremony and got choked up halfway through. A squeeze of my hand from the bride got me to the last line."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 10,
+    "key": "t27c",
+    "text": "I played the flute at Jo's wedding rehearsal and started a bar too early. The bride waved a folded fan to give me the right cue.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I played the flute at Jo's wedding rehearsal and started a bar too early. The bride waved a folded fan to give me the right cue."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 9,
+    "key": "t28a",
+    "text": "I wound the old clock in the dining room just before noon and it chimed thirteen times. We were still laughing when the soup came out.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I wound the old clock in the dining room just before noon and it chimed thirteen times. We were still laughing when the soup came out."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 8,
+    "key": "t28b",
+    "text": "I wound the old clock in the dining room just before midnight. I stuffed a dish towel inside the case to muffle the chimes so nobody would wake up.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I wound the old clock in the dining room just before midnight. I stuffed a dish towel inside the case to muffle the chimes so nobody would wake up."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 7,
+    "key": "t28c",
+    "text": "I wound the old clock in the hallway just before noon and the minute hand dropped off. I caught it in the brim of my hat.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I wound the old clock in the hallway just before noon and the minute hand dropped off. I caught it in the brim of my hat."
+  },
+  {
+    "action": "ask",
+    "scene": "trio01a",
+    "query": "What kept me looking over the side on the earliest boat to the island market?",
+    "expected": "A seal kept popping up beside the ferry.",
+    "sources": [
+      "t01a"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "trio01b",
+    "query": "Why was I on edge on the final sailing over to the island market?",
+    "expected": "You'd left your stall money on the kitchen counter.",
+    "sources": [
+      "t01b"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "trio01c",
+    "query": "How did I pass the time below deck on the earliest boat home from the island market?",
+    "expected": "You mended a broken basket strap.",
+    "sources": [
+      "t01c"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "trio01d",
+    "query": "Where did I sit on the final ferry home from the island market?",
+    "expected": "I don't know where you sat on the last trip home.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "trio02a",
+    "query": "What broke the ice when Robin was keeping the rain off me on the way into the concert?",
+    "expected": "You compared your awful seats.",
+    "sources": [
+      "t02a"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "trio02b",
+    "query": "How did I feel about the damage I caused while sheltering Robin before the concert?",
+    "expected": "You were mortified.",
+    "sources": [
+      "t02b"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "trio02c",
+    "query": "Why did we linger at the exit when Robin sheltered me from the rain after the concert?",
+    "expected": "You stayed to hear the trumpet player warming down.",
+    "sources": [
+      "t02c"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "trio02d",
+    "query": "What did my umbrella snag on while I was keeping Robin dry after the concert let out?",
+    "expected": "I don't know what your umbrella caught on after the concert.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "trio03a",
+    "query": "What did I like about the crust on Bea's pear pie from the four-sided tin?",
+    "expected": "The dents left little ridges in the pastry.",
+    "sources": [
+      "t03a"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "trio03b",
+    "query": "What did I improvise to stop the filling bubbling over when I made Bea's pear pie in the circular tin?",
+    "expected": "You made a little foil chimney.",
+    "sources": [
+      "t03b"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "trio03c",
+    "query": "What caught the overflow from my four-cornered plum pie for Bea?",
+    "expected": "A baking sheet underneath the pie.",
+    "sources": [
+      "t03c"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "trio03d",
+    "query": "What did I use to decorate the top of Aunt Bea's plum pie from the round tin?",
+    "expected": "I don't know how you decorated the round plum pie.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "trio04a",
+    "query": "What was I so glad the cobbler by the station got right when replacing my brown boot heels?",
+    "expected": "The cobbler matched the original heel height exactly.",
+    "sources": [
+      "t04a"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "trio04b",
+    "query": "Why did I ask for a softer material when the cobbler by the station redid my black boot heels?",
+    "expected": "You wanted quieter footsteps in the hallway.",
+    "sources": [
+      "t04b"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "trio04c",
+    "query": "What did the station cobbler give me for the delay in resoling my brown boots?",
+    "expected": "A free tin of polish.",
+    "sources": [
+      "t04c"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "trio04d",
+    "query": "How much extra did the shoe repair stall by the station charge to replace the soles of my black boots?",
+    "expected": "I don't know the extra charge for resoling the black pair.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "trio05a",
+    "query": "How did we track down the leak in Dan's tire before setting off along the canal?",
+    "expected": "You dipped the tube in a bucket of water.",
+    "sources": [
+      "t05a"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "trio05b",
+    "query": "What did Dan lend me when he got my puncture sorted ahead of our canal ride?",
+    "expected": "A pocket-sized pump.",
+    "sources": [
+      "t05b"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "trio05c",
+    "query": "What did I dig out of Dan's tire once we were done cycling by the canal?",
+    "expected": "A sliver of green glass.",
+    "sources": [
+      "t05c"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "trio05d",
+    "query": "Where did Dan find the puncture on my bike when he helped me after we finished the canal ride?",
+    "expected": "I don't know where the leak was on your bike after the ride.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "trio06a",
+    "query": "What went wrong in the final fairground snapshot of Liv and me in our crowns?",
+    "expected": "You sneezed as the flash went off.",
+    "sources": [
+      "t06a"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "trio06b",
+    "query": "What did I love about the effect of those oversized shades in my fairground picture with Liv?",
+    "expected": "Your reflections made it look like there were four of you.",
+    "sources": [
+      "t06b"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "trio06c",
+    "query": "How did Mo and I divide up the fairground pictures where we were dressed like royalty?",
+    "expected": "You folded the strip in half and kept two pictures each.",
+    "sources": [
+      "t06c"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "trio06d",
+    "query": "What face did Mo pull in the photo booth at the fair when we put on the giant sunglasses?",
+    "expected": "I don't know what face Mo made in the sunglasses.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "trio07a",
+    "query": "How did I get Pepper to come out from beneath the bed for the morning feed?",
+    "expected": "You flicked a shoelace back and forth.",
+    "sources": [
+      "t07a"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "trio07b",
+    "query": "What sound lured Pepper out of her spot under the bed for her evening meal?",
+    "expected": "A spoon tapping against her bowl.",
+    "sources": [
+      "t07b"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "trio07c",
+    "query": "What did Pepper bring me from behind the drapes at feeding time in the morning?",
+    "expected": "A dead moth.",
+    "sources": [
+      "t07c"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "trio07d",
+    "query": "What got Pepper out from behind the curtains when I tried feeding her supper?",
+    "expected": "I don't know what drew Pepper out from the curtains that evening.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "trio08a",
+    "query": "What tip did I pass on to Nell to stop the clay wobbling as she spun it?",
+    "expected": "You suggested bracing both elbows against her knees.",
+    "sources": [
+      "t08a"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "trio08b",
+    "query": "How did Nell teach me to get the speed under control while centering my clay?",
+    "expected": "She showed you how to ease your foot off the pedal.",
+    "sources": [
+      "t08b"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "trio08c",
+    "query": "How did I help Nell keep the bowl still while she brushed the design on at our workbench?",
+    "expected": "You tucked a twisted towel around the base.",
+    "sources": [
+      "t08c"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "trio08d",
+    "query": "What did Nell suggest I rest my bowl on while I painted it at the pottery bench?",
+    "expected": "I don't know what Nell suggested for your bowl at the bench.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "trio09a",
+    "query": "How did my shirts get those blue stains at the Birch Street laundry?",
+    "expected": "A ballpoint pen leaked in the dryer.",
+    "sources": [
+      "t09a"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "trio09b",
+    "query": "Where did I come across the little fastening that came off my shirts at the Lake Street laundry?",
+    "expected": "In the dryer's lint trap.",
+    "sources": [
+      "t09b"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "trio09c",
+    "query": "What fell out of my bed linen at the Birch Street laundry and embarrassed me?",
+    "expected": "A pair of striped boxers.",
+    "sources": [
+      "t09c"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "trio09d",
+    "query": "What had left orange stains on my white sheets when I took them out of the dryer at the Lake Street laundromat?",
+    "expected": "I don't know what stained the sheets on Lake Street.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "trio10a",
+    "query": "What did I stand my balcony mint on after moving it out of direct sunlight?",
+    "expected": "A stool.",
+    "sources": [
+      "t10a"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "trio10b",
+    "query": "Where did the bits I clipped off my basil go when I shifted it to a shadier spot on the balcony?",
+    "expected": "Into an empty jam jar.",
+    "sources": [
+      "t10b"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "trio10c",
+    "query": "Why did I give the mint on my balcony more direct light again?",
+    "expected": "A slug had chewed through the stems by the wall.",
+    "sources": [
+      "t10c"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "trio10d",
+    "query": "How often did I water the basil after I moved it back into the sun on my balcony?",
+    "expected": "I don't know how often you watered the basil in full sun.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "trio11a",
+    "query": "What did my sister volunteer to do after she got the reunion recording intended for my cousins?",
+    "expected": "She offered to handle the seating chart.",
+    "sources": [
+      "t11a"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "trio11b",
+    "query": "Why did my cousins give me so many likes on the reunion recording I'd made for my sister?",
+    "expected": "They liked your impression of Dad's laugh.",
+    "sources": [
+      "t11b"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "trio11c",
+    "query": "What nickname did my sister hear me use for our father in the audio message about the reunion that was supposed to go to him?",
+    "expected": "You called him Captain.",
+    "sources": [
+      "t11c"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "trio11d",
+    "query": "What did my cousins suggest when I sent their group chat a voice note I'd recorded for Dad about our family reunion?",
+    "expected": "I don't know what your cousins suggested after hearing the note for Dad.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "trio12a",
+    "query": "Where had my swim goggles got stuck during the morning session at the open-air pool?",
+    "expected": "Behind the ladder in the deep end.",
+    "sources": [
+      "t12a"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "trio12b",
+    "query": "How could I tell which goggles were mine in the lost and found after swimming indoors first thing?",
+    "expected": "You recognized a spot of yellow paint.",
+    "sources": [
+      "t12b"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "trio12c",
+    "query": "Where did I leave my goggles the evening I swam in the open-air pool?",
+    "expected": "On the hood of your car.",
+    "sources": [
+      "t12c"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "trio12d",
+    "query": "Who picked up my goggles after I lost them at the indoor pool during the evening swim?",
+    "expected": "I don't know who picked up your goggles after the evening swim indoors.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "trio13a",
+    "query": "Where did I keep the flower I came across in a whodunit I'd checked out?",
+    "expected": "You kept it in a little glass frame.",
+    "sources": [
+      "t13a"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "trio13b",
+    "query": "What turned up in the binding of the detective book just before I took it back to the library?",
+    "expected": "Your grocery list.",
+    "sources": [
+      "t13b"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "trio13c",
+    "query": "Which outing did the flower mark in the guide I'd just checked out of the library?",
+    "expected": "A lighthouse walk.",
+    "sources": [
+      "t13c"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "trio13d",
+    "query": "What did I find tucked in the back of my library travel guide just before I returned it?",
+    "expected": "I don't know what you found when returning the travel guide.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "trio14a",
+    "query": "Which little detail was I proud of on the map I made to guide Theo around the yard?",
+    "expected": "The tiny compass in the corner.",
+    "sources": [
+      "t14a"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "trio14b",
+    "query": "How many blue marbles were in the box I unearthed using Theo's map in the yard?",
+    "expected": "Twenty blue marbles.",
+    "sources": [
+      "t14b"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "trio14c",
+    "query": "Where was the treasure hidden on the indoor hunt that Theo mapped out for me up in the loft?",
+    "expected": "In a rolled rug.",
+    "sources": [
+      "t14c"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "trio14d",
+    "query": "What symbol did I draw for the hiding place on the map I made for Theo's attic treasure hunt?",
+    "expected": "I don't know which symbol you drew for the attic hiding place.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "trio15a",
+    "query": "How did Suri fix the fringe I thought was too short the day before graduation?",
+    "expected": "She brushed your bangs to one side.",
+    "sources": [
+      "t15a"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "trio15b",
+    "query": "Who was the bit of hair from my cut with Suri meant for the day after I graduated?",
+    "expected": "Your grandmother.",
+    "sources": [
+      "t15b"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "trio15c",
+    "query": "What did I use as a guide while evening out Suri's hair just before she graduated?",
+    "expected": "A wide strip of masking tape.",
+    "sources": [
+      "t15c"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "trio15d",
+    "query": "How short did I cut Suri's hair in my bathroom the day after our graduation?",
+    "expected": "I don't know how short you cut it after Suri graduated.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "trio16a",
+    "query": "Why did I let the red lamp go for less at the church sale that morning?",
+    "expected": "The buyer spotted a crack in the base.",
+    "sources": [
+      "t16a"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "trio16b",
+    "query": "What unexpected extra came with the red lamp I picked up at the church sale in the morning?",
+    "expected": "A spare bulb taped inside the shade.",
+    "sources": [
+      "t16b"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "trio16c",
+    "query": "How did I protect the shade for the person who bought my red lamp at the afternoon church sale?",
+    "expected": "You wrapped it in the previous day's sports pages.",
+    "sources": [
+      "t16c"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "trio16d",
+    "query": "How much did I pay for the red lamp I bought at the church rummage sale after lunch?",
+    "expected": "I don't know what you paid for a red lamp that afternoon.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "trio17a",
+    "query": "How did I hold up the tent on the high ground when we were a pole short at sundown?",
+    "expected": "You propped it up with your walking stick.",
+    "sources": [
+      "t17a"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "trio17b",
+    "query": "What was knocking against our tent poles up on the ridge at first light?",
+    "expected": "A crow was pecking at the shiny ends.",
+    "sources": [
+      "t17b"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "trio17c",
+    "query": "Where did I lay out the damp tent poles when we were making camp by the stream at sundown?",
+    "expected": "On a flat rock.",
+    "sources": [
+      "t17c"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "trio17d",
+    "query": "What woke me up in the tent beside the creek just as the sun came up?",
+    "expected": "I don't know what woke you by the creek at dawn.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "trio18a",
+    "query": "How did I jog Nan's memory for the horizontal answer she was stuck on in Sunday's puzzle?",
+    "expected": "You hummed a tune she used to play on the piano.",
+    "sources": [
+      "t18a"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "trio18b",
+    "query": "What did Nan point at to help me finish the horizontal entries in my Sunday puzzle?",
+    "expected": "A jar of olives on the table.",
+    "sources": [
+      "t18b"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "trio18c",
+    "query": "Which animal did I imitate to help Nan solve the last vertical word in Sunday's puzzle?",
+    "expected": "A donkey.",
+    "sources": [
+      "t18c"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "trio18d",
+    "query": "What song did Nan sing to give me a hint for the last word going down in the Sunday crossword?",
+    "expected": "I don't know which song Nan sang for the down clue.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "trio19a",
+    "query": "What did Ezra and I use as a makeshift tail for the kite with stripes down at the shore?",
+    "expected": "Three knotted handkerchiefs.",
+    "sources": [
+      "t19a"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "trio19b",
+    "query": "Which bit of the sandcastle did we help fix after our polka-dot kite crashed at the seaside?",
+    "expected": "The tallest tower.",
+    "sources": [
+      "t19b"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "trio19c",
+    "query": "Who retrieved the kite with stripes when Ezra and I lost it at the park?",
+    "expected": "A boy on a scooter.",
+    "sources": [
+      "t19c"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "trio19d",
+    "query": "How did Ezra and I get our polka-dot kite untangled from a tree in the park?",
+    "expected": "I don't know how you freed the spotted kite in the park.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "trio20a",
+    "query": "What coins did the cashier give me when I caught the double charge for avocados right at the till?",
+    "expected": "Quarters.",
+    "sources": [
+      "t20a"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "trio20b",
+    "query": "How did I mark the duplicate avocado purchase on my receipt after getting back from the supermarket?",
+    "expected": "You circled both prices in purple crayon.",
+    "sources": [
+      "t20b"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "trio20c",
+    "query": "How did I feel about the manager's response to the extra peach charge I discovered at home?",
+    "expected": "You felt vindicated.",
+    "sources": [
+      "t20c"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "trio20d",
+    "query": "What did the supermarket cashier say when I spotted a double charge for peaches while I was still at the checkout?",
+    "expected": "I don't know what the cashier said about peaches at the till.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "trio21a",
+    "query": "Whose letter did I read to back a longer stretch of morning quiet time at the residents' meeting in June?",
+    "expected": "The night nurse upstairs wrote it.",
+    "sources": [
+      "t21a"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "trio21b",
+    "query": "What sound did I play the other residents to argue against cutting our evening quiet time in July?",
+    "expected": "Chairs scraping across the floor overhead.",
+    "sources": [
+      "t21b"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "trio21c",
+    "query": "Who did I hope would benefit from my August pitch to cut back the building's morning quiet hours?",
+    "expected": "The children downstairs could practice piano before school.",
+    "sources": [
+      "t21c"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "trio21d",
+    "query": "How many neighbors signed the petition I brought to the building meeting to support extending evening quiet hours?",
+    "expected": "I don't know how many people signed a petition for longer evening quiet hours.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "trio22a",
+    "query": "Who rescued my parrot routine when I drew a blank downstairs at the pub?",
+    "expected": "A woman in the front shouted out the punch line.",
+    "sources": [
+      "t22a"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "trio22b",
+    "query": "What went over better than the punch line when I did my talking bird bit upstairs at the pub?",
+    "expected": "Your squeaky microphone got a bigger laugh.",
+    "sources": [
+      "t22b"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "trio22c",
+    "query": "What face did I pull all the way through my goldfish bit downstairs at the pub?",
+    "expected": "You puffed out your cheeks.",
+    "sources": [
+      "t22c"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "trio22d",
+    "query": "What did a heckler shout when I did my goldfish joke in the upstairs lounge at the pub?",
+    "expected": "I don't know what the heckler shouted upstairs.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "trio23a",
+    "query": "What did Jules want to learn from me after I edged him out in Friday's opening game at the lanes?",
+    "expected": "How you curved the bowling ball.",
+    "sources": [
+      "t23a"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "trio23b",
+    "query": "How did I mark Jules's name on the bowling scorecard after he narrowly beat me in Sunday's opener?",
+    "expected": "A star next to his name.",
+    "sources": [
+      "t23b"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "trio23c",
+    "query": "What did I owe Jules for beating me by a whisker in game two at the bowling alley on Friday?",
+    "expected": "A root beer float.",
+    "sources": [
+      "t23c"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "trio23d",
+    "query": "What did Jules buy me for beating him in our second game of bowling on Sunday?",
+    "expected": "I don't know what Jules bought you after a second-game win on Sunday.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "trio24a",
+    "query": "Who did I have to get out of bed when I took Priya's early shift at reception?",
+    "expected": "The cook.",
+    "sources": [
+      "t24a"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "trio24b",
+    "query": "How did I thank Priya for taking over reception for me first thing in the morning?",
+    "expected": "You brought her a box of dates.",
+    "sources": [
+      "t24b"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "trio24c",
+    "query": "What abandoned item kept me busy when I filled in for Priya on the night desk at the hotel?",
+    "expected": "A violin left in the lobby.",
+    "sources": [
+      "t24c"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "trio24d",
+    "query": "Why did I ask Priya to work my overnight shift at the hotel reception desk?",
+    "expected": "I don't know why you needed Priya to cover an overnight shift.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "trio25a",
+    "query": "What did Mr Bell bring me when I cleared his drive ahead of the snowplow?",
+    "expected": "A cup of cocoa.",
+    "sources": [
+      "t25a"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "trio25b",
+    "query": "Which garden ornament did I cover up while clearing Mr Bell's drive once the plow had gone by?",
+    "expected": "His little stone frog.",
+    "sources": [
+      "t25b"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "trio25c",
+    "query": "How did Mr Bell and I get the snow out of the tight space by my fence when he was helping clear my drive after the plow?",
+    "expected": "You used a dustpan.",
+    "sources": [
+      "t25c"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "trio25d",
+    "query": "What did I lend Mr Bell when he shoveled my driveway before the snowplow arrived?",
+    "expected": "I don't know what you lent Mr Bell before the plow came.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "trio26a",
+    "query": "How did we get Lani's couch around the bend on the way up the rear staircase?",
+    "expected": "You took the feet off the sofa.",
+    "sources": [
+      "t26a"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "trio26b",
+    "query": "What kept Lani's couch from scratching the rear steps as we brought it downstairs?",
+    "expected": "You slid it on an old quilt.",
+    "sources": [
+      "t26b"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "trio26c",
+    "query": "Why did I feel silly hauling Lani's couch up the main staircase?",
+    "expected": "A neighbor pointed out the freight elevator.",
+    "sources": [
+      "t26c"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "trio26d",
+    "query": "Where did Lani and I stop to rest on the way down the front stairs with her sofa?",
+    "expected": "I don't know where you stopped with the sofa on the front stairs.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "trio27a",
+    "query": "What trick did I use after I tripped over a name reading verse at the run-through for Jo's wedding?",
+    "expected": "You wrote the pronunciation on your cuff.",
+    "sources": [
+      "t27a"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "trio27b",
+    "query": "What helped me finish the verse when I got emotional during Jo's actual wedding?",
+    "expected": "The bride squeezed your hand.",
+    "sources": [
+      "t27b"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "trio27c",
+    "query": "How did the bride signal when I should come in on the flute at Jo's wedding run-through?",
+    "expected": "She waved a folded fan.",
+    "sources": [
+      "t27c"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "trio27d",
+    "query": "Which tune did I play on the flute as Jo walked down the aisle during the wedding ceremony?",
+    "expected": "I don't know which tune you played on the flute during the ceremony.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "trio28a",
+    "query": "How many times did the dining room clock strike after I wound it just ahead of midday?",
+    "expected": "Thirteen times.",
+    "sources": [
+      "t28a"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "trio28b",
+    "query": "What did I use to quiet the dining room clock when I wound it late at night?",
+    "expected": "A dish towel inside the case.",
+    "sources": [
+      "t28b"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "trio28c",
+    "query": "Where did the loose hand land when I wound the hall clock around midday?",
+    "expected": "In the brim of your hat.",
+    "sources": [
+      "t28c"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "trio28d",
+    "query": "How far behind was the hall clock when I wound it just before midnight?",
+    "expected": "I don't know how slow the hall clock was that night.",
+    "sources": []
+  }
+]

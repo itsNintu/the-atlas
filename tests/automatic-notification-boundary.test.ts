@@ -1,4 +1,5 @@
 import { test, expect } from 'bun:test';
+import { physicalSafety } from '../plugins/atlas-companion/client.ts';
 import { Store, now } from '../src/store.ts';
 import { Memory, MemoryWorker } from '../src/memory.ts';
 import { memoryGraph } from '../src/memory-graph.ts';
@@ -67,6 +68,10 @@ test('exact machine status and delivery notices are not admitted, while genuine 
   const f = fixture();
   try {
     const notices = [
+      ['atlas-safety-display', physicalSafety.header+physicalSafety.speak, {role:'assistant',author_id:'agent:default'}],
+      ['atlas-quiet-display', physicalSafety.header.replace('\n','\r\n')+physicalSafety.quiet, {role:'user',author_id:'alex'}],
+      ['atlas-erase-display', 'This lookup didn’t delete any Atlas messages.', { role:'assistant', author_id:'agent:default' }],
+      ['atlas-settings-display', "  This lookup didn't change your memory settings.\n", { role:'user', author_id:'alex' }],
       ['kanban-status', kanbanNotice, { role: 'inter_agent', author_id: 'native:kanban:sid:S-1-5-21', metadata: { native_source: 'kanban', boundary: 'input' } }],
       ['discord-kanban-status', '[Alex] [kanban] Task t_801f3e17 completed.\nTitle: historical activation\n\nThis is an automatic task-status notification, not a request to decompose the task again.', { role: 'user', author_id: 'alex', metadata: { native_source: 'discord', boundary: 'input' } }],
       ['kanban-crashed', '[Alex] [kanban] Task t_6406e00d crashed (worker exited); dispatcher will retry.\nTitle: historical research', { role: 'inter_agent', author_id: 'native:kanban:sid:S-1-5-21', metadata: { native_source: 'kanban', boundary: 'input' } }],
@@ -79,11 +84,18 @@ test('exact machine status and delivery notices are not admitted, while genuine 
     ] as const;
     for (const [eventId, content, extra] of notices)
       expect(() => f.event(eventId, { ...extra, content })).toThrow('Automatic status/delivery notification');
+    for (const type of ['tool_call','function_call_output','tool_result','task_event','execution_output','event-feed','delivery_notice'])
+      for (const role of ['user','assistant','inter_agent'])
+        for (const wrapper of [{type},{metadata:{type}},{metadata:{display_kind:type}}])
+          expect(() => f.event('machine-'+type, {role,content:'I enjoy conversations.',...wrapper})).toThrow('Automatic status/delivery notification');
     expect(f.store.one('SELECT COUNT(*) AS n FROM memory_events').n).toBe(0);
     expect(f.store.one('SELECT COUNT(*) AS n FROM memory_jobs').n).toBe(0);
     expect(f.store.one('SELECT COUNT(*) AS n FROM memories').n).toBe(0);
 
     const genuine = [
+      ['discussion-of-safety', {role:'user',author_id:'alex',content:physicalSafety.header+physicalSafety.speak+" Please explain the wording."}],
+      ['assistant-advice', {role:'assistant',author_id:'agent:default',content:physicalSafety.quiet}],
+      ['ask-about-receipt', { role:'user',author_id:'alex',content:'This lookup didn’t delete any Atlas messages. How can I remove just one?' }],
       ['alex-task-outcome', { role: 'user', author_id: 'alex', content: 'Please remember that task t_a16c3e71 has a durable outcome Alex wants available next week.' }],
       ['alex-kanban-request', { role: 'user', author_id: 'alex', content: '[kanban] Please remember this task outcome matters to me.' }],
       ['agent-reasoning', { role: 'inter_agent', author_id: 'agent:overwatch', content: 'Builder to Overwatch: I think task t_a16c3e71 should exclude only machine receipts because genuine agent reasoning remains useful.', metadata: { boundary: 'delegated_result', status: 'completed' } }],
@@ -135,6 +147,12 @@ test('notification-only owner demotion preserves history and frees compact recal
     // Focused selection may retain the relevant fact even before demotion; demotion must remove
     // notification noise without sacrificing that fact or rewriting durable history.
     expect(crowded.memories.some((m: any) => m.id === relevant.memory)).toBe(true);
+    const filtered = await f.memory.recall(f.actor, { agent_id: 'default', thread_id: 'fresh-notification-check',
+      query, companion:true, recent_context: [], token_budget:320 });
+    expect(filtered.memories.map((m:any) => m.id)).toEqual([relevant.memory]);
+    expect(filtered.agent_context).toContain("genuine reasoning");
+    expect(filtered.agent_context).not.toContain("historical task outcome");
+    expect(filtered.companion?.grounding.independent_experiences).toBe(0);
     expect(graph(f, before).edges.some((edge: any) => notices.some(target => target.memory === edge.id))).toBe(true);
 
     const modelCallsBefore = f.audits.length + f.inputs.length + f.embeds.length;
