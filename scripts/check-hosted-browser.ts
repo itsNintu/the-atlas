@@ -70,9 +70,9 @@ async function check(browser: Browser, height: number) {
         }
         if (kind === "script") assert(body.equals(readFileSync(new URL("../ui" + path, import.meta.url))));
         if (kind === "document") {
-          // Some edges append a nonce. The independent meta policy below
-          // must still prevent any nonce-bearing inline script from running.
-          const csp = headers.get("content-security-policy")?.replace(/((?:script|style)-src 'self') 'nonce-[^']+'/g, "$1");
+          // Both the header and meta can receive a nonce on the general
+          // script directive. Never accept one on script-src-elem.
+          const csp = headers.get("content-security-policy")?.replace(/((?:script|style)-src 'self') 'nonce-[A-Za-z0-9+/_=-]+'/g, "$1");
           if (csp !== "default-src 'self'; script-src 'self'; script-src-elem 'self'; style-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'")
             issues.add("unexpected CSP");
           if (!headers.get("cache-control")?.includes("no-transform")) issues.add("missing no-transform");
@@ -105,7 +105,8 @@ async function check(browser: Browser, height: number) {
         const scripts = Array.from(document.scripts);
         const inline = scripts.filter(script => !script.src).length;
         const meta = document.head.querySelector<HTMLMetaElement>('meta[http-equiv="Content-Security-Policy" i]');
-        const valid = meta?.content === "script-src 'self'" && !other && !("zaraz" in window || "zarazData" in window)
+        const valid = !!meta && /^script-src-elem 'self'; script-src 'self'(?: 'nonce-[A-Za-z0-9+/_=-]+')?$/.test(meta.content)
+          && !other && !("zaraz" in window || "zarazData" in window)
           && scripts.every(script => meta.compareDocumentPosition(script) & Node.DOCUMENT_POSITION_FOLLOWING)
           && scripts.filter(script => script.src === expected).length === 1
           // The response and meta policies can each report an enforced block.

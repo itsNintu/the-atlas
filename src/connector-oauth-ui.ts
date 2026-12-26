@@ -12,7 +12,7 @@ function page(heading: string, content: string, status = 200) {
     "Content-Security-Policy": `default-src 'none'; script-src-elem 'none'; base-uri 'none'; frame-ancestors 'none'; style-src 'self' 'nonce-${nonce}'; img-src 'self'; font-src 'self'; form-action 'self' https://chatgpt.com https://claude.ai`,
   };
   return new Response(`<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src-elem 'none'; script-src 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${escape(heading)} · The Atlas</title><link rel="icon" href="/brand/creator-labs-white.svg">
 <link rel="stylesheet" href="/brand.css"><style nonce="${nonce}">
 main{max-width:45rem;padding-block:clamp(28px,7vh,72px);overflow-wrap:anywhere}

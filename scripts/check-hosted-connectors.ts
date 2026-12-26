@@ -85,9 +85,11 @@ async function registration(app: string, redirect_uri: string) {
   const headers = {Cookie:cookie.split(";")[0]};
   const response = await get("/oauth/consent",200,{headers:{...headers,Accept:"text/html"}});
   assert(response.headers.get("cache-control")?.includes("no-transform"));
-  assert(response.headers.get("content-security-policy")?.includes("script-src-elem 'none'"));
+  assert(response.headers.get("content-security-policy")?.split(";").some(rule => rule.trim() === "script-src-elem 'none'"));
   const screen = await response.text();
-  assert(screen.includes(`<meta http-equiv="Content-Security-Policy" content="script-src 'none'">`));
+  // Cloudflare may add a nonce to script-src, including inside meta. Require
+  // the separate, more specific script element directive to stay intact.
+  assert(screen.includes(`<meta http-equiv="Content-Security-Policy" content="script-src-elem 'none'; script-src 'none'`));
   assert(screen.includes("Connect "+app) && screen.includes("/auth/login?target=oauth"));
   done(checking);
   checking = app + " Creator handoff";

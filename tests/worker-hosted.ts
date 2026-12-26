@@ -17,7 +17,7 @@ async function documentBody(response: Response, scripts: "self" | "none") {
   assert.ok(response.headers.get("content-security-policy")?.includes("frame-ancestors 'none'"));
   assert.ok(response.headers.get("content-security-policy")?.includes(`script-src-elem '${scripts}'`));
   const html = await response.text();
-  const policy = `<meta http-equiv="Content-Security-Policy" content="script-src '${scripts}'"`;
+  const policy = `<meta http-equiv="Content-Security-Policy" content="script-src-elem '${scripts}'; script-src '${scripts}'"`;
   assert.ok(html.split(/<script\b|<\/head>/i)[0].includes(policy));
   if (scripts === "none") assert.doesNotMatch(html, /<script\b/i);
   return html;
