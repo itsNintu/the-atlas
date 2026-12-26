@@ -6,15 +6,147 @@ import tempfile
 import subprocess
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "plugins" / "hermes"))
 from native import project, stored_content, exposed, Malformed
 from review import review_copy
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "plugins"))
-from hermes.adapter import principal, config
+from hermes.adapter import Adapter, principal, config
 
 
 class HermesContent(unittest.TestCase):
+    def test_paired_private_chat_does_not_pair_its_threads(self):
+        from contextlib import nullcontext
+        mapping = {"platform":"discord","sender_id":"100","chat_id":"500"}
+        cfg = {"owners":[mapping]}
+        with tempfile.TemporaryDirectory() as tmp:
+            adapter = Adapter(tmp)
+            path = Path(tmp)/"atlas"/"config.json"
+            path.parent.mkdir()
+            path.write_text(json.dumps(cfg))
+            path.chmod(0o600)
+            calls = []
+            adapter.call = lambda action, **kw: calls.append(action)
+            source = SimpleNamespace(platform="discord", user_id="100", chat_id="500", chat_type="dm",
+                                     shared_session=False, is_bot=False, delivered_via_upstream_relay=False,
+                                     profile_route_rejected=False, detached_route=False)
+            event = SimpleNamespace(source=source, text="A real message.", message_id="m", internal=False,
+                                    inherit_channel_pin=False, allow_gateway_control=True)
+            session = SimpleNamespace(source="discord", user_id="100", chat_id="500", chat_type="dm",
+                                      parent_session_id=None, git_repo_root=None, cwd=None)
+            reader = SimpleNamespace(sessions={"s":session})
+            persistence = SimpleNamespace(open_persistence_reader=lambda *a, **kw:nullcontext(reader))
+            with patch.dict(sys.modules, {"persistence_assembly":persistence}):
+                for override in ({}, {"thread_id":None}, {"thread_id":""}, {"thread_id":"topic"}, {"thread_id":0}):
+                    direct = override.get("thread_id") in (None, "")
+                    vars(source).update(override)
+                    vars(session).update(override)
+                    calls.clear()
+                    adapter.dispatch(event)
+                    self.assertEqual(len(adapter.dispatches), int(direct))
+                    adapter.admitted("discord", vars(source), event.message_id, event.text)
+                    self.assertEqual(calls, ["admit"] if direct else [])
+                    self.assertEqual(bool(adapter.binding("s","100","discord",cfg)), direct)
+                session.thread_id = None
+                source.thread_id = None
+                event.metadata = {"display_kind":"generated_notification"}
+                adapter.dispatch(event)
+                self.assertFalse(adapter.dispatches)
+                event.metadata = None
+                adapter.dispatch(event)
+                adapter.admitted("discord", vars(source), event.message_id, event.text, producer="task_event")
+                self.assertFalse(adapter.dispatches)
+                self.assertEqual(calls, [])
+                msg = {"role":"user","platform_message_id":event.message_id,"content":event.text}
+                turn = dict(session_id="s",turn_id="t",platform="discord",sender_id="100",user_message=event.text)
+                adapter.before(**turn,conversation_history=[msg],metadata={"type":"event_feed"})
+                self.assertFalse(adapter.pending)
+                adapter.before(**turn,conversation_history=[{**msg,"display_kind":"delivery_notice"}])
+                self.assertFalse(adapter.pending)
+                adapter.before(**turn,conversation_history=[msg])
+                self.assertIn(("s","t"),adapter.pending)
+                calls.clear()
+                adapter.request({"messages":[{**msg,"metadata":{"type":"tool_result"}}]}, **turn)
+                self.assertFalse(adapter.pending)
+                self.assertEqual(calls, [])
+                adapter.before(**turn,conversation_history=[msg])
+                adapter.request({"messages":[msg],"origin":{"role":"tool"}}, **turn)
+                self.assertFalse(adapter.pending)
+                self.assertEqual(calls, [])
+
+    def test_explicit_machine_provenance_is_checked_before_text_projection(self):
+        text = 'How do we handle a tool_output or {"type":"event_feed"} in a task?'
+        for role in ("user", "assistant", "inter_agent"):
+            row = dict(role=role, content=text, native_source="discord")
+            for field in ("display_kind", "type", "kind", "boundary", "producer", "event_type"):
+                for kind in ("generated_notification", "delivery_notice", "event_feed", "tool_output",
+                             "command_output", "task-notification", "function_call_output", "automatic_status"):
+                    self.assertNotEqual(project({**row,field:kind},stored=False)[0],"eligible")
+            for extra in [
+                {"display_metadata":json.dumps({"type":"tool-result"})},
+                {"metadata":{"producer":"completion"}}, {"notification_source":"kanban-wake"},
+                {"metadata_json":json.dumps({"display_kind":"delivery_notification"})},
+                {"metadata":{"generated_notification":True}}, {"author_id":"native:notification:cron"},
+                {"command_output":"result"}, {"tool_call_id":"id"}, {"tool_only":True},
+                {"tool_result":0}, {"event_feed":{}},
+            ]:
+                self.assertNotEqual(project({**row,**extra},stored=False)[0],"eligible")
+            self.assertEqual(project({**row, "metadata":{"type":"text","tool_calls":[]}},stored=False),
+                             ("eligible",text))
+            for kind in ("input_text","text","output_text"):
+                part = {"type":kind,"text":text,"metadata":{"display_kind":"tool_output"}}
+                self.assertNotEqual(project({**row,"content":[part]},stored=False)[0],"eligible")
+        with tempfile.TemporaryDirectory() as tmp:
+            calls = []
+            adapter = Adapter(tmp)
+            adapter.call = lambda action, **kw: calls.append(action)
+            reply = dict(session_id="s", turn_id="t", platform="discord", assistant_response=text)
+            adapter.after(**reply, display_kind="delivery_notice")
+            adapter.interim(**reply, iteration=0, text=text, metadata={"type":"event_feed"})
+            adapter.after(**reply)
+            self.assertEqual(calls, ["skip","skip","reply"])
+            changes = []
+            adapter.call = lambda action, **kw: changes.append(kw["text"])
+            edit = {"message_id":"m","chat_id":"c","text":text}
+            adapter.change("discord","message_edited",{**edit,"display_kind":"task_event"})
+            adapter.change("discord","message_edited",edit)
+            adapter.change("discord","message_deleted",edit)
+            self.assertEqual(changes, [None,text,None])
+
+    def test_reply_hook_never_relabels_explicit_machine_roles_or_origins_as_speech(self):
+        speech = "The tool result is relevant to our task."
+        with tempfile.TemporaryDirectory() as tmp:
+            adapter = Adapter(tmp)
+            replies = []
+            adapter.call = lambda action, **kw: replies.append(kw["text"]) if action=="reply" else None
+            turn = dict(session_id="s", turn_id="t", platform="discord")
+            for mark in [
+                {"role":"tool"}, {"role":"function"}, {"role":"system"}, {"role":"developer"},
+                {"metadata":{"role":"tool"}}, {"display_metadata":{"role":"TOOL"}},
+                {"origin":"tool-output"}, {"origin":{"kind":"tool_result"}},
+                {"origin":SimpleNamespace(role="tool")}, {"origin":{"metadata":{"type":"event_feed"}}},
+                {"metadata":{"origin":{"role":"tool"}}}, {"origin":json.dumps({"kind":"task_event"})},
+            ]:
+                adapter.after(**turn, assistant_response="Machine event", **mark)
+                adapter.interim(**turn, iteration=0, text="Machine event", **mark)
+                for kind in ("text","input_text","output_text"):
+                    part = {"type":kind,"text":"Machine event",**mark}
+                    adapter.after(**turn, assistant_response=[part])
+                    self.assertFalse(replies)
+                    for role in ("user","assistant","inter_agent"):
+                        self.assertNotEqual(project({"role":role,"content":[part]}, stored=False)[0],"eligible")
+            mixed = [{"type":"text","text":speech,"origin":{"kind":"model"}},
+                     {"type":"text","text":"Machine event","role":"tool"},
+                     {"type":"tool_use","text":"Machine action"},
+                     {"type":"output_text","text":"More speech."}]
+            adapter.after(**turn, role="assistant", assistant_response=mixed, tool_calls=[{"id":"a"}])
+            adapter.after(**turn, assistant_response=speech)
+            self.assertEqual(replies, [speech+"\n\nMore speech.",speech])
+            self.assertEqual(exposed(mixed), "")
+            self.assertEqual(project(dict(role="user",content=speech,origin={"kind":"human"})), ("eligible",speech))
+
     def test_lookup_control_has_no_speech_but_discussion_is_preserved(self):
         cmd = "/atlas-session 0123456789abcd012345"
         self.assertNotEqual(project({"role":"user","content":cmd})[0], "eligible")
@@ -61,14 +193,11 @@ class HermesContent(unittest.TestCase):
         self.assertGreaterEqual(next_drain({"next_expiry_at":90000,"outbox":{"quarantined":1}},100),5)
 
     def test_nested_hermes_skips_discovery_before_opening_a_profile(self):
-        from unittest.mock import patch
         from hermes import register
         with patch.dict("os.environ", {"ATLAS_CAPTURE_HOST":"paradev"}):
             register(None)
 
     def test_delivery_recovers_after_a_long_connector_failure_even_without_new_speech(self):
-        from hermes.adapter import Adapter
-        from unittest.mock import patch
         # Drive the actual loop with a simulated clock. Frequent callback
         # wake-ups must not skip a failed bridge's backoff. Closing the
         # plugin must still interrupt the wait.

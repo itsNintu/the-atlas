@@ -123,6 +123,13 @@ Create `$HERMES_HOME/atlas/config.json` in a private directory as an exclusive m
 
 Keep the host's own gateway allowlist. Pair a private chat, including the exact platform, sender and chat. Use strings. Never infer ownership from a matching nickname, group member or bot. Legacy `owner_native_ids` is accepted only for a singleton with the corresponding `owner_platform` and singleton `owner_chats`. A peer pairing uses the same tuple, authorizes private peer communication and does not authorize owner recall. `share_owner:true` explicitly opts these owner messages into the granted shared spaces. `capture_reports:true` separately permits exposed assistant reports, while scheduled inputs and silence controls remain excluded. CLI tickets use `project` from this file or `hermes:cli`. Gateway project privacy uses the native repository root, cwd or `hermes:PLATFORM`.
 
+This pairing covers unthreaded DMs only. A thread ID on the original
+dispatch, admitted message or stored session prevents capture and
+placement. The adapter also checks the message's role, origin and
+display metadata before extracting speech. A tool result wrapped in a
+text block stays out. A separate visible assistant text block can still
+qualify. Discussing a tool or a task in ordinary chat remains eligible.
+
 ```sh
 bun run connect doctor "$FILE" "$STATE"
 bun run install:client link hermes

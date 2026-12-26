@@ -5,6 +5,21 @@ import re
 PREFIX = "\x00json:"
 GENERATED = {"kanban-wake", "loop-tick", "completion", "async_delegation",
              "watch_match", "watch_disabled", "cron", "heartbeat"}
+# Mirror the explicit event discriminators in src/memory-admission.ts.
+# The bridge receives only speech, so it cannot inspect the original envelope.
+MACHINE_TYPES = {
+    "internal_notification", "generated_notification", "automatic_status", "automatic_delivery",
+    "delivery_notice", "delivery_notification", "hidden", "generated_summary", "compaction", "system",
+    "task_event", "task_trigger", "task_notification", "orchestration", "execution_output", "command_output",
+    "tool", "tool_call", "tool_output", "tool_use", "tool_result", "tool_only", "function_call", "function_call_output",
+    "reasoning", "thinking", "event_feed", "trigger_metadata", "control_signal", "memory_packet",
+    "injected_context", "scheduled_prompt",
+}
+TYPE_FIELDS = ("type", "kind", "event_type", "display_kind", "message_type", "content_type",
+               "boundary", "producer", "source", "role", "origin")
+PAYLOAD_FIELDS = ("tool_call", "tool_result", "tool_results", "tool_output", "tool_use", "tool_call_id",
+                  "tool_use_id", "function_call", "function_call_output", "execution_output", "command_output",
+                  "event_feed", "task_event")
 CONTROL = {"[SILENT]", "SILENT", "NO_REPLY", "NO REPLY"}
 NOTICE = re.compile(
     r"^\s*(?:\[Alex\]\s*)?\[(?:INTERNAL NOTIFICATION\b|completion\b|kanban-wake\b"
@@ -30,7 +45,7 @@ def stored_content(value):
     return value
 
 
-def exposed(value):
+def exposed(value, *, mixed_reply=False):
     if value is None:
         return ""
     if isinstance(value, str):
@@ -47,6 +62,13 @@ def exposed(value):
             raise Malformed("bad_part")
         if item.get("type") not in ("input_text", "output_text", "text"):
             continue
+        if excluded_origin(item, None):
+            # A host may label a separate tool block as text in an
+            # otherwise visible assistant reply. An owner request must
+            # still match the complete authorized message.
+            if mixed_reply:
+                continue
+            return ""
         if not isinstance(item.get("text"), str):
             raise Malformed("bad_text")
         if item["text"].strip():
@@ -120,6 +142,67 @@ def generated_id(value):
     return bool(isinstance(value, list) and value and isinstance(value[0], str) and value[0] in GENERATED)
 
 
+def machine_envelope(record, role):
+    for field in TYPE_FIELDS:
+        value = record.get(field)
+        if isinstance(value, str):
+            kind = value.strip().lower().replace("-", "_")
+            if kind in MACHINE_TYPES or (field == "role" and kind in ("function", "developer")):
+                return True
+    for field in ("notification_source", "producer"):
+        value = record.get(field)
+        if isinstance(value, str) and value in GENERATED:
+            return True
+    author = record.get("author_id")
+    if isinstance(author, str) and author.lower().startswith("native:notification:"):
+        return True
+    # A reply can have separate tool_calls next to its exposed text blocks.
+    # Those blocks are projected independently, never the calls themselves.
+    if role != "assistant" and record.get("tool_calls"):
+        return True
+    # A numeric result of zero or an empty object is still a payload.
+    for field in PAYLOAD_FIELDS:
+        data = record.get(field)
+        if data is not None and data is not False and data != "" and data != []:
+            return True
+    return (record.get("tool_only")
+            or record.get("generated_notification") or record.get("internal_notification")
+            or record.get("_compressed_summary") or record.get("isCompactSummary"))
+
+
+def excluded_origin(row, role, *, check_origin=True):
+    """Inspect native fields before they are lost in the projection to speech."""
+    if not isinstance(row, dict):
+        # Native gateway callbacks supply objects, sometimes with slots.
+        # Read the provenance fields directly without serializing the event.
+        fields = TYPE_FIELDS + PAYLOAD_FIELDS + (
+            "notification_source", "author_id", "tool_calls", "tool_only", "generated_notification",
+            "internal_notification", "_compressed_summary", "isCompactSummary", "metadata", "metadata_json",
+            "display_metadata", "platform_message_id",
+        )
+        row = {k:getattr(row, k, None) for k in fields}
+    for record in (row, metadata(row.get("metadata")), metadata(row.get("metadata_json"))):
+        display = metadata(record.get("display_metadata"))
+        if machine_envelope(record, role) or machine_envelope(display, role):
+            return "scaffold"
+        # Origin can be a label (already checked above) or its own
+        # event descriptor. Inspect one level, including its metadata.
+        if check_origin:
+            for origin in (record.get("origin"), display.get("origin")):
+                if isinstance(origin, str) and origin.lstrip().startswith("{"):
+                    origin = metadata(origin)
+                if origin is not None and not isinstance(origin, str):
+                    reason = excluded_origin(origin, role, check_origin=False)
+                    if reason:
+                        return reason
+        notes = display.get("completion_note") or []
+        if not isinstance(notes, list):
+            raise Malformed("bad_note")
+        if (display.get("kanban_wake_delivery") or generated_id(record.get("platform_message_id"))
+                or any(generated_id(v) for v in notes) or display.get("withheld_prompt") is not None):
+            return "notification"
+
+
 def project(row, operation="insert", *, stored=True):
     """Return disposition and text only. A deletion never needs a decodable body."""
     if not isinstance(row, dict):
@@ -131,20 +214,11 @@ def project(row, operation="insert", *, stored=True):
     role = row.get("role")
     if role not in ("user", "assistant", "inter_agent"):
         return "noncommunication", ""
-    if row.get("_compressed_summary") or row.get("isCompactSummary") or row.get("display_kind") in (
-        "internal_notification", "hidden", "generated_summary", "compaction", "system", "task_event",
-        "tool_result", "reasoning", "execution_output", "control_signal", "memory_packet",
-    ):
-        return "scaffold", ""
-    meta = metadata(row.get("display_metadata"))
-    notes = meta.get("completion_note") or []
-    if not isinstance(notes, list):
-        raise Malformed("bad_note")
-    if (meta.get("kanban_wake_delivery") or generated_id(row.get("platform_message_id"))
-            or any(generated_id(v) for v in notes) or meta.get("withheld_prompt") is not None):
-        return "notification", ""
+    reason = excluded_origin(row, role)
+    if reason:
+        return reason, ""
     content = row.get("content")
-    text = exposed(stored_content(content) if stored else content)
+    text = exposed(stored_content(content) if stored else content, mixed_reply=role == "assistant")
     clean = text.strip()
     if not clean or role == "assistant" and clean == "[Empty exposed native message; no hidden reasoning captured]":
         return "empty", ""

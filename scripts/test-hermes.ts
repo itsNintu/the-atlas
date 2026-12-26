@@ -43,6 +43,8 @@ try{
       {denied:true},{no_ingress:true},{bot:true},{bot:null},{internal:true},{shared:true},
       {posted:"another sender text"},{original:"another owner text"},{sent:"another user text"},
       {posted:"before rewrite",rewrite:willow},{pause:true},{sent:willow+"\n\nAnother task."},
+      {thread_id:"private-topic"},
+      ...["generated_notification","delivery_notice","event_feed","tool_output","command_output"].map(display=>({display})),
     ].map((x,i)=>({...x,text:willow,reply:"Not a trusted reply.",id:"guard"+i,turn:"guard"+i})));
     assert.equal(rejected.turns.filter((x:any)=>x.injected).length,0);
     assert.equal(rows().length,before);

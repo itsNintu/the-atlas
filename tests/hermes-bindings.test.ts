@@ -9,6 +9,28 @@ const cfg={share_owner:true,owners:[owner]},none={share_owner:true,owners:[]};
 const native={protocol:PROTOCOL,platform:owner.platform,sender:owner.sender_id,chat:owner.chat_id,
   message:"1",kind:"owner",text:first,thread:"",session:"s",turn:"t",project:"hermes:discord",at:Date.parse(at)};
 const change={change:"message_edited",edited_at:"2026-02-04T00:00:00Z",text:"Now I prefer toast."};
+test("Hermes admits matching private DMs only and rejects threaded speech and edits",async()=>{
+  const f=await lab(),c=await f.bind("hermes");
+  const invoke=(action:string,thread:unknown,extra:any={})=>
+    hermes(c.client,{...native,action,thread,...extra},cfg) as Promise<any>;
+  try{
+    for(const thread of ["topic"," ",0,false]){
+      expect((await invoke("admit",thread)).state).toBe("ignored");
+      expect((await invoke("begin",thread)).state).toBe("unattested");
+    }
+    expect(c.client.box.status().spool.n).toBe(0);
+    for(const [i,thread] of [undefined,null,""].entries()){
+      const item={message:"m"+i,turn:"t"+i};
+      expect((await invoke("admit",thread,item)).state).toBe("admitted");
+      expect((await invoke("begin","",item)).state).toBe("captured");
+      for(const other of ["topic",0])
+        expect((await invoke("change",other,{...item,...change})).state).toBe("withheld");
+    }
+    await c.client.box.flush();
+    expect(f.store.all("SELECT content FROM memory_events").map(e=>e.content)).toEqual([first,first,first]);
+  }finally{f.close()}
+});
+
 for(const cut of ["current","deleted","offline","changed platform","revoked","pause","deadline"]){
   test("Hermes rechecks evidence at final middleware placement across processes when "+cut,async()=>{
     const f=await lab(),c=await f.bind("hermes"),p=await f.bind("portable");

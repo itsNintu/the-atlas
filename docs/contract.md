@@ -816,6 +816,16 @@ once without a slot. An `excerpt` contains only source text. Clients
 should attribute “we” to the user's group and keep any quoted speaker
 distinct from the narrator.
 
+A direct question about an action at a particular place after an
+occasion can identify the occasion without naming its participant.
+For example, “What did I do on the train after the hearing and why?”
+can select the user's action and a short reflection while omitting
+the opening phrase naming the person whose hearing it was. The location
+and occasion must match the same complete account. A second person's
+news, a separate claim or a possible retraction can block the excerpt.
+The [excerpt checks](../tests/companion-minimal-accounts.test.ts)
+also verify that the omitted text stays out of reader comparisons.
+
 The bounded search also supports some comparisons of results, reactions
 and tasks at two named phases of one activity. It cannot infer an
 assignment from a date alone. A denial can block an earlier report.

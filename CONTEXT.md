@@ -10,6 +10,12 @@ installation uses read-only subscription OAuth and JEV. A host needs
 an enrolled binding to the same workspace as the other clients whose
 shared facts it should receive. The two installations do not synchronize.
 
+Two private-message profiles passed the [Hermes checks](docs/connector-evidence.md#private-messages-through-hermes).
+The adapter verifies the sender, chat and absence of a thread before
+accepting a new owner message. Keep tool and event labels available
+until the speech check has finished. The [CPU comparison](docs/companion-evaluation.md#december-26-cpu-comparison)
+measures the optional reader on protected companion lookups.
+
 The [Connect trial](docs/connector-evidence.md#subscription-worker-with-two-clients)
 checks learning, cross-client recall, source inspection, correction,
 withdrawal and revocation on disposable data. The [reply study](scripts/companion-reply-study.md)

@@ -9,6 +9,8 @@ const allowed=new Set(["empty","control","notification","scaffold","noncommunica
 const sessionKey=(s:string,t:string)=>"active:hermes:"+keyOf(s,t);
 const iso=(ms:number)=>new Date(ms).toISOString();
 const relevant=(v:unknown)=>typeof v==="string" && v.length>0 && v.length<=512;
+// A private chat pairing does not authorize a thread in that chat.
+const direct=(b:any)=>b.thread==null||b.thread==="";
 const contact=(b:any)=>keyOf(b.platform,b.chat,b.thread||"",b.message);
 const alias=(key:string)=>"platform:"+key;
 const admission=(b:any)=>"ticket:gateway:"+contact(b);
@@ -48,7 +50,7 @@ export async function hermes(client:Client,b:any,cfg:any){
     return {delivered,...box.status()};
   }
   if(b.action==="admit"){
-    if(!["discord","telegram"].includes(b.platform)||!["owner","peer"].includes(b.kind)||
+    if(!direct(b)||!["discord","telegram"].includes(b.platform)||!["owner","peer"].includes(b.kind)||
       ![b.sender,b.chat,b.message].every(relevant)||typeof b.text!=="string"||!b.text.trim()||machineText(b.text))
       return {state:"ignored"};
     if(pairings(cfg).get(pairing(b))!==b.kind)return {state:"sender_mismatch"};
@@ -68,6 +70,8 @@ export async function hermes(client:Client,b:any,cfg:any){
   }
   if(b.action==="change"){
     if(![b.platform,b.chat,b.message].every(relevant)||!["message_edited","message_deleted"].includes(b.change))throw Error("bad_input");
+    // Retain withdrawal of a previously observed thread without authorizing new speech.
+    if(!direct(b)&&(b.change!=="message_deleted"||!relevant(b.thread)))return {state:"withheld"};
     return box.atomic(()=>{
       const key=alias(contact(b));
       const prior=box.get(key);
@@ -137,6 +141,7 @@ export async function hermes(client:Client,b:any,cfg:any){
         const native=b.kind==="owner"||b.kind==="peer";
         if(!native&&!ticket)return {state:"unattested"};
         if(native){
+          if(!direct(b))return {state:"unattested"};
           const proof=box.get(admission(b));
           if(proof)box.set(admission(b),undefined);
           binding=pairing(b);

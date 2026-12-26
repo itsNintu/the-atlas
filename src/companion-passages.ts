@@ -438,15 +438,46 @@ function asksAbout(ask:string,omitted:string) {
   return false;
 }
 
+// "After the hearing" can identify a journey without asking whose
+// hearing it was. Keep the action and its explanation verbatim, without
+// the introductory setting. Both the journey and occasion must match.
+function occasionExcerpt(query:string,passage:string):Segments|null {
+  const lead=/^((?:on|in|at) the (?:[\p{L}-]+ ){0,2}[\p{L}-]+) (after|(?:home|back) from) (?:(?:my|our) )?([\p{L}-]+)['’]s ((?:[\p{L}-]+ ){0,2}[\p{L}-]+),? (?=I )/iu.exec(passage);
+  if (!lead) return null;
+  const question=normalizeVoice(query).replace(/\?$/,"");
+  const ask=question.replace(/,? and why(?: did (?:it|that) (?:matter|mean so much)(?: to me)?)?$/,"");
+  const [place,time,person,event]=lead.slice(1).map(normalizeVoice);
+  const matches=(when:string)=>ask==="what did i do "+place+" "+when+" the "+event;
+  if (!matches(time) && !matches("after")) return null;
+  const kept=passage.slice(lead[0].length),statement=normalizeVoice(kept);
+  // The omitted person can reappear in the body. Only a single action
+  // and, when requested, its effect on the speaker belong in this excerpt.
+  const [action,effect,extra]=statement.replace(/[.!]$/,"").split(/[.!] +/);
+  if (extra!==undefined || !active(action) || !/^i [a-z]+ (?:an?|my|the) [a-z -]+$/.test(action) ||
+      effect && (ask===question || !/^(?:it|this|that) (?:helped me |made me |let me |gave me |was .+ (?:made|helped) (?:me|my) )[a-z' -]+$/.test(effect)) ||
+      /\p{Lu}/u.test(kept.replace(/\b(?:I|It|That|This)\b/g,"")) ||
+      statement.split(/[^\p{L}-]+/u).some(w=>w===person || relation.test(w)) ||
+      /\b(?:you|your|he|she|we|they|his|her|him|them|their|us|our|and|but|or|when|while|after|before|because|guess\w*|imagin\w*|mistake|false|made up|fiction|lie|without|no)\b/.test(statement) ||
+      correction.test(statement) || disavowal.test(statement) || framing.test(passage) || protectedReport(normalizeVoice(passage)) ||
+      uncertain.test(statement) || sensitive.test(kept) || personalSetting(statement) ||
+      !requestedDisclosure(query,kept) || !requestedCircumstances(query,kept) ||
+      !directPassage(passage,passage,true) || !directPassage(kept,kept,true)) return null;
+  return [kept];
+}
+
 // Only the unchanged report is eligible for model comparison. An
 // excerpt must consist of literal ranges of one complete original.
 // Check meaning on the whole report before considering any omission.
 export function accountExcerpt(query:string,passage:string):string|Segments|null {
   // The reader may see only an unchanged, authorized report. A direct
   // excerpt can instead pass disclosure on its own retained text.
-  const allowed=requestedDisclosure(query,passage) && requestedCircumstances(query,passage);
-  const whole=allowed ? passage : null;
+  const invited=requestedDisclosure(query,passage);
+  const whole=invited && requestedCircumstances(query,passage) ? passage : null;
   if (passage.length>360 || includeSetting.test(query)) return whole;
+  if (invited && !whole) {
+    const excerpt=occasionExcerpt(query,passage);
+    if (excerpt) return excerpt;
+  }
   for (const {kept,omitted} of partitions(passage)) {
     const text=normalizeVoice(passage);
     const statement=normalizeVoice(kept.join(" ")).replace(/[.!]$/,"");

@@ -84,15 +84,24 @@ test('exact machine status and delivery notices are not admitted, while genuine 
     ] as const;
     for (const [eventId, content, extra] of notices)
       expect(() => f.event(eventId, { ...extra, content })).toThrow('Automatic status/delivery notification');
-    for (const type of ['tool_call','function_call_output','tool_result','task_event','execution_output','event-feed','delivery_notice'])
+    for (const type of ['tool_call','function_call_output','tool_result','task_event','execution_output','event-feed','delivery_notice','command_output','automatic_delivery'])
       for (const role of ['user','assistant','inter_agent'])
-        for (const wrapper of [{type},{metadata:{type}},{metadata:{display_kind:type}}])
+        for (const wrapper of [{type},{metadata:{type}},{metadata:{display_kind:type}},
+          {metadata:{producer:type}},{source:type},{metadata:{boundary:type}},{origin:{kind:type}},
+          {metadata:{display_metadata:{type}}},{display_metadata:JSON.stringify({role:type})},
+          {metadata:{},metadata_json:JSON.stringify({type})}])
           expect(() => f.event('machine-'+type, {role,content:'I enjoy conversations.',...wrapper})).toThrow('Automatic status/delivery notification');
+    for (const metadata of [{generated_notification:true},{internal_notification:true},
+      {display_metadata:{tool_result:0}},{origin:{role:"tool"}},{origin:{kind:"function_call"}},
+      {origin:JSON.stringify({role:"function"})},{display_metadata:{origin:{metadata:{type:"event_feed"}}}}])
+      expect(() => f.event("flagged",{metadata})).toThrow('Automatic status/delivery notification');
     expect(f.store.one('SELECT COUNT(*) AS n FROM memory_events').n).toBe(0);
     expect(f.store.one('SELECT COUNT(*) AS n FROM memory_jobs').n).toBe(0);
     expect(f.store.one('SELECT COUNT(*) AS n FROM memories').n).toBe(0);
 
     const genuine = [
+      ['discussion-of-metadata', {role:'user',author_id:'alex',content:'What does {"type":"delivery_notice"} mean for the task?',
+        metadata:{origin:{kind:"human"},display_metadata:{type:"text"},about:"tool_result",generated_notification:false}}],
       ['discussion-of-safety', {role:'user',author_id:'alex',content:physicalSafety.header+physicalSafety.speak+" Please explain the wording."}],
       ['assistant-advice', {role:'assistant',author_id:'agent:default',content:physicalSafety.quiet}],
       ['ask-about-receipt', { role:'user',author_id:'alex',content:'This lookup didn’t delete any Atlas messages. How can I remove just one?' }],

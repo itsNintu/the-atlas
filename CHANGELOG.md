@@ -1,5 +1,12 @@
 # Changes
 
+## Companion and Connect · 2026-12-26
+
+- Added [protected companion reads](docs/companion.md) with cited experiences, standing support requests, speaker attribution and comparisons of earlier opinions. The TypeScript and Python clients can distinguish a missing answer from a surviving source.
+- Improved recall of qualified preferences and first-person actions. An excerpt can omit a participant the speaker did not name.
+- Restricted automatic Hermes owner capture and placement to the paired unthreaded private chat. Machine labels on events, replies and text blocks are checked before sending speech to Atlas.
+- Verified [cross-profile learning and withdrawal](docs/connector-evidence.md#private-messages-through-hermes) with live JEV and subscription Luna on disposable data. Recorded separate [source selection](docs/companion-evaluation.md#december-26-cpu-comparison) and [reply quality](docs/companion-evaluation.md#december-26-reply-comparison) measurements.
+
 ## Atlas Connect v1 · hosted service released 2026-12-14
 
 - Added an [offline client kit](docs/client-kit.md) with five host adapters, a portable example and no server or account data.

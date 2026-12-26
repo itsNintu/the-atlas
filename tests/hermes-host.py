@@ -56,6 +56,7 @@ gateway.adapters = {}
 async def ingress(event, platform, sender, message, text, chat):
     # Real installed ingress hook dispatch before and after authorization.
     source = SessionSource(Platform(platform), chat, user_id=sender, chat_type=event.get("type","dm"),
+                           thread_id=event.get("thread_id"),
                            is_bot=event.get("bot",False), shared_session=event.get("shared",False))
     packet = MessageEvent(text=text, source=source, message_id=message, internal=event.get("internal",False))
     result = await gateway._hm_pre_gateway_dispatch_hook(packet, source)

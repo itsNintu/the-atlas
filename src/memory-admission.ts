@@ -26,6 +26,8 @@ const MACHINE_ORIGINS = new Set([
   'tool', 'tool_call', 'tool_use', 'tool_only', 'tool_result', 'tool_output', 'execution_output',
   'reasoning', 'thinking', 'event_feed', 'trigger_metadata', 'generated_summary', 'compaction',
   'memory_packet', 'injected_context', 'scheduled_prompt', 'control_signal', 'automatic_delivery',
+  'command_output', 'task_notification', 'automatic_status', 'delivery_notice', 'delivery_notification',
+  'function_call', 'function_call_output', 'system', 'hidden',
 ]);
 const HERMES_PLACEHOLDER = '[Empty exposed native message; no hidden reasoning captured]';
 function platformProducer(value: unknown) {
@@ -43,42 +45,55 @@ function notificationMetadata(raw:any) {
 // Some transports wrap a machine payload in a user/assistant envelope.
 // Inspect only explicit event discriminators and non-empty payload fields.
 // Free text about tools, code, a task or a result stays ordinary speech.
-const machineTypes = new Set([
-  'tool_call','tool_result','tool_output','tool_use','function_call','function_call_output',
-  'execution_output','command_output','task_event','task_notification','event_feed',
-  'internal_notification','generated_notification','automatic_status','delivery_notice','delivery_notification',
-]);
+const typeKeys = ['type','kind','role','event_type','display_kind','message_type','content_type',
+  'boundary','producer','source','origin'];
 const payloadKeys = ['tool_calls','tool_call','tool_result','tool_results','tool_output','tool_use','tool_call_id','tool_use_id',
   'function_call','function_call_output','execution_output','command_output','event_feed','task_event'];
 function machineEnvelope(value: any) {
   if (!value || typeof value !== 'object') return false;
-  for (const key of ['type','kind','event_type','display_kind','message_type','content_type']) {
+  for (const key of typeKeys) {
     const type=value[key];
-    if (typeof type==='string' && type.length<64 && machineTypes.has(type.trim().toLowerCase().replaceAll('-','_'))) return true;
+    if (typeof type!=='string') continue;
+    const tag=type.trim().toLowerCase().replaceAll('-','_');
+    if (MACHINE_ORIGINS.has(tag) || key==='role' && (tag==='function' || tag==='developer')) return true;
   }
   for (const key of payloadKeys) {
     const data=value[key];
     if (data!==undefined && data!==null && data!==false && data!=='' && !(Array.isArray(data) && !data.length)) return true;
   }
-  return false;
+  return value.isCompactSummary===true || !!value._compressed_summary || value.tool_only===true ||
+    value.generated_notification===true || value.internal_notification===true ||
+    typeof value.author_id==='string' && /^native:notification:/i.test(value.author_id) ||
+    [value.notification_source,value.producer,platformProducer(value.platform_message_id)]
+      .some(p=>AUTOMATIC_NOTIFICATION_PRODUCERS.has(p));
+}
+// An origin descriptor may carry its own metadata. Inspect one level
+// of attribution only, without walking arbitrary user data.
+function machineOrigin(raw:any) {
+  if (!raw || typeof raw==='string' && !raw.trimStart().startsWith('{')) return false;
+  const origin=notificationMetadata(raw);
+  return machineEnvelope(origin) ||
+    origin.metadata!=null && machineEnvelope(notificationMetadata(origin.metadata)) ||
+    origin.metadata_json!=null && machineEnvelope(notificationMetadata(origin.metadata_json));
+}
+function machineRecord(record:any) {
+  if (machineEnvelope(record) || machineOrigin(record.origin)) return true;
+  if (record.display_metadata==null) return false;
+  const display=notificationMetadata(record.display_metadata);
+  return machineEnvelope(display) || machineOrigin(display.origin) ||
+    display.kanban_wake_delivery || display.withheld_prompt!=null ||
+    Array.isArray(display.completion_note) && display.completion_note.some((v:any)=>
+      AUTOMATIC_NOTIFICATION_PRODUCERS.has(platformProducer(v)??""));
 }
 // Native producer/attribution metadata is authoritative. The text fallbacks are
 // complete machine-form prefixes, never broad task/result/completion substrings.
 export function automaticStatusNotification(event: any) {
   if (!communicationRole(event?.role)) return false;
   const metadata = notificationMetadata(event.metadata ?? event.metadata_json);
-  const author = String(event.author_id ?? '');
-  const authorProducer = author.match(/^native:notification:([a-z_-]+)$/i)?.[1] ?? null;
-  if(authorProducer && AUTOMATIC_NOTIFICATION_PRODUCERS.has(authorProducer.toLowerCase()))return true;
-  for(const record of [event,metadata]){
-    const display=notificationMetadata(record.display_metadata);
-    if (machineEnvelope(record) || [record.display_kind,record.boundary,record.producer,record.source].some(origin=>MACHINE_ORIGINS.has(origin)) ||
-        [record.notification_source,record.producer,platformProducer(record.platform_message_id)]
-          .some(p=>AUTOMATIC_NOTIFICATION_PRODUCERS.has(p)) ||
-        record.isCompactSummary===true || record._compressed_summary || record.tool_only===true ||
-        display.kanban_wake_delivery || display.withheld_prompt!=null ||
-        Array.isArray(display.completion_note) && display.completion_note.some((v:any)=>
-          AUTOMATIC_NOTIFICATION_PRODUCERS.has(platformProducer(v)??"")))return true;
+  // A decoded empty object cannot hide a second, serialized envelope.
+  if (machineRecord(event) || machineRecord(metadata) ||
+      event.metadata!=null && event.metadata_json!=null && machineRecord(notificationMetadata(event.metadata_json))) {
+    return true;
   }
   // Null after retention means unknown. It cannot invalidate a supported claim.
   const content = String(event.content ?? '').trim();

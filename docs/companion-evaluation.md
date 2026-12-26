@@ -296,6 +296,12 @@ proposal that failed admission. Most ask indirectly about the speakers'
 different reasons or refer back to earlier conversation. A complete
 source list still does not measure the quality of a host's reply.
 
+On December 26 the same mixed study with `--stories` found 19 of the
+43 exact source sets, including 13 of the 27 two-source questions.
+It recovered 60 of 105 requested sources with no extra citations. The
+targeted study scored 260/260 structured reads and 97/100 free-form
+reads. No unrequested source appeared on the 288 withdrawal reads.
+
 ### Which speaker gave which reason?
 
 ```sh
@@ -438,6 +444,26 @@ for withdrawal probes finished within the deadline.
 bun --no-env-file examples/local-reader/measure.ts off stories --withdrawals
 bun --no-env-file examples/local-reader/measure.ts "$sock" stories --withdrawals --wait-ms=500
 ```
+
+### December 26 CPU comparison
+
+The same 17 stories ran on a Linux host using Bun 1.4.4 with embeddings
+disabled. The reader used a private Unix socket and a 500 ms limit.
+Both rows include the first lookup and measure the full time before
+the turn. Retrieval used authored curation decisions, with no calls to
+JEV, Luna or an answering model.
+
+| Configuration | Exact / 1,168 | Complete | Retrieved / 1,456 | Extra | Abstained / 455 | Median ms | p95 ms | p99 ms |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Words | 579 | 580 | 767 | 1 | 455 | 19.74 | 33.65 | 42.36 |
+| Words and CPU reader | 794 | 795 | 985 | 1 | 455 | 45.14 | 250.95 | 281.79 |
+
+The reader finished all 829 comparisons. It recovered 215 more exact
+source sets, at the cost of about 217 ms more at the 95th
+percentile. On 373 positive questions at least one requested source
+was missing even with the reader. The 82 unlabeled questions contribute
+to latency only. These results describe protected companion reads on
+synthetic histories. A shared Connect lookup uses a separate path.
 
 ### Does the source contain the detail?
 

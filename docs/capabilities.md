@@ -63,7 +63,18 @@ companion protocol for manual capture. The two flows share source withdrawal,
 delivery checks and grant enforcement. The [hosted service](connector-evidence.md#hosted-service-verification)
 runs Companion and Connect. A protected client needs an explicit owner
 binding. A separate [subscription trial](connector-evidence.md#subscription-worker-with-two-clients)
-verified two clients against a fresh Linux workspace.
+verified two clients against a fresh Linux workspace. Two
+[Hermes profiles](connector-evidence.md#private-messages-through-hermes)
+also passed a cross-profile test through the installed gateway hooks
+and live providers on disposable data. This integration requires an
+approved unthreaded DM, matching grants and the same workspace for shared recall.
+The local and hosted services do not synchronize their stores.
+
+On the [December 26 study](companion-evaluation.md#december-26-cpu-comparison)
+the optional CPU reader found the exact sources on 794 of 1,168
+answerable questions. Both retrieval modes withheld answers on all
+455 negative controls. Multi-source and indirect questions still miss
+evidence, and these figures do not measure live chat accuracy.
 
 On an authorized read, a preference such as a choice of tea for breakfast
 can have the item in the value and the occasion in the relation. A negative

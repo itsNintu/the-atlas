@@ -12,7 +12,7 @@ from datetime import datetime
 from pathlib import Path
 from types import SimpleNamespace
 
-from .native import Malformed, exposed, paired_tools, project
+from .native import Malformed, excluded_origin, exposed, paired_tools, project
 
 
 def millis(value=None):
@@ -170,7 +170,8 @@ class Adapter:
         # message bodies retained. is_bot is deliberately absent from the
         # later source.to_dict() snapshot, so verify it on the native object.
         try:
-            self._observe(event)
+            if not excluded_origin(kw, "user"):
+                self._observe(event)
         except Exception:
             return
 
@@ -178,17 +179,19 @@ class Adapter:
         source = event.source
         platform = platform_id(source.platform)
         if (platform not in ("telegram", "discord") or source.chat_type != "dm"
+                or getattr(source, "thread_id", None) not in (None, "")
                 or source.shared_session or event.internal or event.inherit_channel_pin
                 or not event.allow_gateway_control or not event.message_id
                 or source.delivered_via_upstream_relay or source.profile_route_rejected
                 or source.detached_route or not isinstance(event.text, str)
-                or not event.text.strip() or len(event.text) > 2_000_000):
+                or not event.text.strip() or len(event.text) > 2_000_000
+                or excluded_origin(event, "user") or excluded_origin(source, "user")):
             return
         cfg = config(self.home / "atlas/config.json")
         kind = principal(cfg, platform, source.user_id, source.chat_id)
         if not kind or (kind == "owner" and source.is_bot is not False):
             return
-        key = fingerprint(platform, source.user_id, source.chat_id, source.thread_id,
+        key = fingerprint(platform, source.user_id, source.chat_id, "",
                           str(event.message_id), event.text)
         with self.lock:
             now = time.monotonic()
@@ -200,6 +203,7 @@ class Adapter:
         # After gateway auth and dispatch. Persist a short-lived, single-use
         # hash so an admitted message can survive a separate execution process.
         if (not isinstance(source, dict) or source.get("chat_type") != "dm" or source.get("shared_session")
+                or source.get("thread_id") not in (None, "")
                 or not isinstance(text, str) or not text.strip() or not message_id):
             return
         sender, chat, thread = source.get("user_id"), source.get("chat_id"), source.get("thread_id") or ""
@@ -207,7 +211,8 @@ class Adapter:
         key = fingerprint(platform, sender, chat, thread, message, text)
         with self.lock:
             staged = self.dispatches.pop(key, None)
-        if not staged or staged[0] < time.monotonic():
+        if (not staged or staged[0] < time.monotonic()
+                or excluded_origin(source, "user") or excluded_origin(kw, "user")):
             return
         self.call("admit", platform=platform, sender=sender, chat=chat, thread=thread,
                   message=message, kind=staged[1], text=text)
@@ -219,12 +224,13 @@ class Adapter:
         with open_persistence_reader(self.home, patience_s=0.12) as reader:
             s = reader.sessions.get(session)
             if (not s or s.source != platform or not sender or s.user_id != sender or not s.chat_id
-                    or s.chat_type not in ("dm", "direct", "private") or s.parent_session_id):
+                    or s.chat_type not in ("dm", "direct", "private") or s.parent_session_id
+                    or getattr(s, "thread_id", None) not in (None, "")):
                 return
             kind = principal(cfg, platform, sender, s.chat_id)
             if not kind:
                 return
-            return dict(kind=kind, chat=s.chat_id, thread=s.thread_id or "",
+            return dict(kind=kind, chat=s.chat_id, thread="",
                         project=s.git_repo_root or s.cwd or ("hermes:"+platform))
 
     def before(self, **kw):
@@ -244,6 +250,9 @@ class Adapter:
         msg = history[-1] if isinstance(history, list) and history else None
         if not isinstance(msg, dict) or msg.get("role") != "user":
             return self.skip(kw, "unattested")
+        reason = excluded_origin(kw, "user")
+        if reason:
+            return self.skip(kw, reason)
         state, text = project({**msg, "native_source":platform, "content":kw.get("user_message")}, stored=False)
         if state != "eligible":
             return self.skip(kw, state)
@@ -301,7 +310,8 @@ class Adapter:
                     or not paired_tools(messages[index+1:], key)):
                 return
         last = messages[index]
-        if not isinstance(last, dict) or last.get("role") != "user":
+        if (not isinstance(last, dict) or last.get("role") != "user" or excluded_origin(last, "user")
+                or excluded_origin(request, "user") or excluded_origin(kw, "user")):
             return
         content = last.get("content")
         if not isinstance(content, (list, str)) or (isinstance(content, list) and any(
@@ -369,8 +379,12 @@ class Adapter:
     def _reply(self, kw, text, identity):
         if not kw.get("session_id") or not kw.get("turn_id"):
             return
+        # The hook supplies a default role only when the host omitted
+        # one. It cannot turn tool output into an assistant reply.
+        if kw.get("role") not in (None, "", "assistant"):
+            return self.skip(kw, "noncommunication")
         platform = platform_id(kw.get("platform") or kw.get("surface"))
-        state, visible = project(dict(role="assistant",content=text,native_source=platform),
+        state, visible = project(dict(kw, role="assistant",content=text,native_source=platform),
                                  stored=False)
         if state != "eligible":
             return self.skip(kw, state)
@@ -398,9 +412,14 @@ class Adapter:
         if (event_type not in ("message_edited", "message_deleted") or platform not in ("telegram", "discord")
                 or not isinstance(payload, dict) or not payload.get("chat_id") or not payload.get("message_id")):
             return
+        # Never forward machine payloads. A known edit without admissible
+        # speech follows the bridge's existing missing-content review path.
+        text = None
+        if event_type == "message_edited" and not excluded_origin(payload, "user") and not excluded_origin(kw, "user"):
+            text = payload.get("text")
         self.call("change", platform=platform, change=event_type, chat=str(payload["chat_id"]),
-                  message=str(payload["message_id"]), thread=payload.get("thread_id") or "",
-                  author=payload.get("author_id"), edited_at=payload.get("edited_at"), text=payload.get("text"))
+                  message=str(payload["message_id"]), thread=payload.get("thread_id"),
+                  author=payload.get("author_id"), edited_at=payload.get("edited_at"), text=text)
         self.wake.set()
 
     def erase(self, session_id="", deleted_ids=None, reason="", **kw):

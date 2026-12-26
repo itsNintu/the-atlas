@@ -216,19 +216,36 @@ bun --no-env-file scripts/test-connect-subscription.ts --subscription-check "$SI
 bun --no-env-file scripts/test-connect-subscription.ts --subscription-service "$SIGN_IN" "$JEV_FILE"
 ```
 
-The installed Hermes gateway and conversation loop were checked separately
-on Linux with temporary profiles and loopback responses. The gateway test
-covered 12 untrusted inputs, six exclusions, an interrupted delivery,
-edits and deletion. The conversation loop made three requests and accepted
-two messages. Only the authorized turn received evidence. A tool response
-did not become a stored message. The same packaged plugin loaded on two
+### Private messages through Hermes
+
+On 26 December 2026 the [installed gateway check](../scripts/test-hermes.ts)
+used Hermes `3158e0779ad`, Python 3.14.9 and temporary Linux profiles.
+It withheld evidence on all 18 untrusted inputs, including a thread in
+an approved private chat and five explicit machine labels. It also
+checked six exclusions, interrupted delivery, edits and deletion.
+The [conversation loop](../scripts/test-hermes-loop.ts) made three
+requests to a local endpoint and accepted two messages. Only the
+authorized turn received evidence. Tool output stayed out of storage.
+
+A separate run connected two disposable Hermes profiles through the
+installed gateway hooks and a fresh Atlas workspace. The worker used
+one real JEV request and three subscription requests. One profile
+introduced a synthetic preference. The second received the right
+answer with a single matching source and retained it through a tool
+continuation. A different sender received nothing. Deleting the source
+removed the claim and its delivery link. A fresh session then received
+no answer. This exercise used the [host harness](../tests/hermes-host.ts)
+and the provider checks from the subscription trial above. It sent
+no messages to a chat service.
+
+The same plugin revision `1.1.0-1eae70b7f3dc323b` loaded on two
 verified private-message profiles. Both passed proof and grant checks
 against the same local workspace. This verifies configuration and the
 test workflow. It does not measure subsequent live conversation traffic.
 
 ## Open release checks
 
-1. **Independent live provider test.** The provider rehearsals above used programmed local responses. A run with dedicated OpenAI API and JEV credentials remains open. `bun run test:connect-native` alone sends no requests and exits 2. The [subscription checks](companion.md#test-a-subscription-on-a-cloud-machine) exercise different paths and cannot close this gate.
+1. **Independent API and embedding test.** The subscription tests above used live JEV and Luna with embeddings disabled. A separate run with dedicated OpenAI API and JEV test credentials remains open. `bun run test:connect-native` alone sends no requests and exits 2.
 2. **Target integration.** Obtain a reviewed authenticated composer callback or use attended approval per turn. Verify the actual host transport and sender policy before enabling automatic delivery. Verify each new host on an isolated canary before broader activation.
 3. **Client traffic.** Measure newly authorized communication in each installed harness. Check intake, supported learning, placement and abstention without replaying previous sessions. A working private-message binding does not authorize a thread, group, bot or another sender.
 

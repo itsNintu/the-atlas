@@ -83,6 +83,43 @@ test("a short account keeps its original witness through expiry and excludes an 
   }
 });
 
+test("an unnamed occasion can identify an action without disclosing the participant",async()=>{
+  const main="I drew a tree on the ticket. It helped me calm down.";
+  const story="On the train back from Marc’s custody hearing, "+main;
+  const query="What did I do on the train after the custody hearing and why?";
+  expect(accountExcerpt(query,story)).toEqual([main]);
+  for (const other of [
+    query.replace("train","ferry"),query.replace("after","before"),
+    query.replace("the custody hearing","the meeting"),query.replace("the custody","Sam’s custody"),
+    "What did I do on the train?", "What did I do after the custody hearing?",
+  ]) expect(accountExcerpt(other,story),other).toBeNull();
+  for (const suffix of [
+    " I made a mistake.", " I shared my door code with her. My door code was 9876.",
+    " I promised to keep this private.", " My sister had a stroke.",
+  ]) expect(accountExcerpt(query,story+suffix),suffix).toBeNull();
+  for (const text of [
+    "I paid Marc's legal bills.", "I drew a tree on the ticket and learned that he had lost the case.",
+    "I drew a tree on the ticket. I was told the verdict had gone against Marc.",
+    "I drew a tree on the ticket. It helped me cope after marc lost his case.",
+    "I drew a tree on the ticket. It helped me cope after hearing the results of his drug test.",
+    "I drew a tree on the ticket. It helped me remember marc.",
+    "I drew a tree on the ticket. I am only guessing.",
+    "I drew a tree on the ticket. It turned out I was imagining it.",
+  ]) expect(accountExcerpt(query,story.replace(main,text)),text).toBeNull();
+
+  const f=activity();
+  try {
+    f.record("journey",story);
+    const p=await f.ask(query);
+    expect(p.agent_context).toContain(main);
+    expect(JSON.stringify(p)).not.toContain("Marc");
+    expect(p.companion?.recollections).toMatchObject([{via:"excerpt",source:{event_id:"journey"}}]);
+    expect(f.send).toEqual([]);
+    f.remove("journey");
+    expect(JSON.stringify(await f.ask(query))).not.toContain("drew a tree");
+  }finally{f.store.close();}
+});
+
 test("a bracketed personal circumstance leaves two separately quoted parts and no editable continuation",async()=>{
   const f=activity();
   try {
