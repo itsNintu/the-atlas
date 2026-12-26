@@ -48,7 +48,7 @@ export function directReport(memory:Memory,actor:Actor,at:CompanionRead,allowRou
   // Use the same bounded sequence of complete direct reports as
   // relationship reviews. Overflow, clipping, borrowed words and
   // unverified retention cannot supply a unique current report.
-  const records=personalAccounts(memory,actor,at,request.terms,"sequence");
+  const records=personalAccounts(memory,actor,at,request.terms,numeric ? "literal" : "sequence");
   const current=new Map<string,Recollection>();
   let withdrawn="",competing="",uncertain="";
   const first=/\b(?:i|we|my|our|me|us)\b/;
@@ -82,7 +82,8 @@ export function directReport(memory:Memory,actor:Actor,at:CompanionRead,allowRou
     if (complete && affirmed.length===1 && position && !later.some(s=>doubt.test(s) || limitation.test(s) || revision.test(s))) {
       if (verified) current.set(passage,{source,passage:excerpt??passage,via:excerpt?"excerpt":"event"});
       else uncertain=source.occurred_at;
-    } else if (lines.some(line=>first.test(line) && revision.test(line)) ||
+    } else if (lines.some(line=>first.test(line) && revision.test(line) &&
+        (!numeric || question.request.denies?.(line)!==false)) ||
         observation && /\b(?:mistaken|mistake|misremembered|confused|incorrect|wrong|correction|actually|never|not|different|instead|retract|ignore)\b|n't\b/.test(normalized)) {
       // A dependent statement can veto an older quantity. It cannot
       // supply a new one or retire one side of an unresolved conflict.

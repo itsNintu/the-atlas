@@ -127,7 +127,7 @@ function* participantDetails(text:string) {
 // to its own participant without reversing "my" and "your". The linking
 // word in "and went for surgery" also keeps an implied action in scope.
 const incidentPerson="(?:"+owner+" (?:(?:older|younger|little) )?)?[\\p{L}'-]+";
-const incidentMatter="(?:(?:an?|the) )?(?:(?:chronic|rare|serious|major|minor|malignant|brain|weekly|type (?:one|two|[12])) )?"+
+const incidentMatter="(?:(?:an?|the) )?(?:(?:chronic|rare|serious|severe|major|minor|malignant|brain|weekly|type (?:one|two|[12])) )?"+
   "(?:"+matter+"|asthma|hiv|ptsd|tumou?r|disease|disorder|covid(?:-?19)?|pneumonia)";
 const prescription="(?:antidepressants?|insulin|medication)";
 const care="(?:therapy|counsell?ing)(?! training\\b)|rehab|intensive care|(?:the )?(?:hospital|icu|emergency room)";
@@ -137,7 +137,7 @@ const stateVerb="(?: (?:got|became|was|were|(?:(?:have|has|had) )?(?:been|gotten
   "(?:(?:just|recently|already|still|currently) )?";
 const incidentState=[
   "in (?:"+care+"|"+custody+")","sentenced to "+custody,"hospitali[sz]ed","admitted to (?:the )?(?:er|hospital)",
-  "unemployed|between jobs|out of (?:work|a job)|fired(?! up)|homeless|assaulted|arrested",
+  "unemployed|between jobs|out of (?:work|a job)|fired(?! up)|homeless|assaulted|arrested|suicidal",
   "paid (?:[$£€][0-9,.]+|(?:[a-z0-9-]+ ){1,5}(?:dollars|pounds|euros))",
   "(?:on|taking|prescribed) "+prescription,"seeing "+clinician,
   "(?:awaiting|waiting for|having|due for|admitted for|booked for|scheduled for|receiving|undergoing|recovering from|"+
@@ -152,18 +152,34 @@ const incidentAction=[
 const incidentDetail=new RegExp("\\b(?:"+incidentPerson+"(?:"+stateVerb+"(?:"+incidentState+")| (?:"+incidentAction+"))|"+
   owner+" (?:rent|bills?|mortgage) (?:is|are|was|were) overdue|"+
   "(?:lost|losing|buried) "+owner+" (?:child|children|baby)(?!'s| in (?:the|a) crowd))\\b","gu");
-const identifier=/\b(?:passcode|password|pin(?: code)?|api key|access token|(?:mobile |cell )?phone number|(?:e-?mail|home|street|mailing|postal) address|(?:my|our|her|his|their) (?:address|e-?mail)|(?:bank account|passport|social security|credit card) number)(?:\s*[:=]| (?:(?:is|was)\b|[+\d]))/;
+const identifier=/\b(?:passcode|password|pin(?: code)?|(?:door|entry|access|security|gate|alarm|locker|lock|safe|keypad|combination) code|api key|access token|(?:mobile |cell )?phone number|(?:e-?mail|home|street|mailing|postal) address|(?:my|our|her|his|their) (?:address|e-?mail)|(?:bank account|passport|social security|credit card) number)(?:\s*[:=]| (?:(?:is|was|(?:has |had )?changed to)\b|[+\d]))/;
+// In a coach's short, literal instruction about technique, "stroke"
+// can be a movement. A report of a medical event, a warning or an
+// additional sentence must still pass the ordinary disclosure check.
+const movementCue=/^(?:my|our) (?:coach|trainer|instructor) (?:said|shouted|yelled|wrote|whispered) ["“«](?:lengthen|shorten|practi[cs]e|work on|improve|repeat|trust|smooth out|finish|adjust) your stroke[.!]?["”»] (?:when|while|after|before) (?:i|we) [\p{L} -]+[.!]?$/u;
 export function requestedIncidentDetails(query:string,passage:string) {
   const text=normalizeVoice(passage);
-  if (identifier.test(text) || /\S+@\S+\.\S+/.test(text)) return false;
   // A later confidence must not borrow the subject of an earlier
   // sentence ("my visit ... Don't tell anyone about the scan").
   if (protectedReport(text)) for (const line of passage.split(/[.!?;]+/))
     if (protectedReport(normalizeVoice(line)) && !requestedDisclosure(query,line.trim())) return false;
+  return requestedCircumstances(query,passage);
+}
+
+// In an account the invitation can span sentences, such as an explicit
+// request for confidence and its subject. requestedDisclosure checks
+// that whole account. Identifiers and personal circumstances still need
+// their own checks before rendering or offering a reader any option.
+export function requestedCircumstances(query:string,passage:string) {
+  const text=normalizeVoice(passage);
+  if (identifier.test(text) || /\S+@\S+\.\S+/.test(text)) return false;
   const ask=" "+normalizeVoice(query).replace(/[.?!]$/,"")+" ";
   const invited=(detail:string)=>ask.includes(" "+detail+" ") &&
     !/[.!?;]|\b(?:not|never|without|excluding|ignore|avoid|except)\b|n't\b/.test(ask);
-  for (const detail of participantDetails(text)) if (!invited(detail)) return false;
+  for (const detail of participantDetails(text)) {
+    if (detail==="your stroke" && movementCue.test(text)) continue;
+    if (!invited(detail)) return false;
+  }
   for (const m of text.matchAll(incidentDetail)) {
     const rest=text.slice(m.index+m[0].length);
     if (!publicActivity.test(rest) && !publicResource.test(rest) && !invited(m[0])) return false;

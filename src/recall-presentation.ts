@@ -39,12 +39,75 @@ function categoryValue(value:string, wanted:string) {
   if (!object.endsWith("_"+wanted)) return false;
   const description=object.slice(0,-wanted.length-1).split("_");
   return description.length<=5 && !description.some(w=>
-    /^(?:than|without|not|except|over|versus|vs|to|with|and|or|for|in|on|from|no|avoid|avoids|of|by|before|after)$/.test(w));
+    /^(?:than|without|not|never|except|over|versus|vs|to|with|and|or|for|in|on|from|no|avoid|avoids|of|by|at|during|before|after)$/.test(w));
+}
+// One relation may store the complete setting in its predicate and the
+// requested category in its value. Never assemble these parts from separate
+// claims, or from a matching word in a different subject's source.
+function qualifiedChoice(qualifier:string,items:string[],negative:boolean) {
+  const setting=/^(for|with|at|during|on|in|before|after) (?:the )?([\p{L}\p{M}\p{N} -]+)$/iu.exec(qualifier);
+  if(!setting)return ()=>false;
+  const prep=setting[1].toLowerCase(),context=category(setting[2]);
+  const relative=prep==="before" || prep==="after";
+  const phrase=category(qualifier);
+  const phrases=new Set([phrase,phrase.replace(/^([a-z]+)_the_/,"$1_")]);
+  // "at lunch" and "for lunch" refer to the same meal. Outside a meal,
+  // prepositions distinguish, for instance, a place from a beneficiary.
+  const meal=/^(?:breakfast|brunch|lunch|dinner|supper)$/;
+  const atMeal=meal.test(context) && /^(?:at|for|with|during)$/.test(prep);
+  if(atMeal)for(const word of ["at","for","with","during"])phrases.add(word+"_"+context);
+  // Check the entire value before trusting either a named field or
+  // a matching suffix. "Not a blue hat for winter" has both the right
+  // item and occasion, but cannot supply the requested choice.
+  const consistent=(value:string)=>{
+    // A clause such as "I lost my hat" can end with the right noun.
+    // Require a value that stands on its own as a choice.
+    if(!value || phrases.has(value) || /^(?:i|we|you|he|she|they)_/.test(value) ||
+       /(?:^|_)(?:not|never|no|none|neither|nor|cannot|[a-z]+n_t|avoid(?:s|ed|ing)?|(?:dislik|hat)(?:e[ds]?|ing)|but|except|instead|than|over|versus|vs|or)(?:_|$)/.test(value))return false;
+    const setting=/(?:^|_)((?:for|at|during|on|in|before|after)_.+)$/.exec(value);
+    if(setting && !phrases.has(setting[1]))return false;
+    const choice=setting ? value.slice(0,setting.index) : value;
+    // A hat without a brim can be a choice of hat. A scarf without
+    // a hat cannot, even if the predicate supplies the category.
+    const omitted=/(?:^|_)without_(.+)$/.exec(choice)?.[1];
+    if(omitted && items.some(item=>omitted===item || omitted.endsWith("_"+item)))return false;
+    // "with a brim" can describe an item. It does not change the occasion.
+    const withWhat=/(?:^|_)with_(.+)$/.exec(choice)?.[1];
+    return !withWhat || (prep!=="with" && !meal.test(withWhat)) || phrases.has("with_"+withWhat);
+  };
+  return (predicate:string,key:string,object:string)=>{
+    const generic=!negative && /^(?:prefers?|preferred|preference|favou?rite)$/.test(predicate);
+    const field=!negative && predicate.startsWith("preference_") ? predicate.slice("preference_".length) : key;
+    const named=field!==predicate;
+    if(!generic && !named)return false;
+    const value=category(object);
+    if(!consistent(value))return false;
+    return items.some(item=>{
+      if(named && !relative && field===context+"_"+item)return true;
+      // A complete value must name the category itself, not a comparison
+      // or an incidental modifier such as "pencil cases".
+      const matches=(choice:string)=>calendarValue(choice,item) || categoryValue(choice,item);
+      const scoped=(!relative && field===context) || phrases.has(field);
+      const beverage=atMeal && (field===context+"_drink" || field===context+"_beverage");
+      if(named && !negative && (scoped || beverage) && matches(value))return true;
+      for(const phrase of phrases){
+        if(named && field===item+"_"+phrase)return true;
+        if(!value.endsWith("_"+phrase))continue;
+        if(named && field===item)return true;
+        const choice=value.slice(0,-phrase.length-1);
+        if(generic && matches(choice))return true;
+        if(named && calendarValue(choice,item) &&
+          field.split("_").map(inflection).join("_")===context.split("_").map(inflection).join("_"))return true;
+      }
+      return false;
+    });
+  };
 }
 function requestedClaim(plan: RecallPlan, query:string) {
   const request = plan.question!;
   const product = productQuestion(query, request);
   const about = (request.about ?? '').split(/\s+(?:and|or)\s+/i).map(category).filter(Boolean);
+  const qualified=request.qualifier && qualifiedChoice(request.qualifier,about,!!request.negative);
   const alternatives = about.length > 1
     ? about.map(a => a.replace(/^(?:an?|the)_/, '').split('_').map(inflection).join('_')) : [];
   const referent = about.length === 1 && /^(?:it|this|that|them|those|these)$/.test(about[0]);
@@ -59,23 +122,7 @@ function requestedClaim(plan: RecallPlan, query:string) {
       const key = request.negative
         ? normalized.replace(/^(?:least_favou?rite|disliked|hated|avoided)_/, '')
         : normalized.replace(/^(?:favou?rite|preferred|prefers)_|_preference$/, '');
-      if (request.qualifier) {
-        const context=category(request.qualifier.replace(/^\S+ (?:the )?/i,""));
-        const phrase=category(request.qualifier);
-        return about.some(item=>{
-          // A scoped field can carry the qualification itself. In
-          // free text require the complete preposition and its object.
-          if (key!==normalized && (key===context+"_"+item || key===item+"_"+phrase)) return true;
-          const value=category(m.object);
-          if (!value.endsWith("_"+phrase)) return false;
-          if (key!==normalized && key===item) return true;
-          const choice=value.slice(0,-phrase.length-1);
-          const generic=!request.negative && /^(?:prefers|preference|favou?rite)$/.test(p);
-          if (calendarValue(choice,item))
-            return generic || key!==normalized && key.split("_").map(inflection).join("_")===context.split("_").map(inflection).join("_");
-          return generic && categoryValue(choice,item);
-        });
-      }
+      if (qualified) return qualified(normalized,key,m.object);
       if (product !== undefined) {
         // Shared supports publish the value alone. Keep exact named fields
         // readable, without consulting a private source or inferring more.

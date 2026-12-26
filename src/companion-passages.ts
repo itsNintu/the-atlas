@@ -3,12 +3,13 @@ import { categoryItem, contextualPurchase, paymentReminder, purchasedChoice } fr
 import { requestedInteraction } from "./companion-incident-participants.ts";
 import { incidentOutcome } from "./companion-incident-outcome.ts";
 import { actionReasonQuestion, firstPersonItem, requestedEventDetail } from "./companion-event-detail.ts";
-import { nextAction } from "./companion-event-actions.ts";
+import { imaginedIncident, nextAction } from "./companion-event-actions.ts";
+export { imaginedIncident };
 import { sensitive } from "./companion-private-report.ts";
 import type { Actor } from "./store.ts";
 import type { Memory } from "./memory.ts";
 import type { Recollection } from "./companion-accounts.ts";
-import { privateReport, protectedReport, reportedCircumstance, requestedDisclosure, requestedIncidentDetails } from "./companion-disclosure.ts";
+import { privateReport, protectedReport, reportedCircumstance, requestedDisclosure, requestedIncidentDetails, requestedCircumstances } from "./companion-disclosure.ts";
 import { eventBinding, eventWord, eventWords, qualifiers, relation, requestedExchange } from "./companion-bindings.ts";
 import { consistentIncident, missingAnswerDetail, newAdvice } from "./companion-constraints.ts";
 import { normalizeVoice } from "./companion-contract.ts";
@@ -441,7 +442,9 @@ function asksAbout(ask:string,omitted:string) {
 // excerpt must consist of literal ranges of one complete original.
 // Check meaning on the whole report before considering any omission.
 export function accountExcerpt(query:string,passage:string):string|Segments|null {
-  const allowed=requestedDisclosure(query,passage);
+  // The reader may see only an unchanged, authorized report. A direct
+  // excerpt can instead pass disclosure on its own retained text.
+  const allowed=requestedDisclosure(query,passage) && requestedCircumstances(query,passage);
   const whole=allowed ? passage : null;
   if (passage.length>360 || includeSetting.test(query)) return whole;
   for (const {kept,omitted} of partitions(passage)) {
@@ -464,25 +467,13 @@ export function accountExcerpt(query:string,passage:string):string|Segments|null
         /[,;:]|\b(?:that|until|only|claimed|reported|said|promised|heard|planned|tried to|wished|hoped|intended)\b/.test(statement) ||
         / (?:at|the|to|only|with|just|in|for|from|on|right|of|it|after|before)$/.test(statement) ||
         personalSetting(statement) || /[0-9]{4}|\b(?:passcode|pin|password|secret|address|e-?mail|phone number)\b/.test(statement) ||
-        !requestedDisclosure(query,statement) ||
+        !requestedDisclosure(query,statement) || !requestedCircumstances(query,statement) ||
         !directPassage(passage,passage,true) || !directPassage(statement,statement,true)) return null;
     return kept;
   }
   return whole;
 }
 
-// A complete report may retract its opening claim or locate the incident
-// inside a performance. A real action before a play or at a workshop is
-// still eligible. Check both two-part forms, even a short story title.
-const reenacted=/\b(?:in|inside|from) (?:an?|the|my|our|this|that) (?:(?:imagined|made-up|fictional|pretend|short|improv|training) )?(?:daydream|dream|nightmare|fantasy|imagination|play|script|screenplay|scene|skit|novel|film|movie|tv show|(?:online |computer |video )?game|story|fairy tale|piece of fiction|training exercise)\b(?! (?:club|conference|workshop|festival|class|convention|theater|theatre|studio|school|arcade|area|room|museum|lab|set)\b)/;
-const imaginary=/\b(?:in (?:my|our) head|(?:it|that|this) was (?:pure |just )?(?:fantasy|fiction)|and (?:then )?(?:(?:i|we) )?woke up)(?:[.!?]|$)/;
-const travelStory=/\b(?:visit|journey|trip|walk|hike|ride|voyage|flight) (?:to|at|on|in) (?:the|a) (?:[a-z-]+ ){1,3}in (?:a|the|my|our) book(?:[.!?]|$)/;
-const performed=/[.!?,;] (?:i was|we were) (?:only |just )?(?:acting|pretending|guessing(?: about [\p{L}' -]+)?)(?:[.!?]|$)/u;
-// Omit clearly imagined scenes before counting possible answers. An
-// actual correction or denial must still be able to block a selection.
-export function imaginedIncident(text:string) {
-  return reenacted.test(text) || imaginary.test(text) || travelStory.test(text) || performed.test(text);
-}
 const correction=/(?:^|[.!?,;] )(?:i (?:mean|meant|take that back)|(?:it|that|this) (?:is|was) (?:(?:someone|somebody) else|a (?:lie|mistake|joke))|(?:someone|somebody) else did)\b/;
 const disavowal=new RegExp("(?:[.!?,;] | and )(?:"+[
   "(?:i|we) (?:was|were) (?:just |only )?guessing",

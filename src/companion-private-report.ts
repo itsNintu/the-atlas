@@ -9,8 +9,9 @@ export const sensitive=/\b(?:secret|private|confidential|privately|password|pass
 const entrusted=/\b(?:sw(?:ore|orn) [\p{L} '-]{1,36} to secrecy|(?:had|held) a private (?:conversation|chat|discussion|talk) (?:with|about)|(?:keep|kept|keeping) quiet about)\b/u;
 const confidential=[
   entrusted,
+  /\b(?:asked|begged|asking|begging) (?:me |us )?for (?:some |strict |complete )?privacy\b/,
   /\b(?:in (?:strict |the strictest )?confidence|in secret|confidential(?:ly)?|confid(?:e[ds]?|ing)|opened up to [^.?!;]{1,48} about|sworn to secrecy|under wraps)\b/,
-  /\b(?:keep|keeping|kept|stay|stays|stayed|remain|remains) (?:[^.?!;]{1,64} )?(?:between us|in the family|private|secret|to (?:myself|yourself|ourselves))\b/,
+  /\b(?:keep|keeping|kept|stay|stays|stayed|remain|remains) (?:[^.?!;]{1,64} )?(?:between (?:us|the two of us|you and me)|in the family|private|secret|to (?:myself|yourself|ourselves))\b/,
   /\b(?:(?:this|that|it)(?:'s| is| was) (?:just |strictly |only )?(?:between us|private|a secret)|just between (?:us|you and me))\b/,
   /\b(?:(?:do not|don't|never|not to) (?:tell|repeat|discuss|share|mention|divulge|spread)|(?:never|hasn't|haven't|has not|have not) told anyone)\b/,
 ];

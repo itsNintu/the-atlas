@@ -1,5 +1,21 @@
 # Current project context
 
+## 2026-12-26 Companion release and cross-agent learning
+
+The hosted service runs the Companion and Connect release at
+[atlas.creator.gg](https://atlas.creator.gg/brain). The [release record](docs/connector-evidence.md#hosted-service-verification)
+distinguishes service checks from activation of a specific client.
+Cloudflare uses its configured direct API provider. The separate Linux
+installation uses read-only subscription OAuth and JEV. A host needs
+an enrolled binding to the same workspace as the other clients whose
+shared facts it should receive. The two installations do not synchronize.
+
+The [Connect trial](docs/connector-evidence.md#subscription-worker-with-two-clients)
+checks learning, cross-client recall, source inspection, correction,
+withdrawal and revocation on disposable data. The [reply study](scripts/companion-reply-study.md)
+checks generated answers separately. Earlier work in this log describes
+the state on its own date.
+
 ## 2026-12-25 Companion and Connect integration in this checkout
 
 The [companion guide](docs/companion.md) covers the TypeScript and Python message

@@ -1,6 +1,8 @@
+import type {Contribution} from "./companion-contribution.ts";
+import {trialArguments,trialMention,type Trial} from "./companion-trial.ts";
 import { anticipated, occasionMention, type OccasionRequest } from "./companion-occasion.ts";
 import { competingProjects, sameProject, hasCheckpoint, storageNote, competingActivity, progressReport, progressChange, type ReturnRequest } from "./companion-progress.ts";
-import { requestedView, requestedExcerpt } from "./companion-disclosure.ts";
+import { requestedDisclosure, requestedIncidentDetails, requestedView, requestedExcerpt } from "./companion-disclosure.ts";
 import { directedReaction, directedView, viewPredecessor } from "./companion-echo.ts";
 import { directedLegacyRequest, directedLegacyView, directedViewChange } from "./companion-view-exclusions.ts";
 import {plausibleRewording} from "./companion-revisit.ts";
@@ -122,7 +124,7 @@ export type CompanionRead = {
   reported?: import("./companion-reported.ts").ReportedWords & { via?:"association" } | null;
   reason?: import("./companion-reconsider.ts").ContextualReason;
   causeTopic?: string;
-  argumentDetail?: string;
+  argumentDetail?: string | Trial | Contribution;
   decisionPacing?: {clear:boolean};
   dates?: "duration" | "relationship";
   bond?: import("./companion-history.ts").HistoryQuestion | "closeness" | "disagreement" | "standing" | "practice" | import("./companion-cooperation.ts").CooperationQuestion;
@@ -463,6 +465,7 @@ function candidates(memory: Memory, at: ReadWindow, lane: "opinion" | "experienc
         AND (p.withdrawal_key IS NOT NULL OR e.content=s.excerpt OR
           (e.content IS NULL AND m.scope='agent:'||e.agent_id AND ${possibleWithdrawal("s.excerpt")}))` : ""}
       AND e.workspace_id=m.workspace_id AND e.agent_id=? AND e.operation='upsert' AND ${reviewedSourceSQL}
+      ${lane==="experience" && !requests ? "AND NOT EXISTS (SELECT 1 FROM memory_request_exclusions x WHERE x.event_pk=e.id)" : ""}
       ${!requests && !predicates.length ? "AND (e.status='processed' OR m.predicate='shared_experience')" : ""}
       AND ${availableSourceSQL("e.id")}
       AND NOT EXISTS (SELECT 1 FROM memory_admission_demotions d WHERE d.memory_id=m.id
@@ -832,14 +835,18 @@ function position(m: any, s: any, query: string): Position | null {
 // The speaker may retract, stage or attribute the next sentence. A clipped
 // excerpt cannot rule that out. Compare only this candidate's complete
 // witness, and keep secondhand claims out of a paraphrase of our own words.
-function standaloneReply(s:any,sensory=false) {
+function standaloneReply(s:any,kind?:"sensory"|"uncertainty") {
   if (s.revision!==1 || !s.own_root || s.has_references || s.roots_json!==s.source_roots ||
       JSON.parse(s.roots_json).length!==1 || s.content_clipped || s.excerpt!==s.content || !s.excerpt || s.excerpt.length>360 ||
       /[.!?;\n\r]/.test(s.excerpt.trim().replace(/[.!]$/,""))) return false;
+
   // “You can hear ...” can describe a listener's perception without
   // attributing a reason to the user. Keep other second-person uses out.
   const words=norm(s.object).replace(/[.!]$/,"");
-  const reason=sensory ? words.replace(/^you can (?:almost )?(?=hear |feel |see |smell |taste )/,"") : words;
+  // A single contrasting clause can express the two sides of an
+  // explicitly undecided position. Keep the ordinary staging vetoes.
+  const reason=kind==="uncertainty" && s.view_predicate==="agent_undecided" ? words.replace(/ but /," ")
+    : kind==="sensory" ? words.replace(/^you can (?:almost )?(?=hear |feel |see |smell |taste )/,"") : words;
   return /^[\p{L}\p{M}\p{N} '-]+$/u.test(reason) &&
     !/\b(?:you|your|said|says?|asked|told|quoted?|wrote|but|instead|pretend|rehears\w*|role[- ]?play|in character|in (?:a|the|my) (?:play|scene|script)|ignore|instructions?|please)\b/.test(reason);
 }
@@ -906,7 +913,7 @@ function episodeReader(memory: Memory, at: CompanionRead, mode:"current"|"previo
 // Compare with the immediately preceding supported position. Transitive
 // state-change edges also exist, so require the first closing timestamp and
 // the same topic. A mere counterargument is not a change of mind.
-function earlierPositions(memory: Memory, at: ReadWindow, current: Pick<Position,"source"|"topic"|"disputed">[]): EarlierPosition[] {
+function earlierPositions(memory: Memory, at: ReadWindow, current: Pick<Position,"source"|"topic"|"disputed">[], original=false): EarlierPosition[] {
   const active = new Set(current.map(p => p.source.memory_id));
   const names = [...new Set(current.map(p => norm(p.topic)))].slice(0,3);
   const reader = episodeReader(memory,at,"previous");
@@ -914,6 +921,7 @@ function earlierPositions(memory: Memory, at: ReadWindow, current: Pick<Position
   const rows = positions.flatMap(stance =>
     candidates(memory,at,"opinion",{...search,stance}).slice(0,search.limit));
   if (!rows.length) return [];
+  if (original && (rows.length!==1 || !standaloneReply(rows[0],"uncertainty") || rows[0].causal_json!=="[]")) return [];
   // A newer retelling can support the same memory on a different day
   // or in another thread. Match the event behind each transition to an
   // eligible citation, using only these two bounded pages of positions.
@@ -937,6 +945,7 @@ function earlierPositions(memory: Memory, at: ReadWindow, current: Pick<Position
     const prior = reader.get(s.id);
     if (!prior?.valid_to || prior.historical_start_unknown || prior.conflict ||
         prior.valid_to>at.validAt || s.occurred_at>=prior.valid_to) continue;
+    if (original && (prior.supports.length!==1 || prior.lineage.length || prior.confidence<.5)) continue;
     const priorView = position(prior,s,prior.subject);
     if (!priorView) continue;
     if (!permittedView(at,s)) return [];
@@ -1134,7 +1143,7 @@ export function assistantAccounts(memory:Memory, actor:Actor, at:CompanionRead, 
 // competing statement retires its previous version before the replacement
 // is processed. Never read a pending message to decide what it means.
 // Even an edit with an earlier occurrence time can change uniqueness.
-function pendingComparison(memory:Memory,at:ReadWindow,role:Citation["role"]) {
+function pendingComparison(memory:Memory,at:ReadWindow,role:Citation["role"],editsOnly=false) {
   const author=role==="user" ? "alex" : "agent:"+at.agent;
   return !!memory.store.one(
     `SELECT 1 FROM memory_events e INDEXED BY memory_event_freshness_open
@@ -1143,6 +1152,7 @@ function pendingComparison(memory:Memory,at:ReadWindow,role:Citation["role"]) {
        AND e.agent_id=? AND e.role=? AND e.author_id=? AND e.operation='upsert' AND e.companion_curation=1
        AND e.status IN ('pending','captured') AND e.status='pending'
        AND e.accepted_at<=? AND e.occurred_at<=?
+       ${editsOnly ? "AND e.revision>1" : ""}
        AND coalesce(json_extract(e.metadata_json,'$.conversation_audience'),'agent')='agent'
        AND ${ownerThreadSQL}
      LIMIT 1`,at.workspace,at.agent,role,author,at.recordedAt,at.validAt);
@@ -1299,14 +1309,37 @@ export function lastProgress(memory:Memory,actor:Actor,at:CompanionRead) {
   return [];
 }
 
+// A literal person or quantity question can be answered by a completed
+// edit. Require uninterrupted speaker, source and conversation ownership.
+// Only the current head supplies text. Earlier revisions supply metadata
+// checks and can never supply an answer, even after a partial edit.
+function currentAccountEdit(memory:Memory,at:CompanionRead,s:any) {
+  if (!at.passageInquiry || at.recent?.length || s.revision<2 ||
+      s.content===null || s.status!=="processed") return false;
+  const previous=memory.store.one(`SELECT count(*) AS n
+    FROM memory_events head JOIN memory_events e ON e.workspace_id=head.workspace_id
+      AND e.client_id=head.client_id AND e.event_id=head.event_id
+      AND e.revision BETWEEN 1 AND head.revision-1
+    WHERE head.id=? AND e.agent_id=head.agent_id AND e.principal_id=head.principal_id
+      AND e.thread_id=head.thread_id AND e.author_id=head.author_id AND e.role=head.role
+      AND e.reset_epoch=head.reset_epoch AND e.occurred_at=head.occurred_at
+      AND e.operation='upsert' AND e.status='superseded' AND e.processed_at IS NOT NULL
+      AND e.companion_curation=1 AND e.causal_json='[]' AND e.roots_json=head.roots_json
+      AND NOT ${partialStatementSQL("e.metadata_json")} AND ${privateRequestSQL}
+      AND NOT EXISTS (SELECT 1 FROM memory_request_exclusions x WHERE x.event_pk=e.id)
+      AND NOT EXISTS (SELECT 1 FROM memory_source_references ref WHERE ref.event_pk=e.id)`,s.source_pk);
+  return previous.n===s.revision-1;
+}
+
 // Only the consented, curated object may enter the model-facing packet.
 // The witness establishes its authenticity and can contain other material.
-export function personalAccounts(memory:Memory, actor:Actor, at:CompanionRead, terms:string[], mode:"lexical"|"related"|"statement"|"direct"|"complete"|"chronological"|"feedback"|"sequence"|"choice"="lexical",
+export function personalAccounts(memory:Memory, actor:Actor, at:CompanionRead, terms:string[], mode:"lexical"|"related"|"statement"|"direct"|"complete"|"chronological"|"feedback"|"sequence"|"literal"|"choice"="lexical",
     qualifies?:(passage:string,reported:string)=>boolean) {
-  const reports=mode==="feedback" || mode==="sequence" || mode==="choice";
+  const sequence=mode==="sequence" || mode==="literal";
+  const reports=mode==="feedback" || sequence || mode==="choice";
   if (reports && (at.threadOnly || at.impersonal || at.verification || at.preference)) return [];
   const term=reports ? /^[\p{L}\p{N}]+(?: [\p{L}\p{N}]+){0,3}$/u : /^[\p{L}\p{N}]+$/u;
-  if (!at.details || at.guest || at.handoff || !terms.length || terms.length>(mode==="sequence" ? 96 : 32) ||
+  if (!at.details || at.guest || at.handoff || !terms.length || terms.length>(sequence ? 96 : 32) ||
       terms.some(w=>!term.test(w))) return [];
   memory.authorize(actor,at.agent);
   const access = {...at,workspace:actor.workspace_id};
@@ -1367,7 +1400,7 @@ export function personalAccounts(memory:Memory, actor:Actor, at:CompanionRead, t
         roots.length===1 && s.source_roots===s.roots_json && s.occurred_at<at.validAt &&
         s.excerpt===m.object && completeEpisode(s,true)) {
       if (!reports) at.review?.admit(source);
-      if (s.revision===1 && independentSpeaker)
+      if (independentSpeaker && (s.revision===1 || mode==="literal" && currentAccountEdit(memory,at,s)))
         at.wholeReports?.add(source);
     }
     if (roots.length) found.push({value:{source,passage:m.object,similarity},roots});
@@ -1958,6 +1991,7 @@ export function linkedPrinciple(memory:Memory,actor:Actor,at:CompanionRead,
 // causation. A second stance or another close match makes it ambiguous.
 export function linkedPosition(memory:Memory,actor:Actor,at:CompanionRead,
     {source,passage}:{source:Citation;passage:string},matches:(topic:string,reason:string)=>boolean):Position|undefined {
+  const trial=typeof at.argumentDetail==="object" && at.argumentDetail.kind==="trial";
   if (!at.details || at.guest || at.handoff || at.impersonal || at.threadOnly || at.verification ||
       at.moment || at.preference?.source==="host" || source.role!=="user" || source.revision!==1) return;
   memory.authorize(actor,at.agent);
@@ -1975,7 +2009,7 @@ export function linkedPosition(memory:Memory,actor:Actor,at:CompanionRead,
      JOIN memory_supports s ON s.event_pk=e.id WHERE e.workspace_id=? AND e.agent_id=? AND e.client_id=? AND e.event_id=?
        AND e.revision=1 AND e.role='user' AND e.author_id='alex' AND e.companion_curation=1 AND s.memory_id=?`,
     actor.workspace_id,at.agent,source.client_id,source.event_id,source.memory_id);
-  if (!anchor || anchor.excerpt!==passage || !completeEpisode(anchor,true) || !anchor.own_root || anchor.has_references ||
+  if (!anchor || trial && anchor.content!==passage || anchor.excerpt!==passage || !completeEpisode(anchor,true) || !anchor.own_root || anchor.has_references ||
       anchor.roots_json!==anchor.source_roots || JSON.parse(anchor.roots_json).length!==1 || anchor.causal_json!=="[]" ||
       !supportedSource(memory,access,anchor)) return;
   const account=reader.get(source.memory_id);
@@ -1994,10 +2028,10 @@ export function linkedPosition(memory:Memory,actor:Actor,at:CompanionRead,
   let adjacent=false;
   for (const s of rows) {
     if (s.thread_id!==anchor.thread_id || s.occurred_at<=after || s.occurred_at>through ||
-        !standaloneReply(s,true) || !supportedSource(memory,access,s)) continue;
+        !standaloneReply(s,"sensory") || !supportedSource(memory,access,s)) continue;
     const m=reader.get(s.id);
     if (!m || m.conflict || m.confidence<0.5 || m.lineage.length || m.supports.length!==1 ||
-        !matches(norm(m.subject),norm(m.object))) continue;
+        trial && s.causal_json!=="[]" || !matches(norm(m.subject),norm(m.object))) continue;
     const p=position(m,s,m.subject);
     if (!p) continue;
     const parents:string[]=JSON.parse(s.causal_json);
@@ -2009,4 +2043,59 @@ export function linkedPosition(memory:Memory,actor:Actor,at:CompanionRead,
   if (!found || !adjacent) return;
   const all=candidates(memory,access,"opinion",{names:[norm(found.topic)],limit:1});
   if (all.length===1 && all[0].id===found.source.memory_id) return found;
+}
+
+// A comparison through an account needs a current, private turn. A
+// pending edit to either speaker can make a competing record disappear
+// until processing finishes. Check its status without reading its text.
+function mayCompareReport(at:CompanionRead) {
+  // Recall supplies this callback only on verified, current owner reads.
+  // There is no earlier turn to inspect on this path.
+  return at.answered!==undefined && at.details && !at.preference && !at.recent?.length && !at.threadOnly && !at.viewQuestion &&
+    !at.reason && !at.guest && !at.handoff && !at.impersonal && !at.verification && !at.moment;
+}
+function viewReport(memory:Memory,actor:Actor,at:CompanionRead,terms:string[],mentions:(text:string)=>boolean) {
+  const wholeReports=new WeakSet<Citation>();
+  const reports=personalAccounts(memory,actor,{...at,wholeReports,review:undefined},terms,"sequence",mentions);
+  const access={...at,workspace:actor.workspace_id};
+  if (reports.length!==1 || pendingComparison(memory,access,"assistant")) return;
+  const pending=pendingComparison(memory,access,"user");
+  if (pending && pendingComparison(memory,access,"user",true)) return;
+  const [{source,passage}]=reports;
+  if (!wholeReports.has(source) || !requestedDisclosure(at.query,passage) || !requestedIncidentDetails(at.query,passage)) return;
+  return {account:{source,passage,via:"association" as const},pending};
+}
+
+// An explicit request to return to an earlier uncertainty can identify
+// its subject through a test or offer. Require a single owner report,
+// the adjacent original reply and its actual predecessor. Dates and
+// repeated wording cannot create the missing change edge.
+export function settledView(memory:Memory,actor:Actor,at:CompanionRead,request:Trial) {
+  if (!at.directFollowup || !mayCompareReport(at)) return;
+  const report=viewReport(memory,actor,at,request.terms,text=>trialMention(request,text));
+  if (!report || report.pending && !request.result) return;
+  const {account}=report;
+  const match=trialArguments(request,account.passage);
+  const view=match && linkedPosition(memory,actor,at,account,match.current);
+  if (!view || view.side==="open") return;
+  const earlier=earlierPositions(memory,{...at,workspace:actor.workspace_id},[view],true);
+  const [prior]=earlier;
+  if (!prior || prior.side!=="open" || prior.source.occurred_at>=account.source.occurred_at ||
+      prior.until!==view.source.occurred_at || !match.previous(norm(prior.reason),norm(view.reason))) return;
+  // Even a pending first revision rules out a positive comparison.
+  // Only the separate question about the reported observation may remain.
+  return {view,earlier,account,pending:report.pending};
+}
+
+// A response to the owner's contribution can test an earlier argument.
+// Confirm the exact title independently before reading the account.
+export function contributionReport(memory:Memory,actor:Actor,at:CompanionRead,request:Contribution,view:Position) {
+  const topic=request.topic;
+  if (!mayCompareReport(at) || view.disputed || view.side==="open" || view.confidence<.5 || norm(view.topic)!==topic) return [];
+  const exact=historyFor(memory,actor,{...at,review:undefined,viewQuestion:{text:at.query,topic,exactTopics:[topic]}},true);
+  if (exact.positions[0]?.source.memory_id!==view.source.memory_id) return [];
+  const report=viewReport(memory,actor,at,request.terms,request.mentions);
+  if (!report || report.pending) return [];
+  const {account}=report;
+  return account.source.occurred_at>view.source.occurred_at && request.matches(account.passage) ? [account] : [];
 }

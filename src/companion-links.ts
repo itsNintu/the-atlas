@@ -19,12 +19,12 @@ const ordinary=new Set(("after before bit both day night now moment place person
   "good bad kind enough day whole yesterday today tomorrow alone indeed help idea works new extra again between").split(" "));
 const irregular=new Map(Object.entries({
   caught:"catch",lit:"light",paid:"pay",swam:"swim",swum:"swim",lost:"lose",stood:"stand",stuck:"stick",fallen:"fall",fell:"fall",found:"find",
-  heard:"hear",taught:"teach",sat:"sit",built:"build",brought:"bring",kept:"keep",met:"meet",spent:"spend",took:"take",
+  hung:"hang",heard:"hear",taught:"teach",sat:"sit",built:"build",brought:"bring",kept:"keep",met:"meet",spent:"spend",took:"take",
   written:"write",wrote:"write",chosen:"choose",chose:"choose",saw:"see",sang:"sing",held:"hold",bought:"buy",sold:"sell",
   drove:"drive",driven:"drive",rode:"ride",ridden:"ride",ran:"run",flew:"fly",flown:"fly",
   drew:"draw",drawn:"draw",grew:"grow",grown:"grow",threw:"throw",thrown:"throw",
 }));
-export const rootWord=(w:string)=>irregular.get(w)??inflection(w).replace(/^([a-z]{3,}[^aeiou])e$/,"$1");
+export const rootWord=(w:string)=>(irregular.get(w)??inflection(w)).replace(/^([a-z]{3,}[^aeiou])e$/,"$1");
 const roots=(s:string)=>new Set(queryTerms(s.replaceAll("_"," ")).filter(w=>!weak.has(w)).map(rootWord));
 const common=new Set([...ordinary].map(rootWord));
 // A direct question can identify a new object even when it starts

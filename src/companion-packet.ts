@@ -126,7 +126,7 @@ export function packCompanion(
       const line=via==="preference" ? quotedAccount(passage,"Earlier user request, paraphrased for your reply")
         : via==="excerpt" ? continuation
           ? quotedAccount(passage,"First user excerpt")+"\n"+quotedAccount(continuation,"Later excerpt from the same report")
-          : quotedAccount(passage,"User report excerpt")
+          : quotedAccount(passage,question ? "User report excerpt for question "+question : "User report excerpt")
         : quotedAccount(passage,question ? "User report for question "+question : undefined);
       if (!append((recollections.length ? "" : lead)+line) && !(brief && append(quotedAccount(passage,brief)))) break;
       recollections.push({source,via,...(question ? {question} : {}),...(matched_by ? {matched_by} : {})});

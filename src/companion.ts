@@ -7,7 +7,7 @@ import { recordingRequest } from "../plugins/atlas-memory/scripts/recording.ts";
 import type { Memory } from "./memory.ts";
 import type { Actor } from "./store.ts";
 import { mixedDisclosure, checkingOpinion, connectionQuestion, directStatements, readExperience, readTurn, relationalConcern } from "./companion-cues.ts";
-import { rememberedOccasion, lastProgress, historyFor, linkedPrinciple, linkedPosition, messageDates, priorVisits, recollections, thanksToCompanion, type Citation, type CompanionRead } from "./companion-evidence.ts";
+import { rememberedOccasion, lastProgress, historyFor, linkedPrinciple, linkedPosition, settledView, contributionReport, messageDates, priorVisits, recollections, thanksToCompanion, type Citation, type CompanionRead } from "./companion-evidence.ts";
 import { companionState, concernWithoutRepair, connectionLimits, spansDay, sustained, welcomeSignals, type CompanionState } from "./companion-state.ts";
 import { associationTone, packCompanion } from "./companion-packet.ts";
 import { earlierOccasion, reviewHistory } from "./companion-history.ts";
@@ -19,9 +19,11 @@ import { feedbackInvitation, feedbackPattern, humorAccount, humorPattern, humorQ
 import { describeSelf, explainAdaptation, stagedDescription } from "./companion-growth.ts";
 import { ordinaryBeforeReply, verifySource } from "./companion-provenance.ts";
 import { preferResponse } from "./companion-style.ts";
-import { recallAccounts } from "./companion-accounts.ts";
+import { recallAccounts, type Recollection } from "./companion-accounts.ts";
 import { asksForAccount, missingPersonalReport } from "./companion-inquiry.ts";
 import { argumentInvitation, invitesView, valueInvitation } from "./companion-topics.ts";
+import { asksAboutResponse } from "./companion-contribution.ts";
+import { refersToTrial } from "./companion-trial.ts";
 import { celebration, receiveNews } from "./companion-news.ts";
 import { milestone } from "./companion-milestone.ts";
 import { reassuranceRequest } from "./companion-support.ts";
@@ -489,7 +491,15 @@ export function projectCompanion(
   // Only a whole, original message can inform a second reading of
   // the feelings the speaker reported then. Do not rescan excerpts.
   const wholeReports=new WeakSet<Citation>();
-  let accounts = earlier?.length ? earlier : !mayRecall || occasion!==undefined ? []
+  // A trial mentioned to locate an unnamed decision is not an
+  // independent invitation to retrieve other accounts of that trial.
+  const trialRequest=refersToTrial(at.query);
+  const contribution=asksAboutResponse(at.query);
+  let accounts:Recollection[] = earlier?.length ? earlier : !mayRecall || occasion!==undefined || trialRequest ? []
+    : contribution ? typeof at.argumentDetail==="object" && at.argumentDetail.kind==="contribution" &&
+        !facts && !history.bounded && positions.length===1 && state.opinions.length===1 && !state.earlier_opinions &&
+        turn.intent==="opinion" && ordinary.posture==="independent_view" && budget>=128
+      ? contributionReport(memory,actor,at,at.argumentDetail,positions[0]) : []
     : at.occasion ? rememberedOccasion(memory,actor,at)
     : at.resume ? lastProgress(memory,actor,at)
     : joke ? humorAccount(memory,actor,at,joke.subject)
@@ -498,7 +508,7 @@ export function projectCompanion(
       ? recallAccounts(memory,actor,{...at,query:at.pairedQuestion,recent:[],embedding:undefined,review:undefined,reason:undefined},
         {intent:"ordinary",cues:[],direct:false})
       : recallAccounts(memory,actor,{...(requested??at),wholeReports},turn,history.positions);
-  if (!accounts.length && factTokens<budget && at.details && !at.guest && !at.handoff &&
+  if (!trialRequest && !contribution && !accounts.length && factTokens<budget && at.details && !at.guest && !at.handoff &&
       !at.impersonal && !at.preference && !verification && !reflection && !turn.direct &&
       turn.intent==="ordinary" && ordinary.posture==="task" && at.choiceAccounts) accounts=at.choiceAccounts();
   // Personal reports, humor and choice explanations can enter outside
@@ -508,7 +518,7 @@ export function projectCompanion(
     ? {posture:"recollect",tone:accounts[0].via==="occasion" ? (at.occasion?.past ? occasionGuidance : occasionUpdate).tone
       : accounts[0].via==="progress"
       ? projectGuidance.tone
-      : accounts[0].via==="excerpt"
+      : accounts[0].via==="excerpt" && !accounts[0].question
       ? "Use only this part of the user's report. Leave missing details open."
       : accounts[0].via==="personal_report"
       ? "Describe the user's own report of the occasion. A date or coincidence does not establish a cause."
@@ -561,7 +571,7 @@ export function projectCompanion(
   // A verified request to listen or ask just one question leaves no room
   // for an unrelated account, even when a word association surfaced one.
   const pack=(current:CompanionState,reply:typeof response,stories=accounts)=>packCompanion(facts,factTokens,budget,tokens,
-    current,personalStyle ? {...reply,tone:personalStyle.tone} : reply,reflection,verification,state.earlier_opinions,standing?.opening ? [] : stories,cue,
+    current,personalStyle ? {...reply,tone:personalStyle.tone} : reply,reflection,verification,current.earlier_opinions,standing?.opening ? [] : stories,cue,
     compare && !standing && !stories.length && reply.posture==="independent_view" && current.opinions.length===1
       ? order && positions.length>1
         ? new Set(positions.map(p=>p.side)).size>1 ? "shift" : "aligned"
@@ -579,24 +589,46 @@ export function projectCompanion(
   // it. If they cannot fit together, use the ordinary response.
   const source=accounts.length===1 && !("question" in accounts[0]) && ["event","association"].includes(accounts[0].via)
     ? accounts[0] : undefined;
-  const detail=source && !match && !at.viewQuestion && !at.reason && !state.opinions.length && !concern &&
+  const argument=!match && !at.viewQuestion && !at.reason && !state.opinions.length && !concern &&
     !state.principles.length && !prior && !facts && !standing && !verification && !reflection && !cue &&
-    response.posture==="independent_view" && (!at.preference || at.preference.source!=="host") &&
-    at.argumentDetail && argumentInvitation(at.argumentDetail,source.passage);
-  const linked=source && detail && linkedPosition(memory,actor,at,source,detail);
-  const joined=linked && companionState({...history,positions:[linked]},{...turn,intent:"opinion"},at.validAt);
-  const offer=joined && pack(joined,{posture:"independent_view",tone:"If the topic fits, give your earlier reason and weigh it now."});
-  const fitted=offer && offer.response.opinions_included===1 && offer.recollections.length===1;
+    (!at.preference || at.preference.source!=="host") && at.argumentDetail;
+  const detail=source && typeof argument==="string" && response.posture==="independent_view" &&
+    argumentInvitation(argument,source.passage);
+  const decision=mayRecall && typeof argument==="object" && argument.kind==="trial" && !accounts.length && !personalStyle &&
+    (response.posture==="task" || response.posture==="independent_view") ? settledView(memory,actor,at,argument) : undefined;
+  const linked=decision?.view ?? (source && detail && linkedPosition(memory,actor,at,source,detail));
+  const joined=linked && companionState({...history,positions:[linked],earlier:decision?.earlier},{...turn,intent:"opinion"},at.validAt);
+  const offer=joined && pack(joined,{posture:"independent_view",tone:decision
+    ? "If the topic fits, separate earlier and current reasons. Avoid assuming a cause."
+    : "If the topic fits, give your earlier reason and weigh it now."},decision?[decision.account]:accounts);
+  const together=offer && offer.response.opinions_included===1 && offer.recollections.length===1;
+  // Pending work can only remove evidence. Keep an explicitly requested
+  // observation if it already fit with the entire comparison and the
+  // ordinary lookup independently selected that exact witness.
+  if (together && decision?.pending) {
+    const own=recallAccounts(memory,actor,{...at,review:undefined,embedding:undefined},turn);
+    const {source,passage}=decision.account;
+    if (own.length===1 && own[0].source.memory_id===source.memory_id && own[0].source.event_id===source.event_id &&
+        own[0].source.client_id===source.client_id && own[0].source.revision===source.revision && own[0].passage===passage)
+      accounts=[decision.account];
+  }
+  const fitted=together && !decision?.pending;
   if (joined && fitted) {
     state.turn=joined.turn;
     state.opinions=joined.opinions;
+    if (decision) {
+      state.earlier_opinions=joined.earlier_opinions;
+      accounts=[decision.account];
+    }
   }
   const value=anchor && match && linkedPrinciple(memory,actor,at,anchor.source,match);
   const trial=value && pack({...state,principles:[value]},{posture:"independent_view",
     tone:standing?.response.tone ?? "Explain what may connect your value to their account. Leave their motives open."});
   const complete=trial?.response.principles_included===1 && (!!standing || trial.recollections.length===1);
   if (value) state.principles=complete ? [value] : [];
-  const fallback=value && response.posture==="independent_view" ? {posture:"recollect",tone:associationTone} : response;
+  const fallback=decision?.pending && accounts.length
+    ? {posture:"recollect",tone:"Cite only the earlier report. Leave its accuracy and any change of mind unverified."}
+    : value && response.posture==="independent_view" ? {posture:"recollect",tone:associationTone} : response;
   const visits=!standing && !reflection && !facts && !at.preference && fallback.posture==="connect" &&
     fallback.tone===firstGreeting && budget>0 ? priorVisits(memory,actor,at) : undefined;
   const welcome=visits && pack(state,{posture:"connect",tone:returningGreeting});

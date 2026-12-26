@@ -147,7 +147,7 @@ test("a lexical match on the setting cannot take the place of a lost reason",asy
       expect(row.packed_sources,row.label).toEqual(row.label==="live"?["answer"]:[]);
       if (row.label==="live") {
         expect(row.agent_context).toContain(visitAnswer);
-        expect(row.turn_instructions).toContain("whether it fits");
+        expect(row.turn_instructions).toContain("Let the user decide whether any connection fits.");
       } else expect(row.agent_context).toBe("");
     }
   }

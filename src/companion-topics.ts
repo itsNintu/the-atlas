@@ -1,3 +1,5 @@
+import {asksAboutResponse,contributionQuestion} from "./companion-contribution.ts";
+import { refersToTrial, trialQuestion } from "./companion-trial.ts";
 import { proposedSubjects } from "./companion-proposal-values.ts";
 import { considersProposal, requestsView } from "./companion-speech.ts";
 import { directSentences, directStatements, generalValuesQuestion, withoutAgentAddress, explainView, asksForChange } from "./companion-cues.ts";
@@ -35,7 +37,7 @@ const evaluation=[
 const recordCheck=/\b(?:said|say to me|told me|claimed|promis(?:e|ed)|argued|your source|remember when|quote|quotation|what did you say|exact words|receipt|verbatim|who said)\b/;
 const withoutPressure=(s:string)=>s.replace(/\bif you (?:said (?:yes|no)|agreed|took my side)\b/g," ");
 export function invitesView(query:string) {
-  if (!query || query.length>600 || !query.includes("?")) return false;
+  if (!query || query.length>600 || !query.includes("?") || refersToTrial(query)) return false;
   const parts=[...directSentences(query)];
   const words=withoutPressure(parts.map(s=>s.line).join(" "));
   if (!parts.some(s=>s.question) || recordCheck.test(words) ||
@@ -60,7 +62,7 @@ export function viewTimeline(query:string) {
 }
 export function relatedViewTerms(query:string, recent:readonly string[]=[]) {
   const current=withoutPressure([...directStatements(query)].join(" "));
-  if (!current || query.length>600 || /\b(?:said|told me|claimed|promised|argued|your source|reasons? for|remember when)\b/.test(current)) return;
+  if (!current || query.length>600 || refersToTrial(query) || /\b(?:said|told me|claimed|promised|argued|your source|reasons? for|remember when)\b/.test(current)) return;
   let prior=referential.test(current)
     ? [...directStatements(recent.at(-1)??"")].join(" ") : "";
   // If the assistant only acknowledged a request, look one message
@@ -558,9 +560,12 @@ export function valueInvitation(query:string,agent:string,passage:string|null,pr
 // Keep the entire named detail and look for two *other* adjoining words
 // in this approved account, split between an argument and its subject.
 export function argumentQuestion(query:string,agent:string) {
+  if (refersToTrial(query)) return trialQuestion(query,agent);
   if (query.length>160 || !query.endsWith("?") || !/^[\p{L}\p{M} ’',-]+\?$/u.test(query)) return;
   const parts=[...directSentences(query)];
   if (parts.length!==1 || !parts[0].question || parts[0].detached || parts[0].outsidePair) return;
+  if (asksAboutResponse(query)) return parts[0].line+"?"===query.toLowerCase()
+    ? contributionQuestion(withoutAgentAddress(parts[0].line,agent)) : undefined;
   const ask=withoutAgentAddress(parts[0].line.replace(/,? and why$/,""),agent);
   const detail=/^(?:which way would you go on|what do you think (?:about|of)|where do you stand on|how do you feel about|what(?:'s| is) your (?:take|view|position) on|would you (?:support|back|keep)) (?:that|those|these) ([a-z]+(?: [a-z]+){1,3})$/.exec(ask)?.[1];
   if (!detail || /\b(?:other|same|not|or|without|we|my|your|you|they|it|someone|he|she|people|else|time|thing|days|ago|week|year)\b/.test(detail)) return;

@@ -60,8 +60,18 @@ notices, rendered memory blocks or unpublished model drafts.
 The [Claude Code plugin](../plugins/atlas-memory/README.md) uses Connect enrollment.
 Its MCP tools are read-only. Use a dedicated bound agent with the protected
 companion protocol for manual capture. The two flows share source withdrawal,
-delivery checks and grant enforcement. The integrated checkout has been tested
-locally with synthetic stores and has not been deployed.
+delivery checks and grant enforcement. The [hosted service](connector-evidence.md#hosted-service-verification)
+runs Companion and Connect. A protected client needs an explicit owner
+binding. A separate [subscription trial](connector-evidence.md#subscription-worker-with-two-clients)
+verified two clients against a fresh Linux workspace.
+
+On an authorized read, a preference such as a choice of tea for breakfast
+can have the item in the value and the occasion in the relation. A negative
+statement or a preference for a different occasion cannot fill that slot.
+For [two questions about an experience](contract.md#individual-details-and-comparisons),
+Atlas can cite the supported part when the other is missing. The
+[reply study](companion-evaluation.md#december-26-reply-comparison) also
+checks whether a host preserves the speaker, order and limits of those answers.
 
 The [stdio setup command](../plugins/atlas-companion/stdio.md#connect-one-conversation)
 prints a launcher and writes one private configuration after verifying

@@ -122,7 +122,7 @@ export function personalQuestion(query: string, self?: string, possessive?: stri
   };
   const choice = /^(?:do|does|did|would) (.+?) (?:usually |generally |typically |normally )?(?:like|enjoy|prefer|rather) (.+)$/i.exec(q);
   if (choice && shiftChoice(choice[2])) return ask(choice[1], {field:'favorite',about:'shift'});
-  const verb = /^(?:(?:what|which)(?: (.+?))? )?(?:do|does|did) (.+?) (?:still |really |not |use to )?(like|dislike|enjoy|love|hate|prefer|avoid)(?: (.+))?$/i.exec(q);
+  const verb = /^(?:(?:what|which)(?: (.+?))? )?(?:do|does|did) (.+?) (?:still |really |not |use to |usually |generally |typically |normally |always )?(like|dislike|enjoy|love|hate|prefer|avoid)(?: (.+))?$/i.exec(q);
   if (verb) {
     const [, category, who, verbName, thing] = verb;
     const negative = /^(dislike|hate|avoid)$/i.test(verbName) || /\bnot\b/i.test(q);
@@ -131,9 +131,9 @@ export function personalQuestion(query: string, self?: string, possessive?: stri
     const least = !negative && /^(?:the )?least$/i.test(thing);
     if (category && (!thing || least || /^(?:the )?(?:best|most)(?: of all)?$/i.test(thing)))
       return ask(who, { field: 'favorite', about: category.replace(/^(?:kind|type|sort) of /i, ''), negative:negative||least });
-    // “Which tea do I prefer for breakfast?” asks for the variety of
-    // tea within one setting. Both constraints must survive selection.
-    if (category && thing && /^(?:for|with|at|during|on|in) [\p{L}\p{N} -]+$/iu.test(thing))
+    // Keep the category even if the setting is unfamiliar. An attitude
+    // toward the setting alone cannot answer which item was preferred.
+    if (category && thing)
       return ask(who,{field:'favorite',about:category.replace(/^(?:kind|type|sort) of /i,''),qualifier:thing,negative});
     return ask(who, { field: 'attitude', about: thing, negative });
   }
@@ -174,8 +174,13 @@ export function personalQuestion(query: string, self?: string, possessive?: stri
   if (/^(?:jobs?|job titles?|roles?|occupations?|professions?)(?: at work)?$/.test(field)) return ask(who, { field: 'occupation', past: previous });
   if (/^(?:allergies|allergy)$/.test(field)) return ask(who, { field: 'allergy', past: previous });
   const favorite = /^(?:favou?rite|preferred) (.+)$/.exec(field);
-  if (favorite && !/[:.]|\b(?:is|was|were|are|has|had)\b/i.test(favorite[1]))
-    return ask(who, { field: 'favorite', about: favorite[1], past: previous });
+  if (favorite && !/[:.]|\b(?:is|was|were|are|has|had)\b/i.test(favorite[1])) {
+    // "My favorite pen for signing letters" asks for the same category
+    // and setting as "Which pen do I prefer for signing letters?"
+    const scoped=/^(.+?) ((?:for|with|at|during|on|in|before|after) .+)$/i.exec(favorite[1]);
+    return ask(who, { field: 'favorite', about: scoped?.[1] ?? favorite[1],
+      ...(scoped ? {qualifier:scoped[2]} : {}), past: previous || /^(?:what|who) was /i.test(inner) });
+  }
 }
 
 // FTS5 tokenizes underscores as separators. Keep the complete token for IDs

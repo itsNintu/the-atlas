@@ -1,3 +1,4 @@
+import { comparedEvents } from "./companion-event-comparison.ts";
 import { contextualPurchase, decimalInquiry, productCategory, purchase } from "./companion-event-purchase.ts";
 import { ordinalPurchase, verifiedTransaction } from "./companion-event-acquisition.ts";
 import { sceneQuestion } from "./companion-narrative.ts";
@@ -10,7 +11,9 @@ import { learningGoal } from "./companion-learning.ts";
 import { actionReasonQuestion, requestedEventDetail, transferReminder } from "./companion-event-detail.ts";
 import { completeReport, disavowed } from "./companion-event-actions.ts";
 import { participantInquiry } from "./companion-event-person.ts";
+import { spokenAt } from "./companion-reported.ts";
 import { methodQuestion } from "./companion-event-method.ts";
+import { sensoryQuestion } from "./companion-event-qualifier.ts";
 import { feelingQuestion } from "./companion-event-feeling.ts";
 import { indirectTransfer } from "./companion-indirect-transfer.ts";
 import { framedTransfer } from "./companion-transfer-frame.ts";
@@ -20,7 +23,7 @@ import { normalizeVoice } from "./companion-contract.ts";
 import { passageFollowup } from "./companion-followup.ts";
 import { familyAccount } from "./companion-family-event.ts";
 import { placementEvidence } from "./companion-placement.ts";
-import { completed, pastAction, omissionEvidence, recalledHelp, separateQuestions, type PersonalQuestion } from "./companion-questions.ts";
+import { completed, pastAction, omissionEvidence, recalledHelp, separateQuestions, questionParts, type PersonalQuestion } from "./companion-questions.ts";
 import { activityClue, consistentIncident, describedAccounts, followupDetail, missingAnswerDetail, newAdvice, unsupportedDetail } from "./companion-constraints.ts";
 import type { Memory } from "./memory.ts";
 import type { Actor } from "./store.ts";
@@ -285,7 +288,7 @@ export function accountQuery(at:CompanionRead, turn:Turn, stanceContext=false,cl
     inquiry.full===whole.replace(/[.?] /g," ") && requestedEventDetail(whole);
   const recipient=handoff && handoff.singleRecipient ? handoff : undefined;
   const request=recipient || transaction || transfer?.requires || direct.startsWith("who received ") && transfer?.followup;
-  const implicit=!at.moment && !association && !loan && !request && !asksForPast.test(direct) && !meaning && !inquiry.past && !interprets && !sought && !stanceContext;
+  const implicit=!at.moment && !association && !loan && !request && !sensoryQuestion.test(direct) && !asksForPast.test(direct) && !meaning && !inquiry.past && !interprets && !sought && !stanceContext;
   // A paired transfer checks the whole verb, object and recipient in
   // one sentence. The ordinary short action check assumes "gave me"
   // order and would hide a competing "gave my parcel to me" account.
@@ -493,8 +496,13 @@ function clauseAccounts(memory:Memory,actor:Actor,at:CompanionRead,clause:Person
   const reports=rows.map(row=>({row,lines:[...directStatements(row.passage,true,true)]}));
   const withdrawals=reports.flatMap(({row,lines})=>lines.flatMap(line=>{
     const rejects=denies(line);
-    return rejects ? [{at:row.source.occurred_at,rejects}] : [];
+    return rejects ? [{at:row.source.occurred_at,rejects,independent:at.wholeReports?.has(row.source)}] : [];
   }));
+  // A dependent denial can block disclosure, never settle a dispute
+  // by removing one of the accounts that would answer this clause.
+  if (reports.some(({row,lines})=>lines.some(line=>clause.supports(line,row.passage)) &&
+      withdrawals.some(w=>!w.independent && row.source.occurred_at<=w.at && lines.some(w.rejects)) &&
+      !withdrawals.some(w=>w.independent && row.source.occurred_at<=w.at && lines.some(w.rejects)))) return [];
   const seen=new Set<string>();
   return reports.flatMap(({row,lines})=>{
     if (seen.has(row.passage) || withdrawals.some(w=>row.source.occurred_at<=w.at && lines.some(w.rejects))) return [];
@@ -519,7 +527,7 @@ function sceneReview(memory:Memory,actor:Actor,at:CompanionRead,turn:Turn,curren
 // related account or a local comparison cannot fill an unsupported slot.
 function eventSelector(query:string) {
   const ask=normalizeVoice(query).slice(0,-1);
-  if (participantInquiry(query) || methodQuestion(ask) || feelingQuestion(ask) || actionReasonQuestion(ask)) return "event";
+  if (participantInquiry(query) || spokenAt(query) || methodQuestion(ask) || feelingQuestion(ask) || actionReasonQuestion(ask)) return "event";
   const detail=directDetail(query,false);
   if (detail?.kind==="measure" || detail?.kind==="quantity") return "quantity";
 }
@@ -536,21 +544,28 @@ function pairedAccounts(memory:Memory,actor:Actor,at:CompanionRead,turn:Turn,pla
   const parts=separateQuestions(at.query.trim(),inquiry.full,productCategory,standalone ? eventSelector : undefined);
   if (!parts) return;
   const specialized=parts.some(p=>"kind" in p);
+  // When both questions explicitly ask for an amount, each numeric
+  // selector can independently prove a complete measured sentence.
+  // Its incidental second sentence stays out of both answer slots.
+  const amounts=parts.every(p=>"kind" in p && p.kind==="quantity");
   if (!specialized && plan?.numbered) return;
   if (!plan && !parts.some(p=>"kind" in p && p.kind==="quantity")) return;
   if (specialized && parts.some(p=>{
     const ask=normalizeVoice(p.query);
     return specificAnswer.test("kind" in p && p.kind==="quantity" ? ask.replace(amount,"") : ask);
   })) return [];
+  const originals=new Map<string,string>();
   const matches=parts.flatMap((p,i):Recollection[]=>{
     const scoped={...at,query:p.query,recent:[],embedding:undefined,review:undefined,directFollowup:false};
     const hits="kind" in p && p.kind==="quantity" ? directReport(memory,actor,scoped,false)
-      : selectAccounts(memory,actor,scoped,turn,[],"kind" in p ? "event" : p);
+      : selectAccounts(memory,actor,scoped,turn,[],"kind" in p ? "event" : p,originals);
     if (hits?.length!==1) return [];
     const [hit]=hits;
     // Check disclosure for this question alone. A word in the other
     // question cannot be permission to include a private aside.
-    if (specialized && (hit.via!=="event" || !at.wholeReports?.has(hit.source) ||
+    const excerpt=hit.via==="excerpt" && !hit.continuation && (amounts || participantInquiry(p.query));
+    if (specialized && (hit.via!=="event" && !excerpt ||
+        !at.wholeReports?.has(hit.source) ||
         !passageRelevant(p.query,hit.passage,!!at.passageInquiry) || !pairedDetailReport(p.query,hit.passage) ||
         accountExcerpt(p.query,hit.passage)!==hit.passage)) return [];
     return [{...hit,question:i===0 ? 1 : 2}];
@@ -561,11 +576,20 @@ function pairedAccounts(memory:Memory,actor:Actor,at:CompanionRead,turn:Turn,pla
   }
   if (matches.length<2 || matches[0].source.memory_id!==matches[1].source.memory_id) return matches;
   const {source,passage}=matches[0];
+  if (matches.some(r=>r.via==="excerpt")) {
+    // Both questions independently proved one participant. Show the
+    // whole source once only when they cover exactly its two sentences.
+    const original=originals.get(source.memory_id);
+    const lines=original?.split(/(?<=[.!])\s+/);
+    if (!original || lines?.length!==2 || lines[0]===lines[1] ||
+        !lines.every(s=>matches.some(r=>r.via==="excerpt" && r.passage===s))) return [];
+    return [{source,passage:original,via:"event"}];
+  }
   return [{source,passage,via:"event" as const}];
 }
 
 function selectAccounts(memory:Memory,actor:Actor,at:CompanionRead,turn:Turn,
-    views:Position[],part?:PersonalQuestion|"event"):Recollection[] {
+    views:Position[],part?:PersonalQuestion|"event",originals?:Map<string,string>):Recollection[] {
   const clause=part==="event" ? undefined : part;
   const paired=at.viewQuestion?.compareReasons && at.pairedQuestion===at.query ? at.viewQuestion : undefined;
   const personal=at.viewQuestion || at.pairedQuestion || part || at.reported!==undefined
@@ -600,6 +624,15 @@ function selectAccounts(memory:Memory,actor:Actor,at:CompanionRead,turn:Turn,
   }
   const stanceContext=views.length===1 && !views[0].disputed && turn.intent==="opinion" &&
     !at.moment && !!at.details && invitesView(at.query);
+  const saying=!clause && !at.pairedQuestion && spokenAt(at.query);
+  if (saying) {
+    if (!at.passageInquiry || at.recent?.length || views.length || turn.direct || turn.intent!=="ordinary" ||
+        at.factSubjects?.length || at.preference || at.familyEvent || at.namedRelative || at.moment) return [];
+    const inquiry=personalInquiry(at.query,[],at.agent);
+    if (!inquiry || inquiry.full!==normalizeVoice(at.query).slice(0,-1) || inquiry.full!==inquiry.ask) return [];
+    const row=saying.select(personalAccounts(memory,actor,at,saying.terms,"sequence"),r=>!!at.wholeReports?.has(r.source));
+    return row && at.wholeReports?.has(row.source) ? [{source:row.source,passage:row.passage,via:"event"}] : [];
+  }
   // An invitation to identify somebody must survive as a complete
   // personal question. A missing name or competing statement cannot
   // be resolved by a reader score, a second speaker or a partial cue.
@@ -609,8 +642,11 @@ function selectAccounts(memory:Memory,actor:Actor,at:CompanionRead,turn:Turn,
         at.factSubjects?.length || at.preference || at.familyEvent || at.namedRelative || at.moment) return [];
     const inquiry=personalInquiry(at.query,at.recent,at.agent);
     if (!inquiry || inquiry.context || inquiry.full!==person.ask || inquiry.primary!==person.ask || inquiry.ask!==person.ask) return [];
-    const row=person.select(personalAccounts(memory,actor,at,person.terms,"sequence"));
-    return row && at.wholeReports?.has(row.source) ? [{source:row.source,passage:row.passage,via:"event"}] : [];
+    const row=person.select(personalAccounts(memory,actor,at,person.terms,"literal"),r=>!!at.wholeReports?.has(r.source));
+    if (!row || !at.wholeReports?.has(row.source)) return [];
+    const excerpt=person.excerpt(row.passage);
+    if (excerpt) originals?.set(row.source.memory_id,row.passage);
+    return [{source:row.source,passage:excerpt??row.passage,via:excerpt?"excerpt":"event"}];
   }
   const plan=accountQuery(at,turn,stanceContext,clause);
   if (plan && at.familyEvent && !part && !views.length && turn.intent==="ordinary" &&
@@ -624,8 +660,15 @@ function selectAccounts(memory:Memory,actor:Actor,at:CompanionRead,turn:Turn,
   }
   if (!part && !views.length && !at.moment && !at.preference && !at.namedRelative &&
       turn.intent==="ordinary" && !at.factSubjects?.length && plan?.remedy===undefined) {
-    const questions=pairedAccounts(memory,actor,at,turn,plan);
+    const questions=(!turn.direct ? comparedEvents(memory,actor,at) : undefined) ?? pairedAccounts(memory,actor,at,turn,plan);
     if (questions) return questions;
+  }
+  // Failure to establish two independent questions (e.g. an unresolved
+  // pronoun, thread-only scope or a speech boundary) is not permission
+  // to retrieve an unrestricted story or offer it to the reader.
+  if (!part) {
+    const pieces=questionParts(at.query.trim());
+    if (pieces.length>1 && pieces.some(s=>participantInquiry(s+"?") || spokenAt(s+"?"))) return [];
   }
   if (!plan) {
     if (part) return [];
@@ -794,7 +837,7 @@ function selectAccounts(memory:Memory,actor:Actor,at:CompanionRead,turn:Turn,
     if (recalled && (denied && page.source.occurred_at<=denied || !recalled.matches(lines[i],passage,sole))) return [];
     if (timing && !timing(lines[i],page.source.occurred_at,passage)) return [];
     if (consistent && !consistent(direct[i],terms[i])) return [];
-    if (detail && !detail(lines[i],passage)) return [];
+    if (detail && (detail.requiresOriginal && !at.wholeReports?.has(page.source) || !detail(lines[i],passage))) return [];
     if (omitted && !omitted(lines[i])) return [];
     if (help && !help(lines[i],passage) || placement && !placement(lines[i],passage)) return [];
     if (participant && !participant(lines[i])) return [];

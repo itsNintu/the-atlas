@@ -2,7 +2,8 @@ import {completed,completedAction} from "./companion-questions.ts";
 import {eventWord,verbRoot} from "./companion-bindings.ts";
 
 export type Check = ((lines:readonly string[],passage:string)=>boolean) & {
-  singleRecipient?:true; completeEvent?:true; verifiedRole?:string; transaction?:"sale"|"loan"|"delivery"|"return"|"care"|"role"|"exchange";
+  singleRecipient?:true; completeEvent?:true; requiresOriginal?:true; describes?:string;
+  verifiedRole?:string; transaction?:"sale"|"loan"|"delivery"|"return"|"care"|"role"|"exchange";
 };
 // A masked quotation or an omitted clause must not supply a link
 // between the narrator and an action in a later sentence.
@@ -351,4 +352,17 @@ export function simultaneous(q:string) {
     }
     return !clause.includes(" "+name+" ") || !/\b(?:before|during|after|for|at|on|in) (?:the|my|our|an?) /.test(clause);
   };
+}
+
+// A complete report may retract its opening claim or locate the incident
+// inside a performance. A real action before a play or at a workshop is
+// still eligible. Check both two-part forms, even a short story title.
+const reenacted=/\b(?:in|inside|from) (?:an?|the|my|our|this|that) (?:(?:imagined|made-up|fictional|pretend|short|improv|training) )?(?:daydream|dream|nightmare|fantasy|imagination|play|script|screenplay|scene|skit|novel|film|movie|tv show|(?:online |computer |video )?game|story|fairy tale|piece of fiction|training exercise)\b(?! (?:club|conference|workshop|festival|class|convention|theater|theatre|studio|school|arcade|area|room|museum|lab|set)\b)/;
+const imaginary=/\b(?:in (?:my|our) head|(?:it|that|this) was (?:pure |just )?(?:fantasy|fiction)|and (?:then )?(?:(?:i|we) )?woke up)(?:[.!?]|$)/;
+const travelStory=/\b(?:visit|journey|trip|walk|hike|ride|voyage|flight) (?:to|at|on|in) (?:the|a) (?:[a-z-]+ ){1,3}in (?:a|the|my|our) book(?:[.!?]|$)/;
+const performed=/[.!?,;] (?:i was|we were) (?:only |just )?(?:acting|pretending|guessing(?: about [\p{L}' -]+)?)(?:[.!?]|$)/u;
+// Omit clearly imagined scenes before counting possible answers. An
+// actual correction or denial must still be able to block a selection.
+export function imaginedIncident(text:string) {
+  return reenacted.test(text) || imaginary.test(text) || travelStory.test(text) || performed.test(text);
 }

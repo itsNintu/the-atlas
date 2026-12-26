@@ -251,9 +251,55 @@ function discovery(part:string,text:string):PersonalQuestion|undefined {
   return {query:part+"?",terms,supports};
 }
 
+// "Where did Nia leave our parcel?" needs the custodian as well as
+// the owner. The location has to complete that person's action in
+// the same statement. A second account can describe a different item.
+function custodian(part:string,text:string):PersonalQuestion|undefined {
+  const match=/^where did ([\p{L}-]+) (put|leave|keep|hide|store|place|pack|stash|park|hang|tuck) ((?:my|our) (?:[\p{L}-]+ ){0,3}?[\p{L}-]+)( (?:during|before|after) (?:the|my|our) (?:[\p{L}-]+ ){0,2}[\p{L}-]+| on \w+day)?$/u.exec(text);
+  if (!match) return;
+  const [,name,verb,item,time=""]=match;
+  const actor=part.split(" ")[2];
+  if (!/^\p{Lu}[\p{Ll}\p{M}-]+$/u.test(actor) ||
+      /^(?:he|she|we|you|they|who|anyone|someone|somebody|everyone|nobody|one|it|this|that)$/.test(name) ||
+      vague.test(item+time) || /\b(?:and|but|or|for|at|to|of|by|with|from|on|in|when|during|before|after)\b/.test(item)) return;
+  const terms=item.split(" ").slice(1);
+  if (queryTerms(terms.join(" ")).length!==terms.length) return;
+  const denies=(line:string)=>{
+    const denial=/^([\p{L}-]+) (?:never|didn't|did not) (?:ever )?([a-z]+) (.+)$/u.exec(trailing(line,time.trim()));
+    if (!denial || denial[1]!==name || denial[2]!==verb && !completed(verb,denial[2])) return;
+    const target=denial[3];
+    if (target===item || target===item+time) return ()=>true;
+    if (!target.startsWith(item+" ")) return;
+    // A particular hiding place can be denied without denying
+    // another one. When a time is supplied, compare it as well.
+    const matches=(tail:string)=>tail===target || time && tail===target+time;
+    return (line:string)=>{
+      const [who,action,...rest]=trailing(line,time.trim()).split(" ");
+      return who===name && completed(verb,action) && !!matches(rest.join(" "));
+    };
+  };
+  return {query:part+"?",terms,time,denies,supports(line,passage) {
+    const dated=trailing(line,time.trim());
+    if (time && !dated.endsWith(time) || uncertain.test(line) || uncertainEnding.test(line)) return false;
+    const claim=time ? dated.slice(0,-time.length) : dated;
+    if (!claim.startsWith(name+" ")) return false;
+    const action=claim.split(" ")[1];
+    const start=name+" "+action+" "+item;
+    if (!completed(verb,action) || !claim.startsWith(start+" ")) return false;
+    const offset=passage.toLowerCase().indexOf(line);
+    if (offset<0 || !passage.startsWith(actor+" ",offset+line.indexOf(name+" "))) return false;
+    const rest=claim.slice(start.length);
+    if (!/^ (?:in|inside|at|on|under|beside|behind|near|beneath|above|outside|into) (?:his|her|their|my|our|the|an?) (?:[\p{L}-]+ ){0,4}[\p{L}-]+$/u.test(rest) ||
+        /\b(?:and|but|or|after|before|during|when|maybe|somewhere|someplace|something|instead|if|unless)\b/.test(rest)) return false;
+    // Only normalize the location determiner on a lookup copy.
+    return answerDetail("where",rest.replace(/^( [a-z]+) (?:his|her|their) /,"$1 the "),()=>false);
+  }};
+}
+
 function independentQuestion(part:string,categoryCheck:CategoryCheck):PersonalQuestion|undefined {
   const text=part.normalize("NFKC").toLowerCase();
   if (text.startsWith("what was ")) return discovery(part,text);
+  if (/^where did (?!i |we )/.test(text)) return custodian(part,text);
   // A product category constrains the missing object at this venue.
   // Keep the original query for all speaker and evidence checks.
   const product=/^(?:what|which) ([a-z]+) (?=did (?:i|we) (?:buy|purchase|order|find) (?:in|at|on|during|from) )/.exec(text);
@@ -372,12 +418,16 @@ function sameItem(parts:readonly string[]) {
   return parts[1].replace(/\b(?:it|them)(?=(?: to| (?:to|for) (?:me|us))?$)/i,object);
 }
 
+export function questionParts(query:string) {
+  return query.replace(/\?$/,"").split(/\?\s*(?:and\s+)?|,?\s+and\s+(?=(?:what|which|where|who|how|when|why) )/i);
+}
+
 export function separateQuestions(query:string,spoken:string,categoryCheck:CategoryCheck,
     selector?:(query:string)=>"event"|"quantity"|undefined) {
   if (!query.endsWith("?") || /[\r\n]/.test(query)) return;
   // Speech masking applies to the whole message first.
   if (query.normalize("NFKC").toLowerCase().replaceAll("?","").replace(/\s+/g," ")!==spoken) return;
-  const parts=query.slice(0,-1).split(/\?\s+(?:and\s+)?|,?\s+and\s+(?=(?:what|which|where|who|how|when|why) )/i);
+  const parts=questionParts(query);
   if (parts.length!==2) return;
   const shared=sameItem(parts);
   const first=independentQuestion(parts[0],categoryCheck),second=independentQuestion(shared??parts[1],categoryCheck);

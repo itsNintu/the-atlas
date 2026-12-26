@@ -8,6 +8,7 @@ import {
 import {decimalInquiry,purchase} from "./companion-event-purchase.ts";
 import {recipient} from "./companion-event-transfer.ts";
 import {homeExchange} from "./companion-event-exchange.ts";
+import {qualifiedEvent} from "./companion-event-qualifier.ts";
 import {eventAnswer} from "./companion-event-answer.ts";
 import {personQuestion} from "./companion-event-person.ts";
 import {methodQuestion} from "./companion-event-method.ts";
@@ -391,12 +392,27 @@ function objectGap(actor:string,verb:string,tail:string):Check|undefined {
   const object=anchor[2].split(time,1)[0];
   if (!plainObject(object)) return;
   const marker=" "+anchor[1]+" ";
-  const together=simultaneous(tail.slice(anchor[0].indexOf(object)+object.length));
-  return lines=>{
+  const timing=tail.slice(anchor[0].indexOf(object)+object.length);
+  const together=simultaneous(timing);
+  // "The engine started rattling. I pulled ... out of the casing."
+  // Keep both parts of the name, the immediately preceding change
+  // and the complete source path. A later event is a different time.
+  const onset=/^ (?:when|while) it ((?:started|began|kept|stopped) [a-z]+ing)$/.exec(timing)?.[1];
+  const [whole,part,more]=object.split(" ");
+  const component=onset && part && !more;
+  const check:Check=(lines,passage)=>{
+    if (component && (!completeReport(lines,passage) || lines.some(s=>unresolved.test(s) || disavowed.test(s)))) return false;
     const events=actions(lines,actor,verb);
-    if (!events.length) return true;
+    if (!events.length) return !component;
     return events.some(({own,i,rest,before})=>{
-      if (!own || !together(lines,i)) return false;
+      if (!own) return false;
+      if (!together(lines,i)) {
+        if (!component || i!==1 || before || !article.test(lines[0])) return false;
+        const prior=lines[0].replace(article,"");
+        const state=whole+" "+onset;
+        if (!(prior===state || prior.startsWith(state+" ") && /^(?:halfway through|during|at|on|in) (?:the|my|our) [a-z-]+$/.test(prior.slice(state.length+1))) ||
+            !rest.endsWith(marker+"the "+part)) return false;
+      }
       if (/\b(?:which|that)$/.test(before) && before.split(" ").length>=3 &&
           (lines[i-1]+" ").includes(" "+object+" ")) return true;
       if (/\b(?:what|thing|item)$/.test(before) && rest.startsWith(anchor[1]+" ") &&
@@ -417,6 +433,8 @@ function objectGap(actor:string,verb:string,tail:string):Check|undefined {
       return !!name && !unspecified.test(name) && !vagueObject.test(name);
     });
   };
+  if (component) check.requiresOriginal=true;
+  return check;
 }
 
 function location(before:string,detail:string,asked:string,passage:string) {
@@ -521,7 +539,7 @@ export function requestedEventDetail(ask:string):Check|undefined {
   // "Remind me what we got ..." can end in a period.
   const sale=describedSale(ask)?.matches ?? (q ? purchase(q) : undefined) ?? acquisition(ask);
   if (sale || !q) return sale;
-  const answer=methodQuestion(ask)?.matches ?? feelingQuestion(ask)?.matches ?? roomEvidence(ask,q) ?? eventAnswer(q) ?? wearer(q);
+  const answer=methodQuestion(ask)?.matches ?? feelingQuestion(ask)?.matches ?? roomEvidence(ask,q) ?? eventAnswer(q) ?? wearer(q) ?? qualifiedEvent(ask,q);
   if (answer) return answer;
   const owner=/^whose (.+?) (?:did|was|were) (i|we) (?:[a-z]+ly )?([a-z]+)\b/.exec(q);
   if (owner && plainObject(owner[1])) {

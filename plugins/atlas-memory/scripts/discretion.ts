@@ -230,7 +230,7 @@ function assignedLine(raw:string,voice:Voice,continuing:boolean) {
   // "My next question is for a rehearsal" differs from a question
   // about an upcoming rehearsal. Match a whole introduction.
   return /^(?:(?:my|the|this|our|your) (?:next|following) (?:question|sentence|message|line|prompt) (?:is|will be) (?:for|from|part of) (?:an? |the |my |our )?(?:example|exercise|rehearsal|script|role[- ]?play|translation|play|novel)|(?:an?|the|my|our) (?:example|sample question|practice question|rehearsal line) comes next)$/.test(head) ||
-    /^(?:(?:the|this|my|your) (?:next|following) (?:question|sentence|line|message|prompt)|what follows) (?:comes from|is (?:from|(?:just |only )?(?:an? |the )?(?:quote|quotation|excerpt|example|line|translation|rehearsal|test sentence|script|role[- ]?play)))\b/.test(head);
+    /^(?:(?:the|this|my|your) (?:next|following) (?:question|sentence|line|message|prompt)|what follows) (?:comes from|is (?:from|(?:just |only )?(?:an? |the )?(?:quote|quotation|excerpt|example|line|translation|rehearsal|test sentence|script|role[- ]?play|made up|invented|fabricated|fictional)))\b/.test(head);
 }
 
 // The two roles may be introduced in separate sentences. A single

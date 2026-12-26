@@ -120,6 +120,18 @@ The 8,192 pending events covered 32 conversations and 3,881,898 serialized bytes
 
 ## Hosted service verification
 
+On 26 December 2026 the Companion and Connect release
+[`9db7974`](https://github.com/itsNintu/the-atlas/commit/9db7974956a98bc0344c40606d776aaa3a02556c)
+went live at [atlas.creator.gg](https://atlas.creator.gg/brain). The active
+Worker version was `4cf031da-20d0-4510-87c7-201131371b5e`. All seven public
+assets matched, health returned 200 and anonymous connector discovery
+returned 401. Twelve configured agent credentials passed discovery, scope
+and guest withholding checks. The hosted service reported its direct API
+and JEV routes ready. Historical job failures were still visible. No
+production test conversation was inserted.
+
+### December 14 service checks
+
 On 14 December 2026, Cloudflare deployed `e61af2d` as Worker
 `feaf42b9-a2d3-45c5-9663-a7227458caf3` at 100%. The release kept the same SQLite
 namespace, compatibility date, runtime flags, migration tag and named secret bindings.
@@ -180,11 +192,45 @@ comments and all five hosts retained the same revision across working directorie
 The extracted portable example reached the loopback service. Enrollment, pause,
 resume, duplicate detection, session erasure, grant withdrawal and revocation passed.
 
+## Subscription worker with two clients
+
+On 26 December 2026 two separately enrolled Connect clients exercised a
+fresh loopback workspace with Bun 1.4.4, read-only subscription OAuth,
+`gpt-6-luna`, `jev-1.14.0` and embeddings disabled. The
+[trial](../scripts/test-connect-subscription.ts) learned three synthetic
+messages. It confirmed five reads and three abstentions, followed up on
+a citation, isolated a private assertion, corrected a shared choice and
+withdrew both its sources. Revocation blocked a pending delivery. The run
+used nine subscription calls and five JEV calls. An earlier run exposed
+a lookup miss when the provider stored the occasion in the predicate and
+the requested item in the value. The [preference checks](../tests/recall-qualified-preference.test.ts)
+cover the combined claim, distinct occasions, exclusions and negative
+statements.
+
+Use the paths to an existing read-only subscription sign-in directory and
+the protected JEV configuration file. The first command checks configuration
+offline. The second sends synthetic test material to both providers.
+
+```sh
+bun --no-env-file scripts/test-connect-subscription.ts --subscription-check "$SIGN_IN" "$JEV_FILE"
+bun --no-env-file scripts/test-connect-subscription.ts --subscription-service "$SIGN_IN" "$JEV_FILE"
+```
+
+The installed Hermes gateway and conversation loop were checked separately
+on Linux with temporary profiles and loopback responses. The gateway test
+covered 12 untrusted inputs, six exclusions, an interrupted delivery,
+edits and deletion. The conversation loop made three requests and accepted
+two messages. Only the authorized turn received evidence. A tool response
+did not become a stored message. The same packaged plugin loaded on two
+verified private-message profiles. Both passed proof and grant checks
+against the same local workspace. This verifies configuration and the
+test workflow. It does not measure subsequent live conversation traffic.
+
 ## Open release checks
 
 1. **Independent live provider test.** The provider rehearsals above used programmed local responses. A run with dedicated OpenAI API and JEV credentials remains open. `bun run test:connect-native` alone sends no requests and exits 2. The [subscription checks](companion.md#test-a-subscription-on-a-cloud-machine) exercise different paths and cannot close this gate.
 2. **Target integration.** Obtain a reviewed authenticated composer callback or use attended approval per turn. Verify the actual host transport and sender policy before enabling automatic delivery. Verify each new host on an isolated canary before broader activation.
-3. **Client data and rollout.** Rehearse legacy adapter recovery with an approved stopped copy. Review pending legacy journals and client permissions separately. Start one fresh, consented canary and verify intake, supported learning, placement, abstention, correction, revocation and erasure. Expand only after a separate release decision.
+3. **Client traffic.** Measure newly authorized communication in each installed harness. Check intake, supported learning, placement and abstention without replaying previous sessions. A working private-message binding does not authorize a thread, group, bot or another sender.
 
 ### Operator-only live provider gate
 

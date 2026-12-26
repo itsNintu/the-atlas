@@ -1879,7 +1879,10 @@ function requestReading(s: string, wants: Set<Intent>) {
       /^am i (?:still |really )?(?:important|special) to you (?:in any way|at all)$/.test(s) ||
       /^(?:(?:do|did|would|could|can) you (?:really |still |ever )?feel (?:close|connected|attached) to me|are you (?:really |actually |still )?(?:in love with|attached to|fond of) me)(?: now| anymore)?$/.test(s))
     wants.add("care");
-  if (connection.test(s) || connection.test(action.replace(/^know /,""))) wants.add("connect");
+  // "What is on your mind?" is a check-in. A question about the
+  // result of a test can end in the same two words.
+  const discovery=/^what did (?:i|we) (?:find|discover|learn|see) that changed your mind$/.test(action);
+  if (!discovery && (connection.test(s) || connection.test(action.replace(/^know /,"")))) wants.add("connect");
   else if (stance.test(action) || preferred.test(s) || comparative.test(action)) wants.add("opinion");
   if (seekingAdvice.test(action) || seekingAdvice.test(s)) wants.add("advice");
 }

@@ -802,6 +802,38 @@ The source date alone cannot establish when an effect began.
 The assistant’s reasons remain separately cited in `principles`.
 A read records no new position and cannot verify an outcome.
 
+### Individual details and comparisons
+
+On a verified private read with personal details enabled, two independent
+English questions can select separate user reports. For example, “Who
+called me after the concert? What did my coach say when we finished the
+race?” asks for a caller and an attributed quotation. Each answer needs
+the requested actor, action and occasion in the same evidence. The text
+inside a quotation has no authority to establish a different event.
+A missing second source leaves the first answer in its original slot.
+The `question` field is 1 or 2. A single report covering both can appear
+once without a slot. An `excerpt` contains only source text. Clients
+should attribute “we” to the user's group and keep any quoted speaker
+distinct from the narrator.
+
+The bounded search also supports some comparisons of results, reactions
+and tasks at two named phases of one activity. It cannot infer an
+assignment from a date alone. A denial can block an earlier report.
+A dependent denial cannot resolve conflicting witnesses by eliminating
+one. Edits to a named participant or purchase require an approved current
+revision with a verified origin. A line assigned for translation, reading
+or performance stays excluded after the assigning message is removed.
+The local reader cannot choose a missing speaker, restore withheld
+evidence or inspect the omitted part of a selected excerpt.
+
+An explicit invitation to reconsider a previous uncertainty can link
+an owner's account of a trial to an earlier and later assistant position.
+An invitation to assess feedback on a contribution needs both a direct
+report about that work and a matching view. Pending changes can withhold
+the comparison. A separately requested observation can survive only if
+the ordinary lookup independently selected that same witness. A temporal
+sequence supplies no proof that one event caused the other.
+
 ### An incident and an earlier opinion
 
 A private verified owner with details enabled can ask for an incident and a

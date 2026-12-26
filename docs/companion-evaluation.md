@@ -482,6 +482,41 @@ answer survived. The alternative accounts can still mislead a host.
 
 ## Can the host use what it gets?
 
+### December 26 reply comparison
+
+The [paired study](../scripts/companion-reply-study.md) used ten synthetic
+histories. Two independent agent reviewers graded shuffled answers without
+the prompts, keys or condition labels. Both arms used Atlas. The earlier
+arm used the earlier source selection and turn instructions. The revised
+arm changed the background on 12 questions and only the instructions on
+the other 41. All 53 revised packets matched the requested source sets,
+including 20 controls requesting no stored sources. The earlier arm
+matched 44. These checks use authored histories and curation decisions.
+
+| Set | Histories | Questions | Earlier full passes | Revised full passes |
+| --- | ---: | ---: | ---: | ---: |
+| Main | 4 | 28 | 12 | 27 |
+| Transfer | 3 | 12 | 7 | 11 |
+| Holdout | 3 | 13 | 7 | 11 |
+| Total | 10 | 53 | 26 | 49 |
+
+Both reviewers found 23 improvements, 30 ties and zero regressions. The
+revised answers included one partial and three failures. Both reviewers
+identified a mistake in the original rubric. It said a character missed
+the bows during a costume change. The source and both replies said after
+the change. The table keeps the original grades. The rubric now follows
+the source. Other misses involved preceding dialogue and rewriting a
+statement in the third person. No reply was truncated or graded harmful.
+
+The answering host was Qwen3-4B-Instruct-2507 Q4_K_M on llama.cpp b13368
+over a private Unix socket. It used each row's seed, temperature 0,
+top-p 0.9, a 144-token limit, no tools and no writeback. The main and
+transfer sets informed wording changes. The small held-out set and the
+correlation of turns within each history limit generalization. Reviewer
+agreement on full passes does not establish reliability on real traffic.
+
+### Earlier long-story comparison
+
 One local trial used [Qwen3-4B-Instruct-2507](https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507) with [Unsloth Q4_K_M weights](https://huggingface.co/unsloth/Qwen3-4B-Instruct-2507-GGUF) through [llama-server](https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md). It ran offline over a private Unix socket. The same system text, prior turns, user query, output limit and seed applied on both sides. One side additionally got Atlas's budgeted background and per-turn instructions. The baseline saw the same general companion instructions. The trial compares the **combination** of packet and per-turn guidance. It cannot attribute a difference to either alone.
 
 The [pair generator](../scripts/companion-agent-eval.ts) used temperature 0.55, top-p 0.9, a 112-token output limit, no conversation writeback and two draws per question, three for `seasons`. These are repeated draws, with 293 distinct prompts. The runs cover successive development versions. The first three used an earlier packet format, and the last two included revised owner notes and routine transitions. They predate later privacy and retrieval changes.

@@ -1,14 +1,16 @@
 import {relation} from "./companion-bindings.ts";
 import {normalizeVoice} from "./companion-contract.ts";
 import {directStatements} from "./companion-cues.ts";
-import {completeReport,disavowed,nextAction,timeShift,unresolved,unspecified,words} from "./companion-event-actions.ts";
+import {completeReport,disavowed,imaginedIncident,nextAction,timeShift,unresolved,unspecified,words} from "./companion-event-actions.ts";
+import {requestedIncidentDetails} from "./companion-disclosure.ts";
+import {privateReport,sensitive} from "./companion-private-report.ts";
 import {performedHandoff} from "./companion-transfer-detail.ts";
 import {calendarParticipant} from "./companion-incident-time.ts";
 
 // A question with one participant missing has two distinct shapes.
 // "Who did I call?" puts a name after the action. "Who taught me?"
 // puts it before. Swap the speakers only for reciprocal descriptions.
-type Form={left:string; right:string; denied:boolean};
+type Form={left:string; right:string; denied:boolean; nobodyOnly?:boolean};
 type Claim={person:string; denied:boolean};
 const contact=/^who did (i|we) (call|phone|ring|text|message|email)(?=$| (?:first|last|about|to|from|for|when|while|after|before|at|during|on|in)\b)/;
 const incoming=/^who (called|phoned|rang|texted|messaged|emailed) (me|us)\b/;
@@ -72,11 +74,11 @@ function forms(q:string) {
   const order=kind===contact || kind===incoming ? /^(first|last)(?=$| (?:about|to|from|for|when|while|after|before|at|during|on|in) )/.exec(remainder)?.[1] : undefined;
   const tail=order ? remainder.slice(order.length).trim() : remainder;
   const add=(before:boolean,base:string,rest="",after="")=>{
-    const form=(verb:string,denied=false,mark=order)=>{
+    const form=(verb:string,denied=false,mark=order,nobodyOnly=false)=>{
       const phrase=[verb,rest].filter(Boolean).join(" ");
       const left=before?"":subject+" "+phrase+" ";
       const right=[before?phrase:"",after,mark].filter(Boolean).join(" ");
-      result.push({left,right:right?" "+right:"",denied});
+      result.push({left,right:right?" "+right:"",denied,nobodyOnly});
     };
     const aux=before || singular?"was":"were";
     if (base==="be" || base==="sit" || base==="stand") {
@@ -98,6 +100,9 @@ function forms(q:string) {
       if (order) form(denial,true,"");
     }
     if (order) {
+      // "Nobody called" also rules out a first or last caller.
+      // An unordered positive report cannot establish that rank.
+      if (before) form(past[base],false,"",true);
       form(order+" "+past[base],false,"");
       form("didn't "+order+" "+base,true,"");
       form("did not "+order+" "+base,true,"");
@@ -151,7 +156,7 @@ function forms(q:string) {
 }
 
 const scope=/^(?:when|while|after|before|during|at|in|on|near|outside|by) /;
-const correction=/^(?:actually|correction),? /;
+const correction=/^(?:(?:actually|correction),? |no, )/;
 const withdrawn=/^(?:(?:i was|we were) (?:mistaken|wrong)|(?:i|we) (?:got (?:it|that) wrong|misremembered|retract that|take (?:it|that) back)|(?:that|it) (?:never happened|was (?:a mistake|a lie|false|incorrect)))$/;
 const unsupported=/\b(?:actually|correction|(?:i|we) meant|(?:sorry|no|wait)(?=,)|claimed|reportedly|nearly|almost|supposedly|heard|misremembered|retracted|take (?:it|that) back|mistake|joking|lied|dream|dreamed|dreamt|pretended|imagined|made (?:it|that) up|going to say|or|but|instead)\b/;
 const staged=/\b(?:script|scene|rehears\w*|fiction|in character|role[- ]?play\w*|(?:assigned|repeating|reciting|reading) (?:my |our |a |the )?lines?|(?:asked|told) to say (?:this|that|it)|(?:was|were) (?:only |just )?(?:acting|(?:doing )?a (?:translation|joke|drill)|my (?:role|line)))\b/;
@@ -226,11 +231,11 @@ function eventLines(lines:readonly string[],i:number,start:string,end:string,kin
   return {text,offset};
 }
 
-function evidence(text:string,original:string,{left,right,denied}:Form):Claim|undefined {
+function evidence(text:string,original:string,{left,right,denied,nobodyOnly}:Form):Claim|undefined {
   if (!text.startsWith(left) || !text.endsWith(right)) return;
   const target=original.slice(left.length,text.length-right.length);
   if (denied ? /^(?:anyone|anybody)$/i.test(target) : /^(?:nobody|no one)$/i.test(target)) return {person:"",denied:true};
-  if (participant(target)) return {person:target.toLowerCase(),denied};
+  if (!nobodyOnly && participant(target)) return {person:target.toLowerCase(),denied};
 }
 
 export function participantInquiry(query:string) {
@@ -258,18 +263,28 @@ export function personQuestion(ask:string) {
   const {options,terms,tail,kind}=action;
   const lead=front?front[1]:"";
   const places=placements(tail,lead);
+  // A call outside a rehearsal can be real. Ignore only the exact
+  // before/after phrase supplied in the question when checking for
+  // performance instructions. Keep it for the occasion match below.
+  const occasion=clean.match(/\b(?:before|after) (?:the|my|our) rehearsal\b/)?.[0];
   const reports=(lines:readonly string[],passage:string)=>{
-    if (!completeReport(lines,passage)) return [];
+    if (!completeReport(lines,passage) || imaginedIncident(normalizeVoice(passage))) return [];
     const retract=lines.length===2 && withdrawn.test(lines[1]);
     if (retract) lines=lines.slice(0,1);
     if (lines.some((s,i)=>unsupported.test(i===0?s.replace(correction,""):s) || disavowed.test(s) ||
-        staged.test(s) || performedHandoff(s))) return [];
+        staged.test(occasion ? s.replace(occasion,"") : s) || performedHandoff(s))) return [];
     const original=passage.normalize("NFKC").replace(/[‘’]/g,"'").replace(/\s+/g," ").trim().split(". ");
     const found:Claim[]=[];
+    const denialOnly=lines[0]?.startsWith("no, ");
     for (let i=0;i<lines.length;i++) {
       let denial=false;
-      for (const {start,end} of places) {
-        const event=eventLines(lines,i,start,end,kind,original[i],terms);
+      // An absolute denial of contact needs no date. Match the
+      // entire statement without stripping any other occasion.
+      const absolute=(kind===contact || kind===incoming) && /\bnever\b/.test(lines[i]);
+      for (const {start,end} of absolute ? [{start:"",end:""},...places] : places) {
+        const stripped=i===0 ? lines[i].replace(correction,"") : lines[i];
+        const event=absolute && !start && !end ? {text:stripped,offset:lines[i].length-stripped.length} :
+          eventLines(lines,i,start,end,kind,original[i],terms);
         if (!event) continue;
         const {text,offset}=event;
         const source=original[i].slice(offset,offset+text.length);
@@ -277,21 +292,53 @@ export function personQuestion(ask:string) {
         for (const form of options) {
           const match=evidence(text,source,form);
           if (match?.denied) denial=true;
-          if (match && !found.some(x=>x.person===match.person && x.denied===match.denied)) found.push(match);
+          if (match && (!denialOnly || match.denied) &&
+              !found.some(x=>x.person===match.person && x.denied===match.denied)) found.push(match);
         }
       }
       if (!denial && unresolved.test(lines[i])) return [];
     }
     return retract ? found.filter(c=>!c.denied).map(c=>({...c,denied:true})) : found;
   };
+  // The selected witness may include a second sentence. A participant
+  // question is no invitation to display someone's private details.
+  // Check after conflict resolution so a hidden rival cannot elect a
+  // different person by elimination.
+  const display=(passage:string)=>{
+    const text=normalizeVoice(passage);
+    if (!requestedIncidentDetails(ask,passage)) return false;
+    // Exclude only the stated setting and object. An invited
+    // condition ("after my sister had surgery") or email remains
+    // subject to the complete actor and setting check above.
+    const rest=[lead,tail].reduce((s,phrase)=>phrase ? s.replace(phrase,"") : s,text);
+    const incidental=kind===message ? rest.replace(/\b(?:got|received) (?:my|our) email\b/,"") : rest;
+    return !privateReport(incidental) && !sensitive.test(incidental);
+  };
   return {ask,terms,
-    matches(lines:readonly string[],passage:string) {
-      return !!unique(reports(lines,passage),()=>"");
+    // Selection has checked the entire account, including disavowals.
+    // A sentence about the caller or their conversation can contain a
+    // separate disclosure. Retain a short logistical continuation only.
+    excerpt(passage:string) {
+      const sentences=passage.split(/(?<=[.!])\s+/);
+      if (sentences.length<2) return;
+      const answers=sentences.filter(s=>unique(reports([...directStatements(s,true,true)],s),()=>"") && display(s));
+      if (answers.length!==1) return;
+      if (sentences.length===2 && answers[0]===sentences[0] &&
+          /^(?:We (?:arranged|agreed|planned) to (?:meet|gather) (?:by|near|at)|(?:I|We) (?:brought|took|carried) home) (?:the|a|an|some) (?:[a-z-]+ ){0,2}[a-z-]+[.!]?$/.test(sentences[1])) return;
+      return answers[0];
     },
-    select<T extends {source:{occurred_at:string};passage:string}>(rows:T[]) {
+    matches(lines:readonly string[],passage:string) {
+      return display(passage) && !!unique(reports(lines,passage),()=>"");
+    },
+    select<T extends {source:{occurred_at:string};passage:string}>(rows:T[],independent:(row:T)=>boolean) {
       const claims=rows.flatMap(row=>reports([...directStatements(row.passage,true,true)],row.passage)
         .map(claim=>({...claim,row})));
-      return unique(claims,c=>c.row.source.occurred_at)?.row;
+      const date=(c:typeof claims[number])=>c.row.source.occurred_at;
+      const row=unique(claims,date)?.row;
+      if (!row || !independent(row) || !display(row.passage)) return;
+      // A dependent denial can veto a statement, but cannot clear a
+      // competing statement to make another participant the winner.
+      if (unique(claims.filter(c=>!c.denied || independent(c.row)),date)?.row===row) return row;
     },
   };
 }

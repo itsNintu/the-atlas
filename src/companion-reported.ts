@@ -1,5 +1,66 @@
 import { normalizeVoice } from "./companion-contract.ts";
 import { directStatements } from "./companion-cues.ts";
+import { relation } from "./companion-bindings.ts";
+import { imaginedIncident } from "./companion-event-actions.ts";
+import { requestedIncidentDetails } from "./companion-disclosure.ts";
+import { privateReport,sensitive } from "./companion-private-report.ts";
+
+// A request for a particular speaker's words at a particular event
+// can be one part of a larger request. Only the enclosing statement
+// identifies who was speaking and when. Read no facts from the quote.
+const said:Record<string,string>={say:"said",shout:"shouted",yell:"yelled",whisper:"whispered",write:"wrote",ask:"asked"};
+const literal=/^(?:“([^“”"«»]+)”|"([^“”"«»]+)"|«([^“”"«»]+)»)$/u;
+const quoted=(text:string)=>literal.exec(text)?.slice(1).find(Boolean);
+export function spokenAt(query:string) {
+  if (query.length>220 || /[\p{C}]/u.test(query)) return;
+  const ask=normalizeVoice(query);
+  const q=/^what did ((?:my|our) ([a-z-]+)) ([a-z]+) ((?:when|after|before|while) (?:i|we) (?:[a-z-]+ ){1,7}[a-z-]+)\?$/.exec(ask);
+  if (!q || !Object.hasOwn(said,q[3]) ||
+      !(relation.test(q[2]) || /^(?:teacher|tutor|coach|trainer|instructor|mentor|supervisor|teammate|manager|guide)$/.test(q[2])) ||
+      /\b(?:or|and|but|not|never|if|instead|dream|imagine|pretend|almost|maybe)\b/.test(q[4])) return;
+  const [,speaker,role,action,setting]=q;
+  const verb=said[action],opening=speaker+" "+verb+" ";
+  const denial=new RegExp("^(?:(?:no|actually|correction), )?"+speaker+" (?:never "+verb+"|did(?:n't| not) "+action+")(?: |$)");
+  const deniedWords=(text:string)=>{
+    const negative=denial.exec(text);
+    if (!negative) return;
+    const tail=text.slice(negative[0].length);
+    const object=tail===setting ? "" : tail.endsWith(" "+setting) ? tail.slice(0,-setting.length-1) : tail;
+    // An explicit denial of speaking can cover the whole occasion.
+    // Quoted words can retract only that version of the statement.
+    if (/^(?:anything|that|it)?$/.test(object)) return "";
+    const value=quoted(object) ?? /^'((?:[^']|(?<=\p{L})'(?=\p{L}))+)'$/u.exec(object)?.[1];
+    if (value && /\p{L}/u.test(value)) return value.replace(/[.!]$/,"");
+  };
+  const words=(text:string)=>{
+    if (!text.startsWith(opening) || !text.endsWith(" "+setting)) return;
+    const quote=quoted(text.slice(opening.length,-setting.length-1));
+    if (!quote || quote.length>96 || !/\p{L}/u.test(quote) || sensitive.test(quote) ||
+        privateReport(text) || imaginedIncident(text) || !requestedIncidentDetails(query,text)) return;
+    return quote.replace(/[.!]$/,"");
+  };
+  return {terms:[role],select<T extends {source:{occurred_at:string};passage:string}>(rows:T[],verified:(row:T)=>boolean){
+    const denials:{through:string;quote:string;verified:boolean}[]=[];
+    const evidence=rows.flatMap(row=>{
+      const text=normalizeVoice(row.passage).replace(/[.!]$/,"");
+      const denied=deniedWords(text);
+      if (denied!==undefined) {
+        denials.push({through:row.source.occurred_at,quote:denied,verified:verified(row)});
+        return [];
+      }
+      // A second version, including one with an unapproved aside,
+      // cannot be made to disappear by trimming it or ranking it last.
+      if (!text.includes(speaker+" "+verb) || !text.includes(setting)) return [];
+      return [{row,quote:words(text)}];
+    });
+    // A dependent denial may veto a report. It cannot choose a rival
+    // by eliminating a competing account from the set of witnesses.
+    const withdrawn=({row,quote}:typeof evidence[number],independent:boolean)=>denials.some(d=>
+      (!independent || d.verified) && row.source.occurred_at<=d.through && (!d.quote || d.quote===quote));
+    const current=evidence.filter(item=>!withdrawn(item,true));
+    if (current.length===1 && current[0].quote && !withdrawn(current[0],false)) return current[0].row;
+  }};
+}
 
 // A request for someone's words is not itself testimony. Recognize only
 // a complete, addressed question. Leave the write-time speech mask intact.

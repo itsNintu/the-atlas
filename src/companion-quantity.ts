@@ -30,6 +30,7 @@ type Measured={
   terms:string[];
   named?:boolean;
   allowDetail?:boolean;
+  denies?:(line:string)=>boolean;
   matches:(s:string,previous:string,original:string)=>boolean;
 };
 
@@ -88,7 +89,25 @@ function measured(ask:string,original:string):Measured|undefined {
     if (extra.test(object) || /^(?:in|on|at|from|before|after|when|during|with|by|to) /.test(object)) return;
     const paid=act==="pay for";
     const statement=new RegExp("^"+who+" (?:had |actually )?"+(paid?"paid ":"spent ")+price+(paid?" for ":" on ")+object+"$");
-    return {terms:tokens(object),allowDetail:true,matches:s=>statement.test(s)};
+    // A denial of a different action or a different expense is not
+    // a correction to this purchase. Keep other correction forms
+    // (including "I was wrong about ...") under the normal veto.
+    const denies=(line:string)=>{
+      const negative=/^(?:(?:no|actually|correction), )?(i|we) (?:did not|didn't|never) (?:(?:actually|ever|really) ){0,2}([a-z]+) (.+)$/.exec(line);
+      if (!negative) return true;
+      const [,speaker,verb,rest]=negative;
+      const tail=rest.replace(/,? after all$/,"");
+      const method=verb==="pay" || verb==="paid" ? "for " : verb==="spend" || verb==="spent" ? "on " : "";
+      if (!method || speaker!==who) return false;
+      // "Paid for a case for the horn" concerns the case. The item's
+      // preposition must belong to the payment, even after a price.
+      const key=method+object;
+      const start=(" "+tail).indexOf(" "+key);
+      if (start<0 || /\b(?:for|on)\b/.test(tail.slice(0,start))) return false;
+      const suffix=tail.slice(start+key.length);
+      return !suffix || /^ (?:and|at|on|in|with|by|before|after|during|when|until|because|but|instead|twice|again)\b/.test(suffix);
+    };
+    return {terms:tokens(object),allowDetail:true,denies,matches:s=>statement.test(s)};
   }
   const sold=sale.exec(ask);
   if (sold && !extra.test(sold[2])) {

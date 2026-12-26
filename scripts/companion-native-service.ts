@@ -320,7 +320,7 @@ export async function companionLifecycle(inference:MemoryInference & {proposals?
 // Count only validated decisions. The outer request counter also includes
 // failed or invalid responses, which cannot earn a passing result.
 type TrialStatus={tokens:{input:number;output:number};failures:number};
-class MeasuredService extends Inference {
+export class MeasuredService extends Inference {
   readonly proposals:ProposalObserver={};
   readonly usage={subscription:0,jev:0,jev_tokens:{input:0,output:0},routing:{areas:0,relationships:0}};
   constructor(private trial:TrialStatus) {super("service");}

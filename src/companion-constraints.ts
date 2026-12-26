@@ -1,3 +1,6 @@
+import { directStatements } from "./companion-cues.ts";
+import { activityFocus } from "./companion-activity-focus.ts";
+import { lacksBearing } from "./companion-event-qualifier.ts";
 import { plainObject, timeShift, words as speechWords, type Check } from "./companion-event-actions.ts";
 import { contrastEvidence } from "./companion-incident-contrast.ts";
 import { categoryItem } from "./companion-event-purchase.ts";
@@ -351,27 +354,6 @@ function unidentified(ask:string,passage:string) {
   return true;
 }
 
-// “I left my scarf” and “my left wrist” do not show which way I
-// turned. Keep the direction in the same clause as the motion.
-const movement=/^(?:what direction|which (?:way|direction)) did (i|we) (turn|head|look|move|run|walk|dive|drive|face|sail|ride|cycle|fly|jump|swim)\b/;
-const motion:Record<string,string>={
-  run:"ran",dive:"(?:dove|dived)",drive:"drove",ride:"rode",fly:"flew",swim:"swam",
-};
-const bearing=/^(?:(?:straight|further|directly|quickly|slightly|a little|hard|sharp|sharply|all the way|off|back|to (?:the|my|our)) ){0,3}(?:right|left|(?:(?:north|south)(?:-?(?:east|west))?|east|west)(?:wards?|bound)?|forwards?|backwards?|around|ahead|straight|uphill|downhill|upstream|downstream|upwards?|downwards?|sideways|clockwise|(?:anti|counter)clockwise|home(?:wards?)?|towards?|away from|in the direction of|back to|(?:up|down|past|through|into|across|along|over|under|onto|to) (?:an?|the|my|our))\b/;
-function lacksBearing(ask:string,passage:string) {
-  const match=movement.exec(ask);
-  if (!match) return false;
-  const [,who,verb]=match;
-  const past=motion[verb]??verb+(verb.endsWith("e")?"d":"ed");
-  const action=new RegExp("\\b"+who+" (?:had |finally |then |[a-z]+ly ){0,2}"+past+" (.*)");
-  const clauses=passage.toLowerCase().replace(/\b(?:straight|right) (?=before|after|then|as|when|while|there|back then)\b/g,"")
-    .split(/[.!?;]|\b(?:but|while|then|and|because|before|after|when)\b/);
-  return !clauses.some(s=>{
-    const rest=action.exec(s)?.[1];
-    return rest && (bearing.test(rest) || /\b(?:towards?|to (?:my|our|the) (?:left|right))\b/.test(rest));
-  });
-}
-
 // Someone may tell us where they sat without identifying a person
 // beside them. The same position can be reported in either order.
 const neighbour=/^who (?:was (?:standing|sitting)|stood|sat) (?:next to|beside|alongside) ((?:(?:my|our) )?[\p{L}-]+)(?=$| (?:at|in|on|for|when|while|during|before|after|by|outside|near) )/u;
@@ -445,6 +427,14 @@ const relativeYear=/\b(?:(?:last|next|this|that|same|previous|following|freshman
 export function missingAnswerDetail(ask:string,passage:string) {
   if (multipart.test(ask)) return false;
   if (missingDescription(ask,passage) || lacksBearing(ask,passage) || missingNeighbour(ask,passage) || incompleteRepair(ask,passage)) return true;
+  // Apply the same veto to an ordinary match and any alternative
+  // proposed for an optional reader. Quoted words cannot supply it.
+  const question=eventDetailQuestion(ask);
+  const focus=question && activityFocus(question);
+  if (focus) {
+    const direct=[...directStatements(passage,true,true)].join(" ");
+    if (!focus(direct,eventWords(direct))) return true;
+  }
   if (exactTime.test(ask)) return !clockTime.test(passage);
   const age=/^(?:how old (?:was|were)|(?:at )?what age (?:did|was|were))\b/.test(ask);
   if (!age && !/^(?:in )?(?:what|which) year (?:did|was|were|had)\b/.test(ask)) return false;
@@ -675,7 +665,12 @@ export function unsupportedDetail(question:Question,active:readonly string[],sel
   const root=(w:string)=>roots.get(w)??eventWord(w);
   const equivalent=source && terms.length>1 ? transferWord(ask,source) : undefined;
   const stated=equivalent && ask.split(" ").filter(word=>word===equivalent).length===1 ? equivalent : undefined;
-  const supported=(w:string)=>words.has(root(w)) || w===stated || !!source?.transaction?.includes(w);
+  // A verified description on the action can identify what was
+  // used. Repeating only the category in a second report supplies no
+  // missing detail. Keep repeated terms elsewhere in the scene literal.
+  const category=source?.check.describes;
+  const described=category && ask.split(" ").filter(w=>w===category).length===1 ? category : undefined;
+  const supported=(w:string)=>words.has(root(w)) || w===stated || w===described || !!source?.transaction?.includes(w);
   const has=(w:string)=>w.includes("-") ? w.split("-").every(supported) : supported(w);
   const anchors=[...new Set(roots.values())].filter(w=>words.has(w));
   const when=/\b(before|after) (.+)$/u.exec(ask);

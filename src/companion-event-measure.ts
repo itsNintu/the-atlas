@@ -169,6 +169,17 @@ const measuredTail=new RegExp(" for (?:"+modifier+" )?(?:"+duration+"|"+distance
 const observation=/^(?:(?:it|they) came (?:with|out)|(?:i|we) got an?|(?:i was|we were) ready to) [a-z -]{2,65}[.!]?$/;
 const reaction=/^(?:it was|i was|we were|(?:i|we) felt) (?:very |really |so )?(?:sunny|warm|cold|nice|fun|beautiful|tired|exhausted|relieved|happy|proud)(?: by then)?[.!]?$/;
 
+// A physical condition of a possession or custody of a document can
+// follow the measurement. A payment by a relative, a second amount
+// or a qualification of what a document says can change the answer.
+const condition=/^(?:my|our) (?:[a-z-]+ ){1,3}(?:was|were) (?:still |really |very )?(?:wet|dry|soaked|damp|muddy|dirty|clean|warm|cold|hot|frozen|dusty|heavy|light|torn|stained|scratched)[.!]?$/;
+const custody=/^(?:my|our) ([a-z-]+) (?:still )?(?:has|had|kept|held|saved|filed|stored|carried) (?:the|my|our) (?:receipt|invoice|ticket|slip|voucher|confirmation|certificate|paperwork|documents?)[.!]?$/;
+function incidentalState(line:string) {
+  if (!incidental(line) || modifies.test(line.split(/ (?:was|were) /,1)[0])) return false;
+  const holder=custody.exec(line);
+  return condition.test(line) || !!holder && relation.test(holder[1]);
+}
+
 // Check the complete original, including a possible qualification after
 // the answer. Only an incidental observation may follow it. In that case
 // disclose just the exact first sentence and label it as an excerpt.
@@ -178,7 +189,7 @@ export function standaloneMeasure(passage:string,first:string,next?:string) {
   const line=normalizeVoice(next);
   const other=/^(?:i|we) ([a-z -]{3,76})[.!]?$/.exec(line);
   if (other && followOn(normalizeVoice(first),other[1])) return true;
-  return reaction.test(line) || observation.test(line) && !unresolved.test(line) && !qualification.test(line) &&
+  return incidentalState(line) || reaction.test(line) || observation.test(line) && !unresolved.test(line) && !qualification.test(line) &&
     !correction.test(line) && !disclaimedReason(line) &&
     !/\b(?:and|another|double|half|twice|lying|acting|seconds?|minutes?|hours?|miles?|dollars?|amount|figure|number|count)\b/.test(line);
 }
