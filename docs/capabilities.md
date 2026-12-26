@@ -1,5 +1,22 @@
 # Capability map
 
+## Hosted connections
+
+[Start in Atlas](https://atlas.creator.gg/connect) · [App setup](hosted.md) · [Authorization contract](contract.md#hosted-connections)
+
+| Surface | Available | Boundary |
+| --- | --- | --- |
+| Hosted notebook | Opt in, save, review processing and learned counts, retry failures, correct and withdraw. | One audience per notebook. Personal sharing requires existing grants. Original text expires under retention. |
+| ChatGPT and Claude web | One remote MCP endpoint with OAuth discovery, consent, PKCE, revocation, optional renewal and current citations. | Custom apps only. No chat capture, transcript import, marketplace listing or tool-initiated writes. |
+| Memory lookup | Search, fetch and recall from selected readable spaces, with signed-in citations. | Lexical ranking over bounded candidates. Excludes unsupported, disputed, historical, guest and private companion material. |
+| Connected apps | See the selected agent, spaces, last use and expiry. Disconnect an app or sign out. | A recipient can retain previously returned evidence. Every new read requires a live Creator session. |
+
+The deployed product uses the hosted Worker and Durable Object as its only memory service.
+Local clients retain credentials and delivery state. The executable SQLite test fixtures and
+optional reader experiments below are for development. [Worker rehearsal](../tests/worker-hosted.ts)
+exercises the deployed bundle in isolated storage with synthetic external services.
+Testing the callbacks in that environment does not establish a connection to a personal account.
+
 ## Companion support in this checkout
 
 [Run the local example or connect a host](companion.md). The companion extension is
@@ -214,6 +231,8 @@ Connected devices still require installation and explicit enrollment.
 
 ## Remote MCP adapter
 
+The following machine bearer profile is separate from [hosted app OAuth](#hosted-connections).
+
 `POST /mcp` is a stateless Streamable HTTP endpoint returning JSON. Each tool call goes through
 the same authorization and admission rules as the REST API. A bound agent comes from the
 credential. With an enrolled connector or automatic capture header the tools are read-only
@@ -226,7 +245,7 @@ audience, user messages are `mcp:user:unknown`. An agent name or environment all
 cannot authorize owner attribution. Protected companion hosts must verify the person and use
 the [server mapping](contract.md#companion-hosts). Only the protected owner can edit an
 owner message through MCP.
-The legacy caller owns retries and has no client outbox. There is no MCP OAuth or use-feedback
+The legacy caller owns retries and has no client outbox. This profile has no use-feedback
 tool. See [MCP tests](../tests/mcp.test.ts) and [local relay tests](../tests/transient.test.ts).
 
 ## Fresh recall latency and general compact HTTP projection
@@ -310,6 +329,13 @@ are retained historical custody, not active-brain rows; SQL deletion is not a cl
 provider-log, SSD or consumer-copy forensic erasure.
 
 ## Sustained selective dreaming with native Luna and JEV
+
+The hosted reconciliation prompt offers dispositions per candidate. Source authority
+determines when Luna can qualify a historical start, retire a duplicate or propose
+a later change. Losing sibling evidence during packing removes permission to retire a
+representation. Server-side validation remains mandatory. [Synthetic tests](../tests/curation-frames.test.ts)
+exercise valid handovers and rejected unsupported choices. The change affects new
+decisions only. A live failure-rate improvement has not been measured.
 
 Atlas calls OpenAI directly over OAuth HTTP/SSE or the Responses API.
 On a Linux cloud machine, `THE_ATLAS_OPENAI_ROUTE=subscription` selects a

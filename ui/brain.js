@@ -343,6 +343,7 @@
     $("processing").textContent=`${pending} awaiting / processing · ${failed} failed · ${state.note}`;
     const block=$("connector-state"),stats=el("ul");
     const identity=state.client_id?`${state.client_id} · Enrolled`:`${state.agent_id} · Legacy`;
+    $("machine-guide").hidden=!!humanSession;
     const latest=state.last_accepted_at?`Latest intake ${state.last_accepted_at}`:"No current intake in this view";
     const values=[[pending,"waiting"],[count("succeeded"),"completed"],[count("skipped"),"skipped"],
       [failed,"failed"],[count("cancelled"),"cancelled"]];
@@ -354,6 +355,12 @@
   }
   function reviewControl(id){
     const panel=el("details",undefined,"review");
+    if(humanSession){
+      const link=el("a","Open protected citation");
+      link.href="/connect?"+new URLSearchParams({source:id,agent});
+      panel.append(el("summary","Review this citation"),link,el("p","You can correct or withdraw messages from your own notebook.","muted"));
+      return panel;
+    }
     panel.append(el("summary","Review, correct or forget"));
     panel.append(el("p","Run this in your Atlas checkout. Set ATLAS_FILE and ATLAS_STATE to this client’s credential file and state folder."));
     // Only locally generated UUIDs may enter a command. Neither the label nor
@@ -408,6 +415,8 @@
   function loggedOut() {
     token="";agent="";humanSession=null;resetAgent();$("error").textContent="";
     $("token").value="";$("agent").value="default";
+    $("disconnect").removeAttribute("aria-describedby");
+    $("machine-guide").open=false;$("machine-guide").hidden=true;
     document.querySelector(".snapshot-info").open=false;
     $("workspace").hidden=true;$("account-panel").hidden=true;$("connect").hidden=false;$("disconnect").hidden=true;
     $("account-name").textContent="";$("agents").replaceChildren();$("identity").textContent="";
@@ -420,6 +429,7 @@
       if(!r.ok)throw Error(s.error?.message||"Sign-in could not be restored. Try again.");
       if(!s.authenticated)return;
       humanSession=s;logoutPending=false;token="";$("connect").hidden=true;$("disconnect").hidden=false;$("disconnect").textContent="Sign out";$("account-panel").hidden=false;
+      $("disconnect").setAttribute("aria-describedby","sign-out-note");
       $("account-name").textContent=`${s.account.workspace_name} / ${s.account.user_id}`;
       $("agents").replaceChildren(...s.agents.map(a=>{const o=el("option",`${a.name} / ${a.agent_id}`);o.value=a.agent_id;return o;}));
       $("agent-picker").hidden=!s.agents.length;$("onboarding").hidden=!!s.agents.length;

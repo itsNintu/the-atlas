@@ -40,7 +40,7 @@ The starting revision `0b7ad3b` passed 253 tests with 2,795 assertions on Bun 1.
 
 Both Claude manifest validators passed in strict mode. The directory check advises a listing icon, network host declaration and published installation line. The deployment origin is selected locally and the release is unpublished. Paradev validated the review package without errors in normal mode. Strict release validation needs a matching release tag.
 
-Use a clean trusted source tree and the [pinned Bun shell](connectors.md#first-ten-minutes). Keep local service and model settings out of the test environment.
+Use a clean trusted source tree and the [pinned Bun shell](connectors.md#development-smoke-test). Keep local service and model settings out of the test environment.
 
 ```sh
 bun install --frozen-lockfile

@@ -1,4 +1,9 @@
-# Quickstart: an agent's complete memory loop
+# Quickstart
+
+Start with [the hosted workspace](hosted.md) to connect an app, write a message or
+inspect a memory. All production processing happens there.
+
+## Developer exercise for the source and project APIs
 
 Run these from the repository root using a supported Bun runtime. No private services are required.
 The CLI prints JSON and reads JSON files or stdin. Use `--credential-file FILE`, `--url URL`, and

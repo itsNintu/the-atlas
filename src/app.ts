@@ -1,5 +1,8 @@
 import { booleanSetting, setting } from "./config.ts";
 import { BrowserAuth } from "./browser-auth.ts";
+import { ConnectorOAuth } from "./connector-oauth.ts";
+import { HostedMcp } from "./hosted-mcp.ts";
+import { HostedConnections } from "./hosted-connections.ts";
 import { browserSignInError } from "./browser-signin-error.ts";
 import { Memory } from "./memory.ts";
 import { repairPlan, repairReconciliation } from "./memory-repair.ts";
@@ -83,9 +86,14 @@ export class App {
       const u = new URL(request.url),
         method = request.method,
         path = u.pathname;
+      const hosted = u.origin === "https://atlas.creator.gg";
+      if (hosted && method === "GET" && path === "/") {
+        status = 302;
+        return new Response(null, {status, headers: {Location: "/connect", "Cache-Control": "no-store"}});
+      }
       // Deliberately exact: no arbitrary file/directory serving for brand assets.
-      if (method === "GET" && ["/", "/ui.js", "/style.css", "/brain", "/brain.js", "/brain.css", "/brand.css", "/brand/creator-labs-white.svg", "/brand/SpaceGrotesk-variable.ttf", "/brand/IBMPlexMono-Regular.ttf", "/brand/IBMPlexMono-Medium.ttf"].includes(path)) {
-        const name = path === "/" ? "index.html" : path === "/brain" ? "brain.html" : path.slice(1);
+      if (method === "GET" && ["/", "/inspector", "/ui.js", "/style.css", "/brain", "/brain.js", "/brain.css", "/connect", "/connect.js", "/connect.css", "/brand.css", "/brand/creator-labs-white.svg", "/brand/SpaceGrotesk-variable.ttf", "/brand/IBMPlexMono-Regular.ttf", "/brand/IBMPlexMono-Medium.ttf"].includes(path)) {
+        const name = path === "/" || path === "/inspector" ? "index.html" : path === "/brain" || path === "/connect" ? path.slice(1)+".html" : path.slice(1);
         const asset = this.assets?.[name] ?? readFileSync(new URL(`../ui/${name}`, import.meta.url));
         return new Response(
           typeof asset === "string" ? asset : new Blob([asset as any]),
@@ -116,11 +124,26 @@ export class App {
           schema_version: SCHEMA_VERSION,
           request_id,
         });
+      if (path === "/auth/connections" || path.startsWith("/auth/connections/")) {
+        const response = await new HostedConnections(this.memory, this.browserAuth, new ConnectorOAuth(this.browserAuth)).route(request);
+        status = response.status; return response;
+      }
       if (path.startsWith("/auth/")) {
         const response = await this.browserAuth.route(request); status = response.status; return response;
       }
-      // Remote MCP adapter; bearer agent credentials only, never browser cookies.
+      if (path.startsWith("/.well-known/") || path.startsWith("/oauth/")) {
+        const response = await new ConnectorOAuth(this.browserAuth).route(request);
+        status = response.status; return response;
+      }
+      // Neither MCP transport accepts browser cookies as a bearer credential.
       if (path === "/mcp") {
+        if (hosted) {
+          const oauth = new ConnectorOAuth(this.browserAuth);
+          if (!request.headers.has("authorization") || oauth.isToken(request)) {
+            const response = await new HostedMcp(this.memory, oauth).fetch(request);
+            status = response.status; return response;
+          }
+        }
         const response = await this.mcp.fetch(request); status = response.status; return response;
       }
       if (!path.startsWith("/v1/")) fail(404, "not_found", "Route not found");

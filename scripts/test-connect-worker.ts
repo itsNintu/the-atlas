@@ -14,6 +14,7 @@ import {control,manage} from "../plugins/atlas-memory/scripts/controls.ts";
 import {lab,first,at,question} from "../tests/connect-lab.ts";
 import {workerAudience,workerEpisode} from "../tests/worker-companion.ts";
 import {syntheticProviders} from "../tests/native-provider-fixture.ts";
+import {workerHosted} from "../tests/worker-hosted.ts";
 
 const options=process.argv.slice(2),marker=options.indexOf("--hosts");
 const hosts=marker>=0?options.splice(marker).slice(1):undefined;
@@ -44,6 +45,7 @@ const directory=join(home,"storage");
 const modules:string[]=[];
 function prepare(){
   mkdirSync(directory,{mode:0o700});
+  mkdirSync(join(home,"hosted"),{mode:0o700});
   const files=readdirSync(output);
   assert.ok(files.includes("cloudflare.js"),"Run bun run build:cloudflare first");
   const bundle=readFileSync(join(output,"cloudflare.js"),"utf8");
@@ -57,7 +59,7 @@ function prepare(){
   assert.ok(modules.length>=12);
 }
 
-async function serve(importing:boolean,listen=0,fixturePort?:number,owners?:string){
+async function serve(importing:boolean,listen=0,fixturePort?:number,owners?:string,hosted=false){
   assert.ok(!importing||!fixturePort);
   // There is no network service beyond this single loopback test responder.
   // The reserved .invalid names cannot point to a configured production base.
@@ -79,7 +81,7 @@ async function serve(importing:boolean,listen=0,fixturePort?:number,owners?:stri
       services=[
         (name="internet",network=(allow=[],deny=["0.0.0.0/0","::/0","unix","unix-abstract"])),
         ${fixturePort?'(name="provider",external=(address="127.0.0.1:'+fixturePort+'",http=())),':''}
-        (name="disk",disk=(path="storage",writable=true)),
+        (name="disk",disk=(path="${hosted?"hosted":"storage"}",writable=true)),
         (name="fixture",worker=(
           modules=[${modules.join(",")}],
           globalOutbound="${fixturePort?"provider":"internet"}",
@@ -90,7 +92,7 @@ async function serve(importing:boolean,listen=0,fixturePort?:number,owners?:stri
           durableObjectStorage=(localDisk="disk")
         ))
       ],
-      sockets=[(name="http",address="127.0.0.1:${listen}",http=(),service="fixture")]
+      sockets=[(name="http",address="127.0.0.1:${listen}",http=(${hosted?'forwardedProtoHeader="X-Forwarded-Proto"':''}),service="fixture")]
     );`;
   writeFileSync(join(home,"server.capnp"),body,{mode:0o600});
   const child=Bun.spawn([runtime.default,"serve","--control-fd=1","server.capnp"],{
@@ -376,8 +378,9 @@ try{
     }finally{for(const c of opened)c.close();await host.stop()}
   }
   const alarm=await alarms(firstRun.port,a.c,b.c,f,legacyToken,other.c);
+  const hosted=await workerHosted(port=>serve(false,0,port,undefined,true));
   console.log(JSON.stringify({ok:true,workerd:runtime.version,compatibilityDate,configuredDate:config.compatibility_date,
-    tables,storage:"local Durable Object SQLite",reopens:4,alarm,
+    tables,storage:"local Durable Object SQLite",reopens:4,alarm,hosted,
     checks:["migration","batch_replay","manual_mcp","enroll","capture","edit","grant_change","job_cancellation","reauthorize","erase_session",
       "revoke","isolation","recall","confirm","correction","withdrawal","stale_revision","sources"],
     scope:"Synthetic loopback requests and local storage with programmed HTTP responses. No live provider or deployment."}));

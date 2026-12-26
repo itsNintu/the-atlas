@@ -1,14 +1,22 @@
 # Current project context
 
-## 2026-12-26 Companion release and cross-agent learning
+## 2026-12-26 Hosted workspace and custom apps
 
-The hosted service runs the Companion and Connect release at
-[atlas.creator.gg](https://atlas.creator.gg/brain). The [release record](docs/connector-evidence.md#hosted-service-verification)
-distinguishes service checks from activation of a specific client.
-Cloudflare uses its configured direct API provider. The separate Linux
-installation uses read-only subscription OAuth and JEV. A host needs
-an enrolled binding to the same workspace as the other clients whose
-shared facts it should receive. The two installations do not synchronize.
+The product has one hosted destination, [Atlas](https://atlas.creator.gg/connect).
+Use [the hosted guide](docs/hosted.md) for onboarding and [the contract](docs/contract.md#hosted-connections)
+for the exact browser, notebook and delegated OAuth boundaries. Cloudflare runs the
+only production writer and worker. Operators maintain direct JEV and OpenAI API
+credentials there. Keep subscription sign-ins on their owning machine. A local
+client may hold a private credential file or a pending delivery queue.
+Do not install another Atlas service, synchronize brains or replay old history.
+
+Use `bun run build:cloudflare` followed by `bun run test:connect-worker` to verify
+the bundle in isolated storage. The test drives both supported web callbacks,
+two notebook jobs, a restart, correction, withdrawal, disconnection and logout.
+It uses synthetic identities and authored provider responses. `bun run test:hosted-ui`
+covers the dashboard on desktop and mobile. Live app activation is separate.
+
+## Earlier Companion release and cross-agent learning
 
 Two private-message profiles passed the [Hermes checks](docs/connector-evidence.md#private-messages-through-hermes).
 The adapter verifies the sender, chat and absence of a thread before

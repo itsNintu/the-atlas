@@ -1,7 +1,7 @@
 # Contract: REST v1 / SQLite schema 2 (source/fact schema-1 semantics retained)
 
-This alpha intentionally exposes a small, explicit contract. IDs are opaque strings. Public JSON uses
-snake_case, UTC RFC3339 timestamps, and a generated `request_id` (except static assets). Successful
+This alpha exposes a bounded contract. IDs are opaque strings. The REST API under `/v1` uses
+snake_case, UTC RFC3339 timestamps and a generated `request_id`. Successful
 responses carry `api_version:"v1"`; validation/access failures have:
 
 ```json
@@ -57,7 +57,7 @@ Creator logout request, clears cookies and returns `{ok:true,creator_revocation}
 `unconfirmed` external revocation is not retried automatically. Auth responses use no-store and
 no-referrer. Browser mutations require the exact Atlas Origin and compatible fetch metadata.
 
-Browser API access is limited to `GET /v1/me` and `POST /v1/memory/graph`; the graph includes
+Browser access under `/v1/` is limited to `GET /v1/me` and `POST /v1/memory/graph`; the graph includes
 its own evidence, so no additional evidence endpoint is needed. `/v1/status` is excluded because
 its provider diagnostics are global. A supplied Authorization header always uses the original
 bearer path; an invalid bearer never falls back to cookies. Browser actors are explicitly read-only
@@ -90,6 +90,89 @@ Hosted release acceptance on 17 November 2026 verifies actual native Platform si
 existing-owner binding, independently isolated first Atlas entry, session/logout and unchanged
 machine authorization. This is the existing active connected Platform administrator membership
 contract, not an undocumented OpenID provider or the separate free-email profile identity.
+
+## Hosted connections
+
+The production origin is `https://atlas.creator.gg`. Its root leads to `/connect`.
+The read-only graph is at `/brain` and the advanced machine inspector is at `/inspector`.
+The fixed `target=connect` and `target=oauth` sign-in continuations return to the
+dashboard and an existing ten-minute consent flow respectively. No caller-specified
+return URL is followed. See [the app guide](hosted.md) for the UI flow.
+
+### Account and notebook
+
+- `GET /auth/connections` returns authentication state and, when signed in, workspace name,
+  readable agents and scopes, app grants, coarse worker readiness and the latest 20 entries.
+  Use `?before=` with the returned `next_cursor` for older messages. The cursor belongs to
+  that author and reset generation. Refresh if the anchor changed. The signed-in
+  response includes a nonsecret `view_context` bound to the active session.
+  Echo it in `X-Atlas-View-Context` on every dashboard mutation. The dashboard also
+  sends it on subsequent reads and logout. A stale tab receives
+  `403 browser_view_changed` and clears drafts before a new workspace is displayed.
+  The header alone cannot authorize a request.
+- `POST /auth/connections/enable` accepts only `{sharing:"private"|"personal"}`. Provisioning
+  is explicit and atomic. Atlas creates one random notebook agent in the account's workspace,
+  links it only to this identity and grants its own private scope read, write and delete.
+  Its dedicated non-admin credential has a discarded random preimage. It can finish queued
+  work across a browser logout. No bearer is returned. The account's human principal keeps
+  its original permissions. Existing explicit bindings compare only their external agents.
+  The owner of an existing notebook cannot be rebound to a new workspace.
+- Choosing Personal additionally requires an explicitly linked agent with all three
+  actions on its own and personal spaces. Atlas records that exact principal and rechecks
+  the binding and grants for the life of the notebook. Personal entries carry shared
+  visibility and private entries carry private visibility. No operation grants Business
+  or changes the audience of an existing notebook.
+- `POST /auth/connections/save` accepts `{id,text,revision}`. Start with a lowercase
+  UUIDv4 and revision 1, then increment on each edit. The author supplies one genuine
+  message of up to 4,000 UTF-16 code units. Atlas rejects machine notifications and
+  redacts recognized credentials. The server supplies role, attribution, thread, audience
+  and source identities. The reserved `atlas-notebook` client has its own evidence roots.
+  Accepting a message enqueues ordinary digestion. Replay of the same current text and
+  revision is safe. An edit removes previous support before new processing.
+- `POST /auth/connections/withdraw` and `/retry` take the current `{id,revision}`.
+  Withdrawal is terminal for this ID and purges stored message text across revisions.
+  Retry requires a current retriable job and unexpired text. Saves and retries together
+  allow 30 submissions per minute per notebook. Withdrawal remains available at this limit.
+  The ordinary retention pass expires terminal notebook text, including skipped,
+  cancelled and failed work. Active jobs keep their input until processing finishes.
+  Older reset generations never resume processing or reappear in the notebook.
+- `GET /auth/connections/source?agent=…&id=…` rechecks current owner-visible evidence.
+  The response contains the current claim and up to 20 source roles and dates.
+  The link itself confers no access. `POST /auth/connections/disconnect` takes one app
+  grant `{id}` and deletes the matching token family only for the current owner.
+- These routes require the canonical HTTPS origin and a live Creator browser session
+  except for anonymous authentication state. Reject Authorization headers, foreign
+  fetch metadata and cross-origin requests. POST requires JSON and exact Origin.
+  Browser actors retain the existing Store and `/v1` write prohibitions.
+
+### Delegated MCP reads
+
+Unauthenticated POST to `/mcp` challenges with `WWW-Authenticate` pointing to
+`/.well-known/oauth-protected-resource/mcp`. Resource and authorization server
+metadata are also at `/.well-known/oauth-protected-resource` and
+`/.well-known/oauth-authorization-server`. The resource is the exact production
+`/mcp` URL. Only the registered web callbacks for ChatGPT and Claude can receive a code.
+
+Public clients register via `POST /oauth/register` with an exact redirect list,
+authorization code flow and no token endpoint authentication. `GET /oauth/authorize`
+requires S256 PKCE. Atlas binds the review to an HttpOnly flow cookie, single-use
+nonce and signed-in Creator identity. Consent selects one agent and a nonempty subset
+of readable memory scopes. Redirects include the issuer and preserve the supplied state.
+Code exchange at `POST /oauth/token` requires the same client, redirect, audience
+and verifier. The code expires within two minutes. `atlas.read` grants at most one
+hour of access per token. Explicit `offline_access` allows up to 2,048 rotating
+renewals, bounded by the original live Creator session. Replay of a consumed proof
+during its lifetime revokes that family. `POST /oauth/revoke` accepts a matching
+client and access or refresh token. Only token digests are stored.
+
+OAuth access tokens authorize `search({query})`, `fetch({id})` and `recall({query})`.
+The server supports legacy initialization and stateless discovery. Every result
+requires live membership, the original mapping, grants, consent and supported
+current evidence at handoff. Search returns up to ten references, recall up to
+five documents and fetch one document. App tools cannot provide a different agent
+or scope, write a message, set owner headers or read historical source text.
+Browser cookies alone never authorize the MCP endpoint. User messages can be
+added in the notebook or captured by an independent attested agent.
 
 ## Authorization
 
@@ -202,8 +285,8 @@ operation; inspect current source/job state rather than assuming it remains curr
 ## Versioning boundary
 
 Schema user_version rejects newer data. Schema 1 upgrades additively to schema 2 with original source/fact/credential identities retained; the dreaming serving-index extension is additive within schema 2. Offline pre-upgrade backup is the rollback boundary. Restoring old source over a newly indexed DB is not a safe writer rollback: new triggers invoke the registered index function. Restore the stopped full DB backup instead. Future migrations need fixture backups and rollback tests. REST contract changes must be explicit.
-The remote MCP adapter at `POST /mcp` is an in-process client of this API with bearer agent
-credentials. Enrolled connectors have read-only MCP tools. Local stdio additionally enforces
+The machine profile at `POST /mcp` is an in-process client of this API with bearer agent
+credentials. The [hosted OAuth profile](#hosted-connections) has its own read-only tools. Enrolled connectors have read-only MCP tools. Local stdio additionally enforces
 short-lived per-session consent. For a legacy agent with manual writes, `remember` and `forget`
 use the same synchronous event handler and grant checks as `POST /v1/events`. Each tool call
 commits atomically. Unknown user authorship cannot establish owner identity. Filter complete
@@ -215,7 +298,7 @@ message. The revision must advance, and the live first part must still own the s
 root, announce the matching part count and agree on speaker, thread and source time.
 Deleting the whole message remains terminal. Connect clients use fresh part numbers.
 The legacy event path reserves the `mcp` client and `mcp:`, `mcp-v1:` and `mcp-v2:` roots for the manual
-adapter. Only explicit legacy parent references can resolve to other sources. They must
+adapter. It also reserves the `atlas-notebook` client and corresponding roots for the signed notebook. Only explicit legacy parent references can resolve to other sources. They must
 identify a single lineage under the same principal. A generated ID never resolves to another
 event by label. Historical cross-principal aliases block mutation pending review.
 Use an enrolled `peer_message` with a verified sender for new inter-agent communication.

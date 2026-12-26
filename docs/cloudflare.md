@@ -6,12 +6,35 @@
 - Cloudflare Worker: `the-atlas`
 - Durable Object binding/class: `ATLAS_DURABLE_OBJECT` / `AtlasDurableObject`
 - Durable Object name: `atlas-production-v1`
-- Storage: one SQLite-backed Durable Object; no Convex project and no Creators database
+- Knowledge storage uses one SQLite-backed Durable Object. Identity is checked through the Creator broker.
 - Scheduling: Cloudflare cron every minute plus Durable Object alarms for pending work
 - Account: the existing Atlas-authorized Cloudflare account (`wrangler whoami` identifies it)
 
 The Worker preserves the existing Atlas API and bundled graph/dashboard. The Durable Object is
 the single writer. Do not run the WSL writer against the production brain after cutover.
+
+### Hosted connections
+
+Use [the primary hosted workspace](https://atlas.creator.gg/connect). The app login
+broker establishes identity. Atlas stores knowledge only in its own Durable Object.
+`/mcp` handles OAuth app requests and enrolled machine clients with separate tool sets.
+No desktop process, local inference service or second brain participates in the
+hosted notebook and app workflow. The Worker uses a direct, dedicated OpenAI API
+project and JEV. A ChatGPT subscription is separate from that API project.
+
+After a release verify the actual `/connect` assets, protected-resource and issuer
+metadata, unauthenticated challenge, both approved registration callbacks and
+redirect to Creator sign-in. Stop before entering a personal account. The
+`test:connect-worker` suite verifies the rest in isolated storage with synthetic
+identity and provider responses, including a restart with live grants and a
+newly learned claim. Never use production messages for a synthetic rehearsal.
+
+From the matching checkout, run `bun run check:hosted` to compare public assets,
+challenge and discovery metadata. Run `bun run check:hosted --registration` once
+for a release check that also creates two public client registrations and
+short-lived sign-in transactions. It stops at the Creator redirect, never uses a
+personal account, and reports only check names. These checks target production
+and are deliberately separate from the isolated test suite.
 
 ### Atlas Connect v1
 
@@ -63,7 +86,7 @@ jobs. Keep subscription credentials on the machine where the user signed in.
 
 ## Release
 
-Run from the repository in WSL with a Node runtime supported by Wrangler:
+Run from a verified release checkout on the deployment machine using the pinned Bun runtime.
 
 ```sh
 bun install --frozen-lockfile

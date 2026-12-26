@@ -1,6 +1,7 @@
 import { maskedPreview } from "../plugins/atlas-memory/scripts/redaction.ts";
 import {Review,type Reader} from "./companion-reader.ts";
 import { Store, id, now, hash, canonical, type Actor } from "./store.ts";
+import { notebookAccess } from "./notebook-schema.ts";
 import { CONNECT_PROTOCOL, authorizeJobWrite, connectorEvent, connectorPolicy, permittedJobs, requireEpoch } from "./connector.ts";
 import { declaredLinks, declaredParent, effectScopes, eventVisibility, sourceInScope } from "./event-effects.ts";
 import { stalePart, retirePriorParts, purgeRetiredParts } from "./connector-parts.ts";
@@ -332,6 +333,8 @@ export class Memory {
         "Credential must be server-bound to the requested agent",
       );
     const allowed = [own(b.agent_id), "user:alex", "business:alex"];
+    if (b.agent_id.startsWith("notebook-") && !notebookAccess(this.store, a.id))
+      fail(403,"memory_grant_required","Notebook access is no longer available");
     const scopes = this.store
       .all(
         "SELECT scope FROM memory_grants WHERE principal_id=? AND action=?",
@@ -360,17 +363,19 @@ export class Memory {
   }
   // Shared synchronous event endpoint. The manual MCP adapter can commit
   // all parts in one transaction without crossing an await between them.
-  recordEvent(a:Actor,body:any,key:string,requestId:string,proof?:string|null,origin?:"mcp"){
+  recordEvent(a:Actor,body:any,key:string,requestId:string,proof?:string|null,origin?:"mcp"|"notebook"){
     const event=connectorEvent(this.store,a,body,proof);
     return this.store.write(a,key,"POST /v1/events",body,requestId,
       ()=>this.eventAccess(a,event),()=>this.event(a,body,proof,origin));
   }
-  event(a: Actor, body: any, proof?:string|null, origin?:"declared"|"mcp") {
+  event(a: Actor, body: any, proof?:string|null, origin?:"declared"|"mcp"|"notebook") {
     const b = connectorEvent(this.store,a,object(body),proof);
     this.eventAccess(a,b);
     const client_id = text(b.client_id, "client_id", 128),
       event_id = text(b.event_id, "event_id", 512),
       revision = integer(b.revision, "revision", 1, 2147483647);
+    if ((client_id==="atlas-notebook") !== (origin==="notebook"))
+      fail(403,"connector_denied","Notebook messages require a signed-in author");
     if(event_id.startsWith("owner-edit:")&&origin!=="declared")
       fail(403,"connector_denied","Use the owner controls for declared statements");
     if (!["upsert", "delete"].includes(b.operation))
@@ -534,7 +539,8 @@ export class Memory {
         (old && old.role !== "user" && parse(old.causal_json).length > 0));
 
       if(!direct){
-        if(client_id==="mcp"||[...retainedCausal,...inputRoots,...resolvedRoots].some(root=>/^(connect|mcp|mcp-v1|mcp-v2):/.test(root)))
+        if(client_id==="mcp"||[...retainedCausal,...inputRoots,...resolvedRoots].some(root=>
+          /^(connect|mcp|mcp-v1|mcp-v2):/.test(root) || origin!=="notebook" && root.startsWith("atlas-notebook:")))
           fail(403,"connector_denied","Protected source identity");
         if(this.store.one(`SELECT 1 FROM json_each(?) p CROSS JOIN memory_roots r ON r.root_id=p.value
           LEFT JOIN memory_events e ON e.id=r.owner_event_pk WHERE r.workspace_id=?
@@ -615,7 +621,7 @@ export class Memory {
       );
       for (const source of sources)
         this.store.run("INSERT INTO memory_source_references VALUES (?,?)",pk,source);
-      if (b.protocol === CONNECT_PROTOCOL)
+      if (b.protocol === CONNECT_PROTOCOL || origin==="notebook")
         this.store.run("INSERT INTO memory_event_controls VALUES(?,?)",pk,b.metadata.visibility);
       // A manual conversation grants no permission to publish a profile.
       // Fix the audience before any worker can see the source, even when
@@ -978,6 +984,8 @@ export class Memory {
     if (!j) fail(404, "not_found", "Current memory job not found");
     assertCurrentJobEpoch(this.store, j.reset_epoch);
     if (automaticStatusNotification(j)) fail(409, 'automatic_status_notification', 'Automatic status/delivery notification events cannot be retried');
+    if (j.client_id==="atlas-notebook" && j.content===null)
+      fail(409, "job_not_retryable", "Replace the expired message to process it again");
     if (!["failed", "retry"].includes(j.status))
       fail(409, "job_not_retryable", "Only failed/retry jobs can be retried");
     this.store.run(
@@ -2705,8 +2713,19 @@ export class Memory {
                  '{"type":"automatic_status"}', '{"type":"automatic_status","conversation_audience":"agent"}',
                  '{"type":"automatic_status","conversation_audience":"thread"}'
                ))))
-             AND (status IN ('processed','superseded','deleted') OR (status='captured' AND role='tool'))
-             AND NOT EXISTS(SELECT 1 FROM memory_jobs j WHERE j.event_pk=memory_events.id AND j.status IN ('queued','running','retry','failed'))
+             AND (
+               ((status IN ('processed','superseded','deleted') OR (status='captured' AND role='tool'))
+                 AND NOT EXISTS(SELECT 1 FROM memory_jobs j WHERE j.event_pk=memory_events.id AND j.status IN ('queued','running','retry','failed')))
+               -- A skipped notebook entry remains captured and a failed or
+               -- cancelled one can remain pending. Apply the notebook's raw
+               -- retention policy only after its last job has terminated.
+               OR (client_id='atlas-notebook' AND role='user' AND operation='upsert' AND status IN ('captured','pending')
+                 AND EXISTS(SELECT 1 FROM hosted_notebooks n WHERE n.principal_id=memory_events.principal_id
+                   AND n.workspace_id=memory_events.workspace_id AND n.credential_id=memory_events.credential_id)
+                 AND EXISTS(SELECT 1 FROM memory_jobs j WHERE j.id=memory_events.job_id AND j.event_pk=memory_events.id
+                   AND j.reset_epoch=memory_events.reset_epoch AND j.status IN ('skipped','failed','cancelled'))
+                 AND NOT EXISTS(SELECT 1 FROM memory_jobs j WHERE j.event_pk=memory_events.id AND j.status IN ('queued','running','retry')))
+             )
            ORDER BY rowid LIMIT 32`,
           after, cutoff,
         );

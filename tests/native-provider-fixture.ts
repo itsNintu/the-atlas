@@ -14,11 +14,12 @@ const answers=new Map<string,[string,string,string]>([
 // Opt in only for the local Worker rehearsal. Other fixtures keep the
 // original allowlist and cannot infer an episode from this message.
 export const workerSupportRequest="When I’m nervous, please listen first.";
-export function syntheticProviders(companion=false){
+export function syntheticProviders(companion=false,broker?:(req:Request)=>Promise<Response>){
   const calls:string[]=[],phases:string[]=[];
   let outcome="respond";
   const sink=Bun.serve({hostname:"127.0.0.1",port:0,async fetch(req){
     const path=new URL(req.url).pathname;
+    if(broker&&path.startsWith("/atlas/"))return broker(req);
     const body=await req.json() as any;
     calls.push(path);
     const credential=path==="/jev"?"local-jev-fixture":"local-fixture";

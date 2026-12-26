@@ -44,6 +44,7 @@
     "bench:companion:support": "bun --no-env-file scripts/companion-support-eval.ts",
     "check": "tsc --noEmit",
     "check:public": "bun scripts/check-public.ts",
+    "check:hosted": "bun --no-env-file scripts/check-hosted-connectors.ts",
     "test": "bun test tests",
     "test:e2e": "bun scripts/e2e.ts",
     "connect": "bun --no-env-file plugins/atlas-memory/scripts/connect.ts",
@@ -62,6 +63,7 @@
     "bench": "bun scripts/bench.ts",
     "provider:probe": "bun scripts/provider-probe.ts",
     "test:connect-ui": "bun --no-env-file scripts/test-connect-ui.ts",
+    "test:hosted-ui": "bun --no-env-file scripts/test-hosted-connect-ui.ts",
     "test:ui": "bun scripts/ui-test.ts",
     "build:cloudflare": "wrangler deploy --dry-run --outdir .private/cloudflare-dry-run",
     "deploy:cloudflare": "wrangler deploy --keep-vars"

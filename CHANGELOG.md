@@ -1,5 +1,14 @@
 # Changes
 
+## Hosted connections · 2026-12-26
+
+- Added [ChatGPT and Claude custom app setup](docs/hosted.md), a private notebook,
+  processing status, correction, withdrawal and app management at `/connect`.
+- Added consent-based OAuth for read-only remote MCP search, fetch and recall.
+  Shared links open only with current access. Existing machine clients retain their own protocol.
+- Added isolated Worker, OAuth, notebook lifecycle and mobile browser coverage.
+  The advanced machine inspector is at `/inspector` and the graph remains at `/brain`.
+
 ## Companion and Connect · 2026-12-26
 
 - Added [protected companion reads](docs/companion.md) with cited experiences, standing support requests, speaker attribution and comparisons of earlier opinions. The TypeScript and Python clients can distinguish a missing answer from a surviving source.

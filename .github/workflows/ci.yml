@@ -45,6 +45,7 @@ jobs:
       - run: bun scripts/browser-origin-test.ts
       - run: bun scripts/brain-ui-test.ts
       - run: bun scripts/test-connect-ui.ts
+      - run: bun run test:hosted-ui
       - run: bun scripts/graph-interaction-test.ts
       - uses: actions/upload-artifact@v4
         if: always()

@@ -32,6 +32,7 @@ try{
   const navigate=async()=>{
     await page.goto(f.url+"/brain");
     await page.locator("#machine-connection summary").click();
+    await expect(page.locator("#machine-connection a")).toHaveAttribute("href","/inspector");
     await page.locator("#agent").fill(b.c.agent_id);
     await page.locator("#token").fill(b.c.token);
     await page.locator("#login button").click();
@@ -47,10 +48,11 @@ try{
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   };
   await navigate();
-  await page.locator(".snapshot-info summary").click();
+  await page.locator(".snapshot-info > summary").click();
   await expect(page.locator("#connector-state")).toContainText("paradev");
   await expect(page.locator("#processing")).toContainText("1 awaiting / processing");
-  await expect(page.locator("#connection-guide")).toContainText("doctor");
+  await expect(page.locator("#connection-guide a")).toHaveAttribute("href","/connect");
+  await expect(page.locator("#machine-guide")).toContainText("doctor");
   await page.locator("#relations .relation").filter({hasText:"bergamot"}).click();
   const detail=page.locator("#detail"),review=detail.locator(".review");
   await expect(detail).toContainText("hermes");

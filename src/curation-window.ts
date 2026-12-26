@@ -1,4 +1,4 @@
-import { guestPrompt } from "./companion-contract.ts";
+import { equivalentSupport, guestPrompt, viewpointPredicates } from "./companion-contract.ts";
 import { fail } from "./errors.ts";
 import { ownerAttributedEvent as owner } from "./memory-attribution.ts";
 import { IDENTITY_PROMPT, identityResponseContract } from "./memory-identity.ts";
@@ -54,6 +54,21 @@ export function candidateAuthority(e:any,c:any) {
   };
 }
 
+// Offer only choices supported by this candidate's witnesses. The worker
+// independently checks each returned assessment against the original rows.
+function choices(d: Decision, candidate: any, agent: string, authority: ReturnType<typeof candidateAuthority>) {
+  const allowed = ["unaffected"];
+  if (authority.mutable) {
+    const samePosition = !viewpointPredicates.includes(d.predicate!) || d.predicate === candidate.predicate;
+    const sameRequest = d.predicate !== "support_preference" || equivalentSupport(d.object!, candidate.object, agent);
+    if (samePosition && sameRequest) allowed.push("duplicate");
+    allowed.push("state_change", "correction", "retraction", "conflict");
+    if (authority.superseded) allowed.push("superseded");
+  }
+  if (authority.later) allowed.push("later_state_change", "later_correction", "later_retraction");
+  return allowed;
+}
+
 // Keep the exact candidate relation, current fragment, source identity and
 // incoming assertion. Optional sibling coverage controls representation
 // retirement. Omitting it can only narrow the valid set of dispositions.
@@ -66,18 +81,20 @@ export function relationWindow(e:any,event:any,recent:any[],d:Decision,ds:Decisi
       role:s.role,author_id:s.author_id,occurred_at:s.occurred_at,excerpt:s.excerpt?.slice(0,600)});
     return sources.get(raw).key;
   }
-  const candidates=window.map(c=>({
-    id:c.id,scope:c.scope,subject:c.subject,predicate:c.predicate,object:c.object,kind:c.kind,
-    valid_from:c.valid_from,valid_to:c.valid_to,changes:c.changes,authority:candidateAuthority(e,c),
-    subject_entity_id:c.subject_entity_id,object_entity:c.object_entity,object_entity_id:c.object_entity_id,
-    subject_types:c.subject_types,object_types:c.object_types,relationship_topics:c.relationship_topics,
-    sources:statementWindow(e,c.supports,d.predicate).map(reference),
-  }));
+  const candidates=window.map(c=>{
+    const authority=candidateAuthority(e,c);
+    return {
+      id:c.id,scope:c.scope,subject:c.subject,predicate:c.predicate,object:c.object,kind:c.kind,
+      valid_from:c.valid_from,valid_to:c.valid_to,changes:c.changes,authority,
+      allowed_dispositions:choices(d,c,e.agent_id,authority),
+      subject_entity_id:c.subject_entity_id,object_entity:c.object_entity,object_entity_id:c.object_entity_id,
+      subject_types:c.subject_types,object_types:c.object_types,relationship_topics:c.relationship_topics,
+      sources:statementWindow(e,c.supports,d.predicate).map(reference),
+    };
+  });
   const input:any={schema_version:1,task_schema:"atlas-reconciliation-v2",phase:"reconcile",
     system_prompt:RECONCILE_PROMPT,event,recent_events:recent,
-    response_contract:{decisions:[],item_indices:[0],assessments:"Exactly one {id,disposition} per supplied candidate. Copy candidate.id exactly. Check its authority flags.",
-      dispositions:["duplicate","state_change","correction","retraction","conflict","superseded",
-        "later_state_change","later_correction","later_retraction","unaffected"]},
+    response_contract:{decisions:[],item_indices:[0],assessments:"Exactly one {id,disposition} per candidate. Copy candidate.id and choose from its allowed_dispositions. Omit start_basis unless authority.unknown_start is true."},
     incoming:[d],source_relations_complete:true,
     source_relations:ds.filter(x=>x!==d && x.scope===d.scope).map(x=>({subject:x.subject,predicate:x.predicate,
       object:x.object,valid_from:x.valid_from,valid_to:x.valid_to})),
@@ -90,11 +107,15 @@ export function relationWindow(e:any,event:any,recent:any[],d:Decision,ds:Decisi
   };
   let compact=false;
   const identityInput=()=>({...input,task_schema:"atlas-identity-v1",phase:"identity",system_prompt:guestPrompt(IDENTITY_PROMPT,e),
+    candidates:input.candidates.map(({allowed_dispositions,...candidate}:typeof candidates[number])=>candidate),
     response_contract:identityResponseContract(d,compact)});
   function omitSiblings(){
     input.source_relations=[];
     input.source_relations_complete=false;
-    for(const c of input.candidates)c.authority.superseded=false;
+    for(const c of input.candidates){
+      c.authority.superseded=false;
+      c.allowed_dispositions=c.allowed_dispositions.filter((value:string)=>value!=="superseded");
+    }
   }
   // Monotone packing in both phases. Defer a candidate to the next batch
   // only if another one remains. A provider never sees a false empty window.

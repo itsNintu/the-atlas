@@ -5,12 +5,13 @@ import { fail, integer, text, timestamp } from "./errors.ts";
 import { activeChanges, approvedChangeSQL, currentCommunication } from "./memory-truth.ts";
 import { redact } from "./inference.ts";
 import { conversationRead } from "./recall-conversation.ts";
-import { audienceFilter } from "./memory-index.ts";
+import { audienceFilter, indexedCandidates } from "./memory-index.ts";
 import { isGuestSubject, companionPredicates, isCompanionPredicate } from "./companion-contract.ts";
 
 // A synchronous, read-only projection. No model calls, recall feedback, intake
 // promotion or alternate authorization path lives in this module.
-export function memoryGraph(memory: Memory, actor: Actor, body: any) {
+type Lookup = {id:string} | {question:string};
+function selectGraph(memory: Memory, actor: Actor, body: any, lookup?: Lookup) {
   const allowed = memory.authorize(actor, body.agent_id);
   let scopes = allowed;
   if (body.scopes !== undefined) {
@@ -46,29 +47,42 @@ export function memoryGraph(memory: Memory, actor: Actor, body: any) {
     recorded_at,true,false,false,scopes.includes("user:alex")) : undefined;
   const proof = audience ?? conversationRead(store,actor.workspace_id,body.agent_id,"",recorded_at,false,false,false);
   const permitted = (row:any) => (!owner || !isCompanionPredicate(row.predicate)) && proof.visible(row);
-  const restricted = audienceFilter(store,actor.workspace_id,owner ? "owner" : undefined);
+  const ranked = lookup && "question" in lookup;
+  // indexedCandidates applies its own audience prefilter.
+  const restricted = ranked ? {sql:"",params:[]} : audienceFilter(store,actor.workspace_id,owner ? "owner" : undefined);
   const slots = scopes.map(() => "?").join(",");
   // Bound synchronous inspection work independently of the display limit. Search
   // is literal, not SQL wildcard syntax. Disclose candidate exhaustion honestly.
-  const rows = store.all(
+  // Server-only lookups always start inside the authorized scope set. Use
+  // Atlas's lexical ranking for questions, then apply the same full evidence
+  // checks as graph browsing. An exact citation must work off the first page.
+  const exact = lookup && "id" in lookup ? lookup : undefined;
+  const rows = ranked
+    ? indexedCandidates(store, actor.workspace_id, scopes, lookup.question,
+        undefined, undefined, 96, companionPredicates, "", "owner")
+    : store.all(
     `SELECT * FROM memories m WHERE workspace_id=? AND scope IN (${slots}) AND recorded_from<=? AND valid_from<=?
+     ${exact ? "AND m.id=?" : ""}
      ${restricted.sql}
      ${owner ? "AND predicate NOT IN (SELECT value FROM json_each(?))" : ""}
      AND (?='' OR instr(lower(subject||' '||predicate||' '||object),lower(?))>0)
      AND (?='' OR (scope=? AND (subject=? COLLATE NOCASE OR object=? COLLATE NOCASE)))
      ORDER BY recorded_from DESC,id LIMIT 2001`,
-    actor.workspace_id, ...scopes, recorded_at, valid_at, ...restricted.params,
+    actor.workspace_id, ...scopes, recorded_at, valid_at, ...(exact ? [exact.id] : []), ...restricted.params,
     ...(owner ? [JSON.stringify(companionPredicates)] : []), query, query,
     focus?.scope ?? '', focus?.scope ?? '', focus?.label ?? '', focus?.label ?? '',
   );
   let truncated = rows.length > 2000;
   const visible: any[] = [];
   for (const m of rows.slice(0, 2000)) {
-    if (!permitted(m)) continue;
+    if (m.recorded_from > recorded_at || m.valid_from > valid_at || !permitted(m)) continue;
     const effective = memory.effective(m, valid_at, recorded_at,audience?.local);
     if (effective) {
+      // Connector results and citation pages can only show current,
+      // supported, uncontested claims. Skip before counting the result limit.
+      if (lookup && (effective.conflict || !effective.supports?.length || isGuestSubject(effective.subject))) continue;
       visible.push({ ...effective, status: effective.conflict ? "conflict" : "active" });
-    } else if (include_history && memory.admitted(m, recorded_at)) {
+    } else if (!lookup && include_history && memory.admitted(m, recorded_at)) {
       const supports = memory.support(m, recorded_at);
       if (!supports.length) continue;
       const changes = activeChanges(store,m.id,recorded_at);
@@ -86,6 +100,22 @@ export function memoryGraph(memory: Memory, actor: Actor, body: any) {
   const hasMore = visible.length > offset + limit;
   if (hasMore) truncated = true;
   const selected = visible.slice(offset, offset + limit);
+  return { selected, scopes, allowed, valid_at, recorded_at, audience, permitted, owner,
+    focus, offset, limit, hasMore, truncated, candidateScanTruncated: rows.length > 2000 };
+}
+
+// Connector lookups need only live claims. Do not expand them to an
+// operator graph with source excerpts, past versions or intake diagnostics.
+export function ownerClaims(memory: Memory, actor: Actor, agent: string, scopes: string[], lookup: Lookup, limit: number) {
+  return selectGraph(memory, actor, {agent_id:agent, scopes, owner_view:true, limit}, lookup).selected;
+}
+
+export function memoryGraph(memory: Memory, actor: Actor, body: any, lookup?: {id:string}) {
+  const { selected, scopes, allowed, valid_at, recorded_at, audience, permitted, owner,
+    focus, offset, limit, hasMore, candidateScanTruncated, truncated:selectionTruncated } =
+    selectGraph(memory, actor, body, lookup);
+  let truncated = selectionTruncated;
+  const store = memory.store;
   const nodes = new Map<string, any>();
   const node = (m: any, label: string, entity?: string) => {
     if(entity && !isCompanionPredicate(m.predicate) && !(entity===m.subject_id && isGuestSubject(m.subject))){
@@ -157,7 +187,7 @@ export function memoryGraph(memory: Memory, actor: Actor, body: any) {
     note:"Current jobs for this agent in the selected scopes. A completed job can produce zero facts.",
   };
   return { nodes: [...nodes.values()], edges, changes: changes.slice(0, 200), snapshot: { valid_at, recorded_at }, truncated: truncated || changesTruncated || changes.length > 200,
-    page: {offset, returned:selected.length, next_offset:hasMore && offset + limit <= 1900 ? offset + limit : null, candidate_scan_truncated:rows.length > 2000},
+    page: {offset, returned:selected.length, next_offset:hasMore && offset + limit <= 1900 ? offset + limit : null, candidate_scan_truncated:candidateScanTruncated},
     focus:focus ?? null,
     scopes, available_scopes: allowed, processing,
     limits: { edges: limit, candidate_scan: 2000, sources_per_edge: 20, versions_per_edge: 20, changes: 200 },

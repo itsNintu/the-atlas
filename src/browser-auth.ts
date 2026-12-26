@@ -1,3 +1,4 @@
+import { notebookAccess } from "./notebook-schema.ts";
 import { randomBytes } from "node:crypto";
 import { ApiError, fail, object } from "./errors.ts";
 import { canonical, hash, id, now, type Actor, type Store } from "./store.ts";
@@ -5,7 +6,7 @@ import { canonical, hash, id, now, type Actor, type Store } from "./store.ts";
 const ATLAS = "https://atlas.creator.gg";
 const AGENTS = "https://agents.creator.gg";
 const BACKEND = "https://colorless-mongoose-693.convex.site";
-const SESSION = "__Host-atlas_session", LOGIN = "__Host-atlas_login";
+const SESSION = "__Host-atlas_session", LOGIN = "__Host-atlas_login", FLOW = "__Host-atlas_oauth";
 const TEN_MINUTES = 600_000, THIRTY_DAYS = 30 * 86400_000;
 const hex = () => randomBytes(32).toString("hex");
 const identityFields = ["issuer", "company_id", "workspace_id", "location_id", "user_id"];
@@ -31,6 +32,20 @@ function cookie(request: Request, name: string) {
 }
 function cookieValue(name: string, value: string, seconds: number) {
   return `${name}=${value}; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=${Math.max(0, Math.floor(seconds))}`;
+}
+// A nonsecret view identifier ties a draft to the browser session that
+// displayed its audience. It never substitutes for the signed-in cookie.
+export const browserViewContext = (sessionHash: string) => hash("atlas-connections-view-v1:" + sessionHash);
+export function requireBrowserView(request: Request, sessionHash: string) {
+  if (request.headers.get("x-atlas-view-context") !== browserViewContext(sessionHash))
+    fail(403, "browser_view_changed", "Your Atlas session changed. Refresh before continuing.");
+}
+export function oauthFlowCookie(value = "") {
+  return cookieValue(FLOW, value, value ? TEN_MINUTES / 1000 : 0);
+}
+export function oauthFlowHash(request: Request) {
+  const raw = cookie(request, FLOW);
+  return raw && hash(raw);
 }
 function response(value: unknown, status = 200, cookies: string[] = [], location?: string) {
   const headers = new Headers({ "Cache-Control": "no-store", "Referrer-Policy": "no-referrer", "X-Content-Type-Options": "nosniff" });
@@ -103,9 +118,14 @@ export class BrowserAuth {
     return row;
   }
   async session(request: Request): Promise<BrowserSession | null> {
-    const raw = cookie(request, SESSION); if (!raw) return null;
+    const raw = cookie(request, SESSION);
+    return raw ? this.revalidate(hash(raw)) : null;
+  }
+  // OAuth grants reference the original session by digest. Recheck the live
+  // Creator membership on every use without reconstructing a browser cookie.
+  async revalidate(sessionHash: string): Promise<BrowserSession | null> {
     const s = this.store.one(`SELECT s.*,a.workspace_id,a.principal_id FROM browser_sessions s JOIN browser_accounts a USING(identity_key)
-      WHERE s.token_hash=? AND s.revoked_at IS NULL`, hash(raw));
+      WHERE s.token_hash=? AND s.revoked_at IS NULL`, sessionHash);
     if (!s) return null;
     if (s.expires_at <= Date.now() || !s.grant_token) { this.revoke(s.token_hash); return null; }
     let b;
@@ -116,10 +136,11 @@ export class BrowserAuth {
       if (e instanceof ApiError && [401, 403].includes(e.status)) this.revoke(s.token_hash);
       throw e;
     }
-    this.current(s); // Mapping/logout/expiry may have changed during the broker await.
-    s.expires_at = Math.min(s.expires_at, b.expires_at);
+    const live = this.current(s); // Logout or a shorter expiry can race the broker.
+    s.expires_at = Math.min(s.expires_at, live.expires_at, b.expires_at);
     s.identity_json = JSON.stringify(b.identity);
-    this.store.run("UPDATE browser_sessions SET expires_at=?,identity_json=? WHERE token_hash=?", s.expires_at, s.identity_json, s.token_hash);
+    if (s.expires_at !== live.expires_at || s.identity_json !== live.identity_json)
+      this.store.run("UPDATE browser_sessions SET expires_at=?,identity_json=? WHERE token_hash=?", s.expires_at, s.identity_json, s.token_hash);
     return s;
   }
   agents(s: BrowserSession) {
@@ -127,7 +148,8 @@ export class BrowserAuth {
     return this.store.all(`SELECT p.id AS principal_id,b.agent_id,p.name FROM browser_agent_access x
       JOIN principals p ON p.id=x.principal_id JOIN memory_bindings b ON b.principal_id=p.id AND b.workspace_id=p.workspace_id
       JOIN memory_grants g ON g.principal_id=p.id AND g.scope='agent:'||b.agent_id AND g.action='read'
-      WHERE x.identity_key=? AND p.workspace_id=? ORDER BY b.agent_id,p.id`, s.identity_key, s.workspace_id);
+      WHERE x.identity_key=? AND p.workspace_id=? ORDER BY b.agent_id,p.id`, s.identity_key, s.workspace_id)
+      .filter(a => !a.agent_id.startsWith("notebook-") || notebookAccess(this.store, a.principal_id));
   }
   actor(s: BrowserSession, agent?: unknown): Actor {
     this.current(s);
@@ -170,11 +192,19 @@ export class BrowserAuth {
     if (request.method === "GET" && path === "/auth/login") {
       const origin = request.headers.get("origin"), fetchSite = request.headers.get("sec-fetch-site");
       if ((origin && origin !== ATLAS) || (fetchSite && !["none", "same-origin"].includes(fetchSite))) fail(403, "invalid_origin", "Start sign-in from Atlas");
+      const targets = new URL(request.url).searchParams.getAll("target"), target = targets[0];
+      if (targets.length > 1 || (targets.length && !["connect", "oauth"].includes(target)))
+        fail(400, "invalid_request", "Unknown sign-in destination");
+      const flow = target === "oauth" ? oauthFlowHash(request) : null;
+      if (target === "oauth" && (!flow || !this.store.one(
+        "SELECT 1 FROM connector_oauth_flows WHERE flow_hash=? AND session_hash IS NULL AND expires_at>?", flow, Date.now())))
+        fail(400, "invalid_request", "Start a new connection from your app");
       const raw = hex(), state = hex(), verifier = hex();
       this.store.transaction(() => {
         const prior = cookie(request, LOGIN); if (prior) this.store.run("DELETE FROM browser_login_transactions WHERE cookie_hash=?", hash(prior));
         this.store.run("DELETE FROM browser_login_transactions WHERE expires_at<=?", Date.now());
         this.store.run("INSERT INTO browser_login_transactions VALUES(?,?,?,?,NULL)", hash(raw), state, verifier, Date.now() + TEN_MINUTES);
+        if (target) this.store.run("INSERT INTO connector_oauth_logins VALUES(?,?)", hash(raw), flow);
       });
       return response(null, 303, [cookieValue(LOGIN, raw, 600)], `${AGENTS}/atlas/sign-in?state=${state}&challenge=${hash(verifier)}`);
     }
@@ -197,15 +227,23 @@ export class BrowserAuth {
       const b = await this.broker("/atlas/exchange", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ticket, verifier: txn.verifier, state }) });
       if (typeof b.grant_token !== "string" || !/^cat_[A-Za-z0-9_-]{43}$/.test(b.grant_token)) fail(503, "creator_unavailable", "Creator returned an invalid grant");
       const sessionToken = hex(), expires = Math.min(b.expires_at, Date.now() + THIRTY_DAYS);
-      this.store.transaction(() => {
+      const destination = this.store.transaction(() => {
         if (!this.store.one("SELECT 1 FROM browser_login_transactions WHERE cookie_hash=? AND consumed_at IS NOT NULL AND expires_at>?", txn.cookie_hash, Date.now()))
           fail(401, "invalid_login_transaction", "Sign-in was cancelled or expired");
+        const target = this.store.one("SELECT flow_hash FROM connector_oauth_logins WHERE cookie_hash=?", txn.cookie_hash);
         this.store.run("DELETE FROM browser_login_transactions WHERE cookie_hash=?", txn.cookie_hash);
         const old = cookie(request, SESSION); if (old) this.revoke(hash(old));
         const a = this.account(b.identity);
         this.store.run("INSERT INTO browser_sessions VALUES(?,?,?,?,?,NULL)", hash(sessionToken), a.identity_key, JSON.stringify(b.identity), b.grant_token, expires);
+        if (!target) return "/brain";
+        if (target.flow_hash && target.flow_hash === oauthFlowHash(request) && this.store.one(
+          "SELECT 1 FROM connector_oauth_flows WHERE flow_hash=? AND session_hash IS NULL AND expires_at>?", target.flow_hash, Date.now())) {
+          this.store.run("UPDATE connector_oauth_flows SET session_hash=? WHERE flow_hash=?", hash(sessionToken), target.flow_hash);
+          return "/oauth/consent";
+        }
+        return "/connect";
       });
-      return response(null, 303, [cookieValue(SESSION, sessionToken, (expires - Date.now()) / 1000), cookieValue(LOGIN, "", 0)], "/brain");
+      return response(null, 303, [cookieValue(SESSION, sessionToken, (expires - Date.now()) / 1000), cookieValue(LOGIN, "", 0)], destination);
     }
     if (request.method === "GET" && path === "/auth/session") {
       const origin = request.headers.get("origin");
@@ -220,6 +258,8 @@ export class BrowserAuth {
     if (request.method === "POST" && path === "/auth/logout") {
       site(request);
       const raw = cookie(request, SESSION), txn = cookie(request, LOGIN);
+      // The graph also signs out without loading the connections dashboard.
+      if (raw && request.headers.has("x-atlas-view-context")) requireBrowserView(request, hash(raw));
       const grant = raw && this.store.one("SELECT grant_token FROM browser_sessions WHERE token_hash=? AND revoked_at IS NULL", hash(raw))?.grant_token;
       if (raw) this.revoke(hash(raw));
       if (txn) this.store.run("DELETE FROM browser_login_transactions WHERE cookie_hash=?", hash(txn));
@@ -247,6 +287,8 @@ export class BrowserAuth {
       for (const p of b.principal_ids) if (!this.store.one(`SELECT 1 FROM principals p JOIN memory_bindings m ON m.principal_id=p.id AND m.workspace_id=p.workspace_id
         WHERE p.id=? AND p.workspace_id=?`, p, b.atlas_workspace_id)) fail(409, "browser_binding_conflict", "Every principal must have a binding in the exact workspace");
       for (const p of b.principal_ids) {
+        if (this.store.one("SELECT 1 FROM hosted_notebooks WHERE principal_id=? AND (identity_key<>? OR workspace_id<>?)", p, key, b.atlas_workspace_id))
+          fail(409, "browser_binding_conflict", "Personal notebooks cannot be shared through account binding");
         const agent = this.store.one("SELECT agent_id FROM memory_bindings WHERE principal_id=?", p).agent_id;
         if (selectedAgents.has(agent)) fail(409, "browser_binding_conflict", "Each selected agent must have one unambiguous principal");
         selectedAgents.add(agent);
@@ -254,13 +296,18 @@ export class BrowserAuth {
       const old = this.store.one("SELECT * FROM browser_accounts WHERE identity_key=?", key);
       const existing = this.store.all("SELECT principal_id FROM browser_agent_access WHERE identity_key=? ORDER BY principal_id", key).map(x => x.principal_id);
       const target = [...b.principal_ids].sort();
+      const notebook = old && this.store.one("SELECT principal_id FROM hosted_notebooks WHERE identity_key=? AND workspace_id=?", key, old.workspace_id);
       if (old?.explicit_binding) {
-        if (old.workspace_id !== b.atlas_workspace_id || canonical(existing) !== canonical(target)) fail(409, "browser_binding_conflict", "Identity already explicitly bound");
+        // A personal notebook is managed by its owner, independently of the
+        // operations binding. Exclude only that exact principal on a repeat.
+        const external = (p: string) => p !== notebook?.principal_id;
+        if (old.workspace_id !== b.atlas_workspace_id || canonical(existing.filter(external)) !== canonical(target.filter(external)))
+          fail(409, "browser_binding_conflict", "Identity already explicitly bound");
         return { bound: true, idempotent: true };
       }
       if (old) {
         // Only an untouched automatic empty account may be replaced by explicit proof.
-        if (existing.length !== 1 || existing[0] !== old.principal_id || this.store.one("SELECT 1 FROM memory_bindings WHERE principal_id=?", old.principal_id) ||
+        if (notebook || existing.length !== 1 || existing[0] !== old.principal_id || this.store.one("SELECT 1 FROM memory_bindings WHERE principal_id=?", old.principal_id) ||
             this.store.one("SELECT 1 FROM memory_grants WHERE principal_id=?", old.principal_id) || this.store.one("SELECT 1 FROM grants WHERE principal_id=?", old.principal_id))
           fail(409, "browser_binding_conflict", "Existing account is not unbound");
         for (const s of this.store.all("SELECT token_hash FROM browser_sessions WHERE identity_key=? AND revoked_at IS NULL", key)) this.revoke(s.token_hash);

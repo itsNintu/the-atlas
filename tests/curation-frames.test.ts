@@ -1,9 +1,11 @@
 import {test,expect} from "bun:test";
-import {Memory,MemoryWorker,memoryTokens} from "../src/memory.ts";
+import {Memory,MemoryWorker,curationTokens,memoryTokens} from "../src/memory.ts";
 import {now,Store} from "../src/store.ts";
 import type {Decision,MemoryInference} from "../src/inference.ts";
 import {nativeFrame} from "../src/native-framing.ts";
 import {auditorEvent} from "../src/memory-admission.ts";
+import {relationWindow} from "../src/curation-window.ts";
+import {validateCandidateAssessments} from "../src/memory-reconciliation.ts";
 
 const jan="2026-01-01T00:00:00.000Z",mar="2026-03-01T00:00:00.000Z";
 const scope="agent:fixture";
@@ -182,7 +184,6 @@ test("duplicate lineage IDs and extraction-time mutations fail before invoking i
   }
 });
 test("directional assessments forbid ambiguous, extraneous or repeated dispositions",async()=>{
-  const {validateCandidateAssessments}=await import("../src/memory-reconciliation.ts");
   const a={id:"old",disposition:"unaffected"};
   for(const raw of [
     {assessments:[a],items:[{change:{type:"retraction",target_ids:["old"]}}]},
@@ -193,4 +194,79 @@ test("directional assessments forbid ambiguous, extraneous or repeated dispositi
     {assessments:[null]},
   ])expect(()=>validateCandidateAssessments(raw,["old"])).toThrow();
   expect(validateCandidateAssessments({decisions:[],assessments:[a]},["old"])[0].unaffected_ids).toEqual(["old"]);
+});
+
+test("a report cannot backdate owner evidence or retire a different source's representation",async()=>{
+  for (const mode of ["report","forbidden_precision","forbidden_retirement","handover","unknown_start"]) {
+    const f=fixture();
+    try {
+      const target=f.seed("old","jade");
+      const report=mode==="report" || mode==="forbidden_precision";
+      const {e}=f.inbound("new",report?{role:"assistant",author_id:"agent:fixture"}:{});
+      f.inference.curate=async()=>({decisions:[{...f.decision(e.event_id,"mint"),valid_from:mar}]});
+      let sent:any;
+      f.inference.reconcile=async input=>{
+        sent=structuredClone(input);
+        // Deliberately submit some forbidden choices. Model instructions cannot
+        // replace the worker's independent evidence and authority checks.
+        const disposition=mode==="handover" ? "state_change" : mode==="forbidden_retirement" ? "superseded" : "unaffected";
+        const precision=mode==="unknown_start" || mode==="forbidden_precision" ? {start_basis:"unknown"} : {};
+        return validateCandidateAssessments({assessments:[{id:target,disposition,...precision}]},[target]);
+      };
+      expect(await f.w.runOnce()).toBe(true);
+      expect(sent.candidates.map((c:any)=>c.id)).toEqual([target]);
+      expect(sent.candidates[0].authority.unknown_start).toBe(!report);
+      expect(sent.candidates[0].allowed_dispositions).toEqual(report ? ["unaffected"] :
+        ["unaffected","duplicate","state_change","correction","retraction","conflict"]);
+      expect(sent.response_contract.assessments).toContain("Omit start_basis unless");
+      expect(f.s.one("SELECT status,error_code FROM memory_jobs WHERE id=?",e.job_id),mode).toEqual(
+        mode.startsWith("forbidden") ? {status:"retry",error_code:"curator_target_violation"} :
+          {status:"succeeded",error_code:null});
+      const change=mode==="handover" ? "state_change" : mode==="unknown_start" ? "start_unknown" : null;
+      expect(f.s.all("SELECT type,target_id FROM memory_changes"),mode).toEqual(
+        change ? [{type:change,target_id:target}] : []);
+    }finally{f.s.close()}
+  }
+});
+
+test("reconciliation choices follow the surviving witnesses and the final packed sibling coverage",async()=>{
+  const f=fixture();
+  try {
+    const {e,fragment}=f.inbound("source");
+    const d=f.decision(e.event_id,"mint");
+    const row={...d,id:"original",supports:[e]};
+    const siblings=Array.from({length:12},(_,i)=>f.decision(e.event_id,"🌲".repeat(180)+i));
+    const frame=relationWindow(e,fragment,[],d,[d,...siblings],[row],4096,curationTokens);
+    expect(frame.input.candidates[0].allowed_dispositions).toContain("superseded");
+    expect(await curationTokens(frame.input)).toBeGreaterThan(4096);
+    await frame.pack(true);
+    expect(frame.input.source_relations_complete).toBe(false);
+    expect(frame.input.candidates[0].authority.superseded).toBe(false);
+    expect(frame.input.candidates[0].allowed_dispositions).not.toContain("superseded");
+    expect(frame.identityInput().candidates[0]).not.toHaveProperty("allowed_dispositions");
+    for(const input of [frame.input,frame.identityInput()]) expect(await curationTokens(input)).toBeLessThanOrEqual(4096);
+    const earlier={...e,occurred_at:jan,event_id:"earlier",role:"assistant",author_id:"agent:fixture"};
+    const later=relationWindow(earlier,earlier,[],d,[d],[row,{...row,id:"derived",derived:true}],4096,curationTokens);
+    await later.pack(true);
+    expect(later.input.candidates.map((c:any)=>c.allowed_dispositions)).toEqual([
+      ["unaffected","later_state_change","later_correction","later_retraction"],["unaffected"],
+    ]);
+  }finally{f.s.close()}
+});
+
+test("opposite opinions and changed standing requests cannot be offered as duplicates",()=>{
+  const f=fixture();
+  try {
+    const {e}=f.inbound("one");
+    const favor={...f.decision("one","the journey matters"),predicate:"agent_favors"};
+    const request={...f.decision("one","When I feel overwhelmed, listen first."),predicate:"support_preference"};
+    for(const [incoming,changed] of [[favor,{...favor,predicate:"agent_opposes"}],
+        [request,{...request,object:"When I feel overwhelmed, give me practical advice instead of just listening."}]]) {
+      const candidates=[incoming,changed].map((c,i)=>({...c,id:"original"+i,supports:[e]}));
+      const {input}=relationWindow(e,e,[],incoming,[incoming],candidates,4096,curationTokens);
+      expect(input.candidates[0].allowed_dispositions).toContain("duplicate");
+      expect(input.candidates[1].allowed_dispositions).not.toContain("duplicate");
+      expect(input.candidates[1].allowed_dispositions).toContain("conflict");
+    }
+  }finally{f.s.close()}
 });

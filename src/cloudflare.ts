@@ -1,6 +1,5 @@
 import { DurableObject } from "cloudflare:workers";
 import { App } from "./app.ts";
-import { hostedTransition } from "./hosted-transition.ts";
 import { boundedBody } from "./browser-auth.ts";
 import { Store } from "./store.ts";
 import { DurableObjectSQLite } from "./sqlite.ts";
@@ -13,6 +12,9 @@ import {
 } from "./migration.ts";
 import indexHtml from "../ui/index.html";
 import brainHtml from "../ui/brain.html";
+import connectHtml from "../ui/connect.html";
+import connectJs from "../ui/connect.js";
+import connectCss from "../ui/connect.css";
 import uiJs from "../ui/ui.js";
 import brainJs from "../ui/brain.js";
 import styleCss from "../ui/style.css";
@@ -24,6 +26,7 @@ import plexRegular from "../ui/brand/IBMPlexMono-Regular.ttf";
 import plexMedium from "../ui/brand/IBMPlexMono-Medium.ttf";
 
 const assets: Record<string, any> = {
+  "connect.html": connectHtml, "connect.js": connectJs, "connect.css": connectCss,
   "index.html": indexHtml, "brain.html": brainHtml, "ui.js": uiJs, "brain.js": brainJs,
   "style.css": styleCss, "brain.css": brainCss, "brand.css": brandCss,
   "brand/creator-labs-white.svg": brandSvg,
@@ -38,7 +41,7 @@ type AtlasEnvironment = Record<string, any> & {
 
 function configureEnvironment(env: AtlasEnvironment) {
   for (const [key, value] of Object.entries(env))
-    if (typeof value === "string" && key !== "ATLAS_HOSTED_TRANSITION") process.env[key] = value;
+    if (typeof value === "string") process.env[key] = value;
   process.env.THE_ATLAS_WORKER = setting("WORKER",env) ?? "true";
   // The Connect release ignored both legacy owner aliases. A Worker
   // deployment with --keep-vars can still carry them. Require a fresh,
@@ -113,8 +116,6 @@ export class AtlasDurableObject extends DurableObject<AtlasEnvironment> {
   async fetch(request: Request): Promise<Response> {
     configureEnvironment(this.env);
     const url = new URL(request.url);
-    if (url.pathname.startsWith("/v1/memory/connector/transition/"))
-      return hostedTransition(this.app.memory, request, this.env.ATLAS_HOSTED_TRANSITION);
     if (url.pathname.startsWith("/internal/operations/v1/")) {
       try {
         migrationAuthorized(request, this.env.THE_ATLAS_OPERATIONS_TOKEN);
@@ -196,6 +197,7 @@ export class AtlasDurableObject extends DurableObject<AtlasEnvironment> {
     const response = await this.app.fetch(request);
     if (response.ok && !["GET", "HEAD"].includes(request.method) &&
         (url.pathname==="/v1/events" || url.pathname.startsWith("/v1/sources") ||
+         /^\/auth\/connections\/(?:save|withdraw|retry)$/.test(url.pathname) ||
          /^\/v1\/(?:memory\/)?jobs\/[^/]+\/(?:retry|reprocess)$/.test(url.pathname) || url.pathname==="/mcp"))
       this.ctx.waitUntil(this.ensureAlarm(10));
     return response;

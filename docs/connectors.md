@@ -1,5 +1,9 @@
 # Connect a harness to Atlas
 
+For ChatGPT and Claude web, follow the [hosted connector guide](hosted.md).
+Use the same hosted workspace for trusted machine clients. The rest of this guide
+covers machine adapters and isolated development checks.
+
 Use one workspace for the owner. Give **each host or device its own agent, credential and private state directory**. Select the same shared scope only where the owner wants memory to cross hosts. A different device with a new agent can see shared facts under its grants. Agent-private facts stay with the original principal. The deployment uses the fixed owner namespace `user:alex` within each workspace. It does not resolve multiple people by name.
 
 [Capabilities by host](#choose-a-host) · [Owner controls](#owner-controls) · [Build an adapter](connect-protocol.md) · [Recovery and removal](connector-recovery.md) · [Verification results](connector-evidence.md)
@@ -11,7 +15,7 @@ offline checks, then go straight to [enrollment](#enroll-a-real-adapter-only-aft
 or [upgrade](connector-recovery.md#keep-an-existing-agent). The server tutorial below uses
 the full repository.
 
-## First ten minutes
+## Development smoke test
 
 From a trusted source checkout on Linux, use Bun **1.4.4** from `.bun-version`, including child processes. With mise, run `mise install bun@1.4.4` if needed and start a pinned shell with `mise exec bun@1.4.4 -- bash`. Verify the version inside the shell. Avoid project directories with untrusted environment or Bun settings.
 
