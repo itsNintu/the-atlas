@@ -11,6 +11,18 @@ const sha=(s:string)=>createHash("sha256").update(s);
 const json=(r:Response)=>r.json() as Promise<any>;
 const location=(r:Response)=>new URL(r.headers.get("location")!,atlas);
 
+async function documentBody(response: Response, scripts: "self" | "none") {
+  assert.ok(response.headers.get("content-type")?.startsWith("text/html"));
+  assert.equal(response.headers.get("cache-control"),"no-store, no-transform");
+  assert.ok(response.headers.get("content-security-policy")?.includes("frame-ancestors 'none'"));
+  assert.ok(response.headers.get("content-security-policy")?.includes(`script-src-elem '${scripts}'`));
+  const html = await response.text();
+  const policy = `<meta http-equiv="Content-Security-Policy" content="script-src '${scripts}'"`;
+  assert.ok(html.split(/<script\b|<\/head>/i)[0].includes(policy));
+  if (scripts === "none") assert.doesNotMatch(html, /<script\b/i);
+  return html;
+}
+
 function cookie(r:Response,kind:string) {
   const value=r.headers.getSetCookie().find(v=>v.startsWith("__Host-atlas_"+kind+"="));
   assert.ok(value&&value.includes("HttpOnly")&&value.includes("Secure")&&value.includes("SameSite=Lax")&&value.includes("Path=/"));
@@ -87,7 +99,7 @@ export async function workerHosted(start:(port:number)=>Promise<Host>) {
     const flow=cookie(begin,"oauth");
     if(!browser.Cookie) {
       const intro=await request("/oauth/consent",200,{Cookie:flow});
-      assert.ok((await intro.text()).includes("/auth/login?target=oauth"));
+      assert.ok((await documentBody(intro,"none")).includes("/auth/login?target=oauth"));
       const login=await request("/auth/login?target=oauth",303,{Cookie:flow});
       const redirect=location(login);
       assert.equal(redirect.origin+redirect.pathname,agents+"/atlas/sign-in");
@@ -110,7 +122,7 @@ export async function workerHosted(start:(port:number)=>Promise<Host>) {
     const {notebook:{agent}}=await overview();
     const Cookie=browser.Cookie+"; "+flow;
     const consent=await request("/oauth/consent",200,{Cookie});
-    const review=await consent.text();
+    const review=await documentBody(consent,"none");
     assert.ok(review.includes('name="agent" value="'+agent+'"'));
     assert.ok(review.includes('name="scope" value="agent:'+agent+'"'));
     const nonce=/name="nonce" value="([^"]+)"/.exec(review)![1];
@@ -142,8 +154,10 @@ export async function workerHosted(start:(port:number)=>Promise<Host>) {
     for(const [path,type] of [["/connect","text/html"],["/connect.js","text/javascript"],["/connect.css","text/css"],
         ["/brain","text/html"],["/inspector","text/html"],["/brand/SpaceGrotesk-variable.ttf","font/ttf"]]){
       const r=await request(path);
-      assert.ok(r.headers.get("content-type")?.startsWith(type)&& (await r.arrayBuffer()).byteLength>100);
+      if (type==="text/html") await documentBody(r,"self");
+      else assert.ok(r.headers.get("content-type")?.startsWith(type)&& (await r.arrayBuffer()).byteLength>100);
     }
+    await documentBody(await request("/auth/callback",400,{Origin:agents},new URLSearchParams()),"none");
     await request("/auth/connections",403,{"X-Forwarded-Proto":"http"});
     assert.equal((await request("/mcp",405)).headers.get("allow"),"POST");
     const unauth=await request("/mcp",401,{},{jsonrpc:"2.0",method:"tools/list",params:{},id:1});

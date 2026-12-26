@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import { brainFixture } from "../scripts/brain-fixture.ts";
 import { BrowserAuth, browserIdentityKey } from "../src/browser-auth.ts";
 import { ConnectorOAuth } from "../src/connector-oauth.ts";
+import { HostedConnections } from "../src/hosted-connections.ts";
 import { redact } from "../src/inference.ts";
 import { scrub } from "../plugins/atlas-memory/scripts/wire.ts";
 import type { Store } from "../src/store.ts";
@@ -46,6 +47,15 @@ function fixture() {
     return Response.json({ identity: broker.identity, expires_at: broker.expires, grant_token: "cat_" + "f".repeat(43) });
   });
   const oauth = new ConnectorOAuth(auth);
+  const enable = async (browser: string, sharing: "private" | "personal") => {
+    const hosted = new HostedConnections(f.memory, auth, oauth);
+    const overview = () => hosted.route(request("/auth/connections", browser)).then(payload);
+    const { view_context } = await overview();
+    const result = await hosted.route(request("/auth/connections/enable", browser, JSON.stringify({ sharing }),
+      { Origin: origin, "Content-Type": "application/json", "X-Atlas-View-Context": view_context }));
+    expect(result.status).toBe(200);
+    return (await overview()).notebook.agent as string;
+  };
   const bind = (principal_ids = [actor.id], who = identity) => auth.bind({
     identity: who, principal_ids, expected_unbound: true, atlas_workspace_id: actor.workspace_id,
   });
@@ -93,7 +103,7 @@ function fixture() {
     const tokens = await payload(response);
     return { ...flow, code, tokens };
   };
-  return { store, actor, builder, auth, oauth, broker, bind, begin, callback, login, session, register,
+  return { store, actor, builder, auth, oauth, broker, bind, begin, callback, login, session, register, enable,
     client, authorize, review, decide, exchange, refresh, start, connect };
 }
 
@@ -199,6 +209,87 @@ test("fixed connection sign-in excludes return URLs, switched flows and anonymou
   expect(body).toContain('href="/connect"');
   expect(body).not.toContain("Allow read access");
   expect(f.store.all("SELECT * FROM connector_oauth_logins")).toHaveLength(0);
+});
+
+test("empty consent offers setup and refresh, then identifies a new private notebook without preselecting it", async () => {
+  const f = fixture(), a = await f.start(chat, { scope: "atlas.read" });
+  expect(a.html).toContain("Enable your notebook");
+  expect(a.html).toContain('href="/connect" target="_blank" rel="noopener noreferrer"');
+  expect(a.html).toContain('href="/oauth/consent"');
+  expect(a.html).toContain("Deny access");
+  expect(a.html).not.toContain("Allow read access");
+  const agent = await f.enable(a.browser, "private");
+  const page = await (await f.review(a.cookies)).text();
+  expect(page).toContain("My notebook</bdi> · Notebook only");
+  expect(page).toContain("Private space · Memories from this notebook");
+  expect(page).toContain(`<code>${agent}</code>`);
+  expect(page).toContain(`<code>agent:${agent}</code>`);
+  expect(page.match(/name="scope"/g)).toHaveLength(1);
+  expect(page).not.toContain("checked");
+  expect(page).not.toContain("user:alex");
+  expect(page).not.toContain("business:alex");
+  expect(page).toContain("Access lasts up to one hour");
+  expect((await f.decide(a.cookies, nonce(page), { agent, scope: "agent:" + agent })).status).toBe(303);
+});
+
+test("consent distinguishes a shared notebook from similarly named agents and retries the exact choice", async () => {
+  const f = fixture(); f.bind([f.actor.id, f.builder.id]);
+  f.store.run("UPDATE principals SET name=? WHERE id=?", "My notebook", f.actor.id);
+  f.store.run("UPDATE principals SET name=? WHERE id=?", 'Arts & <Studio> "A"', f.builder.id);
+  const a = await f.start(claude), agent = await f.enable(a.browser, "personal");
+  const html = await (await f.review(a.cookies)).text();
+  const cards = html.match(/<details[\s\S]+?<\/details>/g)!;
+  expect(cards).toHaveLength(3);
+  const [book, builder, other] = cards;
+  expect(book).toContain('name="agent" open>');
+  expect(book).toContain("My notebook</bdi> · Personal space");
+  expect(book).toContain(`<code>${agent}</code>`);
+  expect(book).toContain(`name="agent" value="${agent}"`);
+  expect(book).toContain("Private space · Excludes shared notebook entries");
+  expect(book).toContain("Personal space · Includes notebook memories and personal memories shared by other agents");
+  expect(book).toContain("<code>user:alex</code>");
+  expect(book).not.toContain("business:alex");
+  expect(builder).toContain("Agent · <bdi>Arts &amp; &lt;Studio&gt; &quot;A&quot;</bdi>");
+  expect(builder).toContain("Business space · Shared across agents");
+  expect(builder).toContain("<code>agent:builder</code>");
+  expect(other).toContain("Agent · <bdi>My notebook</bdi>");
+  expect(other).toContain("<code>default</code>");
+  expect(other).toContain("Private space · Memories specific to this agent");
+  expect(other).not.toContain("Notebook only");
+  expect(html).not.toContain("checked");
+  const missing = await f.oauth.route(request("/oauth/consent", a.cookies,
+    new URLSearchParams({ nonce: nonce(html), decision: "allow", agent: "builder" }), { Origin: origin }));
+  expect(missing.status).toBe(400);
+  const retry = await missing.text();
+  expect(retry).toContain('role="alert"');
+  expect(retry.match(/name="agent" open>/g)).toHaveLength(1);
+  expect(retry.match(/<details[\s\S]+?<\/details>/)?.[0]).toContain("<code>builder</code>");
+  expect(retry).not.toContain("checked");
+  expect((await f.decide(a.cookies, nonce(retry), { agent, scope: "business:alex" })).status).toBe(403);
+  const decision = await f.decide(a.cookies, nonce(retry), { agent, scope: "user:alex" });
+  expect(location(decision).href.startsWith(claude + "?")).toBeTrue();
+  expect(f.store.one("SELECT agent,scopes_json FROM connector_oauth_grants")).toEqual({ agent, scopes_json: '["user:alex"]' });
+});
+
+test("consent rechecks unavailable spaces and does not restore an agent lost during review", async () => {
+  const f = fixture(); f.bind();
+  const a = await f.start(), agent = await f.enable(a.browser, "personal");
+  const { principal_id } = f.store.one("SELECT principal_id FROM hosted_notebooks");
+  f.store.run("DELETE FROM memory_grants WHERE principal_id=? AND scope='user:alex' AND action='read'", principal_id);
+  const page = await (await f.review(a.cookies)).text();
+  const book = page.match(/<details[\s\S]+?<\/details>/)![0];
+  expect(book).toContain("Personal access is unavailable");
+  expect(book).not.toContain("user:alex");
+  expect((await f.decide(a.cookies, nonce(page), { agent, scope: "user:alex" })).status).toBe(403);
+  f.store.run("DELETE FROM memory_grants WHERE principal_id=? AND action='read'", principal_id);
+  const missing = await f.oauth.route(request("/oauth/consent", a.cookies,
+    new URLSearchParams({ nonce: nonce(page), decision: "allow", agent }), { Origin: origin }));
+  const retry = await missing.text();
+  expect(missing.status).toBe(400);
+  expect(retry).toContain("That agent is no longer available");
+  expect(retry).not.toContain(agent);
+  expect(retry).toContain("<code>default</code>");
+  expect(f.store.all("SELECT * FROM connector_oauth_grants")).toHaveLength(0);
 });
 
 test("consent requires current agent, explicit scopes, session, origin and a single-use page nonce", async () => {

@@ -2,6 +2,22 @@
 
 **The hosted service is active.** See [hosted service verification](#hosted-service-verification) for production coverage.
 
+## Hosted web apps on 26 December 2026
+
+The [hosted release](https://github.com/itsNintu/the-atlas/commit/f07c931224369c19719cf27b580d133db9a76d7a)
+passed [CI](https://github.com/itsNintu/the-atlas/actions/runs/51907552859).
+The live check matched the Connections and graph assets, signed-out status,
+MCP challenge and OAuth discovery documents. Both ChatGPT and Claude callback
+registrations reached the Atlas consent page and the redirect to Creator sign-in.
+No personal account, access grant or production message was used.
+
+The [isolated Worker check](../tests/worker-hosted.ts) covers the rest of the
+flow with synthetic identity and provider responses, including saving a note,
+retrieval and citation from both apps, restart, correction, withdrawal, token
+rotation and revocation. A simulated client cannot verify a particular plan,
+administrator policy or actual model tool selection in either web app.
+See [release checks](cloudflare.md#hosted-connections).
+
 Local checks used disposable Linux homes, real on-disk SQLite and synthetic communication on 13 December 2026. The installed agents issued real requests to local test endpoints. The fixtures supplied the extraction decisions, model responses and vectors. No private history, production authority, external inference or live account was used. See the [host matrix](connectors.md#choose-a-host) and [recovery guide](connector-recovery.md).
 
 ## What crossed the boundary

@@ -40,6 +40,7 @@ async function publicCheck() {
     checking = asset;
     const page = await get("/" + asset.replace(".html",""));
     assert(page.headers.get("content-security-policy")?.includes("frame-ancestors 'none'"));
+    if (asset.endsWith(".html")) assert(page.headers.get("cache-control")?.includes("no-transform"));
     assert(await page.text() === readFileSync(new URL("../ui/" + asset, import.meta.url),"utf8"));
     done(checking);
   }
@@ -82,7 +83,11 @@ async function registration(app: string, redirect_uri: string) {
   const cookie = auth.headers.getSetCookie().find(c=>c.startsWith("__Host-atlas_oauth="));
   assert(cookie && /; Secure/i.test(cookie) && /; HttpOnly/i.test(cookie));
   const headers = {Cookie:cookie.split(";")[0]};
-  const screen = await (await get("/oauth/consent",200,{headers})).text();
+  const response = await get("/oauth/consent",200,{headers:{...headers,Accept:"text/html"}});
+  assert(response.headers.get("cache-control")?.includes("no-transform"));
+  assert(response.headers.get("content-security-policy")?.includes("script-src-elem 'none'"));
+  const screen = await response.text();
+  assert(screen.includes(`<meta http-equiv="Content-Security-Policy" content="script-src 'none'">`));
   assert(screen.includes("Connect "+app) && screen.includes("/auth/login?target=oauth"));
   done(checking);
   checking = app + " Creator handoff";

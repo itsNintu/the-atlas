@@ -152,8 +152,13 @@ export class ConnectorOAuth {
       const flow = this.flow(digest);
       if (flow.session_hash && flow.session_hash !== s.token_hash) invalid("invalid_request", 403);
       const display = (missingScope?: string) => {
+        // Names and agent IDs can look like a notebook. Label only the owner's
+        // actual notebook, and only if it is already in the live agent list.
+        const notebook = this.store.one("SELECT principal_id,sharing FROM hosted_notebooks WHERE identity_key=? AND workspace_id=?",
+          s.identity_key, s.workspace_id);
         const nonce = randomBytes(32).toString("base64url"), selections = this.auth.agents(s).map(a => ({
-          agent: a.agent_id, scopes: this.scopes(a.principal_id, a.agent_id),
+          agent: a.agent_id, name: a.name, scopes: this.scopes(a.principal_id, a.agent_id),
+          notebook: notebook?.principal_id === a.principal_id ? notebook.sharing : undefined,
         }));
         this.store.run("UPDATE connector_oauth_flows SET session_hash=?,nonce_hash=? WHERE flow_hash=?",
           s.token_hash, hash(nonce), digest);

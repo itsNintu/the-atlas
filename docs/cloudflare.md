@@ -36,6 +36,22 @@ short-lived sign-in transactions. It stops at the Creator redirect, never uses a
 personal account, and reports only check names. These checks target production
 and are deliberately separate from the isolated test suite.
 
+Run `bun run check:hosted-browser` with Playwright Chromium installed. An empty
+browser checks the public app guides, copy action and graph round trip at three
+screen widths. The check relays only anonymous GETs for the expected Atlas
+pages, assets and signed-out status. It never follows a sign-in link. It also
+checks what the browser actually runs, since an edge service may transform a
+document requested with `Accept: text/html` while leaving API downloads alone.
+
+Atlas requests `no-transform` for every HTML document. The HTTP policy restricts
+script elements, and an early policy inside each page limits scripts even if
+the network adds a nonce to the HTTP header. Consent and sign-in recovery
+require no JavaScript. A blocked inline script can indicate edge injection.
+An unexpected executable script or network request fails the browser check.
+Keep analytics and support tags off this origin. If the parent zone uses
+Zaraz, Cloudflare supports a [hostname-specific configuration rule](https://developers.cloudflare.com/zaraz/advanced/load-selectively/)
+to disable it for `atlas.creator.gg`.
+
 ### Atlas Connect v1
 
 The [hosted service](connector-evidence.md#hosted-service-verification) went live on 14 December

@@ -109,7 +109,7 @@ export class App {
                       ? "font/ttf"
                       : "text/css",
               "Content-Security-Policy":
-                "default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'",
+                "default-src 'self'; script-src 'self'; script-src-elem 'self'; style-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'",
               "X-Content-Type-Options": "nosniff",
               "Referrer-Policy": "no-referrer",
               "Cache-Control": "no-store",

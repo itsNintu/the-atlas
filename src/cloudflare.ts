@@ -209,8 +209,15 @@ function singleton(env: AtlasEnvironment) {
 }
 
 export default {
-  fetch(request: Request, env: AtlasEnvironment) {
-    return singleton(env).fetch(request);
+  async fetch(request: Request, env: AtlasEnvironment) {
+    const response = await singleton(env).fetch(request);
+    if (!response.headers.get("content-type")?.startsWith("text/html")) return response;
+    // Ask intermediaries to preserve the document. The early CSP in each
+    // page independently restricts scripts even if an edge service adds
+    // its own allowed nonce to the HTTP policy.
+    const html = new Response(response.body, response);
+    html.headers.set("Cache-Control", "no-store, no-transform");
+    return html;
   },
   async scheduled(_event: unknown, env: AtlasEnvironment) {
     await singleton(env).runScheduled();

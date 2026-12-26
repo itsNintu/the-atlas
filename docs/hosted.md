@@ -39,10 +39,11 @@ Both are **custom connections**. Availability depends on your plan, workspace se
 administrator policy. No Atlas API key, local server or browser extension is required.
 Use the URL exactly as shown. Signing in to Atlas and authorizing an app are separate steps.
 
-1. Check the app and workspace on the Atlas approval page. Expand one agent.
-   Select only the spaces you want that app to read. For a new private notebook,
-   choose its private space. Use the same notebook or shared space for both apps
-   if you want both to see the same evidence.
+1. Check the app and workspace on the Atlas approval page. Choose **My notebook**
+   or one agent. Select only the spaces you want that app to read. For **Notebook
+   only**, choose its private space. For a shared notebook, choose **Personal
+   space**. This includes memories from other agents that share that space.
+   Use the same notebook or shared space for both apps to see the same evidence.
 2. Choose **Allow read access** or **Deny access**. If there are no agents, use the
    notebook link in the approval page, then refresh the choices within ten minutes.
 3. Enable Atlas for a conversation. Ask the app to look something up in Atlas and cite
