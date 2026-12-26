@@ -1,40 +1,212 @@
 # Capability map
 
-## Claude Code plugin (`plugins/atlas-memory`)
+## Companion support in this checkout
 
-The repository is also a Claude Code plugin marketplace. The `atlas-memory` plugin ports the Hermes
-adapter's lifecycle to Claude Code hooks: `UserPromptSubmit` makes one bounded native-v1 recall and
-adds the packet as context; `Stop`/`SessionEnd` read Claude Code's own transcript and deliver only
-typed human prompts (`origin.kind: human`, minus injected reminders and complete machine-form
-command/notification prefixes) and assistant reply text through a durable local SQLite outbox
-(`client_id: claude-code`, identity+revision committed before delivery, identical replay). Tool
-calls/results, thinking, sidechains, meta entries and synthetic messages are never captured. It
-bundles the MCP server with a `headersHelper` that reads the private credential file and marks
-capture as automatic, which hides `remember` and `forget`. Scripted sessions are not captured. Boundaries: no recall-use feedback; no deletion tool for hook-captured messages; resumed sessions
-are captured from their start; slash-command
-arguments are not captured; Bun is required on each host. Covered by `tests/claude-code-plugin.test.ts`.
+[Run the local example or connect a host](companion.md). The companion extension is
+opt-in. These are source capabilities. Deployment to a running service and automatic
+activation on a particular agent are separate steps.
 
-## Remote MCP adapter (deployed 2026-11-24)
+| Capability | What a host can rely on | Limits |
+|---|---|---|
+| Recall before a reply | One budget for sourced facts and optional cues. A recent exchange can disambiguate the question. | Current wording, indexing, audience, grants and budget affect coverage. A worker may still be processing new conversation. |
+| [Previous exchange](companion-evaluation.md#what-a-previous-exchange-can-change) | A short conversation can leave an explicit request for a personal review open. A possible speaker change can suppress history. | The local English check can miss changes or misread ordinary conversation. A trusted host must verify the speaker and audience. |
+| [Invited follow-up](companion.md#hearing-how-it-went) | A verified owner can invite a question about an upcoming or recent event. One private source can supply the event and mixed feelings. | Requires personal details and a complete report under 14 days old. Limited English wording. A later update can suppress the match. No inference of a result or scheduled check-in. |
+| [Picking up a project](companion.md#picking-up-a-project) | A private owner can recover a dated checkpoint and a stated next step across conversations, including work on different parts of the same named project. The clients can ask which project the speaker means. | Requires details and complete recent reports. A limited vocabulary covers some crafts and software. Ambiguity, updates or unfamiliar wording can leave the answer empty. No task tracking or inference of completion. |
+| Recognition of a personal experience | Selected passages have a source. A related event is presented as a possibility. Some English requests for a name, category, direction or count require evidence for the detail. | Requires a verified owner and details enabled. Similar incidents, multiple speakers and indirect questions can defeat selection. The [detail checks](companion-evaluation.md#does-the-source-contain-the-detail) showed no improvement on one held-back set. |
+| [An incident and an opinion](companion-evaluation.md#one-incident-and-one-opinion) | A private owner can request an earlier experience and the assistant's position in either order. Each can survive withdrawal of the other. Both clients can suggest acknowledging the missing part separately. | Requires details and room in the reply. The [retrospective lookup](contract.md#an-incident-and-an-earlier-opinion) handles explicit invitations. Indirect references and questions about who said what still miss sources. |
+| [Comparing the speakers' reasons](companion.md#comparing-the-reasons-we-gave) | A private owner can ask for both speakers' stated reasons about one proposal. Both clients separate the surviving evidence from any missing side. | Requires a direct English comparison, details, the full title and original statements. Competing explanations, missing text or a short budget can leave a gap. |
+| Supportive conversation | Recognizes requests to listen, practical help, celebration, conflicting feelings, accountability, an ending or a boundary. A host can suggest a one-turn style. | Automatic interpretation is primarily English. A safety cue is a direction to the host and cannot assess actual danger. |
+| Drowsiness at the wheel | A short English report of driving and struggling to stay awake can trigger a [local notice](companion.md#urgent-help-and-memory-controls) in both host clients, without a model reply. | Requires enabled cues and enough budget. The wording can miss danger or misread a scene. Hosts must handle urgent needs directly. |
+| [Questions about secrecy](companion.md#urgent-help-and-memory-controls) | The example loops can answer a short invitation to share a secret or password locally, without a lookup, model call or capture on that turn. | Limited English recognition. Hosts must handle actual credentials, consent, sensitive follow-ups and mixed requests separately. |
+| [Urgent notices](companion.md#urgent-help-and-memory-controls) | For certain direct reports of physical danger the TypeScript and Python example loops display fixed guidance before generation and skip recording. | Requires a successful read, enabled cues and enough tokens. Hosts must offer urgent help independently. The stdio tool returns only untrusted text. |
+| Cautious listening | With explicit owner details, a surviving report of hurt can change how the agent offers to listen or suggests checking an answer. The reply omits the incident. | English cues only. A prior report cannot establish present distrust. The host controls the actual answer. |
+| Remembered support | A direct report of discouragement can use an earlier request about feeling down. An immediate request to listen or suggest a step takes priority. A short question about a preference can retrieve its source without applying it. | Requires a verified owner with details enabled. Reports keep the specific feeling and require one unambiguous action. Indirect wording, competing requests or insufficient budget can leave the answer open. |
+| [Help on a recurring task](companion.md#changing-a-request-for-support) | The host can give a hint on a puzzle, ask about priorities before recommending an option or use plain words when explaining a named subject. The current question and the original source both matter. | Fixed guidance only. A current refusal or a completed exercise can block an old instruction. Topic matching, singular and plural forms, and supporting explanations cover a limited set of English expressions. |
+| [One-turn exceptions](companion.md#changing-a-request-for-support) | A direct request for a full plan or solution can replace a small step or hint. Someone venting can explicitly ask for advice. Both clients can guide this reply with history withheld. | Limited English forms and fixed guidance. A rhetorical question alone can leave the host listening. The host still decides how to answer. |
+| [Scripted requests](contract.md#standing-request-evidence) | A private owner line assigned for translation or rehearsal can stay ineligible to set or withdraw a preference after the prompt disappears and the line is corrected. | Limited English recognition and a two-turn window. Original assignment evidence may be unavailable in older conversations. This check does not turn off capture. |
+| Withdrawing a support request | A completed private owner message can suppress an earlier response style and its paraphrase even if extraction misses the request, gives it low confidence or assigns different dates. Reprocessing preserves an earlier approval or withdrawal on the same source. | Only some explicit English withdrawals qualify. A pending or skipped first attempt cannot establish one. Editing or deleting a source can remove the change. The host still handles recording and deletion. |
+| Advice on a personal decision | Repeated reactions to the timing of advice can suggest acknowledging a goal first or offering an option sooner. The reply keeps its ordinary guidance about the decision. | Requires a private owner read with details enabled and two distinct reports at least a day apart. Only some short English choices about work, moving, study or relationships qualify. A conflicting reaction, standing request or unresolved concern can block the suggestion. |
+| Questions with history withheld | A short English direction to leave out history can still allow a direct answer about the assistant, including a distinction between simulated concern and actual fear. | A specific cue requires a clear current question and enough budget. Ambiguous wording can leave the answer to the host. Recording remains a separate decision. |
+| [Drafting a message](../plugins/atlas-companion/README.md#prepare-a-shorter-drafting-prompt) | A short English drafting request with a length limit or detail to omit can withhold history and suggest giving only the requested wording. | An optional local preview can separate some omitted details. The cue can miss indirect or mixed requests. The host sees the original text and can still repeat private details. Check the draft before sharing. |
+| Personal questions about harm or friendship | Some short English reports of being hit or having no friends can prompt a gentle reply with history withheld. The wording alone contributes no curiosity to later visits. | The check can miss indirect accounts or misread context. It cannot establish motive, feeling or current danger. Capture remains a separate host decision. |
+| Self-contained questions | Some short English quiz questions and weekday calculations bypass history on protected reads, even with cues off. | Explicit personal questions can still use ordinary recall. Wording matters. Use the host veto when history must stay out. |
+| Casual conversation | Some short invitations to chat, requests for company or a new joke and topic changes can bypass history on protected reads. | English phrasing and the whole request matter. Session starts use their own selection rules. |
+| Relationship over time | Recomputes immediate reactions, slower mood, trust, familiarity, affection, tension and repair from eligible exchanges. Can explain some changes from dated sources. | A bounded sample can miss earlier experiences. A date on record cannot establish first contact. There is no continuous inner life between calls. |
+| Changes in closeness | An explicit report of distance can temper a familiar welcome. Uncertainty about trust keeps that question open. The [message loops](../plugins/atlas-companion/README.md#saving-a-change-in-trust-or-closeness) can submit a private owner's separately approved statement even when the reply uses no history. | Only certain short English statements qualify. By default the loops skip withheld turns. Later readings depend on complete, approved owner messages in the bounded sample. |
+| Curiosity in ordinary conversation | Two earlier observations can encourage one optional example or comparison about the current detail. Both sources stay available to the host. | Requires a verified owner with details enabled. A small English vocabulary covers some natural phenomena, materials and everyday objects. Ambiguous wording can pass or miss the check. The host must prioritize practical and safety needs. |
+| Playful greetings and cheers | Two direct reports of enjoying different jokes can suggest a lighter reply to a plain hello or emphatic win. One objection or ambiguous response can suspend it. | The feedback check requires a verified owner, personal details, a clear turn and room in the budget. English wording and a 24-candidate limit constrain coverage. It supplies no permission to tease or reuse the jokes. |
+| Personal relationship history | A direct question can surface dated user reports about trust, affection, distance or a conflict. A later concern or denial can remain visible. | Requires a verified owner with details enabled. English wording, complete messages and a bounded search limit coverage. Silence cannot establish repair. |
+| Earlier assistant reactions | Some direct English questions can retrieve dated, attributed paraphrases of how the assistant described concern, trust, objections or an apology. The clients preserve denials, distinguish conduct from the person and flag messages with identical timestamps. A question explicitly comparing the speakers can check reports of care or trust on both sides. | Requires a verified owner with details enabled, complete original messages and sufficient room for the selected reports. A missing or ambiguous prompt can block a reply. Indirect language, role assignments and longer stories can be missed. Earlier words establish no present emotion or mutual understanding. |
+| Simulated love, anger and aversion | Repeated user evidence over time can increase warmth. Frustration and strong objection to harmful conduct can coexist with care. | The assistant cannot make the user reciprocate by professing love. Aversion gives no license to target the person. |
+| Fear of ending and change | Can distinguish some questions about a human life from questions about the assistant’s modeled concern over loss of continuity. Can recognize a possible last conversation. | English cues can miss indirect wording or misread metaphors. A suggestion supplies no evidence of fear. No subjective suffering, incentive to preserve itself, request for money or authority to prevent shutdown. The host still needs to supervise generated replies. |
+| A working opinion | Separates an assistant's own reasoned view, the user's preference and a counterargument. Can compare the assistant’s earlier and later statements while keeping the current balance of reasons separate. | Needs relevant, approved reasons. Repetition and pressure alone supply no independent argument. |
+| [Scripted opinions](contract.md#earlier-role-assignments) | An earlier instruction can rule out a staged answer even after the instruction is erased. Independent statements can still supply a view or value. | Limited English checks. An older answer can still be misread when its original prompt or the authority to evaluate it was already lost. |
+| [Following up on an opinion](../plugins/atlas-companion/README.md#following-up-on-an-opinion) | Both example loops can resolve “What would change your mind?” with a receipt for the last delivered exchange. Atlas rechecks the original sources before delivery. | Requires a private verified owner, details, capture, curation and zero embedding wait. Covers a few short English forms on the next turn within five minutes. Reasons still require eligible stored evidence. |
+| A new judgment | An assistant’s earlier values can inform a new view. The TypeScript and Python clients distinguish a single user report from the assistant’s reasons and flag an unspecified effect. | Requires a verified owner with details enabled. Literal English matching can miss relevant values. The host can still invent outcomes or a prior stance. |
+| Checking a prior reply | A direct question about a topic can retrieve one dated assistant stance and its reason for paraphrase. | Requires an owner with details enabled and a current, unambiguous, original message. There is no transcript search or guarantee of the exact words. |
+| Control | Presentation, owner detail and permission to curate new messages are separate. A read has no power to delete, disable or save a message. | Hosts must honor requests in their capture path. Previously captured data remains subject to existing retention, deletion and correction rules. |
+| Audience changes and recording pauses | The TypeScript and Python conversation helpers can cancel earlier turns, require confirmed withholding and suppress capture. The host can veto recording locally. [Some short requests in other languages](contract.md#host-negotiation-and-turn-packets) can also restrict a protected lookup or pause capture. | The host has to enforce this across restarts and clear earlier model context. Rules and a small classifier trained on synthetic English can miss a request or pause capture by mistake. A read cannot delete messages or change settings. A request already sent can commit. |
+| Optional local comparison | A small set of approved accounts or titles can be compared for a verified owner. A weak result can be withheld. | Requires explicit operator and personal opt-in, the local Bun server and a separate trusted process. Even a losing option can contain private material. |
 
-`POST /mcp` is a stateless MCP Streamable HTTP endpoint (JSON responses, no server-initiated SSE)
-served by the same App/Worker. It is a thin client of the existing `/v1` API and mirrors the
-Hermes `atlas-memory` plugin: the same per-agent bearer credential (from `POST /v1/memory/agents`),
-the same `native-v1` recall request and the same event envelope. Each tool call is dispatched
-in-process through `App.fetch`, so authorization, agent binding, idempotency, admission and audit
-are the API's own. The agent comes from the credential's server-side binding, never a tool argument.
+Use the [TypeScript client](../plugins/atlas-companion/README.md), the
+[Python client](../plugins/atlas-companion/python.md), the
+[read-only stdio bridge](../plugins/atlas-companion/stdio.md) or the
+[HTTP contract](contract.md#companion-hosts). Keep the original messages and
+receipts at the host. A tool-only agent can skip recall. For consistent use invoke
+the client before generation and deliver only the allowed background to the model.
+Capture original visible communications separately. Never ingest tool events, automatic
+notices, rendered memory blocks or unpublished model drafts.
 
-Tools: `recall` (compact packet for the latest user message), `remember` (verbatim user/assistant
-messages as `client_id: mcp` events, keyed by thread and message id; unchanged resends are no-ops,
-changes revise, long messages split at 90k like the plugin), `forget` (delete by message id),
-`graph` (literal-filter memory listing) and `status`. Tool roles and automatic status notices are
-refused by the existing admission rules. User messages are attributed to the owner (`alex`) only
-for agents listed in `THE_ATLAS_MCP_OWNER_AGENTS`, like the plugin's explicit `owner_native_ids`;
-otherwise they are `mcp:user:unknown`.
+The [Claude Code plugin](../plugins/atlas-memory/README.md) uses Connect enrollment.
+Its MCP tools are read-only. Use a dedicated bound agent with the protected
+companion protocol for manual capture. The two flows share source withdrawal,
+delivery checks and grant enforcement. The integrated checkout has been tested
+locally with synthetic stores and has not been deployed.
 
-Boundaries: bearer credentials only (no MCP OAuth, so not yet addable as a claude.ai web
-connector); no automatic capture: the client model decides what to remember, so MCP capture is
-model-relayed rather than transcript-journaled like the plugin; no recall-use feedback tool; no
-local outbox, so a failed `remember` must be retried by the caller. Covered by `tests/mcp.test.ts`.
+The [stdio setup command](../plugins/atlas-companion/stdio.md#connect-one-conversation)
+prints a launcher and writes one private configuration after verifying
+the agent and workspace. Hosts retain control of installation and capture.
+The stdio bridge can read a private agent credential file from local or hosted
+provisioning. In this mode it checks the agent, speaker and optional workspace
+before the first query. Inline credentials keep their original behavior.
+
+The [agent connection check](companion.md#check-the-connection) reports the bound
+speaker, manual capture and deletion access, worker and native provider
+configuration, reported provider holds and the last 100 jobs for the agent.
+It also tests a synthetic guest lookup. Use `--expect-capture` to require
+the manual capture tool and a private write grant. The check cannot show
+that a future write will succeed or that a provider can extract a memory.
+On Linux, `--expect-subscription-worker` also requires a configured
+worker pinned to the subscription and ready provider status. This
+checks the settings reported by the server without making provider requests.
+
+The [Linux rehearsal](companion.md#rehearse-the-host-on-a-cloud-machine)
+starts a temporary server and checks both message loops, read-only stdio,
+an owner-only assertion, shared and guest turns, a restart and deletion.
+Its 56 checks include applying a standing request, reporting it to the
+owner, temporarily overriding it, withholding it after a speaker change
+or during a translation or rehearsal, reprocessing it and withdrawing
+it without a new claim. Each client makes 59 support and review reads.
+Eight pairs of turns verify that the loops skip capture on a restricted
+turn and resume it on an ordinary one. Both clients also check a captured request and
+withdrawal after deleting their exercise prompts and editing the lines.
+They compare an incident with a prior assistant view and the speakers'
+separate reasons for a proposal through edits and staged deletions.
+Twelve more reads per client distinguish who called whom, on which
+occasion, and which statement remains approved after a correction or
+deletion. These three conversations add 33 reads per client.
+Run the trial from source or against the [exported clients](companion-kit.md).
+The trial supplies the decisions for these examples. Without providers
+the service leaves the separate conversation about an edit queued.
+
+For new private requests, the [approval record](contract.md#standing-request-evidence)
+ties a positive decision to one source and its first qualifying job.
+Crowded histories can withhold a response style when an older request
+conflicts or the checks exceed their limits. A missing approval record
+in an older store can leave the original confidence of a repeated
+statement unknown.
+
+The [episode approval checks](contract.md#episode-approvals-and-changes)
+also keep approved owner reports and disputed opinions available during
+review of the same message. A new claim or replacement must wait for
+its own successful job. A late review can reconnect a chain of positions
+without changing what was known earlier. A new link needs both deciding
+jobs and independent statements. A scripted position cannot close a
+genuine view when the original instruction or its exclusion survives.
+An earlier end date no longer suppresses a return to the same position.
+Evidence with an unresolved reference can support a direct change while
+it survives, but cannot establish a lasting chain. The checks cannot
+reconstruct missing job links or undo copied supports in older stores.
+Building the new speaker index can take time on an existing database.
+
+The [native checks](companion.md#test-a-subscription-on-a-cloud-machine)
+can measure real subscription extraction, exercise JEV separately or
+check both through a worker in an isolated in-memory workspace. The
+[measurements](companion-evaluation.md#native-extraction) include real
+subscription calls from Linux. The checks separate proposal accuracy
+from eligibility and storage. Two independent first runs showed that
+even correctly proposed standing requests often fail the narrower
+local checks. The [live companion worker](companion-evaluation.md#live-companion-worker)
+passed the incident, reasons and support trials on Linux with both
+providers after a change to JEV's treatment of everyday firsthand events.
+These three synthetic conversations exercise edits, withdrawal, deletion
+and audience isolation. Broader admission and reply quality remain open.
+
+[Lookup measurements](companion-evaluation.md#what-the-whole-lookup-costs)
+compare the default search, local embeddings, a local reader and both
+services together. They include the TypeScript client and in-process MCP.
+[Evaluation results](companion-evaluation.md) distinguish source selection from the
+quality of real replies on synthetic conversations. Practical open work includes
+improving identification of the correct event when several accounts overlap,
+retrieving all parts of a long question, recognizing subtler changes of tone, and
+testing extraction and replies with each deployment's actual provider and host.
+The [local English classifier](../scripts/companion-style-model/README.md) can only
+suggest guidance for one turn. It cannot create or select evidence.
+The separate [draft checker](../scripts/companion-draft-model/README.md)
+can flag pressure to stay, invented obligations and other concerns in short
+English replies about the assistant. It runs in the host, can miss mistakes
+and should never delay urgent help or a request to stop.
+
+## Atlas Connect v1
+
+Use the [host matrix and setup](connectors.md), [contract](connect-protocol.md),
+[recovery runbook](connector-recovery.md) and [measured verification](connector-evidence.md).
+The hosted service is active. The 13 existing bindings were verified in legacy mode.
+The client and cross-host scenarios below were exercised locally with synthetic inputs.
+Connected devices still require installation and explicit enrollment.
+
+- **Capture and privacy.** Explicit client binding, separate host proof, action grants, stable
+  revisions, idempotent delivery, private and shared scopes, terminal withdrawals and
+  reauthorization after a grant increase. A local pause applies globally, by native session or
+  by exact project. Only authenticated owner input is eligible for shared learning. The service
+  checks the current event and prior evidence before admission, inference, graph and recall.
+- **Recall.** Source, role, speaker, occurrence, observation, confidence, time and corrections
+  survive in `native-v1` metadata. The optional `evidence-v1` packet counts its framing in
+  the token budget and marks retrieved material untrusted. Owner authority, bounded relevance,
+  freshness, conflicts and valid/recorded time guide selection. A dated request carries both
+  time coordinates in its packet. Short source and change questions use the last receipt in
+  the same thread and recheck its evidence. Empty responses are legitimate.
+  Recheck eligibility before placement and on a matched tool continuation. ID-only delivery
+  links invalidate dependent answers on withdrawal. Already handed-off data stays outside
+  Atlas control.
+- **Distribution.** The [client kit](client-kit.md) includes all five adapters, the CLI and
+  portable example. Build from a reviewed Git commit and stage offline on Linux with Bun 1.4.4.
+  Pairing and host-specific approvals remain separate from installation.
+- **Hosts.** Hermes has an installable native plugin with paired gateway admission, separate
+  treatment of authorized peer speech, exposed assistant replies and transient model middleware.
+  Paradev's bundled `pdev-acp` loads the native extension. Owner identification requires a
+  ticket from the separate composer adapter or an attended operator. A local `identify` check
+  matched the real native ID and project through the chat runtime. The stock app has no
+  verified composer callback. The marketplace skill only guides review. Claude Code 1.1.0 uses
+  approved hooks, an incremental cursor and an optional Messages launcher for transient
+  injection. Paradev's [bundled Claude and Codex ACP adapters](../plugins/paradev/README.md)
+  ran with these real inner agents and local request sinks. Codex requires reviewed hooks
+  for capture and an authenticated HTTP Responses gateway for transient placement. The
+  stock app does not configure these paths. A [portable example](../examples/portable.ts) and a single-request
+  stdio adapter are available for other trusted lifecycle hosts.
+- **Operations.** A shared local SQLite outbox handles bounded retries, deletion intent,
+  poisoning, duplicate callbacks, clock changes, retention and diagnostics. The existing graph
+  view shows scope-filtered processing and provenance. CLI review guards corrections and
+  source withdrawal with a digest. Diagnostics and two-party upgrades support legacy keys
+  identified by agent name or by a verified principal and credential ID pair. No background
+  import or production repair is performed.
+
+## Remote MCP adapter
+
+`POST /mcp` is a stateless Streamable HTTP endpoint returning JSON. Each tool call goes through
+the same authorization and admission rules as the REST API. A bound agent comes from the
+credential. With an enrolled connector or automatic capture header the tools are read-only
+(`recall`, `graph` and `status`). The local stdio relay additionally requires short-lived
+session and project consent. An MCP tool call does not establish the sender or an automatic
+lifecycle. Tool results may persist in a consumer's history.
+
+Legacy MCP bearers can still request message-ID `remember` and `forget`. Without a protected
+audience, user messages are `mcp:user:unknown`. An agent name or environment allowlist alone
+cannot authorize owner attribution. Protected companion hosts must verify the person and use
+the [server mapping](contract.md#companion-hosts). Only the protected owner can edit an
+owner message through MCP.
+The legacy caller owns retries and has no client outbox. There is no MCP OAuth or use-feedback
+tool. See [MCP tests](../tests/mcp.test.ts) and [local relay tests](../tests/transient.test.ts).
 
 ## Fresh recall latency and general compact HTTP projection
 
@@ -59,8 +231,11 @@ pre-await candidate state would need a complete relevant mutation epoch or dupli
 No measured unique-miss benefit justifies that lifecycle expansion here. Complete SQL-side LSH
 aggregation is also deferred: current profiles do not attribute the residual delivery tail to
 LSH materialization, and a new bucket relation/query needs a separately demonstrated plan/benefit.
-Existing complete-hit aggregation/ranking and lexical-plus-semantic union are unchanged. No model,
-timeout, source admission, token budget, storage engine or provider switch was made.
+The optional `max_embedding_ms` bounds a caller's wait for a query embedding. Each caller
+shares only the computation. The last timed-out listener cancels the HTTP read. A caller
+can still receive supported lexical and graph matches under the same grants and checks.
+Connect reserves 40% of its deadline for other work, including fresh confirmation.
+See [the protocol](connect-protocol.md) for timeouts and diagnostic states.
 
 Copied-snapshot local profiling and actual hosted/native observations are distinct; deployment
 receipts carry their source/runtime identities. Neither a cache hit nor smaller JSON guarantees
@@ -113,39 +288,51 @@ fresh queue state. Restore the normal worker-enabled service after that coordina
 are retained historical custody, not active-brain rows; SQL deletion is not a claim of backup,
 provider-log, SSD or consumer-copy forensic erasure.
 
-## Sustained selective dreaming with native Luna and JEV (source; activation separate)
+## Sustained selective dreaming with native Luna and JEV
 
-Atlas owns direct OAuth-backed Luna and direct regular OpenAI Responses native transports. With
-`THE_ATLAS_NATIVE_WORKER=true`, a configured `THE_ATLAS_PROVIDER_API_KEY`/`OPENAI_API_KEY` selects
-`https://api.openai.com/v1/responses`; `THE_ATLAS_OPENAI_PROJECT_ID` supplies the dedicated project
-header. Without an API credential, the existing OAuth HTTP/SSE route remains available. API errors
-do not silently switch providers. Neither route uses a Codex CLI, app-server, agent runtime or Hermes
-PluginLlm/per-call bridge. The owner handoff separately verifies the dedicated API credential,
-project, credit and HTTP200; production provisioning/activation is not implied by this source change.
-OAuth tokens remain in the Atlas-private mode0600 `auth.json`; rotating refresh is
-single-flight with PID/CAS stale-lock recovery and account preservation. Luna 429 responses
-propagate only sanitized status/category plus whitelisted Retry-After/primary-reset guidance.
-A persisted shared hold stops new memory-job claims without consuming capacity-failure attempts;
-one lease-fenced real request probes expiry. Capture, recall and the unrelated action worker
-remain available, and terminal jobs are never bulk-retried. An ambiguous refresh is never blindly
-replayed: a still-valid access token may continue, while expiry after an unresolved rotation
-requires supported reconnection rather than guessing its outcome.
+Atlas calls OpenAI directly over OAuth HTTP/SSE or the Responses API.
+On a Linux cloud machine, `THE_ATLAS_OPENAI_ROUTE=subscription` selects a
+local subscription sign-in even when an API key is present. Leaving the
+route unset gives an API credential priority. Supply
+`THE_ATLAS_OPENAI_PROJECT_ID` for the dedicated project header. Neither
+route changes providers on failure or uses a Codex CLI, app-server, agent
+runtime or Hermes bridge. Cloudflare Workers cannot read a Linux sign-in.
+
+The worker requires `THE_ATLAS_NATIVE_WORKER=true`, a usable OpenAI
+route, JEV and either a configured embedding service or explicit
+`THE_ATLAS_EMBEDDING_DISABLED=true`. A subscription supplies no embeddings.
+Missing configuration leaves work queued. See the
+[Linux setup](operations.md#atlas-native-luna-and-jev) and
+[transport contract](contract.md#selecting-a-transport).
+
+The worker pins the transport and the first valid subscription account.
+It rechecks current grants, audience, source revisions and settings at
+dispatch. A change of transport requires a restart. A same-account
+sign-in renewal can resume queued work. Read-only OAuth mode never writes
+or refreshes the credential. Writable mode coordinates refresh and
+refuses to replay an uncertain rotation. Provider diagnostics omit
+credentials and upstream bodies. A Luna 402 or 429 can pause new claims
+without consuming attempts. One job can test recovery after expiry.
+Capture and recall remain available. Terminal jobs stay terminal.
 
 JEV is the asynchronous first auditor/router, never the graph writer and never on foreground
 recall. Each HTTP request has exactly one typed question and exactly one validated answer;
 admission, graph-area and each candidate relationship are separate calls under bounded
-concurrency (default4). The latest event plus up to five prior events is bounded to head/tail
-excerpts, not a whole transcript. `durable_candidate`, `session_episode` and `uncertain`
+concurrency (default 4). Atlas checks the model, choice, confidence,
+probabilities and usage before accepting a decision. The current event
+has a bounded excerpt and at most five earlier arrivals can supply
+context. A later occurrence, another audience or lost permission can
+exclude a message. `durable_candidate`, `session_episode` and `uncertain`
 reach Luna; complete `session_context`/`noise` stays captured with a skipped job; any
 truncated negative also reaches Luna so omitted text cannot become an eligibility fence.
 Useful session episodes remain eligible for Luna's durable/session/history/correction/noise
 decision. JEV graph-area only prioritizes supplied areas. Per-candidate calls remove only
 `irrelevant` relations; uncertain/unexamined and relevant session-local history remain.
-Unavailable admission/routing calls are audited as `unavailable` and continue as uncertain rather
-than making JEV a hidden eligibility gate; missing JEV configuration remains a deployment error.
-JEV402 opens a bounded JEV-only hold (five minutes without upstream guidance, at most31days with
-it), so subsequent jobs fail open to Luna without one new paid JEV attempt per job. A single
-DB-fenced valid request probes expiry; only a real success declares recovery. Sanitized hold state,
+Unavailable decisions are recorded as `unavailable`. They cannot suppress
+an event or a candidate. A JEV 402 opens a JEV-only hold (five minutes
+without upstream guidance, at most 31 days with it). The worker can
+continue to Luna during the hold. One designated request tests recovery.
+Only a valid result for the requested model can clear the hold. Sanitized hold state,
 reason and next-probe time are exposed through `/v1/status` without credentials or response bodies.
 
 Only user/assistant/inter_agent communication can create new memory jobs. Tool upserts fail before
@@ -173,8 +360,11 @@ full-rotation starvation without a newest-thread monopoly. Capture remains immed
 `captured` is not `processed`, and recall exposes `freshness.capture_only_count` while keeping
 pending transcripts empty. Capture-filtered events support a new audited `/reprocess` route
 with `memory_reconsider_requests`; original jobs/decisions remain unchanged. Legacy captured tool
-content follows RAW_RETENTION_DAYS; original owner and assistant message content is
-retained for reconsideration.
+content follows RAW_RETENTION_DAYS. Capture-only owner and assistant messages stay available
+for reconsideration. Enabled memory workers check for expired processed, superseded, deleted
+and legacy captured tool payloads independently of provider availability. They handle at most
+256 per pass with a one-minute check interval, shortened to five seconds for a full batch.
+Pending work and terminal failures retain custody. A paused worker performs no cleanup.
 
 `POST /v1/memory/jobs/:job_id/admission-review` is the bounded owner-directed correction for
 session/global admission errors, execution-derived content, automatic-notification-only memories,
@@ -197,11 +387,10 @@ recorded time, so later support cannot rewrite the demoted interval.
 Additive audit tables are `memory_event_admissions`, `memory_jev_routes`,
 `memory_admission_reviews`, `memory_admission_demotions`, `memory_reconsider_requests` and
 `memory_conversation_focus`; `memory_provider_holds` stores only sanitized availability state. Existing source/event/job/memory/support identities and terminal
-job effects remain. A synthetic direct OAuth/SSE probe completed valid `{"decisions":[]}` on
-`gpt-6-luna` in3.019s (88input/9output tokens), with no agent runtime or tools. Source
-verification:165tests/1562assertions and typecheck pass; prior frozen-install and real on-disk
-pinned-Bun HTTP/CLI E2E evidence is reused for unchanged paths. Live JEV and current-conversation activation outcomes remain Overwatch
-`t_05e9321c`; no production activation, global queue-empty or universal semantic claim is made.
+job effects remain. The [companion studies](companion-evaluation.md#native-extraction)
+describe the subscription-only evidence. The [Connect release
+trial](connector-evidence.md) has independent provider requirements.
+No production activation or queue completion follows from the local checks.
 
 ## Claim-consistency repair and correction-preserving recall (source only)
 
@@ -296,11 +485,10 @@ framing fails visibly as `curation_budget_too_small`, retaining custody. Other c
 `TOKEN_ENCODING` (`o200k_base` or `cl100k_base`) and `RAW_RETENTION_DAYS` (30, nonpositive disables).
 All names accept `THE_ATLAS_` and compatible legacy `THREADATLAS_` prefixes.
 
-The current digestion route is Atlas-native direct OAuth HTTP/SSE to `gpt-6-luna`; no Sol fallback,
-Codex CLI/app-server, Hermes per-call bridge or primary-chat change. Product source remains
-inference-provider independent for retained custom paths: `INFERENCE_COMMAND` is a JSON argv,
-never a shell; OpenAI-compatible HTTP also remains available for those non-native configurations.
-Native account/model routing and JEV admission/routing are Atlas-owned.
+The service uses Atlas-owned direct OpenAI Responses or the configured OAuth HTTP/SSE route
+with bounded JEV. A held provider or missing configuration does not select another provider.
+The service worker does not use command adapters, an agent runtime or an app-server. Older
+standalone inference test seams remain independent of service digestion.
 The actual fictional Luna exercise selected connected responsibilities/reporting, discarded noise,
 reconciled a handover with January history, retained a useful final fact from an 11,082-character
 source in two calls, and corrected a never-true delivery-owner claim. The real run exposed a model
@@ -456,11 +644,10 @@ an imported platform checklist or a full-Zep completion standard.
 | Operations                               | Local alpha                                   | Health, safe request diagnostics, queue/errors, audit, offline backup instructions; no managed failover/SLA |
 | Open source                              | See release/readback evidence                 | Apache-2.0, lockfile, CI and obtainable alpha source artifact                                               |
 
-**Not shipped / not implied:** automatic capture from an agent harness, SDK, connector sync,
-learned procedures, SSO/advanced policies/retention engine, arbitrary graph query language, entity/alias
-resolution, summarization/observations, rerankers, distributed architecture, compliance certification,
-provider cost/quality benchmark or Zep/enterprise parity. Add these only when a concrete product need
-justifies them; absence is not an invented mandatory platform obligation.
+The preceding table describes the initial source/fact alpha. For current event-memory adapters,
+see the [connector matrix](connectors.md#choose-a-host). General transcript synchronization,
+learned procedures, an arbitrary graph query language, distributed operation, compliance
+certification and a live end-to-end model quality benchmark remain outside this verification.
 
 ## Useful next improvements
 
@@ -470,8 +657,9 @@ justifies them; absence is not an invented mandatory platform obligation.
    retrieval and batch provenance reads before changing the entire storage architecture.
 3. Harden public exposure: TLS termination, request/rate limits appropriate to the deployment,
    credential lifecycle management and a deliberate backup-retention policy.
-4. A remote MCP adapter now exists (see the top of this map); add SDK or further harness adapters only
-   against a real client workflow.
+4. Integrate the authenticated Paradev composer handoff with upstream host support and verify
+   automatic turns in the approved application. Check actual provider quality and latency on
+   an authorized isolated target before any live activation.
 
 ## Focused entity relationships and conversational recall (source)
 

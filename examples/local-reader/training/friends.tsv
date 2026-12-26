@@ -1,0 +1,402 @@
+# Synthetic episode passages and questions. Each group starts a numbered list of text fragments.
+# Q rows have a question, answer span (or -), first passage, then alternatives. Numbers join fragments in order.
+
+@	saltwater
+1	June and I finally got in the sea on New Year's Day. Even getting dry was an ordeal. My fingers were so numb I dressed without looking. I turned up at Mum's in a stranger's lemon-yellow clogs, both a size too big.
+2	I went to cheer June over the finish line and got caught in a proper downpour. She took one look at my blue lips and tucked me inside her silver foil blanket with her. It sounded like a bag of crisps.
+3	We took the kids to the pool to race each other one freezing afternoon. Back in the changing rooms June tipped out her swimming bag and produced two white pillowcases. I'd watched her take them off the line myself.
+Q	What did I take home by mistake after June and I went for that freezing dip?	a stranger's lemon-yellow clogs	1	2	3
+Q	How did June warm me up after I got soaked watching the race?	tucked me inside her silver foil blanket	2	1	3
+Q	What had June accidentally packed instead of something to dry off with?	two white pillowcases	3	1	2
+
+@	backbooth
+1	I met Cal's folks at their anniversary dinner at the Italian place with the tiny lamps. One enthusiastic shake of the dressing bottle and I had balsamic vinegar down my entire front. Cal's dad quietly passed me his jacket.
+2	For our fifth year together we went back to the booth where one night I'd spilled wine on Cal's shirt. The waiter recognized us from our wedding photo on the wall and took the mushroom ravioli off the bill.
+3	On my first Sunday visit to Cal's parents, I went straight to the kitchen to impress them with my washing-up skills. Cal's father gave me a drawer for my tea between the cooker and the sink. I nearly blubbed.
+Q	What got all over my shirt the night I tried to impress Cal's parents?	balsamic vinegar	1	2	3
+Q	Which part of dinner did Cal and I get for free on our anniversary?	the mushroom ravioli	2	1	3
+Q	What did Cal's dad do that made me feel welcome at their house?	gave me a drawer for my tea	3	1	2
+
+@	afterhours
+1	Our first pitch to a roomful of radio advertisers turned into a surprise fire drill. Della and I marched sixty customers outside and I gave my talk in the loading bay, standing on a milk crate between reversing lorries.
+2	Della's idea of a surprise at work was sending me to the studio. I was about to do my first live interview when she pressed a note saying “go slow, speedy” into my palm. I taped it to the base of the studio mic and only talked over the host once.
+3	I stayed after hours to help set up Della's send-off. We were all squeezed behind the big presentation screen from Della's last talk when my phone announced the cricket score at full volume. She called out my name from the doorway.
+Q	Where did I end up giving my first big presentation with Della?	the loading bay	1	2	3
+Q	What did Della slip me right before I went on the radio?	a note saying “go slow, speedy”	2	1	3
+Q	How did I ruin the surprise at Della's work party?	my phone announced the cricket score	3	1	2
+
+@	fruitstand
+1	Lou and I were skint that summer we made our first batch of apricot preserves. The couple with the orchard let me fill a suitcase in exchange for an afternoon fixing their chicken fence. My hands smelled sweet for days.
+2	I'd paid for a market stall at the school fair and lugged six trays of strawberry preserves down there with Lou. Then we noticed little green spots under the lids. We packed up before the school band even got going.
+3	I bought far too much fruit on Saturday. The seam went on my tote and I was chasing plums under a van when Lou came back with his bike helmet full of the ones he'd saved.
+Q	What did I trade for the fruit that went into my jam with Lou?	an afternoon fixing their chicken fence	1	2	3
+Q	Why did Lou and I abandon our first attempt at selling jam?	little green spots under the lids	2	1	3
+Q	What did Lou use to carry our market haul when the bag split?	his bike helmet	3	1	2
+
+@	brassnight
+1	I'd barely touched the trumpet since my last concert a decade earlier. At Nisha's wedding she bet me a tenner I couldn't sit in for one number. The musicians were halfway through dinner. I made it through Blue Moon with just one awful squeak.
+2	At Nisha's rehearsal dinner I stood up to say a few words about the two of us growing up. Two sentences in, the elastic in my skirt went. I finished my speech with one hand clamped to my hip.
+3	It had been ten years since I'd played a proper gig. I was packing up my trumpet after the community band's winter performance, convinced I'd wrecked the final tune. Nisha slipped a single pink carnation into the bell. I kept it in a pint glass for a week.
+Q	Which tune did I play when Nisha dared me to join the band at her reception?	Blue Moon	1	2	3
+Q	What broke while I was giving that toast the evening before Nisha's wedding?	the elastic in my skirt	2	1	3
+Q	What did Nisha give me after my first concert back?	a single pink carnation	3	1	2
+
+@	flatpack
+1	Mateo had me over to help furnish his new place. We spent three hours building the shelves over the desk in his study. I added a heavy art book to a row of paperbacks and they all fell out the back. Turns out the retaining strip belonged on the other side.
+2	I gave Mateo an old bird guide for the new study in his loft. He rang me that evening to read me a love letter written on a bus ticket that had fluttered out of the section on ducks.
+3	My office floor dipped a good inch toward the door. After we'd put my bed together Mateo took apart the last flat-pack box while I lifted one end of the desk, and we wedged three squares of cardboard under the short leg.
+Q	How did I find out I'd put the bookcase together wrong at Mateo's?	they all fell out the back	1	2	3
+Q	What did Mateo find tucked inside the used book I bought him?	a love letter written on a bus ticket	2	1	3
+Q	What did we prop up the wobbly desk in my study with when Mateo moved me in?	three squares of cardboard	3	1	2
+
+@	twowheels
+1	Simone and I joined the early traffic and pedalled most of the way to the office with this horrible clatter following me. At the last light she spotted a teaspoon rattling around in my front basket. I'd eaten breakfast out on the steps.
+2	I got off the late train to collect my old ten-speed and spent twenty minutes feeling round the railings for my spare lock key. Eventually I played Simone's voice message to the end. She'd hidden it under the saddle cover at the station.
+3	For a month Simone spent the first half of her lunch breaks taking me round the scariest junctions until I stopped freezing up. I booked us a pottery class as a little surprise. Her mug came out shaped like a bike bell. Mine holds my spare key.
+Q	What made that awful noise on my bike ride to work with Simone?	a teaspoon rattling around in my front basket	1	2	3
+Q	Where did Simone leave my bike key after borrowing it for her shift?	under the saddle cover	2	1	3
+Q	How did I thank Simone for teaching me to cycle in traffic?	booked us a pottery class	3	1	2
+
+@	badcut
+1	I borrowed Pia's little electric trimmer in her bathroom before our office photos. I was going after one long hair sticking straight up and forgot to put the guard on. She filled the bald patch with eyeshadow.
+2	I was trying to hide my nerves about a job application while I sat in Pia's chair at the salon. When I reached for my wallet she reminded me I'd watched her dog for a whole weekend and waved me out. I got the job, too.
+3	The scissors at my flat were blunt. On the third sweltering day in a row I got fed up with hair sticking to my neck and hacked the lot off above my ears. Pia took one look at the back and lent me a wide silk scarf to wear to work till it grew in.
+Q	What was I trying to remove when I cut a notch in my brow at Pia's flat?	one long hair sticking straight up	1	2	3
+Q	Why did Pia give me a free cut before my interview?	I'd watched her dog for a whole weekend	2	1	3
+Q	What did I use to hide the haircut I gave myself during the heat wave?	a wide silk scarf	3	1	2
+
+@	firstlight
+1	It was too early for the other campers. Wes and I crawled out of the tent while the sky was still grey over the lake. Just as the first orange stripe appeared there was a whole pack of coyotes singing on the far bank. We let the morning coffee go cold.
+2	I slept on Wes's couch after his birthday party to be ready for the trout at dawn. Around four I heard bells right by my head. It was his cat batting the Christmas ornaments on the lowest branch of the tree.
+3	It was my favourite trip that year. We took the canoe out for my fortieth. I thought we'd be making do with coffee and cereal bars on shore, but Wes had packed a skillet and made banana pancakes with crispy edges on a tiny stove.
+Q	What did Wes and I hear as the sun came up on our camping trip?	a whole pack of coyotes singing	1	2	3
+Q	What woke me so early at Wes's place the morning before we went fishing?	his cat batting the Christmas ornaments	2	1	3
+Q	What did Wes cook for my birthday breakfast out by the lake?	banana pancakes with crispy edges	3	1	2
+
+@	wrongfloor
+1	I'd promised to water the ferns on the balcony of Sal's top-floor apartment during her trip up north. I buzzed someone in without checking, thinking she'd ordered compost. I wound up spending ten minutes giving a very lost wedding photographer directions to the hotel next door.
+2	I was helping Sal's brother cover her furniture while the building was getting painted. I went outside to shake a rug over the railings and heard the latch click behind me. I had no phone and was still in slippers. In the end the downstairs neighbour let me in with his key after I waved a sock at him.
+3	I carried the last box for Sal's new place up all those stairs, stepped through an open door and put it straight down. There was a giant tank of tropical fish where we'd just built her shoe rack. I'd climbed one flight too few.
+Q	Who did I accidentally let into the building while I was watering Sal's plants?	a very lost wedding photographer	1	2	3
+Q	How did I get back into Sal's flat after locking myself out on the balcony?	the downstairs neighbour let me in with his key	2	1	3
+Q	How could I tell I had the wrong apartment during Sal's move?	a giant tank of tropical fish	3	1	2
+
+@	redline
+1	I sprinted onto the platform just in time to see the tail lights. Bea had gone to the other entrance and missed it too. We eventually bumped into one another at the little photo booth by the toilets, both laughing too hard to speak.
+2	I caught up with Bea at the station and we caught the last service back after the concert. I thought my headphones were connected and played my singing lesson out loud for half the carriage. Bea moved two seats down and got her book out.
+3	A colleague on the late train rota called in sick and I ended up in the ticket booth till two in the morning. Bea came all the way down with a flask of tomato soup and stayed to catch up through the glass.
+Q	Where did Bea and I finally catch up with each other after missing our train?	the little photo booth by the toilets	1	2	3
+Q	What did I do that made Bea pretend she didn't know me on the train from the gig?	played my singing lesson out loud	2	1	3
+Q	What did Bea bring me when I was stuck covering the night shift at the station?	a flask of tomato soup	3	1	2
+
+@	bytheoven
+1	I spent my birthday at Ren's making shortbread for the neighbours. He keeps everything in identical coffee tins, even the stuff for icing a cake. We each took one bite and spat it straight into the sink. I'd creamed the butter with table salt.
+2	I turned thirty on the hottest day of the year. Ren brought my favourite frozen gateau over on the bus, and the ice cream middle had turned to soup. I grabbed a ladle and we had seconds on the porch.
+3	I got out the mixing bowls and called Ren over to bake for my last day at the library. We had no sugar left for the frosting, so he topped the sponge with thin slices of pear arranged like a fan. It looked quite posh.
+Q	Which ingredient did I confuse with sugar while baking with Ren?	table salt	1	2	3
+Q	Why did Ren and I end up eating my birthday cake from bowls?	the ice cream middle had turned to soup	2	1	3
+Q	What did Ren put on my cake after we ran out of icing sugar?	thin slices of pear arranged like a fan	3	1	2
+
+@	greenroom
+1	I was reviewing my lines from memory on opening night when my cue came early. I dashed out to join Andy at the pretend bar. When I delivered my big romantic line in my bright orange reading glasses, the front row lost it.
+2	I was terrified I'd forget my cue. Halfway through our matinee I lost my place during the scene in the garden. Andy whispered the next three words into my ear as he leaned in for the stage kiss. Nobody noticed a thing.
+3	We got so many bouquets at our final curtain call that the whole building smelled like a funeral. On the way home Andy and I stopped at the hospital and gave them to the overnight nurses. One nurse tucked a daisy behind her ear.
+Q	What did I forget to take off before going onstage with Andy?	my bright orange reading glasses	1	2	3
+Q	How did Andy jog my memory when I drew a blank onstage?	whispered the next three words into my ear	2	1	3
+Q	What did Andy and I do with the flowers after closing night?	gave them to the overnight nurses	3	1	2
+
+@	lodgers
+1	Dev's cousin boarded with us for a week while he was between flats. I went in to strip the bed and found a little pencil portrait of our dog propped against the lamp. It's framed in the hallway now.
+2	Dev's cousin had just returned our spare mattress when a swarm of bees settled in our bedroom wall. Dev barely noticed the buzzing. It drove me mad, so we spent seven nights on the pullout till the beekeeper came.
+3	Dev and I got back from our trip and I couldn't find the house keys under the mat. His cousin had figured that was too obvious a spot and put them inside the empty watering can. I heard them slide when I picked it up.
+Q	What did I discover in the spare room after Dev's cousin moved out?	a little pencil portrait of our dog	1	2	3
+Q	Why did Dev and I have to sleep in our guest room for a week?	a swarm of bees settled in our bedroom wall	2	1	3
+Q	Where did Dev's cousin stash my spare set of keys when he came to feed the dog?	inside the empty watering can	3	1	2
+
+@	fourseasons
+1	I was trying to find my way up Marta's drive when I got the hatchback stuck on a bend. She came out in her dressing gown to give me a shove. When I peeled off my wet gloves, my wedding ring was gone. We found it in the slush come March.
+2	Marta came to help dig my car out of the snow. The handle snapped on my first scoop. She brought out two plastic cafeteria trays from her catering days and we scraped a path from my front steps to the car on our knees.
+3	I promised Marta I'd help vacuum the wagon before she sold it. I pushed the front seat all the way back and there was the scarf I lost on our ski trip, still wrapped round a packet of peppermints.
+Q	What did I lose in the snow the day Marta helped me push my car out?	my wedding ring	1	2	3
+Q	What did Marta and I use to clear the drive after my shovel broke?	two plastic cafeteria trays	2	1	3
+Q	What turned up in Marta's car when I helped clean it out for sale?	the scarf I lost on our ski trip	3	1	2
+
+@	dinnerbell
+1	Kit and I had just started seeing each other. We'd spent most of dinner talking about work. We made a whole show of reaching for our wallets at the diner, and the waitress said the older couple at the next table had already paid for us on their way out.
+2	A month after our first date, Kit came along to the staff meal at the hotel where we'd had brunch. I got tongue-tied in front of the boss and called her my dentist. She asked him how often he flossed without missing a beat.
+3	We'd barely touched our eggs when water started dripping into my coffee through a crack in the ceiling. Kit picked up both plates and I carried our chairs across the diner. The manager took our drinks off the tab.
+Q	Who picked up the tab on my first date with Kit?	the older couple at the next table	1	2	3
+Q	What did I accidentally call Kit when I introduced her at the work dinner?	my dentist	2	1	3
+Q	Why did Kit and I get up and switch tables over brunch?	water started dripping into my coffee	3	1	2
+
+@	needlework
+1	I took up a pair of suit pants for Ben the night before a conference. I ran the machine over a few loose seams for good measure. He tried to put his wallet away in the morning. I'd stitched right across the back pocket.
+2	We were in the cab to the office gala to collect Ben's service medal when my zip went. The driver offered us a sewing kit with no needle. Ben dug around in his conference bag and fastened the top with the pin from his name badge. It held till dessert.
+3	Ben was wearing his favourite button-down when he caught his sleeve on a filing cabinet at work and ripped it. He was due to dress up for a dinner that evening. I sewed on a scrap of matching blue cotton from his old trousers under the turned-up cuff. You could barely see the stitches.
+Q	What did I sew shut by accident while shortening Ben's trousers?	the back pocket	1	2	3
+Q	What did Ben use to hold my dress together on the way to the awards dinner?	the pin from his name badge	2	1	3
+Q	Where did I hide the patch on the shirt Ben tore at the office?	under the turned-up cuff	3	1	2
+
+@	sprouts
+1	After my first go at growing tomatoes, I thought Jo and I had cleared every last seed out of the compost before we dug it into our allotment. By August a single enormous pumpkin had taken over the space we'd saved for carrots. Neither of us had planted it.
+2	I cut my stay at Dad's short after his little accident and came home to find my vegetable beds sparkling in the wind. Jo had strung old CDs between the bean poles to scare the pigeons off. Every little lettuce was still there.
+3	I grew cherry tomatoes with Jo on our balcony that boiling hot summer. We took the earliest ripe bowlful round to the neighbours while they were out because they'd lent us their hose all season. I slipped a thank-you card underneath.
+Q	What did I grow by accident in the bed I shared with Jo?	a single enormous pumpkin	1	2	3
+Q	How did Jo keep the birds off my seedlings while I was away?	strung old CDs between the bean poles	2	1	3
+Q	Why did Jo and I leave our first crop of tomatoes on the doorstep next door?	they'd lent us their hose all season	3	1	2
+
+@	soundcheck
+1	I agreed to sing in public for once. Lee signed me up for a duet at the pub without telling me which song. I missed the whole first verse staring at the screen and finally belted out the Wi-Fi password scrolling along the bottom. The bartender joined in.
+2	Lee and I tried recording a podcast in my front room, but every passing bus sounded like thunder on the playback. I moved his mic inside the coat cupboard and we sat on the floor between the boots for an hour.
+3	I'd borrowed Lee's old microphone. My stomach was in knots over the solo at our choir recital. Lee showed me how to hum through a drinking straw for a few minutes in the dressing room. My voice came out nice and steady for once.
+Q	What came out of my mouth when Lee handed me the mic at karaoke?	the Wi-Fi password	1	2	3
+Q	Where did I put Lee's microphone so it wouldn't pick up the traffic?	inside the coat cupboard	2	1	3
+Q	What did Lee teach me to do before I had to sing alone in public?	hum through a drinking straw	3	1	2
+
+@	smallhours
+1	On the first evening after moving in, we'd just got the mattress upstairs and fallen into bed when we heard this regular little thud. Gwen and I spent hours tracking it down to a loose shutter banging against the chimney. I got about an hour of sleep before the alarm.
+2	Gwen had been up half the night pacing the kitchen and reciting bits of case law. I handed her my old clock radio and tuned it to a shipping forecast. She was out by the first weather report.
+3	The kitchen was a sea of cardboard and we had no idea where the table legs had gone. Gwen and I ate noodles straight out of their cartons on the front steps and waved at everyone walking home from work.
+Q	What kept me and Gwen awake on our first night in the new house?	a loose shutter banging against the chimney	1	2	3
+Q	What did I give Gwen when she couldn't sleep before her exam?	my old clock radio	2	1	3
+Q	Where did Gwen and I have our first meal after moving in?	on the front steps	3	1	2
+
+@	upstairs
+1	Mo lives above me and I was trying to give him some space after his operation. About teatime I heard his usual three bum notes on the piano through the ceiling. I'd never been so glad of that thin floor.
+2	I was working from home when Mo rang to say there was water coming through his bathroom ceiling. I ran up with the big enamel basin I use for laundry. We sat on his bath mat keeping an eye on it till help came.
+3	Mo kept an eye on my place while I was in hospital getting my knee done. When I came home there was a stack of old jazz records on the stool, with a yellow sticker beside his favourite song on each sleeve.
+Q	How did I know Mo had got home safely from the hospital without calling him?	his usual three bum notes on the piano	1	2	3
+Q	What did I take upstairs when Mo called about the leak?	the big enamel basin I use for laundry	2	1	3
+Q	What did Mo leave by my piano after looking after the flat for me?	a stack of old jazz records	3	1	2
+
+@	tollroad
+1	My van gave up halfway across the moor with Fern waiting at home for news. I wasted time looking for a call box and walked nearly a mile holding my phone over my head. The call went through at the top of a stone stile just as it started spitting.
+2	I'd gone to collect the van after the clutch repair and set off for home on foot in a temper. Turned out I'd brought the keys to our other car. Fern picked me up halfway back with the right set.
+3	The first time we had a flat on the toll road my phone signal was fine but the nearest tow truck was two hours away. Fern dug out some pencils and we drew each other on the back of the map. I still have mine.
+Q	Where did I finally get a signal to ring Fern after breaking down?	at the top of a stone stile	1	2	3
+Q	Why did Fern have to come and get me on the way back from the garage?	I'd brought the keys to our other car	2	1	3
+Q	How did Fern and I kill time waiting for roadside assistance?	drew each other on the back of the map	3	1	2
+
+@	papertrail
+1	Stan from work rang about my travel expenses and asked me to explain a charge on my pay claim. I'd scanned a receipt for six tins of cat food in with the train tickets. He sounded so careful about it I had to laugh.
+2	I was brand new at the payroll office and thought I'd been shorted on my first cheque. Stan sat with me in the canteen and went through the pension deduction again in pencil on a napkin. I finally got it.
+3	When I changed jobs I figured that was the last I'd hear from Stan. Then a stiff brown envelope from our accounts department came in the post with a photo of my old desk covered in balloons and everyone's good wishes written on the back.
+Q	What did I accidentally include with the forms I sent Stan at payroll?	a receipt for six tins of cat food	1	2	3
+Q	Which bit of my pay slip did Stan have to explain to me twice?	the pension deduction	2	1	3
+Q	What did Stan send me after I left the payroll office?	a photo of my old desk covered in balloons	3	1	2
+
+@	inkspill
+1	I was addressing the last of Mae's wedding envelopes when I managed to spill tea over her aunt's postcode. I drew a sprig of lavender over the mark and moved the numbers down a line. Mae asked me to do a few more that way.
+2	Mae and I had finally found a place we could just about afford. The agent passed her a fountain pen that wouldn't start and she shook green ink all over my bare legs. I had little freckles for three days.
+3	I was sure the post office had lost Mae's housewarming invitation in the move. I found it months later inside the atlas I used to flatten my mail back at our last flat. I'd packed it away myself.
+Q	What did I do to cover up the stain on Mae's invitation?	drew a sprig of lavender over the mark	1	2	3
+Q	What did Mae spill on me while we were signing the lease?	green ink	2	1	3
+Q	Where did I finally find the invitation Mae sent to my old place?	inside the atlas I used to flatten my mail	3	1	2
+
+@	seatwelve
+1	I was enjoying my birthday treat beside Vik in the stalls, shoes already off. Just before the house lights went down, a woman on crutches held her ticket up next to mine. My ticket was for the balcony. I went scarlet.
+2	I'd let Vik book the tickets for once. We'd allowed ten minutes to buy popcorn after the advertised start and walked in on a car chase already in progress. Turns out they'd skipped the trailers. I spent the next hour trying to guess who was driving.
+3	We'd picked the old cinema for Vik's treat. He'd just had dental work done and couldn't eat the popcorn they sold in the foyer. For his thirtieth I tucked a little pot of chocolate mousse and two spoons inside my coat. We shared it at the interval.
+Q	Who told me I'd been sitting in the wrong seat at the show with Vik?	a woman on crutches	1	2	3
+Q	Why did Vik and I miss the opening scene at the cinema?	they'd skipped the trailers	2	1	3
+Q	What did I sneak into the theatre for Vik on his birthday?	a little pot of chocolate mousse	3	1	2
+
+@	pierhead
+1	I swore off sightseeing boats after one wild trip round the bay. But when we went back to the docks a year later Laurel pointed out a pod of dolphins beside the pier. I wanted a closer look so badly I was first up the ramp.
+2	Ten minutes out of the harbour on the ferry to Mull I was green and couldn't even look at the waves. Laurel sat me down facing the bow and fed me bits of crystallized ginger. I managed the rest of the ride with my eyes open.
+3	Laurel and I caught precisely nothing in two hours by the ferry landing over on the island. I hauled all the wet gear back to the car and drove off without my folding canvas chair. In the mirror I could see a gull sitting on it.
+Q	What changed my mind about joining Laurel for another harbour cruise?	a pod of dolphins beside the pier	1	2	3
+Q	How did Laurel get my stomach to settle on the way to the island?	fed me bits of crystallized ginger	2	1	3
+Q	What did I leave behind on the pier when Laurel and I went crabbing?	my folding canvas chair	3	1	2
+
+@	slowdance
+1	Eddie and I were still figuring out the steps to a waltz in our old school hall twenty years after graduation. On the first turn my heel came down on the hem of my own dress. He held me up while I unhooked it.
+2	I was standing by the door of the studio hoping to disappear when Eddie leaned over and said, “I've got two left feet too”. He proved it within thirty seconds. I stopped worrying about making a fool of myself then.
+3	The date for our class get-together was getting close. We were both rusty and too tight to pay for another dance lesson. After the last customers left each night, Eddie and I pushed the chairs aside and worked on our turns in the back of my café to the dishwasher's swish.
+Q	What did I step on when I tried to dance with Eddie at our reunion?	the hem of my own dress	1	2	3
+Q	What did Eddie say that finally got me onto the floor at my first dance class?	I've got two left feet too	2	1	3
+Q	Where did Eddie and I practise our steps before the reunion?	in the back of my café	3	1	2
+
+@	wetpaint
+1	I spent most of Imani's first exhibition in the new studio chatting against a pillar. As we were leaving, someone asked about the white stripe on my jacket. I looked back at the pillar and saw two perfect shoulder prints.
+2	Our spaniel shot down the hall just as Imani was finishing the skirting boards. We worked a little cooking oil through the blue streak on his tail and washed it out in the laundry sink. I had paw prints everywhere.
+3	Imani loved the plum wall in our workspace. Once she left I needed a fresh start. The landlord wanted his original oatmeal beige back before he'd return my deposit. I used a whole tin of paint and could still see purple at sunset.
+Q	What clued me in that I'd leaned on fresh paint at Imani's gallery opening?	someone asked about the white stripe on my jacket	1	2	3
+Q	How did Imani and I get the paint off the dog after doing my hallway?	a little cooking oil	2	1	3
+Q	What colour did I have to repaint the studio after Imani moved out?	oatmeal beige	3	1	2
+
+@	marketday
+1	I stood behind the market stall with my hands shaking when someone paid full price for one of my prints. I crossed the aisle and bought Russ and me a pair of hot pretzels with the cash. We ate standing up with mustard on our sleeves.
+2	I was alone at the flea market watching both tables while Russ went to fetch lunch. Out of nowhere a gust of wind snapped the gazebo frame and sent my pocket calculator flying across the car park. We'd packed the van before the first drops fell.
+3	I'd tried on this heavy wool thing over my jumper and paid the seller without checking inside. Russ reached in to smooth the lining and pulled out a brass token for a Turkish bath. We spent lunch wondering about its owner.
+Q	What did I do with my very first sale money at the flea market with Russ?	bought Russ and me a pair of hot pretzels	1	2	3
+Q	What made me close up my market stall early when Russ was out getting food?	a gust of wind snapped the gazebo frame	2	1	3
+Q	What did Russ find in the pocket of the coat I bought at the flea market?	a brass token for a Turkish bath	3	1	2
+
+@	smallbatch
+1	Carrie and I bottled our first home brew at Dad's place. I was ridiculously proud of it and printed fancy little stickers for every bottle. Carrie pointed out I'd spelled my own surname wrong just as I was packing a box for my uncle. We soaked the whole lot in the tub.
+2	We'd taken the last of my homemade beer down to the river after work. I went through both bags looking for anything useful before Carrie showed me how to lever the caps off with a house key. We kept the caps for luck.
+3	I sent Carrie out for a six-pack while I got the grill going at my father's place. She came back with a crate of cloudy apple juice and a grin. Apparently the farm shop had been doing tastings and she'd fallen in love.
+Q	Why did I have to take the labels off the beer I made with Carrie?	I'd spelled my own surname wrong	1	2	3
+Q	How did Carrie and I open the beers when we forgot the bottle opener?	lever the caps off with a house key	2	1	3
+Q	What did Carrie bring to my dad's place instead of the beer I asked for?	a crate of cloudy apple juice	3	1	2
+
+@	tidyup
+1	I was chucking stuff into the skip without looking by the time we'd emptied the shelves above the car that Saturday before our holiday. Tash climbed halfway in to rescue Dad's old wooden spirit level. I hadn't even realised it was in there with the broken tools.
+2	I'd cleared most of the shed already. Tash was three days into her trip when I needed the mower and realised she had both sets on her. I found the spare remote in Dad's glove box and got the big door up. He'd forgotten he still had it.
+3	I spent the day sorting donated clothes in the church hall with Tash. Just as I finished stacking the last bag in the cupboard, the handle came off and trapped me inside. She heard me banging over the vacuum cleaner.
+Q	Which of my things did Tash save on the day I cleared out the garage?	Dad's old wooden spirit level	1	2	3
+Q	What did I use to get into the garage after Tash took the keys on holiday?	the spare remote in Dad's glove box	2	1	3
+Q	How did I end up needing Tash to rescue me during the charity clear-out?	the handle came off and trapped me inside	3	1	2
+
+@	coffeeclub
+1	Omar and I stopped for breakfast one morning before our shift. I was half asleep in the queue for my usual coffee order. The lad at the till asked who it was for and I came out with my dog's name. Omar still calls me Pickles on early shifts.
+2	I'd just left my desk for a coffee. I got to the café across from work, reached into an empty pocket and figured I'd skip breakfast. Omar had already spotted me through the window and put a cheese toastie and a black coffee on his tab for me.
+3	I used to sneak a takeaway cup into the office before Omar arrived on Mondays. One week the barista wrote my name on the lid by mistake. I walked in to a big grin and half a croissant on my keyboard.
+Q	Whose name did I give the barista by mistake when I met Omar before work?	my dog's name	1	2	3
+Q	What did Omar order for me the morning I forgot my wallet?	a cheese toastie and a black coffee	2	1	3
+Q	How did Omar find out I was the one leaving coffee on his desk?	the barista wrote my name on the lid	3	1	2
+
+@	speckled
+1	I about lost my mind at the nature reserve over a flash of blue in the reeds. Ana put down her bird guide and lined up the telescope for me and I could read the little logo on a crisp packet caught on a twig.
+2	I was looking for a rare bird when I put my foot through a rotten plank on the hide steps and watched my good pair bounce into the mud. Ana let me use her old pocket monocular for the rest of the count. I saw my first bittern through it.
+3	I showed Ana a terrible blue smudge on my phone and she called it a kingfisher right away. I'd snapped it by the canal behind my office while I was eating lunch. I started taking my binoculars to work after that.
+Q	What was I really looking at when I called Ana over to see a rare bird?	a crisp packet caught on a twig	1	2	3
+Q	What did Ana lend me after I dropped my binoculars during the wildlife survey?	her old pocket monocular	2	1	3
+Q	Where had I seen the bird that Ana identified from my blurry photo?	by the canal behind my office	3	1	2
+
+@	babysitting
+1	I finally got both of Raj's little ones down and tried tiptoeing out of the nursery with a load of washing. My elbow caught the ceramic pull on the light cord. It shattered on the floor. Both kids slept right through it.
+2	I was giving Raj's family a lift to the airport one night, and both babies started wailing in the back. Raj sang the train station announcements in this low, lovely voice. By the motorway I could hear them snoring.
+3	Raj had booked a table for eight o'clock and I promised to be there by seven to watch the twins. Then the lift at work got stuck between floors. I rang him from inside it with that awful hold music playing behind me.
+Q	What did I break the night I watched Raj's twins at his place?	the ceramic pull on the light cord	1	2	3
+Q	How did Raj get the twins to stop crying while I was driving?	sang the train station announcements	2	1	3
+Q	Why was I late getting to Raj's place to babysit on his anniversary?	the lift at work got stuck between floors	3	1	2
+
+@	daytrip
+1	Colm and I took one of those open-top rides round the city on a boiling afternoon. I only discovered a wad of purple chewing gum on the seat when I stood to take a photo and felt it stretch.
+2	I bent down for my dropped bus pass at the beach and heard fabric rip from front to back. Colm vanished into a souvenir shop and came back with a towel printed with the entire coastline. I wore it like a skirt.
+3	We'd spent all morning looking at churches through tinted windows when we caught the smell of roasting chestnuts at a red light. Colm pressed the bell and I grabbed our bags. We walked the last mile with warm paper cones.
+Q	What did I sit in on the bus tour with Colm that ruined my good shorts?	a wad of purple chewing gum	1	2	3
+Q	What did Colm buy me on our day trip after I split the seat of my shorts?	a towel printed with the entire coastline	2	1	3
+Q	Why did Colm and I get off the tour bus two stops early?	we caught the smell of roasting chestnuts	3	1	2
+
+@	brushstroke
+1	Fran invited me to sit in on a portrait painting workshop. She said to come straight from work and I arrived in a suit. When someone mistook me for the art school inspector, I nodded solemnly and asked about the lighting. Fran wheezed into her sleeve.
+2	At our weekly art class I spent the whole lesson getting Fran's expression just right before the tutor came round and quietly pointed out I'd given her two left hands. She stuck my sketch on the fridge and labelled it my masterpiece.
+3	We'd got all the way down to the boats before I realised my folding stand was still at the art school. Fran propped my canvas against an upside-down lobster pot and steadied it while I painted in the masts.
+Q	Who did I pretend to be when Fran took me to her art lesson?	the art school inspector	1	2	3
+Q	What was so funny about the portrait I drew of Fran in class?	I'd given her two left hands	2	1	3
+Q	What did I lean my painting on during that trip to the harbour with Fran?	an upside-down lobster pot	3	1	2
+
+@	overtime
+1	I was due to start work elsewhere the next day. I was changing out of my floury apron for the final time and found a brown packet wedged in my locker. Gus had written out his recipe for caraway rolls in that big blocky hand of his. He even included the trick with the steam.
+2	I'd been at the ovens since the early shift. We'd scrubbed everything in sight for the inspector and were about to lock up when a sack of flour burst over the clean floor. I grabbed Gus's broom and he started pulling the benches out all over again.
+3	I wanted to stay for the speeches at the party they threw for Gus after forty years baking bread but had to be back at the ovens by four. Natalie from the cake counter rang halfway through dinner and offered to open up for me. I could've hugged her.
+Q	What was in the envelope Gus left me after my last shift at the bakery?	his recipe for caraway rolls	1	2	3
+Q	Why did Gus and I have to work late the night before the bakery inspection?	a sack of flour burst over the clean floor	2	1	3
+Q	Who covered my early shift when I went to Gus's retirement party?	Natalie from the cake counter	3	1	2
+
+@	sundays
+1	Rosa talked Mum into joining our Sunday game after lunch. I always figured she barely knew the rules. Three hands in she casually mentioned she used to play poker for rent money when she first moved to town.
+2	I thought I was being very clever slipping a spare queen onto my lap while the rain rattled on the roof. Rosa laughed and pointed behind me. She could see my hands reflected in the window the whole time.
+3	Mum spent weeks going over the bidding with us at her kitchen table. Rosa and I clubbed together for a set of cards with big numbers so she wouldn't have to keep swapping glasses mid-hand. She used them every Sunday after that.
+Q	What did I discover about my mum when Rosa and I played cards with her?	she used to play poker for rent money	1	2	3
+Q	How did Rosa catch me cheating at cards that rainy Sunday at the cabin?	She could see my hands reflected in the window	2	1	3
+Q	What did Rosa and I give Mum when she taught us to play bridge?	a set of cards with big numbers	3	1	2
+
+@	nightclass
+1	Our library was putting on a language night. Noor and I were acting out a café scene in evening class. I thought I'd ordered a side of fish with my chips. I handed over a pretend credit card. The teacher raised an eyebrow and told me I'd just asked for poison.
+2	We were determined to keep our lunchtime practice going through the renovations. Noor found us a quiet spot in the furniture showroom above the supermarket. We conjugated verbs on a different sofa each Tuesday until the doors reopened.
+3	I got my results on my lunch break and went straight to tell Noor. She'd already bought me one of those tiny cards with a little Parisian café on the front. Inside she'd put “Now you can order for both of us” in her nicest handwriting.
+Q	What did I ask for by mistake when Noor had me practise ordering lunch in French?	poison	1	2	3
+Q	Where did Noor and I hold our French lessons when the library closed for repairs?	in the furniture showroom above the supermarket	2	1	3
+Q	What did Noor write on the card she gave me after I passed my French exam?	Now you can order for both of us	3	1	2
+
+@	middleseat
+1	The plane hit a rough patch on the way home from Portugal just as I was reaching across Pat to shut the window blind. My sleeve swept a whole cup of tomato juice off his tray. He wore my jumper through customs.
+2	We checked in late and ended up at opposite ends of the plane. Pat swapped his aisle seat for the middle one beside me just before our flight from Bristol took off. He spent the whole journey with his knees up around his ears.
+3	I was on my hands and knees under the hotel bed while Pat tipped out both our bags. I finally checked the pocket of my spare jumper. He'd stuffed his passport in there after we got caught in that thunderstorm.
+Q	What did I knock into Pat's lap on our flight back from Lisbon?	a whole cup of tomato juice	1	2	3
+Q	How did Pat manage to get us seats together on the way out to Lisbon?	swapped his aisle seat for the middle one beside me	2	1	3
+Q	Where did I find Pat's passport when we were packing to fly home from Rome?	the pocket of my spare jumper	3	1	2
+
+@	canteen
+1	I was desperate to make a decent impression during my first week at the new job. The second I lifted the lid on my leftovers, the smell of smoked mackerel filled the break room. I took the lot out under the awning and Alma quietly joined me.
+2	I was still learning everyone's names and where to put my lunch in the factory fridge when Alma started putting the crispy corner of her lasagne on a little plate for me every day. I told her once it was my favourite part and she remembered.
+3	We had matching red tubs in the work canteen and I grabbed the wrong one on my way outside. Alma caught up with me in the car park and pointed out her son's dinosaur stickers on the bottom. We swapped and sat down together.
+Q	Why did I carry my lunch outside in the rain on my first day with Alma?	the smell of smoked mackerel filled the break room	1	2	3
+Q	Which bit of her lunch did Alma always save for me on my first week?	the crispy corner of her lasagne	2	1	3
+Q	How did Alma know I'd taken her lunch out of the fridge by mistake?	her son's dinosaur stickers on the bottom	3	1	2
+
+@	spokes
+1	Inez and I were sharing a cab back from a friend's wedding reception, still covered in confetti. The man at the wheel asked how married life was treating us. I played along and showed him the ring pull on my finger. Inez is my sister.
+2	The venue my brother picked for the ceremony had strict rules about litter on the lawn. Inez and I spent the morning stripping dried lavender buds off the stems to shower him with on his way out. My suit pockets smelled lovely all summer.
+3	I'd been ringing the taxi driver for ages when Inez called to check on me. I was still on the kerb in my only decent suit ten minutes before my sister was due down the aisle. Our old postman pulled up in his own car, recognised me and got me to the church with time to spare.
+Q	What did I do when the taxi driver mistook Inez and me for newlyweds?	showed him the ring pull on my finger	1	2	3
+Q	What did Inez and I throw instead of confetti at our brother's wedding?	dried lavender buds	2	1	3
+Q	Who gave me a lift when my taxi never showed up for Inez's ceremony?	Our old postman	3	1	2
+
+@	headlights
+1	I was driving Jan back to her place after the late shift and this little tick kept getting faster every time I sped up. We went through two sets of lights before pulling over. I found a pebble stuck in the tyre tread. Jan dug it out with a coin.
+2	I was borrowing Jan's hatchback after dark when the dashboard suddenly turned black. She stayed on the line while I was parked and explained how to turn the tiny dimmer wheel beside the steering column. I'd brushed it with my knee.
+3	I came out of the factory at dawn and saw both my bike tyres were flat. Jan had room for the bike in her estate car and dropped me at my door on the way to hers.
+Q	What turned out to be making the tapping sound in the car the night I drove Jan home?	a pebble stuck in the tyre tread	1	2	3
+Q	What did Jan have to talk me through doing when the car lights went out?	turn the tiny dimmer wheel beside the steering column	2	1	3
+Q	Why did Jan end up driving me home after my night shift?	both my bike tyres were flat	3	1	2
+
+@	countertop
+1	Luis claimed he'd hidden my surprise well. Then he stuck a ribboned gift box above the kitchen cupboards in full view. As soon as he left the kitchen I dragged over the wooden crate we keep the potatoes in and climbed up. The box was empty.
+2	I was expecting flowers for our tenth. Instead I found a little velvet pouch in the toe of my best boot when I went to get dressed. Luis had paid to get my grandmother's watch fixed.
+3	Luis kept asking why I'd suddenly taken to locking the pantry. I had a ridiculous inflatable saxophone tucked behind the cereal for his jazz-themed birthday do and the shiny gold mouthpiece kept flopping into view.
+Q	What did I stand on to reach the top shelf when Luis hid my birthday present?	the wooden crate we keep the potatoes in	1	2	3
+Q	Where did I find the gift Luis hid for me on our anniversary?	in the toe of my best boot	2	1	3
+Q	What did I hide from Luis on the top shelf before his surprise party?	a ridiculous inflatable saxophone	3	1	2
+
+@	leafpile
+1	I was emptying the last sack of garden waste into Elle's old compost heap when something started ringing under the damp mess. I'd raked up her work phone along with everything else. I just managed to answer before her boss rang off.
+2	I couldn't face going back into the garden for days after we laid my tabby Jasper to rest. When I finally went out to rake the lawn, Elle had set a smooth white stone painted with his name under the maple. I sat beside it till dusk.
+3	We meant to clear the storm damage before the first frost. I lifted a bit of deadwood and saw a hedgehog curled up underneath. Elle fetched a couple more armfuls of dry leaves and we let that patch go till spring.
+Q	What did I accidentally scoop up with the leaves when I was helping Elle tidy her yard?	her work phone	1	2	3
+Q	What did Elle use to mark the spot where I buried my old cat?	a smooth white stone painted with his name	2	1	3
+Q	Why did Elle and I leave a pile of branches in the middle of the lawn all winter?	a hedgehog curled up underneath	3	1	2
+
+@	radiowaves
+1	I made it through to the local station's breakfast show on my drive in with Sam. The host asked which planet has the shortest day and I blurted out Mercury. Sam was mouthing Jupiter at me from the passenger seat.
+2	Sam had the local radio phone-in on speed dial for weeks. I was eating breakfast when I heard him correctly name a song from one drumbeat. We ended up with two tickets to a comedy festival and a recording of him shrieking.
+3	The DJ at our local station interrupted the breakfast quiz to wish me a happy thirty-fifth and read out Sam's daft nicknames for me. Everyone at work was listening. I ducked behind the photocopier and stayed there with an empty paper tray till the song request started. My boss asked if I needed a hand.
+Q	Which question did I get wrong on the radio quiz that Sam got straight away?	which planet has the shortest day	1	2	3
+Q	What did Sam win for us when he finally got through to the radio station?	two tickets to a comedy festival	2	1	3
+Q	Where did I hide when Sam put my birthday message on the office radio?	behind the photocopier	3	1	2
+
+@	letterbox
+1	Nan used to save the cards I sent for her name day. One autumn I slipped a fat little acorn from her old garden into the envelope with my news. It was too thick for ordinary postage and she had to pay to collect it.
+2	I was away training for the new job when Nan lost her hearing aid. She hated shouting down the phone so I posted a few lines on hotel stationery each evening. She numbered the envelopes in pencil as they came.
+3	When Nan downsized I helped her redirect the mail at the post office and clear out her kitchen. Right at the back of the pantry, inside a blue biscuit tin, were all my rambling notes about bad plumbing and noisy neighbours, still tied up in the ribbon from my moving present.
+Q	What did I put in my letter to Nan that made the post office charge her extra?	a fat little acorn from her old garden	1	2	3
+Q	Why did I write to Nan every day that week instead of ringing her?	Nan lost her hearing aid	2	1	3
+Q	Where had Nan kept the letters I sent her from my first flat?	inside a blue biscuit tin	3	1	2
+
+@	photostrip
+1	Morgan sent me the photos of the night she showed us the ring. There I was beaming in all twelve shots with a black sesame seed wedged between my front teeth. I'd only had one little bun.
+2	We'd all lined up by the sea wall in our matching shirts at my cousin's wedding. I was the one who set the timer and still managed to forget Morgan had gone to move the car. We took another with her in it at lunch.
+3	Morgan and I were trying for one serious picture from the reception in our best clothes when her grandfather poked his head round the curtain wearing enormous cardboard lips. My face is buried in her shoulder in every frame after the first.
+Q	What did I have stuck in my teeth in every picture from Morgan's engagement party?	a black sesame seed	1	2	3
+Q	Why was Morgan missing from our group photo at the beach?	Morgan had gone to move the car	2	1	3
+Q	Who got us laughing in the photo booth at Morgan's wedding?	her grandfather	3	1	2
+
+@	woodsmoke
+1	Sol handed me the matches and went off to sort out the food. I was in charge of the grill. The charcoal was barely smoking so I grabbed the lid of a pizza box and waved it till sparks flew. I smelled like a chimney for two days.
+2	I got distracted showing someone how to fold a napkin into a fan at our block party. Sol whipped the corn wrapped in foil off the grate as the fat went up in flames. The sausages were a write-off.
+3	I forgot to open the damper before I lit the fireplace. Sol got all the windows open but the bunk room still reeked at midnight. I rolled my sleeping bag out on the screened porch and listened to the creek.
+Q	What did I use as a fan to get the fire going at Sol's cookout?	the lid of a pizza box	1	2	3
+Q	What did Sol rescue from the grill just before I set fire to dinner?	the corn wrapped in foil	2	1	3
+Q	Where did I have to sleep after the smoke alarm went off at Sol's cabin?	on the screened porch	3	1	2
+
+@	seams
+1	Beth and I were crawling about under the conference table looking for a dropped train ticket when I heard my trousers tear. I backed straight out in front of the new finance director. He kept his eyes firmly on his coffee.
+2	Between the office and the client meeting I got up to let Beth past and caught my pocket on the armrest. She pulled a long grey cardigan from her bag. I tied it round my waist to hide the rip in my trousers and walked into reception feeling oddly stylish.
+3	Beth and I retraced every step from the buffet table to the coat rack looking for her missing silver hoop. I didn't spot it till I got home and went to hang up my jacket. It was caught in the fringe of my scarf.
+Q	Which manager caught me splitting my trousers at the office with Beth?	the new finance director	1	2	3
+Q	What did Beth lend me so I could cover the hole in my trousers on the train?	a long grey cardigan	2	1	3
+Q	Where did I eventually find the earring Beth lost at the office party?	caught in the fringe of my scarf	3	1	2

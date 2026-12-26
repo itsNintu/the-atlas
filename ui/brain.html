@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0B0C0C"><title>The Atlas · Knowledge graph</title><link rel="stylesheet" href="/brand.css"><link rel="stylesheet" href="/brain.css"><script src="/brain.js" defer></script></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0B0C0C"><title>The Atlas · Knowledge graph</title><link rel="icon" type="image/svg+xml" href="/brand/creator-labs-white.svg">
+    <link rel="stylesheet" href="/brand.css"><link rel="stylesheet" href="/brain.css"><script src="/brain.js" defer></script></head>
 <body>
 <header><a class="publisher" href="https://creator.gg" aria-label="Creator Labs home"><img src="/brand/creator-labs-white.svg" width="36" height="29" alt="Creator Labs"></a><div class="product"><a class="brand" href="/brain">The Atlas <span>/ Knowledge graph</span></a><p>By Creator Labs</p></div><nav aria-label="Workspace navigation"><button id="disconnect" hidden>Sign out</button></nav></header>
 <main>
@@ -22,7 +23,17 @@
 </section>
 <aside class="card" id="inspector" aria-label="Selection details"><div class="inspector-heading"><span class="eyebrow">INSPECTOR</span><button id="close-detail" aria-label="Close details">Close ×</button></div><div id="detail" aria-live="polite"><div class="inspector-placeholder" aria-hidden="true"><span></span><i></i><span></span></div><p class="eyebrow">FOLLOW A CONNECTION</p><h2>Knowledge has a source.</h2><p>Select a node or relationship to see its full meaning, attributed evidence and recorded evolution.</p><p class="muted">The map arranges persisted relationships. It does not infer new ones.</p></div></aside>
 </div>
-<details class="snapshot-info"><summary>Snapshot &amp; processing</summary><div id="status" role="status" aria-live="polite"></div><p id="processing" class="muted"></p></details>
+<details class="snapshot-info">
+<summary>Snapshot &amp; processing <span id="queue-summary"></span></summary>
+<div id="status" role="status" aria-live="polite"></div>
+<div class="connection-panel">
+<div><h2>Server activity</h2><div id="connector-state"></div><p id="processing" class="muted"></p></div>
+<div id="connection-guide"><h2>On this device</h2>
+<p>The queue here starts at acceptance. Check the connector for local delays, skipped messages, last recall and confirmed insertion.</p>
+<code>bun run connect doctor "$ATLAS_FILE" "$ATLAS_STATE"</code>
+<p class="muted">In your Atlas checkout, set these paths to the credential file and state folder. Use <code>pause</code> or <code>resume</code> in place of <code>doctor</code> to control this client. Add <code>session ID</code> or <code>project PATH</code> to limit the change.</p></div>
+</div>
+</details>
 <section class="card lower"><div><h2>Relationships <span class="muted">/ accessible list</span></h2><p class="muted">The same persisted connections, with full text and evidence.</p><div id="relations"></div></div><div><h2>Recorded evolution</h2><p class="muted">Corrections, state changes and versions within this view.</p><div id="changes"></div></div></section>
 </div><p id="error" role="alert"></p>
 </main>

@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
-const proc = Bun.spawn(["git", "ls-files", "-z"], { stdout: "pipe" });
+const includeNew = process.argv.includes("--include-new");
+const proc = Bun.spawn(["git", "ls-files", "-z", ...(includeNew ? ["--cached","--others","--exclude-standard"] : [])], { stdout: "pipe" });
 const files = (await new Response(proc.stdout).text()).split("\0").filter(Boolean);
 if (await proc.exited) throw Error("git ls-files failed");
 const rules: [string, RegExp][] = [
@@ -15,5 +16,5 @@ for (const file of files) {
   const content = readFileSync(file,"utf8");
   for (const [rule,pattern] of rules) if(pattern.test(content)) findings.push({file,rule});
 }
-console.log(JSON.stringify({result: findings.length?"fail":"pass",tracked_files:files.length,findings,note:"Targeted known-token/private-path check, not a guarantee of complete secret detection; manually inspect public changes too."},null,2));
+console.log(JSON.stringify({result: findings.length?"fail":"pass",[includeNew?"tracked_and_new_files":"tracked_files"]:files.length,findings,note:"Targeted known-token/private-path check, not a guarantee of complete secret detection; manually inspect public changes too."},null,2));
 if(findings.length)process.exitCode=1;

@@ -1,0 +1,12 @@
+{
+  "name": "atlas-local-embeddings",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "download": "bun --no-env-file --no-install model.ts",
+    "start": "bun --no-env-file --no-install server.ts"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "3.8.1"
+  }
+}

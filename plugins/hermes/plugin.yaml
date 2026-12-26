@@ -1,0 +1,4 @@
+name: atlas-memory
+version: 2.0.0
+description: Scoped Atlas recall and capture for explicitly paired Hermes profiles.
+author: The Atlas contributors

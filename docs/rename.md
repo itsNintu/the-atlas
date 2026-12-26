@@ -9,7 +9,9 @@ This is an identity/compatibility update, not a new feature or a broader product
 - Current environment variables use `THE_ATLAS_` (see `.env.example`). Every corresponding
   `THREADATLAS_` variable remains a supported compatibility alias, including provider settings,
   request logging, server and CLI/demo settings. A set current variable wins over the legacy one,
-  including an explicitly empty string. `OPENAI_API_KEY` remains the existing provider fallback.
+  including an explicitly empty string. With the route unset, `OPENAI_API_KEY` is considered
+  only when the Atlas key is absent. `THE_ATLAS_OPENAI_ROUTE=subscription` ignores both API keys.
+  See [service setup](operations.md#atlas-native-luna-and-jev).
 - A fresh installation defaults to `data/the-atlas.sqlite`. If only `data/threadatlas.sqlite`
   exists, CLI and server reuse it automatically. They do not rename, merge or copy an existing
   database, its WAL/SHM companions, or its backups. If both names exist, set `THE_ATLAS_DB`

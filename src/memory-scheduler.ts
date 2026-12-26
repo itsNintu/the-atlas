@@ -1,6 +1,25 @@
 import {Store,id} from './store.ts';
 import { lunaClaimState, startLunaProbe } from './provider-availability.ts';
 
+export function expireFinalLeases(s:Store,t:number) {
+ s.run("UPDATE memory_jobs SET status='failed',error_code='lease_exhausted',lease_token=NULL,lease_until=NULL WHERE status='running' AND lease_until<=? AND attempts>=max_attempts",t);
+}
+
+// A legitimate recovery request can outlast its initial lease. Extend
+// the matching probe with its job. A stale heartbeat cannot take it back.
+export function renewMemoryLease(s:Store,j:{id:string;lease_token:string;luna_probe:boolean},leaseMs:number) {
+ const renew=()=>{
+  const at=Date.now();
+  const result=s.run("UPDATE memory_jobs SET lease_until=? WHERE id=? AND lease_token=? AND status='running'",
+    at+leaseMs,j.id,j.lease_token);
+  if (j.luna_probe && result.changes===1)
+    s.run("UPDATE memory_provider_holds SET probe_until=?,updated_at=? WHERE provider='luna' AND probe_token=?",
+      at+Math.max(1000,leaseMs),new Date(at).toISOString(),j.lease_token);
+ };
+ if(j.luna_probe)s.transaction(renew);
+ else renew();
+}
+
 // Three least-served-thread turns followed by one oldest-work turn. The persisted
 // clock makes the reserve survive process restarts and independent workers.
 // A thread's oldest unfinished event is its sole eligible head: leases/backoff
@@ -8,7 +27,7 @@ import { lunaClaimState, startLunaProbe } from './provider-availability.ts';
 export function claimMemoryJob(s:Store,leaseMs:number) {
  return s.transaction(()=>{
   const t=Date.now();
-  s.run("UPDATE memory_jobs SET status='failed',error_code='lease_exhausted',lease_token=NULL,lease_until=NULL WHERE status='running' AND lease_until<=? AND attempts>=max_attempts",t);
+  expireFinalLeases(s,t);
   const availability=lunaClaimState(s,t);
   if(availability.blocked)return null;
   const sequence=s.one('SELECT sequence FROM memory_schedule_clock WHERE singleton=1').sequence as number;
@@ -51,6 +70,6 @@ export function claimMemoryJob(s:Store,leaseMs:number) {
   s.run('UPDATE memory_schedule_clock SET sequence=sequence+1 WHERE singleton=1');
   s.run('INSERT INTO memory_thread_schedule VALUES (?,?,?,?) ON CONFLICT(workspace_id,agent_id,thread_id) DO UPDATE SET last_claim=excluded.last_claim',j.workspace_id,j.agent_id,j.thread_id,sequence+1);
   const {position,latest_accepted,latest_user_accepted,event_order,workspace_id,agent_id,thread_id,accepted_at,...job}=j;
-  return {...job,lease_token,attempts:j.attempts+1};
+  return {...job,lease_token,luna_probe:availability.probe,attempts:j.attempts+1};
  });
 }

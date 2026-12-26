@@ -1,3 +1,5 @@
+import {copyClaimSupports} from "./companion-request-source.ts";
+import {retireReviewed} from "./delivery-lineage.ts";
 import { canonical, hash, id, now, Store } from './store.ts';
 import { currentResetEpoch } from './reset-state.ts';
 import { activeChanges } from './memory-truth.ts';
@@ -382,8 +384,7 @@ export function applyCanonicalGraphRepair(store: Store, expectedProof: string) {
       const source = sourceEvent(store, group.source_event_pk), canonicalRow = store.one('SELECT * FROM memories WHERE id=?', group.canonical_memory_id);
       for (const duplicateId of group.duplicate_memory_ids) {
         // Combine every direct provenance row, not only the authority event.
-        store.run(`INSERT OR IGNORE INTO memory_supports (memory_id,event_pk,roots_json,excerpt)
-          SELECT ?,event_pk,roots_json,excerpt FROM memory_supports WHERE memory_id=?`, canonicalRow.id, duplicateId);
+        copyClaimSupports(store, canonicalRow, duplicateId);
         supersede(store, source, duplicateId, canonicalRow.id, at);
       }
       audit(store, source, canonicalRow.id, { operation: OPERATION, proof_sha256: plan.proof_sha256, repair: group.category, duplicate_ids: group.duplicate_memory_ids }, at);
@@ -401,6 +402,7 @@ export function applyCanonicalGraphRepair(store: Store, expectedProof: string) {
       }
     }
 
+    for(const key of plan.affected_memory_ids)retireReviewed(store,key);
     verifyHistory(store, memory, plan);
     if (canonical(beforeCustody) !== canonical(custody(store))) fail(500, 'repair_custody_changed', 'Raw source/job/credential/configuration custody changed');
     if (store.all('PRAGMA foreign_key_check').length) fail(500, 'repair_foreign_key_violation', 'Repair would leave invalid references');

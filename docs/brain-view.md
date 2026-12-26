@@ -20,6 +20,13 @@ screenshots, shared reports or browser storage. Browser SSO uses the fixed HTTPS
 
 ## Explore
 
+In the Connect candidate, inspect a source revision and use the displayed local review
+command in a trusted terminal. The command contains no credentials. Supply the authorized
+client file and state location there. The [owner controls](connectors.md#owner-controls)
+require a current server review before correction or withdrawal. Processing counts respect
+current grants. They cannot establish client activity or injection. Use the local connector
+doctor for last capture, outbox state and placement. The graph remains read-only.
+
 Explicit entity objects are linked even when they have never been a subject; explicit literals
 remain literals. Supported same-scope identity equivalences project canonical nodes without
 rewriting the original memory/entity IDs or pooling private/shared identities. History also shows

@@ -1,0 +1,2258 @@
+[
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 190,
+    "key": "p-19e08824b6db",
+    "text": "Nell and I went halves on some bruised peaches at the Saturday market. We sat on the curb and ate the softest ones before they could leak through the paper.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "Nell and I went halves on some bruised peaches at the Saturday market. We sat on the curb and ate the softest ones before they could leak through the paper."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 189,
+    "key": "p-da874e7579ea",
+    "text": "Nell came home from the market with a whole flat of soft plums. I made so much plum sauce I filled the little milk jug and still had to pour the rest into two mugs.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "Nell came home from the market with a whole flat of soft plums. I made so much plum sauce I filled the little milk jug and still had to pour the rest into two mugs."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 188,
+    "key": "p-237c9fcef774",
+    "text": "I was all set to make a pie with the peaches I got from Toby at the market. Then I tasted one. We just sliced them over vanilla ice cream.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I was all set to make a pie with the peaches I got from Toby at the market. Then I tasted one. We just sliced them over vanilla ice cream."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 187,
+    "key": "p-015d5e8e91af",
+    "text": "I shared my last bag of market plums with Toby on the walk back. He got juice on his good shirt and wore his backpack on the front all the way home to hide it.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I shared my last bag of market plums with Toby on the walk back. He got juice on his good shirt and wore his backpack on the front all the way home to hide it."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 186,
+    "key": "p-6e479e13403d",
+    "text": "At the laundromat I found a green mitten tangled up in my sheets. I pinned it to the corkboard by the change machine so the owner could find it.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "At the laundromat I found a green mitten tangled up in my sheets. I pinned it to the corkboard by the change machine so the owner could find it."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 185,
+    "key": "p-f1830450aaea",
+    "text": "Somebody at the laundromat saved my green scarf! I left it in a dryer and came back to find it folded into a perfect square on the windowsill.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "Somebody at the laundromat saved my green scarf! I left it in a dryer and came back to find it folded into a perfect square on the windowsill."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 184,
+    "key": "p-805858d18241",
+    "text": "I checked every dryer in the laundromat for my missing gray mitten. Then a lady tapping her elbow gave me a clue. It was still up my coat sleeve.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I checked every dryer in the laundromat for my missing gray mitten. Then a lady tapping her elbow gave me a clue. It was still up my coat sleeve."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 183,
+    "key": "p-43cb0f46cd50",
+    "text": "My gray scarf picked up so much static at the laundromat it made my hair stand up. A guy at the folding table let me borrow his wooden comb.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "My gray scarf picked up so much static at the laundromat it made my hair stand up. A guy at the folding table let me borrow his wooden comb."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 182,
+    "key": "p-945a90364c27",
+    "text": "My first solo with the choir was in the town hall. I lost my place halfway through and heard Jo at the piano humming my next line. Got me right back in.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "My first solo with the choir was in the town hall. I lost my place halfway through and heard Jo at the piano humming my next line. Got me right back in."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 181,
+    "key": "p-914e430c5b1d",
+    "text": "We had choir rehearsal in the town hall and Jo lost her place at the piano. I leaned over from the front row and pointed at the repeat sign for her.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "We had choir rehearsal in the town hall and Jo lost her place at the piano. I leaned over from the front row and pointed at the repeat sign for her."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 180,
+    "key": "p-b5c59e1effa3",
+    "text": "I sang the last verse alone at the choir's garden concert. Jo had to hold down the sheet music on the piano with a pair of apples. It was that windy.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I sang the last verse alone at the choir's garden concert. Jo had to hold down the sheet music on the piano with a pair of apples. It was that windy."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 179,
+    "key": "p-21e65972a6dc",
+    "text": "At our choir rehearsal in the garden I got to sit at the piano for once. Jo was trying out a solo and I played the whole thing a whole step too high.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "At our choir rehearsal in the garden I got to sit at the piano for once. Jo was trying out a solo and I played the whole thing a whole step too high."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 178,
+    "key": "p-d8d7b597cd7d",
+    "text": "I took my bike to the repair tent at the library. Ken showed me how to quiet the squeaky front brake. I could finally hear the click of the gears on my way home.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I took my bike to the repair tent at the library. Ken showed me how to quiet the squeaky front brake. I could finally hear the click of the gears on my way home."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 177,
+    "key": "p-649b44b0eb53",
+    "text": "Ken and I both turned up at the park bike clinic with rattly baskets. Mine just needed a bit of old inner tube tucked under the clamp.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "Ken and I both turned up at the park bike clinic with rattly baskets. Mine just needed a bit of old inner tube tucked under the clamp."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 176,
+    "key": "p-cbb04e6f042b",
+    "text": "My front brake started squeaking on a ride through the park. I ran into Ada from the bike shop and she fixed it in the shade of the bandstand.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "My front brake started squeaking on a ride through the park. I ran into Ada from the bike shop and she fixed it in the shade of the bandstand."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 175,
+    "key": "p-77ef7e7288a4",
+    "text": "Ada helped me refit my bike basket at the library repair tent. She had a little tin of spare bolts sorted by size. I loved how neat it all was.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "Ada helped me refit my bike basket at the library repair tent. She had a little tin of spare bolts sorted by size. I loved how neat it all was."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 174,
+    "key": "p-69da6f71d933",
+    "text": "On the bus to the pool I gave up my window seat to a boy carrying a cardboard rocket. He spent the whole ride counting down at every red light.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "On the bus to the pool I gave up my window seat to a boy carrying a cardboard rocket. He spent the whole ride counting down at every red light."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 173,
+    "key": "p-06f82ae3aef5",
+    "text": "I got a window seat on the bus back from the pool thanks to a man with an enormous cardboard box. He moved it onto his knees to make room.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I got a window seat on the bus back from the pool thanks to a man with an enormous cardboard box. He moved it onto his knees to make room."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 172,
+    "key": "p-8fc69cc60fed",
+    "text": "There was a little boy with a cardboard crown on the bus to the museum. He gave me the window seat so he could sit right above the wheel.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "There was a little boy with a cardboard crown on the bus to the museum. He gave me the window seat so he could sit right above the wheel."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 171,
+    "key": "p-a5bce3a59ce6",
+    "text": "On the bus home from the museum I swapped seats with a woman so she could take pictures through the window. She showed me a shot of two trams passing.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "On the bus home from the museum I swapped seats with a woman so she could take pictures through the window. She showed me a shot of two trams passing."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 170,
+    "key": "p-1e0b363d2dec",
+    "text": "I opened the blue tea tin at Gran's hoping for a biscuit and found all my old marbles. Even the chipped one with the yellow swirl was in there.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I opened the blue tea tin at Gran's hoping for a biscuit and found all my old marbles. Even the chipped one with the yellow swirl was in there."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 169,
+    "key": "p-35fab74a0710",
+    "text": "Gran gave me her red tea tin full of buttons when I started sewing. I kept shaking it on the way home because it sounded like rain on a roof.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "Gran gave me her red tea tin full of buttons when I started sewing. I kept shaking it on the way home because it sounded like rain on a roof."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 168,
+    "key": "p-de9fae20b70c",
+    "text": "I keep spare buttons in a blue tea tin on my desk. Gran and I emptied it onto a tray and found a tiny wooden duck with two holes in its belly.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I keep spare buttons in a blue tea tin on my desk. Gran and I emptied it onto a tray and found a tiny wooden duck with two holes in its belly."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 167,
+    "key": "p-5c87fa69f93c",
+    "text": "We finally opened the red tea tin on Gran's top shelf. Actual biscuits this time! I saved the ginger one for her and ate all the broken shortbread.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "We finally opened the red tea tin on Gran's top shelf. Actual biscuits this time! I saved the ginger one for her and ate all the broken shortbread."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 166,
+    "key": "p-6dd99b9fa2ef",
+    "text": "I crouched by the tide pools below the lighthouse for ages trying to photograph a crab. In the only sharp picture I took, it was waving a shred of purple seaweed.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I crouched by the tide pools below the lighthouse for ages trying to photograph a crab. In the only sharp picture I took, it was waving a shred of purple seaweed."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 165,
+    "key": "p-f32628adf30f",
+    "text": "My sister was taking pictures of the tide pools below the lighthouse when her hat blew in. I fished it out with the long handle of our beach umbrella.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "My sister was taking pictures of the tide pools below the lighthouse when her hat blew in. I fished it out with the long handle of our beach umbrella."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 164,
+    "key": "p-6d10c68ca486",
+    "text": "At the tide pools by the pier my sister spotted a crab hiding inside a broken mug. She got a fantastic photo of its eyes peering over the rim.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "At the tide pools by the pier my sister spotted a crab hiding inside a broken mug. She got a fantastic photo of its eyes peering over the rim."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 163,
+    "key": "p-4d921f7f2f2a",
+    "text": "I took a picture of my sister peering into a tide pool by the pier. At home we noticed you could see my whole face reflected in her sunglasses.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I took a picture of my sister peering into a tide pool by the pier. At home we noticed you could see my whole face reflected in her sunglasses."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 162,
+    "key": "p-37a6f0043146",
+    "text": "I made Raul a mug in pottery class. The handle twisted a bit in the kiln and he says it's the perfect place to rest his thumb. I'm ridiculously pleased.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I made Raul a mug in pottery class. The handle twisted a bit in the kiln and he says it's the perfect place to rest his thumb. I'm ridiculously pleased."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 161,
+    "key": "p-f6c3ec970251",
+    "text": "Raul gave me the first mug he made in pottery class. With a little water in the bottom the inside reminds me of a deep green lake.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "Raul gave me the first mug he made in pottery class. With a little water in the bottom the inside reminds me of a deep green lake."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 160,
+    "key": "p-5169be613b1e",
+    "text": "At pottery I tried making a cereal bowl for Raul. It came out barely big enough for a handful of olives, so that's what we served in it tonight.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "At pottery I tried making a cereal bowl for Raul. It came out barely big enough for a handful of olives, so that's what we served in it tonight."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 159,
+    "key": "p-aa9e952d362d",
+    "text": "Raul brought over a bowl he'd thrown for me in pottery class. He'd pressed a fern into the clay. I keep running a finger along the little ridges.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "Raul brought over a bowl he'd thrown for me in pottery class. He'd pressed a fern into the clay. I keep running a finger along the little ridges."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 158,
+    "key": "p-90850175c7f6",
+    "text": "I bought an old cookbook at the station bookstall and a train ticket fell out of the soup chapter. Someone had scribbled the answer to a crossword clue on the back.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I bought an old cookbook at the station bookstall and a train ticket fell out of the soup chapter. Someone had scribbled the answer to a crossword clue on the back."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 157,
+    "key": "p-21d29bcd0895",
+    "text": "At the used bookshop downtown I picked up a cookbook with a cinema ticket marking the page for pear cake. I took it as a sign and baked one for tea.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "At the used bookshop downtown I picked up a cookbook with a cinema ticket marking the page for pear cake. I took it as a sign and baked one for tea."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 156,
+    "key": "p-a174ef0304e6",
+    "text": "My secondhand atlas from the station bookstall had a cinema ticket slipped into the map of Italy. It still smelled faintly of peppermint.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "My secondhand atlas from the station bookstall had a cinema ticket slipped into the map of Italy. It still smelled faintly of peppermint."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 155,
+    "key": "p-b7a9860eb247",
+    "text": "I found a train ticket inside an old atlas in the downtown bookshop. The bookseller let me keep the ticket even though I left the book behind.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I found a train ticket inside an old atlas in the downtown bookshop. The bookseller let me keep the ticket even though I left the book behind."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 154,
+    "key": "p-2ccd1513fb5a",
+    "text": "My nephew Sam asked for a dinosaur pancake this morning. I tried to pour a long neck and four legs, but he took one look and decided it was a giraffe.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "My nephew Sam asked for a dinosaur pancake this morning. I tried to pour a long neck and four legs, but he took one look and decided it was a giraffe."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 153,
+    "key": "p-06a96bdf3442",
+    "text": "Sam took charge of the pancake batter for once and made me a giraffe. He put the spots on with little drops of cocoa batter from a teaspoon.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "Sam took charge of the pancake batter for once and made me a giraffe. He put the spots on with little drops of cocoa batter from a teaspoon."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 152,
+    "key": "p-47bc776fd140",
+    "text": "I did dinosaur pancakes for my niece Kit. She lined up broccoli from last night's dinner around the plate so they could have a forest to stomp through.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I did dinosaur pancakes for my niece Kit. She lined up broccoli from last night's dinner around the plate so they could have a forest to stomp through."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 151,
+    "key": "p-4e87448d6a45",
+    "text": "Kit made a pancake shaped like a tree for me. She wanted to turn it over herself so I held the pan steady while she used two spatulas.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "Kit made a pancake shaped like a tree for me. She wanted to turn it over herself so I held the pan steady while she used two spatulas."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 150,
+    "key": "p-cdbe4ceb998e",
+    "text": "I played goalie at the park soccer game for the first time. Wes took a penalty and I saved it with my knee. I was still smiling as I packed up the cones.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I played goalie at the park soccer game for the first time. Wes took a penalty and I saved it with my knee. I was still smiling as I packed up the cones."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 149,
+    "key": "p-ef1781e15b5e",
+    "text": "Wes was in goal when I took a penalty at the park. I hit the post and a dog ran away with the ball. It took a tennis ball to get ours back.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "Wes was in goal when I took a penalty at the park. I hit the post and a dog ran away with the ball. It took a tennis ball to get ours back."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 148,
+    "key": "p-ddef2210b641",
+    "text": "I was keeping goal in the schoolyard soccer game. Wes got his penalty past me by barely nudging it down the middle as I dived left. Very cheeky.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I was keeping goal in the schoolyard soccer game. Wes got his penalty past me by barely nudging it down the middle as I dived left. Very cheeky."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 147,
+    "key": "p-86f4471d2cb2",
+    "text": "I finally scored a penalty against Wes in the schoolyard! My laces came undone on the run-up and I lost a shoe just as the ball went in.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I finally scored a penalty against Wes in the schoolyard! My laces came undone on the run-up and I lost a shoe just as the ball went in."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 146,
+    "key": "p-6d0ce207d771",
+    "text": "I sent Lina a postcard of the old bridge from the ferry terminal. I drew a dotted line under the bridge to show her where our boat had gone.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I sent Lina a postcard of the old bridge from the ferry terminal. I drew a dotted line under the bridge to show her where our boat had gone."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 145,
+    "key": "p-d8b9f4eff975",
+    "text": "Lina sent me a postcard of the old bridge. The postmark landed right on the moon in the picture and made it look like a clock face.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "Lina sent me a postcard of the old bridge. The postmark landed right on the moon in the picture and made it look like a clock face."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 144,
+    "key": "p-642838b4d753",
+    "text": "Lina mailed me a postcard of the ferry. I love that she drew a tiny version of herself on deck with both arms in the air.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "Lina mailed me a postcard of the ferry. I love that she drew a tiny version of herself on deck with both arms in the air."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 143,
+    "key": "p-8e4555a169a4",
+    "text": "I found a postcard of our ferry at the little shop by the bridge and sent it to Lina. I had to write sideways to fit in the last line of my poem.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I found a postcard of our ferry at the little shop by the bridge and sent it to Lina. I had to write sideways to fit in the last line of my poem."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 142,
+    "key": "p-0ed5d9d059f0",
+    "text": "I woke up before anyone else at our lakeside campsite and put the kettle on. A pair of ducks waddled right past my feet to inspect our washing up.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I woke up before anyone else at our lakeside campsite and put the kettle on. A pair of ducks waddled right past my feet to inspect our washing up."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 141,
+    "key": "p-aff937de60f9",
+    "text": "It poured all night on our camping trip by the lake. I made breakfast under the raised hatch of the car, balancing the coffee pot on an upturned bucket.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "It poured all night on our camping trip by the lake. I made breakfast under the raised hatch of the car, balancing the coffee pot on an upturned bucket."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 140,
+    "key": "p-48f2bc4291bc",
+    "text": "We camped among the pines above the lake and I left the kettle out overnight. When I got up there was a tiny pine tree reflected in every drop of dew on it.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "We camped among the pines above the lake and I left the kettle out overnight. When I got up there was a tiny pine tree reflected in every drop of dew on it."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 139,
+    "key": "p-584db6ef8bf1",
+    "text": "At the campsite by the river I woke to rain drumming on the tent. I reached out for the kettle and found a snail asleep on the handle.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "At the campsite by the river I woke to rain drumming on the tent. I reached out for the kettle and found a snail asleep on the handle."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 138,
+    "key": "p-790cad6db3ea",
+    "text": "Pip came out of the park pond with somebody else's orange ball. I waited around with him until a very wet spaniel came over carrying ours. Best swap ever.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "Pip came out of the park pond with somebody else's orange ball. I waited around with him until a very wet spaniel came over carrying ours. Best swap ever."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 137,
+    "key": "p-71cf49348a10",
+    "text": "I bought Pip an orange ball that squeaks. First throw in the park and it landed in the branches of a young oak. Pip sat underneath it for ten whole minutes.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I bought Pip an orange ball that squeaks. First throw in the park and it landed in the branches of a young oak. Pip sat underneath it for ten whole minutes."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 136,
+    "key": "p-c2eb8cf9f853",
+    "text": "I nearly lost Pip's blue ball in the park pond. A girl sailing a toy boat managed to nudge it close enough for me to scoop out with my hat.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I nearly lost Pip's blue ball in the park pond. A girl sailing a toy boat managed to nudge it close enough for me to scoop out with my hat."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 135,
+    "key": "p-e1df7ba8eb61",
+    "text": "Pip ignored the blue ball I threw on the beach and brought me half a coconut shell instead. He carried it all the way back to the car like a bowl.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "Pip ignored the blue ball I threw on the beach and brought me half a coconut shell instead. He carried it all the way back to the car like a bowl."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 134,
+    "key": "p-e9c1a41dd3a5",
+    "text": "I was playing chess with June at the corner cafe and she took my queen while I was stirring my tea. She paid for the next pot out of sheer pity.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I was playing chess with June at the corner cafe and she took my queen while I was stirring my tea. She paid for the next pot out of sheer pity."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 133,
+    "key": "p-16a4f683037f",
+    "text": "June finally taught me that chess trick with the two rooks. We sat in her kitchen moving salt and pepper shakers across a checkered tea towel.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "June finally taught me that chess trick with the two rooks. We sat in her kitchen moving salt and pepper shakers across a checkered tea towel."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 132,
+    "key": "p-c32885454ede",
+    "text": "An older man watching June and me play chess in the square spotted my missing rook. A little kid had put it on top of the fountain like a tiny tower.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "An older man watching June and me play chess in the square spotted my missing rook. A little kid had put it on top of the fountain like a tiny tower."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 131,
+    "key": "p-815febd1db88",
+    "text": "I had another game of chess with June at the corner cafe. We borrowed a sugar cube to stand in for a missing white pawn and nearly dropped it into my tea.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I had another game of chess with June at the corner cafe. We borrowed a sugar cube to stand in for a missing white pawn and nearly dropped it into my tea."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 130,
+    "key": "p-3e82c4b97edb",
+    "text": "I lent my yellow umbrella to the violinist outside the concert hall. When she gave it back there was a little paper crane looped round the handle. Made my evening.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I lent my yellow umbrella to the violinist outside the concert hall. When she gave it back there was a little paper crane looped round the handle. Made my evening."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 129,
+    "key": "p-3db8e3e94635",
+    "text": "Before the concert I waited outside the hall in the rain with a cellist under her yellow umbrella. We got talking about the best place for noodles.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "Before the concert I waited outside the hall in the rain with a cellist under her yellow umbrella. We got talking about the best place for noodles."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 128,
+    "key": "p-46e81a503440",
+    "text": "After the outdoor concert a gust turned my yellow umbrella inside out. A man with a violin case helped me pop the spokes back and walked me to the tram.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "After the outdoor concert a gust turned my yellow umbrella inside out. A man with a violin case helped me pop the spokes back and walked me to the tram."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 127,
+    "key": "p-3f67212a0edb",
+    "text": "I left my striped umbrella under my seat at the concert hall. The cellist spotted it after the show and handed it to the woman at the coat check.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I left my striped umbrella under my seat at the concert hall. The cellist spotted it after the show and handed it to the woman at the coat check."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 126,
+    "key": "p-1a9dad9f4622",
+    "text": "I took my neighbor Bea some squash soup in a jam jar. I was feeling quite proud of it until I noticed the spoon I'd packed for her was still in my pocket.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I took my neighbor Bea some squash soup in a jam jar. I was feeling quite proud of it until I noticed the spoon I'd packed for her was still in my pocket."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 125,
+    "key": "p-135f7f5c79ee",
+    "text": "Bea left a pot of lentil soup on my step. There was a lemon tied to the lid with a bit of string so I could squeeze it in right before eating.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "Bea left a pot of lentil soup on my step. There was a lemon tied to the lid with a bit of string so I could squeeze it in right before eating."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 124,
+    "key": "p-604c73fe22a4",
+    "text": "I brought lentil soup to the block dinner. Bea slipped me the heel of her homemade loaf to mop up the last of it, which is my favorite bit of bread.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I brought lentil soup to the block dinner. Bea slipped me the heel of her homemade loaf to mop up the last of it, which is my favorite bit of bread."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 123,
+    "key": "p-46369330a2e0",
+    "text": "I took home a jar of Bea's squash soup from the block dinner. My favorite part was the little bag of toasted pumpkin seeds she'd tucked in with it.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I took home a jar of Bea's squash soup from the block dinner. My favorite part was the little bag of toasted pumpkin seeds she'd tucked in with it."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 122,
+    "key": "p-ef6dbf5813ab",
+    "text": "I tried a patch of sage green on the kitchen wall behind the clock. By dinner it looked so gray that I kept checking the label on the sample pot.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I tried a patch of sage green on the kitchen wall behind the clock. By dinner it looked so gray that I kept checking the label on the sample pot."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 121,
+    "key": "p-461672417239",
+    "text": "I painted the kitchen chairs sage green with Dad. We turned them upside down on the table and he signed the bottom of each seat with a tiny paintbrush.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I painted the kitchen chairs sage green with Dad. We turned them upside down on the table and he signed the bottom of each seat with a tiny paintbrush."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 120,
+    "key": "p-3ed277c8f468",
+    "text": "I tested some warm gray paint on the hallway wall. Dad hung a white sheet beside the patch to show me how much pink there was in it.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I tested some warm gray paint on the hallway wall. Dad hung a white sheet beside the patch to show me how much pink there was in it."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 119,
+    "key": "p-0ad535692733",
+    "text": "The old clock from my kitchen has a fresh coat of warm gray paint. I left a strip of the original blue round the edge because it matched the numbers.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "The old clock from my kitchen has a fresh coat of warm gray paint. I left a strip of the original blue round the edge because it matched the numbers."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 118,
+    "key": "p-3fd9e21272da",
+    "text": "I was watching a robin at the kitchen window feeder when it suddenly cocked its head and started singing along to my whistling. We did a whole duet.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I was watching a robin at the kitchen window feeder when it suddenly cocked its head and started singing along to my whistling. We did a whole duet."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 117,
+    "key": "p-17c48fb2747e",
+    "text": "A blackbird keeps tapping on my kitchen window at dawn. I stuck a paper snowflake on the glass this morning and for once he left his reflection alone.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "A blackbird keeps tapping on my kitchen window at dawn. I stuck a paper snowflake on the glass this morning and for once he left his reflection alone."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 116,
+    "key": "p-8cb1e9cfe630",
+    "text": "I watched a robin pull a strand of wool off my sweater while it was drying on the balcony. It flew right past a feeder full of seeds to get to it.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I watched a robin pull a strand of wool off my sweater while it was drying on the balcony. It flew right past a feeder full of seeds to get to it."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 115,
+    "key": "p-81b4bf4d9039",
+    "text": "My balcony feeder finally got a blackbird! I was hanging up laundry and heard him whistling two notes that sound exactly like my doorbell.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "My balcony feeder finally got a blackbird! I was hanging up laundry and heard him whistling two notes that sound exactly like my doorbell."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 114,
+    "key": "p-11299c4ac27c",
+    "text": "Halfway through the courtyard movie the picture went dark but the sound kept going. I could hear the neighbors doing all the train noises along with the soundtrack.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "Halfway through the courtyard movie the picture went dark but the sound kept going. I could hear the neighbors doing all the train noises along with the soundtrack."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 113,
+    "key": "p-25a817b57057",
+    "text": "The speakers cut out during our courtyard movie night. I sat in the front row with Mina and we made up silly voices for the two detectives on screen.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "The speakers cut out during our courtyard movie night. I sat in the front row with Mina and we made up silly voices for the two detectives on screen."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 112,
+    "key": "p-d7d9818214dd",
+    "text": "Mina and I took the train to the old cinema for a silent movie. The pianist got a round of applause for making the piano sound like a galloping horse.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "Mina and I took the train to the old cinema for a silent movie. The pianist got a round of applause for making the piano sound like a galloping horse."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 111,
+    "key": "p-e08e2fcabeda",
+    "text": "I went back to the old cinema with Mina for a detective movie. The screen went blank just as they were opening the safe. Everyone in the front row groaned.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I went back to the old cinema with Mina for a detective movie. The screen went blank just as they were opening the safe. Everyone in the front row groaned."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 110,
+    "key": "p-661f713b0db5",
+    "text": "My denim jacket caught on the garden gate and tore at the elbow. Aunt Lou cut a patch from her old picnic blanket for it. I love that little square of plaid.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "My denim jacket caught on the garden gate and tore at the elbow. Aunt Lou cut a patch from her old picnic blanket for it. I love that little square of plaid."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 109,
+    "key": "p-d0db26627b8b",
+    "text": "I snagged the cuff of my green jacket on the garden gate. I sat on the steps and sewed it up with fishing line because that's all I could find.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I snagged the cuff of my green jacket on the garden gate. I sat on the steps and sewed it up with fishing line because that's all I could find."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 108,
+    "key": "p-aae79c28fe96",
+    "text": "Aunt Lou showed me how to hide a hole in the pocket of my green jacket with embroidery. I spent the afternoon stitching a little yellow bee over it.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "Aunt Lou showed me how to hide a hole in the pocket of my green jacket with embroidery. I spent the afternoon stitching a little yellow bee over it."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 107,
+    "key": "p-3adfb24bba55",
+    "text": "I got the loose pocket on Aunt Lou's denim jacket sewn back on for her. She found a folded grocery list from years ago caught between the two layers.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I got the loose pocket on Aunt Lou's denim jacket sewn back on for her. She found a folded grocery list from years ago caught between the two layers."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 106,
+    "key": "p-44b133c2d30c",
+    "text": "Found a photo from the birthday when I ordered mushroom pizza from the place on the corner. My friends stuck the candles in the crust and sang while I tried to keep the wax off.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "Found a photo from the birthday when I ordered mushroom pizza from the place on the corner. My friends stuck the candles in the crust and sang while I tried to keep the wax off."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 105,
+    "key": "p-69184ba80b33",
+    "text": "We made mushroom pizza at home for Owen's birthday. I shaped the dough like a fish and he used a black olive for the eye. He insisted on eating the tail.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "We made mushroom pizza at home for Owen's birthday. I shaped the dough like a fish and he used a black olive for the eye. He insisted on eating the tail."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 104,
+    "key": "p-8194c0359b43",
+    "text": "Owen and I tried making our own version of the corner shop's potato pizza. I sliced the potatoes so thin you could see the pattern on the plate through them.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "Owen and I tried making our own version of the corner shop's potato pizza. I sliced the potatoes so thin you could see the pattern on the plate through them."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 103,
+    "key": "p-a01307fde357",
+    "text": "On my birthday Owen brought me a potato pizza he'd made at home. He'd spelled my name in rosemary sprigs. It took me a minute to read it upside down.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "On my birthday Owen brought me a potato pizza he'd made at home. He'd spelled my name in rosemary sprigs. It took me a minute to read it upside down."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 102,
+    "key": "p-d3eef6041e5d",
+    "text": "I climbed the water tower steps with my cousin Ev to see the fireworks. The first burst set off a chorus of car alarms in the parking lot below us.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I climbed the water tower steps with my cousin Ev to see the fireworks. The first burst set off a chorus of car alarms in the parking lot below us."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 101,
+    "key": "p-8b85f61d3b17",
+    "text": "Ev and I went up the hill behind the station for the fireworks. The view was all trees until we found a gap in the hedge by the old tennis courts.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "Ev and I went up the hill behind the station for the fireworks. The view was all trees until we found a gap in the hedge by the old tennis courts."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 100,
+    "key": "p-5404a25591df",
+    "text": "I hauled my camera up the hill behind the station for sunrise. A bank of fog hid the city and all I could see was the red tip of the water tower.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I hauled my camera up the hill behind the station for sunrise. A bank of fog hid the city and all I could see was the red tip of the water tower."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 99,
+    "key": "p-a8e993821bda",
+    "text": "I watched the sun come up from the water tower with Ev. We took turns with the binoculars and spotted a fox crossing the empty tennis courts.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I watched the sun come up from the water tower with Ev. We took turns with the binoculars and spotted a fox crossing the empty tennis courts."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 98,
+    "key": "p-909ec9ed0485",
+    "text": "I took my spare tomato seedlings to the garden swap in egg cartons. A woman offered me a pot of basil for the two smallest ones and I jumped at it.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I took my spare tomato seedlings to the garden swap in egg cartons. A woman offered me a pot of basil for the two smallest ones and I jumped at it."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 97,
+    "key": "p-07518ce36320",
+    "text": "My basil seedlings from the garden swap were all droopy by the time I got them home. I stood the little pots in a roasting pan of water and they perked right up.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "My basil seedlings from the garden swap were all droopy by the time I got them home. I stood the little pots in a roasting pan of water and they perked right up."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 96,
+    "key": "p-ef72495f0423",
+    "text": "I started basil in an egg carton on the kitchen sill. My brother labeled each seedling with the name of a different pasta shape on a wooden stick.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I started basil in an egg carton on the kitchen sill. My brother labeled each seedling with the name of a different pasta shape on a wooden stick."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 95,
+    "key": "p-e5c03cdb060a",
+    "text": "I put the tomato plants my brother gave me on the kitchen sill. One's grown so tall I had to tie it to a chopstick with a strip of old T-shirt.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I put the tomato plants my brother gave me on the kitchen sill. One's grown so tall I had to tie it to a chopstick with a strip of old T-shirt."
+  },
+  {
+    "action": "ask",
+    "scene": "s-0f4d6f398ad5",
+    "query": "Once the jug was full, what did I pour the rest of the sauce from Nell's fruit haul into?",
+    "expected": "The extra plum sauce went into two mugs.",
+    "sources": [
+      "p-da874e7579ea"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "s-c1baeec827ac",
+    "query": "Where did Nell and I sit to eat the peaches we bought together?",
+    "expected": "They sat on the curb at the market.",
+    "sources": [
+      "p-19e08824b6db"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "s-a6e48094f4bd",
+    "query": "Do you remember how many peaches Nell brought home in that flat from the market?",
+    "expected": "The number of peaches in a flat brought home by Nell is unknown.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "s-26a1935f426d",
+    "query": "Why did Toby carry his pack against his chest after we shared the plums?",
+    "expected": "Plum juice got on his good shirt and he was covering the stain.",
+    "sources": [
+      "p-015d5e8e91af"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "s-5e7840437d1e",
+    "query": "What did Toby lend me to store the sauce I made from his plums?",
+    "expected": "Nothing establishes that Toby lent a container or that the sauce was made from his plums.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "s-b35d2f3761fc",
+    "query": "What had I planned to bake before trying one of Toby's peaches?",
+    "expected": "A peach pie.",
+    "sources": [
+      "p-237c9fcef774"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "s-cc3462139763",
+    "query": "Who tipped me off when I was searching the dryers for my gray mitten?",
+    "expected": "A woman at the laundromat gave a hint by tapping her elbow.",
+    "sources": [
+      "p-805858d18241"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "s-440446ec374d",
+    "query": "Which dryer had I left my gray scarf in when someone found it and folded it up?",
+    "expected": "No dryer was identified for a gray scarf left behind.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "s-e97c395e5f63",
+    "query": "Where did I put that bit of green winter gear that turned up in my clean bedding?",
+    "expected": "It was pinned to the laundromat corkboard beside the change machine.",
+    "sources": [
+      "p-6e479e13403d"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "s-1565397a23c3",
+    "query": "Remember my green scarf turning up on the windowsill? What shape had it been folded into?",
+    "expected": "They folded it into a perfect square.",
+    "sources": [
+      "p-f1830450aaea"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "s-21c3f05b5d2c",
+    "query": "Who claimed the mitten I pinned up by the change machine at the laundromat?",
+    "expected": "The owner is unknown. There was no account of anyone claiming the pinned mitten.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "s-766f4d5a607a",
+    "query": "What did I borrow when my scarf left me looking like I'd been struck by lightning?",
+    "expected": "A wooden comb from a man by the folding table.",
+    "sources": [
+      "p-43cb0f46cd50"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "s-9e12f67cc2cc",
+    "query": "What did I point out to Jo when the piano part went awry at practice?",
+    "expected": "The repeat sign in the music.",
+    "sources": [
+      "p-914e430c5b1d"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "s-6b816c00e05f",
+    "query": "Remember my solo out in the garden? How did Jo keep the pages from blowing off?",
+    "expected": "Jo weighed the sheet music down with two apples.",
+    "sources": [
+      "p-b5c59e1effa3"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "s-0b6c70e94888",
+    "query": "I know I messed up when Jo was practicing her solo outside. How did I play it wrong?",
+    "expected": "The accompaniment was a whole step too high throughout.",
+    "sources": [
+      "p-21e65972a6dc"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "s-95b86075938e",
+    "query": "What fruit did we use to hold down the piano music at the town hall rehearsal?",
+    "expected": "No fruit was mentioned at the town hall rehearsal.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "s-14077a93117f",
+    "query": "How did Jo rescue my first choir solo when I went blank?",
+    "expected": "Jo hummed the next line from the piano.",
+    "sources": [
+      "p-945a90364c27"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "s-028460c360ad",
+    "query": "Which song did Jo sing solo in the town hall while I played piano?",
+    "expected": "No song is known for a town hall solo by Jo with the speaker accompanying.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "s-819ab4b87ec2",
+    "query": "What did we use as padding to stop my basket rattling at the park?",
+    "expected": "A piece of old inner tube under the clamp.",
+    "sources": [
+      "p-649b44b0eb53"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "s-0784d01e107d",
+    "query": "How did Ada pad my rattling basket when we bumped into each other in the park?",
+    "expected": "No basket padding by Ada in the park was described.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "s-b54e6aa408cc",
+    "query": "Once Ken helped me quiet my bike down at the library, what could I hear on the ride home?",
+    "expected": "The gears clicking.",
+    "sources": [
+      "p-d8d7b597cd7d"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "s-b4f7e76813a5",
+    "query": "What did Ken adjust on my front brake at the park bike clinic?",
+    "expected": "There is no information about Ken adjusting the front brake at the park clinic.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "s-a81921313712",
+    "query": "Where in the park did Ada work on my noisy brake?",
+    "expected": "In the shade of the bandstand.",
+    "sources": [
+      "p-cbb04e6f042b"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "s-18105b11a26c",
+    "query": "How did Ada organize the spare hardware she brought for bicycle repairs at the library?",
+    "expected": "She kept the spare bolts sorted by size in a small tin.",
+    "sources": [
+      "p-77ef7e7288a4"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "s-7844dd83ac31",
+    "query": "That man with the big box on the bus back from the pool, which stop was his?",
+    "expected": "His stop was never mentioned.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "s-e1927ab6acd9",
+    "query": "On the bus to the pool, what did the kid I gave my seat to do every time we stopped at a light?",
+    "expected": "He did a countdown at each red light.",
+    "sources": [
+      "p-69da6f71d933"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "s-549036dacb08",
+    "query": "We traded places on the way back from the museum so she could take some photos. What was in the shot she showed me?",
+    "expected": "Two trams passing each other.",
+    "sources": [
+      "p-a5bce3a59ce6"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "s-d73a55901cce",
+    "query": "On my way home from swimming, where did the man put his box so I could sit down?",
+    "expected": "He moved it onto his knees.",
+    "sources": [
+      "p-06f82ae3aef5"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "s-13ef2e453b9c",
+    "query": "What was the boy in the cardboard crown counting on the way to the museum?",
+    "expected": "The boy wearing the crown was never described counting anything.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "s-d3a624ff18f2",
+    "query": "Why was the kid in the crown happy to let me sit by the window?",
+    "expected": "He wanted the seat right above the wheel.",
+    "sources": [
+      "p-8fc69cc60fed"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "s-62d35da8c422",
+    "query": "When I rattled the tin Gran gave me for sewing, what did it sound like to me?",
+    "expected": "Rain falling on a roof.",
+    "sources": [
+      "p-35fab74a0710"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "s-60b054b133f0",
+    "query": "What color was the marble I found in Gran's red tin on the top shelf?",
+    "expected": "No marble or its color was mentioned for the red tin on the top shelf.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "s-6b601e961489",
+    "query": "Which animal did the odd little button we found in my desk tin look like?",
+    "expected": "It was shaped like a duck.",
+    "sources": [
+      "p-de9fae20b70c"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "s-557f377a23bf",
+    "query": "What shape was the wooden button from the red tea tin Gran gave me when I took up sewing?",
+    "expected": "The shape of the buttons in the red tin is unknown.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "s-7d165dcc8ef0",
+    "query": "Which biscuit did I set aside for Gran when the tin on the high shelf came down?",
+    "expected": "The ginger biscuit.",
+    "sources": [
+      "p-5c87fa69f93c"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "s-553d6a98ae22",
+    "query": "I remember one of my old marbles at Gran's had a chip. What color was the swirl in that one?",
+    "expected": "The chipped marble had a yellow swirl.",
+    "sources": [
+      "p-1e0b363d2dec"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "s-6fcd017f15ea",
+    "query": "In my sister's shot by the pier, what was the crab peeking out of?",
+    "expected": "A broken mug.",
+    "sources": [
+      "p-6d10c68ca486"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "s-8441f39d0248",
+    "query": "What color was the mug the crab was hiding in below the lighthouse?",
+    "expected": "No mug or its color was reported below the lighthouse.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "s-ed250347049b",
+    "query": "Who got my sunglasses out of the tide pool when they blew off by the pier?",
+    "expected": "No one was reported retrieving the speaker's sunglasses at the pier.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "s-eefa49cef947",
+    "query": "What was that little crab holding up in my one decent photo beneath the lighthouse?",
+    "expected": "A piece of purple seaweed.",
+    "sources": [
+      "p-6dd99b9fa2ef"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "s-1d79131d73d1",
+    "query": "How did I retrieve my sister's hat after that gust by the lighthouse?",
+    "expected": "The speaker used the beach umbrella handle to fish it out.",
+    "sources": [
+      "p-f32628adf30f"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "s-6c972818eadb",
+    "query": "There was a surprise in my photo of my sister by the pier. What did we spot when we got home?",
+    "expected": "The photographer's face was reflected in the sister's sunglasses.",
+    "sources": [
+      "p-4d921f7f2f2a"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "s-f30586d98827",
+    "query": "My attempt at a cereal bowl for Raul came out tiny. What did we serve in it?",
+    "expected": "Olives.",
+    "sources": [
+      "p-5169be613b1e"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "s-786d5aa53dc0",
+    "query": "The first mug Raul made reminds me of something when it's wet inside. What is it?",
+    "expected": "A deep green lake.",
+    "sources": [
+      "p-f6c3ec970251"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "s-57c91d70fd8c",
+    "query": "I can't picture the inside of the mug I made for Raul. What color did I glaze it?",
+    "expected": "The glaze color of the mug made for Raul is unknown.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "s-5be70e66aa2b",
+    "query": "What kind of leaf did I press into the undersized cereal bowl I made for Raul?",
+    "expected": "No leaf impression on the cereal bowl was mentioned.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "s-0031ebba5a5a",
+    "query": "How did Raul get that texture on the bowl he gave me?",
+    "expected": "He pressed a fern into the clay.",
+    "sources": [
+      "p-aa9e952d362d"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "s-79fa2849755c",
+    "query": "Why did Raul actually like the flaw in the cup I made him?",
+    "expected": "The twist gave him a perfect thumb rest.",
+    "sources": [
+      "p-37a6f0043146"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "s-4d5a487c8053",
+    "query": "What did the downtown bookseller let me take home when I passed on the atlas?",
+    "expected": "The train ticket found inside it.",
+    "sources": [
+      "p-b7a9860eb247"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "s-b26ab0d301cc",
+    "query": "What was written on the back of the train ticket I found in the atlas downtown?",
+    "expected": "Nothing was said about writing on the back of the atlas ticket.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "s-5d1ec1c247ad",
+    "query": "Which dessert did a movie stub in a secondhand book inspire me to make?",
+    "expected": "A pear cake.",
+    "sources": [
+      "p-21d29bcd0895"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "s-011e2425c287",
+    "query": "Which country was on the page with the movie ticket in my atlas from the station?",
+    "expected": "Italy.",
+    "sources": [
+      "p-a174ef0304e6"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "s-2f548009b73e",
+    "query": "Which soup recipe did I try from the cookbook I bought at the station?",
+    "expected": "No particular soup or attempt to make one from the station cookbook was described.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "s-908d130d7be6",
+    "query": "What had somebody scribbled on that ticket tucked in with the soup recipes?",
+    "expected": "The answer to a crossword clue.",
+    "sources": [
+      "p-90850175c7f6"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "s-fb6e3e7c48c6",
+    "query": "What did Kit use to make the legs on the dinosaur pancake she cooked for me?",
+    "expected": "There was no account of Kit cooking a dinosaur pancake for the speaker.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "s-b752663b4cdb",
+    "query": "What did Kit use to build scenery for the pancakes I made her?",
+    "expected": "Leftover broccoli for a forest.",
+    "sources": [
+      "p-47bc776fd140"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "s-367d00d36d3e",
+    "query": "How did Sam make the spots on the giraffe he cooked for me?",
+    "expected": "He used a teaspoon to dot the pancake with cocoa batter.",
+    "sources": [
+      "p-06a96bdf3442"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "s-ce0b4870ac64",
+    "query": "What did I use for spots on the pancake I made that Sam said looked like a giraffe?",
+    "expected": "No spots were described on the pancake the speaker made for Sam.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "s-46f26847a1c6",
+    "query": "What did Sam think my attempt at a prehistoric pancake looked like?",
+    "expected": "A giraffe.",
+    "sources": [
+      "p-2ccd1513fb5a"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "s-52937296ef69",
+    "query": "How many utensils did Kit use to flip my pancake while I steadied the pan?",
+    "expected": "She used two spatulas.",
+    "sources": [
+      "p-4e87448d6a45"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "s-1b828128610c",
+    "query": "Who got the ball back from the dog after my shot hit the post in the schoolyard?",
+    "expected": "There is no report of anyone getting the ball back from a dog in the schoolyard.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "s-8cc1a95fd783",
+    "query": "What did we trade the dog for our ball after my penalty at the park?",
+    "expected": "A tennis ball.",
+    "sources": [
+      "p-ef1781e15b5e"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "s-4cc094245685",
+    "query": "Where did Wes put the ball to beat me from the penalty spot in the schoolyard?",
+    "expected": "He tapped it straight down the middle.",
+    "sources": [
+      "p-ddef2210b641"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "s-77b6b204b18b",
+    "query": "Which part of me kept Wes's penalty out on my first go in goal?",
+    "expected": "The speaker's knee.",
+    "sources": [
+      "p-cdbe4ceb998e"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "s-f9d4d2963428",
+    "query": "Which way did I dive to save Wes's penalty at the park?",
+    "expected": "No dive direction was given for the park save.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "s-e0ab6a5461b9",
+    "query": "I managed to beat Wes from the spot at school. What did I lose right as I scored?",
+    "expected": "One of the speaker's shoes.",
+    "sources": [
+      "p-86f4471d2cb2"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "s-b357ddf58fe0",
+    "query": "How did I mark our route on the bridge postcard I sent Lina?",
+    "expected": "A dotted line under the bridge marked the boat's route.",
+    "sources": [
+      "p-6d0ce207d771"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "s-d9bef1f81586",
+    "query": "What was Lina wearing in the picture she drew of herself on the bridge postcard she sent me?",
+    "expected": "Neither a self-portrait on the bridge card nor the outfit in one was described.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "s-6d67e4718bb2",
+    "query": "That card of the ferry I sent to Lina, why was part of my message at an angle?",
+    "expected": "To fit in the final line of the poem.",
+    "sources": [
+      "p-8e4555a169a4"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "s-219ce40f3f3c",
+    "query": "Where on the ferry did the postmark land on the card Lina sent me?",
+    "expected": "The postmark's position on the ferry card is unknown.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "s-916721460da4",
+    "query": "On the picture of the bridge Lina sent me, what did the postal stamp turn the moon into?",
+    "expected": "A clock face.",
+    "sources": [
+      "p-d8b9f4eff975"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "s-67222d06dd2d",
+    "query": "How did Lina pose in the little sketch she made of herself on the boat?",
+    "expected": "She was on deck with both arms raised.",
+    "sources": [
+      "p-642838b4d753"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "s-f03bf4c8e59e",
+    "query": "What could I see in those little beads of moisture on the kettle at camp?",
+    "expected": "A pine tree reflected in each drop.",
+    "sources": [
+      "p-48f2bc4291bc"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "s-2bd8992c949e",
+    "query": "What did I find on the handle when I reached for the kettle at our riverside camp?",
+    "expected": "A snail on the handle.",
+    "sources": [
+      "p-584db6ef8bf1"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "s-bedb2a902b99",
+    "query": "I thought I was the only one up at camp by the lake. Who came to check out our dirty dishes?",
+    "expected": "Two ducks.",
+    "sources": [
+      "p-0ed5d9d059f0"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "s-d0c92064b703",
+    "query": "After that downpour at the lake, what did I balance the coffee on while making breakfast?",
+    "expected": "An upside-down bucket.",
+    "sources": [
+      "p-aff937de60f9"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "s-d9483f9284b3",
+    "query": "What had fallen into the coffee pot we left out overnight under the pines?",
+    "expected": "No report says anything fell into a coffee pot left under the pines.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "s-2916df31e2a4",
+    "query": "How many ducks wandered over to our tent on the rainy morning at the river campsite?",
+    "expected": "No count of ducks at the river camp is available.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "s-b01a416c2473",
+    "query": "What did Pip retrieve instead of his ball when we were playing on the sand?",
+    "expected": "Half a coconut shell.",
+    "sources": [
+      "p-e1df7ba8eb61"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "s-ee8d6cf8b755",
+    "query": "When I threw Pip's new toy into a tree, how long did he stay put under it?",
+    "expected": "Ten minutes.",
+    "sources": [
+      "p-71cf49348a10"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "s-f8bca9def812",
+    "query": "I've forgotten how that ended. How did we get Pip's squeaky ball down out of the oak?",
+    "expected": "It isn't known whether or how the ball was recovered from the oak.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "s-0c57147639d8",
+    "query": "Whose toy boat pushed the orange ball back to me at the park pond?",
+    "expected": "There is no account of anyone using a boat to rescue the orange ball.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "s-959348978679",
+    "query": "The toy boat got Pip's ball most of the way back. How did I manage the last bit?",
+    "expected": "The speaker scooped the ball out with a hat.",
+    "sources": [
+      "p-c2eb8cf9f853"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "s-7669b2e1ba0d",
+    "query": "What kind of dog brought our ball back when Pip got the wrong one at the pond?",
+    "expected": "A spaniel.",
+    "sources": [
+      "p-790cad6db3ea"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "s-d36c5cdf3312",
+    "query": "Who picked up the tab for more tea after I lost my queen at the cafe?",
+    "expected": "June paid for it.",
+    "sources": [
+      "p-e9c1a41dd3a5"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "s-43c1709778d9",
+    "query": "In that game with June where we used a lump of sugar, which chess piece were we short?",
+    "expected": "A white pawn.",
+    "sources": [
+      "p-815febd1db88"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "s-61af69cc60fc",
+    "query": "What had I ordered to eat when June took my queen at the cafe?",
+    "expected": "No food order was described for the cafe game in which June took the queen.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "s-ad9e337c58b0",
+    "query": "Which chess piece did the little kid hide in June's kitchen during my lesson?",
+    "expected": "It is unknown whether a child hid a piece in June's kitchen or which piece it was.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "s-f3042a052529",
+    "query": "What did we use as castles for my impromptu chess lesson in June's kitchen?",
+    "expected": "Salt and pepper shakers stood in for the rooks.",
+    "sources": [
+      "p-16a4f683037f"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "s-1fb120b51bfa",
+    "query": "Where did the spectator spot the piece that went missing during our game in the square?",
+    "expected": "On top of the fountain.",
+    "sources": [
+      "p-c32885454ede"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "s-60d6d4d73f7e",
+    "query": "What did the musician and I get chatting about while I was under her umbrella before the show?",
+    "expected": "Where to find the best noodles.",
+    "sources": [
+      "p-3db8e3e94635"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "s-05a7e81131b8",
+    "query": "What paper animal did the cellist attach to my striped umbrella before turning it in?",
+    "expected": "No paper animal was mentioned with the striped umbrella.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "s-0d4f609b9fd0",
+    "query": "Which noodle place did the man who fixed my umbrella recommend on our walk to the tram?",
+    "expected": "No noodle shop recommendation by that man was reported.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "s-310646f738b8",
+    "query": "Where did the cellist turn in the umbrella I'd forgotten under my seat?",
+    "expected": "At the coat check, to the woman working there.",
+    "sources": [
+      "p-3f67212a0edb"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "s-508edcad263e",
+    "query": "Where did the man walk me after helping with my windblown umbrella at the open-air show?",
+    "expected": "To the tram.",
+    "sources": [
+      "p-46e81a503440"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "s-66e7eef6d110",
+    "query": "What surprise came back with the umbrella I lent the violinist?",
+    "expected": "A small paper crane looped around the handle.",
+    "sources": [
+      "p-3e82c4b97edb"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "s-63078798fd9d",
+    "query": "What did I realize I'd forgotten to hand over with the jar of soup I took to Bea?",
+    "expected": "The spoon was still in the speaker's pocket.",
+    "sources": [
+      "p-1a9dad9f4622"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "s-c3d3af6c8789",
+    "query": "What sort of seeds did Bea pack with the lentil soup she left on my step?",
+    "expected": "No seeds were mentioned with the lentil soup left on the step.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "s-8b7f7f056867",
+    "query": "What did I tie to the lid of the jar of squash soup I took over to Bea?",
+    "expected": "No item tied to that jar was mentioned.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "s-3a3a3040789c",
+    "query": "What little extra came with the soup I took home from the block dinner?",
+    "expected": "A small bag of toasted pumpkin seeds.",
+    "sources": [
+      "p-46369330a2e0"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "s-88c890dd1da9",
+    "query": "I remember a lemon with the soup Bea left at my door. How had she attached it?",
+    "expected": "She tied a lemon to the pot lid with string.",
+    "sources": [
+      "p-135f7f5c79ee"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "s-3901ac221f66",
+    "query": "Which bit of the loaf did Bea give me when I brought soup to the neighborhood dinner?",
+    "expected": "The heel of the loaf.",
+    "sources": [
+      "p-604c73fe22a4"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "s-d6c74e230672",
+    "query": "By dinnertime, what color did that green patch behind the clock look to me?",
+    "expected": "Gray.",
+    "sources": [
+      "p-ef6dbf5813ab"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "s-f1267dd3d998",
+    "query": "How many coats of sage green did the whole kitchen wall take in the end?",
+    "expected": "The final wall color and coat count are unknown.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "s-e82f9ba5b653",
+    "query": "What did Dad hang up so I could see the undertone in the hall paint?",
+    "expected": "A white sheet next to the sample.",
+    "sources": [
+      "p-3ed277c8f468"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "s-ffb54d872acf",
+    "query": "If I tipped over one of the chairs Dad and I painted, what would I see under the seat?",
+    "expected": "His signature under each seat.",
+    "sources": [
+      "p-461672417239"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "s-58fdc65d5f40",
+    "query": "Why did I keep the original color around the rim when I redid the kitchen clock?",
+    "expected": "The original blue matched the numbers.",
+    "sources": [
+      "p-0ad535692733"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "s-7391d3d6f5df",
+    "query": "What did Dad write on the back of the kitchen clock when we painted it?",
+    "expected": "There is no information about Dad writing on the clock.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "s-a180a47661d8",
+    "query": "When I was hanging the washing out, what familiar sound did the blackbird's call remind me of?",
+    "expected": "The two notes sounded like the doorbell.",
+    "sources": [
+      "p-81b4bf4d9039"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "s-da04945da240",
+    "query": "What shape did I cut out of paper to keep the robin from tapping at the kitchen window?",
+    "expected": "No paper shape for a tapping robin was mentioned.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "s-35c10ee5f1ab",
+    "query": "What did the bird on my balcony take from my laundry instead of eating the seeds?",
+    "expected": "A strand of wool from the drying sweater.",
+    "sources": [
+      "p-8cb1e9cfe630"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "s-5b14c699aa63",
+    "query": "What was I doing that got the robin at my kitchen window to sing back?",
+    "expected": "The speaker was whistling.",
+    "sources": [
+      "p-3fd9e21272da"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "s-b7c8c4831874",
+    "query": "What did I put on the kitchen glass to stop that dawn visitor from pecking at his own image?",
+    "expected": "A paper snowflake on the window.",
+    "sources": [
+      "p-17c48fb2747e"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "s-305a0b2d7b62",
+    "query": "What tune did the robin whistle from the balcony feeder while I was hanging up the laundry?",
+    "expected": "There is no account of the robin whistling a tune on the balcony.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "s-b7fb9400b7d0",
+    "query": "Who were Mina and I pretending to be when the film went silent out in the courtyard?",
+    "expected": "The two detectives on the screen.",
+    "sources": [
+      "p-25a817b57057"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "s-645dc67e5194",
+    "query": "What sound did the pianist make when we lost the picture in the courtyard?",
+    "expected": "There is no account of a pianist imitating anything at the courtyard screening.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "s-d3647139e413",
+    "query": "How did the musician accompanying the silent film earn that applause?",
+    "expected": "The pianist made the piano sound like a galloping horse.",
+    "sources": [
+      "p-d7d9818214dd"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "s-83f04748713e",
+    "query": "At the old cinema, what was happening in the mystery just as we lost the picture?",
+    "expected": "They were opening the safe.",
+    "sources": [
+      "p-e08e2fcabeda"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "s-e5ad761d40b4",
+    "query": "When we lost the picture in the courtyard, what sounds were the neighbors copying?",
+    "expected": "The train noises on the soundtrack.",
+    "sources": [
+      "p-11299c4ac27c"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "s-986e8d00adf2",
+    "query": "Which of the two detectives did Mina voice at the old cinema?",
+    "expected": "There is no report of Mina voicing a particular detective at the old cinema.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "s-5d8dae242740",
+    "query": "I learned a way to disguise a hole from Aunt Lou. What design did I sew over it?",
+    "expected": "A small yellow bee.",
+    "sources": [
+      "p-aae79c28fe96"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "s-f780f657968c",
+    "query": "What did my aunt cut a patch from to mend the elbow of my jean jacket?",
+    "expected": "It came from Aunt Lou's old picnic blanket.",
+    "sources": [
+      "p-661f713b0db5"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "s-ee14aa998d54",
+    "query": "What did I use in place of thread on my torn cuff when I was sitting outside?",
+    "expected": "Fishing line.",
+    "sources": [
+      "p-d0db26627b8b"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "s-797a3e915d29",
+    "query": "When I fixed my aunt's pocket, what did she find between the layers?",
+    "expected": "An old folded grocery list.",
+    "sources": [
+      "p-3adfb24bba55"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "s-2b049d1c2fcb",
+    "query": "What animal did I embroider over the tear in my denim jacket from the garden gate?",
+    "expected": "No animal embroidery was described on the denim tear.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "s-bf7d53b1f7f0",
+    "query": "What color thread did Aunt Lou recommend for the cuff of my green jacket?",
+    "expected": "No thread color recommendation from Aunt Lou was mentioned.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "s-13da58afc503",
+    "query": "Which bit did Owen call dibs on when we shaped his birthday pizza like a fish?",
+    "expected": "The fish-shaped pizza's tail.",
+    "sources": [
+      "p-69184ba80b33"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "s-c6729ceb3932",
+    "query": "Owen and I tried to copy the local pizza place. Just how thin did I get those potato slices?",
+    "expected": "The plate's pattern was visible through the potato slices.",
+    "sources": [
+      "p-8194c0359b43"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "s-b5d90027f340",
+    "query": "What did Owen use to do the lettering on the pizza he made for my birthday?",
+    "expected": "Sprigs of rosemary.",
+    "sources": [
+      "p-a01307fde357"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "s-8865aada2df3",
+    "query": "What sauce did Owen use on the mushroom pizza he brought over for my birthday?",
+    "expected": "No sauce is known for a mushroom pizza from Owen for the speaker's birthday.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "s-209e2c2850d1",
+    "query": "How many candles did we put in the crust of Owen's fish-shaped birthday pizza?",
+    "expected": "No number of candles was given for Owen's pizza.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "s-53c6da02f591",
+    "query": "Where exactly did my friends put the candles on my birthday pizza from the corner place?",
+    "expected": "In the pizza crust.",
+    "sources": [
+      "p-44b133c2d30c"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "s-dbf53637dee9",
+    "query": "Which bit of the skyline could I still make out through the mist on my dawn photo trip up the hill?",
+    "expected": "The red tip of the water tower.",
+    "sources": [
+      "p-5404a25591df"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "s-da3a18d2fc0d",
+    "query": "Where on the hill did Ev and I find a way to see the fireworks past the trees?",
+    "expected": "Through a gap in the hedge by the old tennis courts.",
+    "sources": [
+      "p-8b85f61d3b17"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "s-14ac52e2cb5a",
+    "query": "How many steps did Ev and I climb on the way up the tower to see the fireworks?",
+    "expected": "There is no count of the water tower steps.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "s-6b099f3c6f72",
+    "query": "Ev and I were up the tower for the fireworks. What went off down in the lot at the first bang?",
+    "expected": "Car alarms in the parking lot.",
+    "sources": [
+      "p-d3eef6041e5d"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "s-9ba97da6057f",
+    "query": "Looking down from the tower at daybreak, what did we see on the courts?",
+    "expected": "A fox crossing the empty tennis courts.",
+    "sources": [
+      "p-a8e993821bda"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "s-03d089f961bf",
+    "query": "What animal did we see through the gap in the hedge while we waited for fireworks on the hill?",
+    "expected": "No animal was reported through the hedge during the fireworks outing.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "s-4b814eaffa38",
+    "query": "Which pasta shape did my brother name the tall tomato plant on the sill after?",
+    "expected": "No pasta name is known for the tomato plant.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "s-23211d220f05",
+    "query": "Those herbs I picked up at the plant swap looked so limp. How did I get them to stand up again?",
+    "expected": "The speaker stood their pots in a roasting pan of water.",
+    "sources": [
+      "p-07518ce36320"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "s-9500ff33a193",
+    "query": "What did I use as a tie for the tomato plant that got so tall on the kitchen sill?",
+    "expected": "A strip of an old T-shirt.",
+    "sources": [
+      "p-e5c03cdb060a"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "s-1a857ce0323d",
+    "query": "What did I trade my two littlest tomato starts for?",
+    "expected": "A pot of basil.",
+    "sources": [
+      "p-909ec9ed0485"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "s-0c87df63c6b2",
+    "query": "Do you remember which herbs my brother brought home in egg cartons from the garden swap?",
+    "expected": "There is no report of the brother bringing home herbs from the swap.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "s-21350db63c0c",
+    "query": "What did the names my brother gave my little herbs on the kitchen sill have in common?",
+    "expected": "Different pasta shapes.",
+    "sources": [
+      "p-ef72495f0423"
+    ]
+  }
+]

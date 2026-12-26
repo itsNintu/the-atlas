@@ -1,5 +1,8 @@
 # Executed verification
 
+For the current hosted service and local connector checks see [the verification matrix](connector-evidence.md).
+The original source/fact baseline below predates those integrations.
+
 Initial alpha verification on 2026-11-06 UTC, Bun 1.4.4 / SQLite 3.53.4 / Linux (WSL2). These commands ran, rather than
 being proposed commands. The repository's CI repeats the portable checks on ubuntu-24.04.
 

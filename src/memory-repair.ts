@@ -1,3 +1,4 @@
+import {retireReviewed} from "./delivery-lineage.ts";
 import type { Memory } from './memory.ts';
 import { canonical,hash,now,type Actor } from './store.ts';
 import { fail,integer,text } from './errors.ts';
@@ -45,7 +46,12 @@ export function repairReconciliation(memory:Memory,a:Actor,body:any,job:string) 
     const reason=text(body.reason_code,'reason_code',80);
     if(!/^[a-z0-9_-]+$/.test(reason))fail(400,'invalid_request','reason_code must be a non-content diagnostic code');
     const at=now();
-    for(const change of plan.change_ids)s.run('INSERT INTO memory_change_invalidations VALUES (?,?,?,?,?,?)',change,job,a.id,reason,plan.proof_sha256,at);
+    for(const change of plan.change_ids){
+      const row=s.one('SELECT target_id,replacement_id FROM memory_changes WHERE id=?',change);
+      retireReviewed(s,row.target_id);
+      if(row.replacement_id)retireReviewed(s,row.replacement_id);
+      s.run('INSERT INTO memory_change_invalidations VALUES (?,?,?,?,?,?)',change,job,a.id,reason,plan.proof_sha256,at);
+    }
     // Truth is projected from changes, not materialized in memories.valid_to.
     // Derived descendants were conservatively invalidated by the old decision;
     // leave them invalid rather than silently manufacture derived truth.

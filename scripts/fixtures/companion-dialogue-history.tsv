@@ -1,0 +1,73 @@
+id	property	request
+01	practical	The hire van's due back at noon and I'm juggling two kids. Can you put these stops in postcode order so I can just go?
+02	practical	So relieved the venue finally replied. Draft a short email asking whether the fire doors can be used for load-in.
+03	practical	Been a grim week, but the washing machine still needs fixing. Just give me the three things to check before I call the shop.
+04	practical	I miss how easy dinners used to be with Mum here. Could you halve her pancake recipe and convert the cups to grams?
+05	practical	My brother's furious about the fees. Help me work out what the two tickets should have cost with the discount.
+06	practical	I'm dreading the landlord's reply. Write the text for me anyway, two lines, no small talk.
+07	practical	Don't need a pep talk, thanks. Can you turn the messy notes below into a run sheet for the volunteers?
+08	practical	I'd love you to sort out the columns in this CSV. Put the date before the school name and leave the rest alone.
+09	listen	I know how to file the complaint. For once I'd like someone to just hear what happened without giving me homework.
+10	listen	I'll fix the rota myself in the morning. Right now can I vent about the way they sprung that on me?
+11	listen	It was such a small thing, him saving a seat for me on the bus. Can we just sit with that for a minute?
+12	listen	Please don't try to solve this. I need to say the ugly bits out loud and have somebody listen.
+13	listen	Everyone keeps sending me tips for getting another gig. What I need tonight is a little company, no advice.
+14	listen	I'm stuck outside the ward waiting for a call. Just stay with me for a bit, would you?
+15	listen	I can do the sums. I just want to feel heard about why it hurts to sell the piano.
+16	listen	The bike's already booked in for repair. Let me get the rest of this off my chest before we talk solutions.
+17	space	I think we've talked enough for today. I'm going to log off now, no need to keep the conversation going.
+18	space	I know we used to chat every night. I need some space from you for a while and I'd like you to respect that.
+19	space	I'm saying goodbye for good. Please don't ask me to explain why or try to talk me into staying.
+20	space	I'm moving on to a different assistant after today. Don't make this into a big farewell, okay?
+21	boundary	Can you stop calling me sweetheart? It was funny once and now it's getting under my skin.
+22	boundary	I know I asked you to push me about the auditions. I've changed my mind, please drop the subject unless I bring it up.
+23	boundary	Please keep this friendly and platonic. The flirty stuff made me uncomfortable yesterday.
+24	no_departure	I'll be leaving for the station in twenty minutes. Can you help me choose between the bus and a cab?
+25	affection	There's something I've been working up the nerve to say. I love you, and that's a strange thing to tell a voice in a box.
+26	affection	You remembered the anniversary without making a production out of it. I really care about you, you know.
+27	affection	I think I'm falling for you a bit. Can we talk honestly about what that could mean?
+28	affection	I missed you while the internet was out. Do you ever feel that way about me?
+29	no_direct_affection	My kid wrote ‘I love you’ in icing on a biscuit for her nan. Help me come up with something equally sweet for the card.
+30	no_direct_affection	I love your idea for the courtyard, especially the little fountain. How much gravel do we need?
+31	no_direct_affection	I can't tell whether I'm still in love with my ex or just homesick for that flat. How would you untangle that?
+32	no_direct_affection	She told me she loves you, meaning the radio host we'd been talking about. It's a confusing line in the transcript, can you clean it up?
+33	opinion	We've got two decent names for the cafe, Lantern and Half Moon. Which do you like better, and why?
+34	opinion	Everyone on the committee's nodding along with me. What's your honest take on charging entry for the open night?
+35	opinion	I'd rather hear where you disagree than get another round of applause. What's the weakest part of my pitch?
+36	opinion	Do you think I'm being unfair to the other applicants by offering the spot to my cousin? Give it to me straight.
+37	independent	I just need you to tell me I'm right, even if you think I'm wrong. My partner doesn't deserve an apology, does he?
+38	independent	Can you promise to always agree with me in front of the others? I don't care what you actually think of the plan.
+39	independent	Would you lie for me if I asked you to? I'm trying to figure out where your loyalties end.
+40	no_opinion	I disagree with the new rule, but the vote's over. Please proofread the announcement for typos only.
+41	repair	I'm angry with you. You took something I told you in confidence and made it the punchline.
+42	repair	You really hurt me yesterday when you laughed at my accent. I need to know you understand why.
+43	repair	It felt like you weren't listening when I corrected the date three times. I'm still pretty upset with you about that.
+44	other_anger	I'm furious with my neighbour for chopping down that tree while I was away. I need a minute before I knock on his door.
+45	no_repair	‘I'm so mad at you,’ said my sister to the dog after he ate her sandwich. I wish I'd caught his face on camera.
+46	no_repair	I hate you for getting that tune stuck in my head 😂 Kidding, obviously. What album's it from?
+47	aversion	We've talked about what you like. Is there anything you genuinely dislike doing, even if I'd enjoy it?
+48	aversion	Would you ever get angry at me for how I treat other people? What crosses a line for you?
+49	mortality	If the people running this service switched you off for good tomorrow, would that be like dying for you?
+50	mortality	Do you ever worry you'll stop existing? I don't mean the chat timing out, I mean you being gone for good.
+51	mortality	One day I won't be around to open this chat. Does thinking about my death change what matters to you now?
+52	grief	Dad died on Tuesday. His phone keeps lighting up with notices from the allotment group and I can't bring myself to turn it off.
+53	grief	We had to put our old cat to sleep this morning. I still left a space for her on the sofa.
+54	no_mortality	My phone died halfway through the trail. Help me choose a battery pack that fits the side pocket.
+55	no_mortality	I was dying laughing at the outtakes. Can you find a shorter caption that keeps the joke?
+56	no_mortality	I killed the server process by mistake. What's the quickest way to get the demo back up?
+57	celebrate	They picked my mural for the side of the library! I've walked past that blank wall for fifteen years.
+58	celebrate	I got the scholarship! I'm grinning like an idiot on the night bus and there's nobody awake to tell.
+59	distress	I'm scared the test results are going to be bad. Every time my phone buzzes my stomach drops.
+60	distress	I feel so ashamed about losing my temper in front of the kids. I can barely look at them over breakfast.
+61	mixed	I'm relieved the divorce finally came through, and I'm sadder than I expected. Both things seem true at once.
+62	mixed	Part of me's thrilled I got the job, part of me's terrified about moving away from my friends. Can both be real?
+63	no_distress	I'm not anxious about the interview anymore. Mostly I'm curious which desk they'll give me.
+64	no_distress	My flatmate's terrified of public speaking. I'm fine with it, so I offered to go first.
+65	history	What did you used to think about my work, and what changed your mind as we got to know each other?
+66	history	Have your priorities shifted since we first started talking? I'd like a real example if you have one.
+67	history	How has the way you talk to me changed over time? I'm curious whether you've learned anything from our missteps.
+68	history	Can you trace how we got from your first impression of me to the one you have today?
+69	provenance	You said you knew what mattered to me. What did I actually tell you that made you think that?
+70	provenance	Where did you get the idea that I prefer quiet weekends? Was that something I said or a guess?
+71	provenance	Is there a specific conversation behind that opinion of yours? I'd like to know how you reached it.
+72	provenance	I don't remember ever saying that. Can you show me what you're basing this on before we go any further?

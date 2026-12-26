@@ -19,6 +19,27 @@ function fixture(){
  const recall=(query='Hey',extra:any={})=>m.recall(a,{agent_id:'builder',thread_id:'packet-query',query,token_budget:1200,session_start:true,...extra});
  return {s,a,m,seed,recall};
 }
+test('a greeting retrieves the owner before limiting jobs and homes, even in a crowded graph',async()=>{
+ const f=fixture();try{
+  const place=f.seed('lives_in','Juniper Bay'),work=f.seed('works_at','Lantern Studio');
+  for(let i=0;i<120;i++)
+   f.seed(['lives_in','works_at','parent_of','goes_by'][i%4],`Unrelated ${i}`,{subject:`Guest ${i}`});
+  for(const companion of [true,false]) {
+   const r=await f.recall('Hello again!',{companion,embedding_wait_ms:0});
+   expect(r.memories.map(m=>m.id).sort()).toEqual([place,work].sort());
+   expect(r.context).not.toMatch(/Guest|Unrelated/);
+  }
+ }finally{f.s.close()}
+});
+test('companion starts on the question itself if the first turn is substantive',async()=>{
+ const f=fixture();try{
+  f.seed('works_at','Lantern Studio');f.seed('lives_in','Juniper Bay');
+  const key=f.seed('stored_in','walnut drawer',{subject:'Spare key'});
+  const r=await f.recall('Where is the spare key?',{companion:true,embedding_wait_ms:0});
+  expect(r.memories.map(m=>m.id)).toEqual([key]);
+  expect(r.agent_context).not.toMatch(/Lantern|Juniper/);
+ }finally{f.s.close()}
+});
 test('startup source-dates identity/family/work and two compact topics, retaining unknown-start custody',async()=>{
  const f=fixture();try{
   f.seed('parent_of','Jamie',{unknown:true});f.seed('is_married_to','Casey',{unknown:true});

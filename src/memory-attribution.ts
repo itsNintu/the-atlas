@@ -8,32 +8,10 @@ export function gluedOwnerDisplayLabel(label: unknown) {
   return /^alex(?:\d{6,}|\s*[\[(<#:]\s*\d{6,}\s*[\])>]?)$/i.test(value);
 }
 
-function sourceMetadata(event: any) {
-  const raw = event?.metadata ?? event?.metadata_json;
-  if (raw && typeof raw === 'object' && !Array.isArray(raw)) return raw;
-  if (typeof raw !== 'string' || !raw) return {};
-  try { const value = JSON.parse(raw); return value && typeof value === 'object' && !Array.isArray(value) ? value : {}; }
-  catch { return {}; }
-}
-
+// The legacy direct producer is an authenticated ingestion principal. Connect
+// assigns this pair on the server only after checking the separate host key.
 export function ownerAttributedEvent(event: any) {
-  if (!event) return false;
-  const author = String(event.author_id ?? '').toLowerCase();
-  if (event.role === 'user' && (author === 'alex' || author.endsWith('/alex'))) return true;
-  const content = String(event.content ?? '');
-  // Discord display-prefix form, distinct from the automatic [Alex] notice form.
-  if (event.role === 'user' && /^\s*\[Alex\d{6,}\]/i.test(content)) return true;
-  // An inter-agent task may quote an explicitly attributed owner directive. The
-  // directive marker and glued display identity must share one bounded line;
-  // arbitrary task discussion or fictional namesakes are not owner proof.
-  if (event.role === 'inter_agent') {
-    const metadata = sourceMetadata(event);
-    const nativeSource = String(metadata.native_source ?? '');
-    return (/(?:^|\n)[^\n]{0,240}\bOWNER\b[^\n]{0,240}\bAlex\d{6,}\b/i.test(content) ||
-      /(?:^|\n)\s*Owner (?:direction|request|requirement|instruction)\s*:\s*Alex\b/i.test(content)) &&
-      (!nativeSource || ['kanban', 'discord'].includes(nativeSource));
-  }
-  return false;
+  return event?.role === 'user' && event.author_id === 'alex';
 }
 
 function aliasWithOwner(aliases: Decision['entity_aliases'], original: string) {
@@ -57,7 +35,8 @@ export function canonicalOwnerDecision<T extends Decision>(decision: T, event: a
   let object = decision.object;
   if (gluedOwnerDisplayLabel(subject)) { subject = 'Alex'; changed = true; }
   if (decision.object_entity && gluedOwnerDisplayLabel(object)) { object = 'Alex'; changed = true; }
-  const aliases = aliasWithOwner(decision.entity_aliases, changed ? String(decision.subject) : 'Alex');
+  let aliases = aliasWithOwner(decision.entity_aliases, subject !== decision.subject ? String(decision.subject) : 'Alex');
+  if (object !== decision.object) aliases = aliasWithOwner(aliases, String(decision.object));
   if (JSON.stringify(aliases) !== JSON.stringify(decision.entity_aliases ?? [])) changed = true;
   return changed ? { ...decision, subject, object, entity_aliases: aliases } : decision;
 }

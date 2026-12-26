@@ -1,0 +1,10 @@
+{
+  "name": "atlas-memory",
+  "version": "1.1.0",
+  "description": "Authorized turn capture and optional transient Atlas evidence for Codex.",
+  "author": { "name": "The Atlas contributors" },
+  "license": "Apache-2.0",
+  "extensions": {
+    "com.openai": { "hooks": "./hooks/hooks.json" }
+  }
+}

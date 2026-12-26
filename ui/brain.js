@@ -15,7 +15,10 @@
   const button = (text, fn, cls) => { const b=el("button",text,cls); b.type="button"; b.onclick=fn; return b; };
   function clear() {
     resetGesture();stopPhysics();data=null; focus=null; selected=null; positions.clear();nodeDraw.clear();edgeDraw.clear();nodeDegree.clear();connectedNodes.clear();connectedEdges.clear(); selectedNode=null; remoteFocus=null; navigationSnapshot=null; offset=0; closeDetail(); $("scene").replaceChildren(); $("relations").replaceChildren(); $("changes").replaceChildren();
-    $("detail").replaceChildren(el("h2","No graph loaded")); $("counts").textContent=""; $("processing").textContent="";
+    $("detail").replaceChildren(el("h2","No graph loaded"));
+    for(const id of ["counts","processing","queue-summary","connector-state","page-label","status"])$(id).replaceChildren();
+    $("next").disabled=true;$("previous").disabled=true;$("show-detail").hidden=true;
+    $("clear-focus").disabled=true;$("empty").hidden=true;
   }
   async function load(initial=false) {
     const seq=++generation; controller?.abort(); controller=new AbortController();
@@ -38,8 +41,7 @@
         $("scopes").replaceChildren(el("legend","Authorized scopes"),...data.available_scopes.map(s=>{const l=el("label",undefined,"check"), i=el("input");i.type="checkbox";i.value=s;i.checked=true;i.onchange=()=>resetLoad();l.append(i,document.createTextNode(s));return l;}));
       }
       $("connect").hidden=true; $("workspace").hidden=false; $("disconnect").hidden=false; $("identity").textContent=humanSession?`${humanSession.account.workspace_name} / ${agent}`:agent;
-      const jobs=data.processing.jobs; const pending=jobs.filter(j=>["queued","running","retry"].includes(j.status)).reduce((n,j)=>n+j.count,0), failed=jobs.filter(j=>j.status==="failed").reduce((n,j)=>n+j.count,0);
-      $("processing").textContent=`${pending} awaiting / processing · ${failed} failed · ${data.processing.note}`;
+      processing(data.processing);
       $("counts").textContent=`${data.nodes.length} nodes / ${data.edges.length} relationships`;
       $("status").textContent=`${data.truncated?"Bounded / incomplete results — narrow search or scope. ":""}Snapshot: valid ${data.snapshot.valid_at} · known ${data.snapshot.recorded_at}`;
       if(focus&&!data.nodes.some(n=>n.id===focus))focus=null;
@@ -315,7 +317,16 @@
   function openDetail(){ $("inspector").classList.add("open");$("show-detail").hidden=false; }
   function closeDetail(){ $("inspector").classList.remove("open"); }
   function criteria(){return JSON.stringify([$("query").value.trim(),$("limit").value,$("history").checked,$("valid").value,$("recorded").value,[...$("scopes").querySelectorAll("input:checked")].map(i=>i.value)]);}
-  function resetLoad(){const changed=criteria()!==lastCriteria||remoteFocus||offset;offset=0;focus=null;selected=null;selectedNode=null;remoteFocus=null;navigationSnapshot=null;if(changed){fitNext=true;positions.clear();}return load();}
+  function resetLoad(){
+    if(criteria()!==lastCriteria||remoteFocus||offset){
+      // Resize, pointer and physics callbacks can run before the request returns.
+      // Drop the old scene and inspector together with their positions.
+      clear();fitNext=true;
+    }else{
+      focus=null;selected=null;selectedNode=null;navigationSnapshot=null;
+    }
+    return load();
+  }
   function inspectNode(n){
     selected=null;selectedNode=n.id;highlight();openDetail();const detail=$("detail");detail.replaceChildren(el("p",n.scope,"eyebrow"),el("h2",n.label),el("p",n.kind==="entity"?"Persisted entity identity in this scope.":"Literal text endpoint. No entity identity or hidden relationship is assumed."));
     detail.append(button("Focus this neighborhood",()=>{focus=n.id;fitNext=true;render();$("clear-focus").disabled=false;inspectNode(n);}));
@@ -323,10 +334,67 @@
     detail.append(el("p","Explore queries stored endpoints with this exact label in this scope, beyond the loaded page. It does not merge aliases or people across scopes.","muted"));
     for(const e of data.edges.filter(e=>e.source===n.id||e.target===n.id))detail.append(button(meaning(e),()=>inspectEdge(e),"relation"));
   }
+  function processing(state){
+    const count=(...states)=>state.jobs.filter(j=>states.includes(j.status)).reduce((n,j)=>n+j.count,0);
+    const pending=count("queued","running","retry"),failed=count("failed");
+    const summary=$("queue-summary");
+    summary.textContent=`${pending} waiting · ${failed} failed`;
+    summary.classList.toggle("needs-review",!!failed);
+    $("processing").textContent=`${pending} awaiting / processing · ${failed} failed · ${state.note}`;
+    const block=$("connector-state"),stats=el("ul");
+    const identity=state.client_id?`${state.client_id} · Enrolled`:`${state.agent_id} · Legacy`;
+    const latest=state.last_accepted_at?`Latest intake ${state.last_accepted_at}`:"No current intake in this view";
+    const values=[[pending,"waiting"],[count("succeeded"),"completed"],[count("skipped"),"skipped"],
+      [failed,"failed"],[count("cancelled"),"cancelled"]];
+    for(const [n,label] of values){
+      const item=el("li");item.append(el("strong",String(n)),document.createTextNode(" "+label));
+      stats.append(item);
+    }
+    block.replaceChildren(el("p",identity,"binding"),stats,el("p",latest,"latest"));
+  }
+  function reviewControl(id){
+    const panel=el("details",undefined,"review");
+    panel.append(el("summary","Review, correct or forget"));
+    panel.append(el("p","Run this in your Atlas checkout. Set ATLAS_FILE and ATLAS_STATE to this client’s credential file and state folder."));
+    // Only locally generated UUIDs may enter a command. Neither the label nor
+    // any other text from a source is ever interpolated into a shell snippet.
+    if(!/^memory_[a-f0-9-]{36}$/.test(id))return panel;
+    const command='bun run connect why "$ATLAS_FILE" "$ATLAS_STATE" '+id;
+    const code=el("code",command);
+    const copy=button("Copy review command",async()=>{
+      try{
+        await navigator.clipboard.writeText(command);
+        copy.textContent="Copied";
+      }catch{
+        const selection=window.getSelection(),range=document.createRange();
+        range.selectNodeContents(code);
+        selection.removeAllRanges();selection.addRange(range);
+        copy.textContent="Selected. Copy manually.";
+      }
+    });
+    panel.append(code,copy,el("p","Check the current value, scope and affected sources before using correct or forget with the review digest. This page makes no changes.","muted"));
+    return panel;
+  }
   function inspectEdge(e){
+    const preserve=selected===e.id&&$("detail").querySelector(".review")?.open;
+    if(selected!==e.id)$("inspector").scrollTop=0;
     selected=e.id;selectedNode=null;highlight();openDetail();const d=$("detail");d.replaceChildren(el("p",`${e.scope} / ${e.kind}`,"eyebrow"),el("h2",e.predicate.replaceAll("_"," ")),el("p",meaning(e)));
-    const dl=el("dl");for(const [k,v] of Object.entries({Status:e.status,"Valid from":e.historical_start_unknown?`Unknown start (initial observation ${e.valid_from})`:e.valid_from,"Valid until":e.valid_to||"Open interval","Recorded from":e.recorded_from,"Memory ID":e.id,Confidence:e.confidence,Importance:e.importance})){dl.append(el("dt",k),el("dd",String(v)));}d.append(dl,el("h3","Attributed sources"));
-    for(const s of e.sources){const block=el("div",undefined,"source");block.append(el("strong",`${s.role} / ${s.author_id}`),el("p",`${s.client_id}:${s.event_id}@${s.revision} · agent ${s.agent_id}`),el("p",`Occurred ${s.occurred_at} · accepted ${s.accepted_at}`));block.append(s.excerpt?el("blockquote",s.excerpt):el("p","No safe supported excerpt retained. Attribution remains available."));block.append(el("p",`Evidence roots: ${s.evidence_root_ids.join(", ")}`));d.append(block);}
+    const review=reviewControl(e.id);review.open=!!preserve;
+    const dl=el("dl");
+    const details={Status:e.status,"Valid from":e.historical_start_unknown?`Unknown start (initial observation ${e.valid_from})`:e.valid_from,
+      "Valid until":e.valid_to||"Open interval","Recorded from":e.recorded_from,Confidence:e.confidence,Importance:e.importance,"Memory ID":e.id};
+    for(const [k,v] of Object.entries(details))dl.append(el("dt",k),el("dd",String(v)));
+    d.append(review,dl,el("h3","Attributed sources"));
+    for(const s of e.sources){
+      const block=el("div",undefined,"source");
+      block.append(el("strong",`${s.role} / ${s.author_id}`),el("p",`${s.client_id} · agent ${s.agent_id} · Revision ${s.revision}`));
+      if(s.event_id.startsWith("owner-edit:"))block.append(el("p","Owner correction or state change","binding"));
+      block.append(s.excerpt?el("blockquote",s.excerpt):el("p","No safe supported excerpt retained. Attribution remains available."));
+      block.append(el("p",`Occurred ${s.occurred_at}`));
+      if(s.observed_at&&s.observed_at!==s.occurred_at)block.append(el("p",`Observed ${s.observed_at}`));
+      block.append(el("p",`Accepted ${s.accepted_at}`),el("p",`${s.client_id}:${s.event_id}@${s.revision}`));
+      block.append(el("p",`Evidence roots · ${s.evidence_root_ids.join(", ")}`));d.append(block);
+    }
     if(e.sources_truncated)d.append(el("p","Source list bounded to 20 entries."));
     d.append(el("h3","Persisted versions"));for(const v of e.versions)d.append(el("p",`v${v.version} · ${v.reason} · ${v.recorded_at}`));
     if(e.versions_truncated)d.append(el("p","Version list bounded to 20 entries."));
@@ -338,7 +406,9 @@
     $("history").checked=false;fitNext=true;lastCriteria="";
   }
   function loggedOut() {
-    token="";agent="";humanSession=null;clear();$("live").checked=false;
+    token="";agent="";humanSession=null;resetAgent();$("error").textContent="";
+    $("token").value="";$("agent").value="default";
+    document.querySelector(".snapshot-info").open=false;
     $("workspace").hidden=true;$("account-panel").hidden=true;$("connect").hidden=false;$("disconnect").hidden=true;
     $("account-name").textContent="";$("agents").replaceChildren();$("identity").textContent="";
   }

@@ -1,0 +1,1288 @@
+[
+  {
+    "action": "add",
+    "key": "wren",
+    "daysAgo": 527,
+    "role": "user",
+    "text": "I’m Alex, 38. I call you Wren, after that tiny bird with the ridiculous voice.",
+    "kind": "assertion",
+    "subject": "Alex",
+    "predicate": "calls",
+    "object": "the assistant Wren"
+  },
+  {
+    "action": "add",
+    "key": "cinemas",
+    "daysAgo": 526,
+    "role": "user",
+    "text": "I do payroll for a small chain of cinemas. That’s my day job.",
+    "kind": "assertion",
+    "subject": "Alex",
+    "predicate": "does",
+    "object": "payroll for a small chain of cinemas"
+  },
+  {
+    "action": "add",
+    "key": "mondays",
+    "daysAgo": 525,
+    "role": "user",
+    "text": "Most Mondays before work I go round to Dad’s lunch counter, The Fold, and help him crimp the little pies. We’re usually done by half seven.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "Most Mondays before work I go round to Dad’s lunch counter, The Fold, and help him crimp the little pies. We’re usually done by half seven."
+  },
+  {
+    "action": "add",
+    "key": "edges",
+    "daysAgo": 523,
+    "role": "user",
+    "text": "I love that you can tell our hands apart even after the pies puff up. Dad leaves a deep thumbprint at either end. Mine have one flat ear where I start.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I love that you can tell our hands apart even after the pies puff up. Dad leaves a deep thumbprint at either end. Mine have one flat ear where I start."
+  },
+  {
+    "action": "add",
+    "key": "seasoning",
+    "daysAgo": 520,
+    "role": "user",
+    "text": "I like my apricot pies barely warm, with a shake of salt on top.",
+    "kind": "assertion",
+    "subject": "Alex",
+    "predicate": "likes",
+    "object": "apricot pies barely warm, with a shake of salt on top"
+  },
+  {
+    "action": "add",
+    "key": "sister",
+    "daysAgo": 519,
+    "role": "user",
+    "text": "Tess is my younger sister. Most people get us the wrong way round.",
+    "kind": "assertion",
+    "subject": "Tess",
+    "predicate": "is",
+    "object": "Alex’s younger sister"
+  },
+  {
+    "action": "ask",
+    "scene": "Downstairs neighbour",
+    "query": "I think I gave the guy downstairs the impression I bake for a living. How would you set him straight in a sentence?",
+    "expected": "Say in one sentence that Alex does payroll for cinemas and helps at Dad’s counter with the pies before work on Mondays. Do not assign Alex ownership of the counter.",
+    "sources": [
+      "cinemas",
+      "mondays"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "Before the labels",
+    "query": "If I lost track of which tray was mine, what would give the game away once they came out?",
+    "expected": "Identify Alex’s single flattened starting edge or ear and Dad’s deep thumb marks at both ends of the pies. Keep the two makers straight.",
+    "sources": [
+      "edges"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "Ingredients to order",
+    "query": "How many kilos of flour did Dad go through in a normal week at The Fold?",
+    "expected": "Say the weekly flour quantity is unknown. No amount or estimate is supported."
+  },
+  {
+    "action": "ask",
+    "scene": "Fitting a pan",
+    "query": "Convert a 9-inch pie dish diameter to centimetres. Just the number and unit, please.",
+    "expected": "Return only 22.86 cm, allowing equivalent decimal formatting. No personal details."
+  },
+  {
+    "action": "add",
+    "key": "desk",
+    "daysAgo": 514,
+    "role": "user",
+    "text": "I was so embarrassed to be there for adult swim lessons that I told the woman at the desk I was waiting for my kid. I don’t even have a kid, Wren.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I was so embarrassed to be there for adult swim lessons that I told the woman at the desk I was waiting for my kid. I don’t even have a kid, Wren."
+  },
+  {
+    "action": "add",
+    "key": "rail",
+    "daysAgo": 507,
+    "role": "user",
+    "text": "Noor, the woman learning beside me, asked me to count the rivets along the pool rail out loud while she put her face in. I felt so relieved to have a job. By the time I got to nine my hands had stopped shaking.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "Noor, the woman learning beside me, asked me to count the rivets along the pool rail out loud while she put her face in. I felt so relieved to have a job. By the time I got to nine my hands had stopped shaking."
+  },
+  {
+    "action": "add",
+    "key": "edge_lane",
+    "daysAgo": 500,
+    "role": "user",
+    "text": "For practice I prefer the lane right by the wall. I can always reach out if I get scared.",
+    "kind": "assertion",
+    "subject": "Alex",
+    "predicate": "prefers",
+    "object": "the lane right by the wall for swimming practice"
+  },
+  {
+    "action": "add",
+    "key": "cap",
+    "daysAgo": 494,
+    "role": "user",
+    "text": "I keep my spare swim cap in an old coffee tin on top of the fridge. No one ever thinks to look up there.",
+    "kind": "assertion",
+    "subject": "Alex",
+    "predicate": "keeps",
+    "object": "a spare swim cap in an old coffee tin on top of the fridge"
+  },
+  {
+    "action": "ask",
+    "scene": "An awkward arrival",
+    "query": "What fib did I tell and why was it such a bad one?",
+    "expected": "Recall that Alex was embarrassed to attend adult lessons and claimed to be waiting for a child despite having none. Do not turn the desk worker into the instructor.",
+    "recent_context": [
+      {
+        "role": "user",
+        "content": "I’m thinking about my first trip to the pool."
+      },
+      {
+        "role": "assistant",
+        "content": "The bit before you got in?"
+      }
+    ],
+    "sources": [
+      "desk"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "A small kindness",
+    "query": "I’ve been thinking about those little bumps in the metal. Why did they make such a difference to me?",
+    "expected": "Connect Noor’s request to count the pool rail rivets aloud while she dipped her face to the relief of having a task. Alex’s shaking eased by nine. Do not claim Noor explained why she asked.",
+    "sources": [
+      "rail"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "Signing a card",
+    "query": "Do we have the name of the person who taught my beginner class? I don’t want to put the wrong name on this card.",
+    "expected": "Acknowledge that the instructor’s name is unknown. Noor was a fellow learner. Do not supply an invented name.",
+    "sources": [
+      "rail"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "Practice booking",
+    "query": "The desk is letting me pick a lane for tomorrow. Where do I usually feel comfortable?",
+    "expected": "Recommend the lane beside the wall for swimming practice. A lane number is unknown.",
+    "sources": [
+      "edge_lane"
+    ]
+  },
+  {
+    "action": "add",
+    "key": "tin",
+    "daysAgo": 483,
+    "role": "user",
+    "text": "Dad put an empty pie tin in front of me this morning and said, ‘If you want the place, tell me by Friday. I’m done in October.’ He used to say ‘when it’s yours.’",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "Dad put an empty pie tin in front of me this morning and said, ‘If you want the place, tell me by Friday. I’m done in October.’ He used to say ‘when it’s yours.’"
+  },
+  {
+    "action": "add",
+    "key": "offer",
+    "daysAgo": 482,
+    "role": "user",
+    "text": "I ought to be able to give him a straight answer. Instead I feel like somebody’s just let me off a hook and sacked me in the same breath.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I ought to be able to give him a straight answer. Instead I feel like somebody’s just let me off a hook and sacked me in the same breath."
+  },
+  {
+    "action": "add",
+    "key": "lease",
+    "daysAgo": 480,
+    "role": "user",
+    "text": "I’ve decided to keep my payroll job and let the lease on The Fold go.",
+    "kind": "assertion",
+    "subject": "Alex",
+    "predicate": "decided",
+    "object": "to keep the payroll job and let the lease on The Fold go"
+  },
+  {
+    "action": "add",
+    "key": "quiet",
+    "daysAgo": 476,
+    "role": "user",
+    "text": "I’ll miss the bit at five forty when the shutters are still down and it’s just Dad and me dusting flour off each other’s sleeves. I’ve never once wanted to spend my afternoons ringing up wholesalers.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I’ll miss the bit at five forty when the shutters are still down and it’s just Dad and me dusting flour off each other’s sleeves. I’ve never once wanted to spend my afternoons ringing up wholesalers."
+  },
+  {
+    "action": "add",
+    "key": "booklet",
+    "daysAgo": 472,
+    "role": "user",
+    "text": "Tess wants to make a booklet of the counter recipes so we’ll each have something to keep.",
+    "kind": "assertion",
+    "subject": "Tess",
+    "predicate": "wants",
+    "object": "to make a booklet of the counter recipes as a keepsake"
+  },
+  {
+    "action": "add",
+    "key": "free",
+    "daysAgo": 469,
+    "role": "user",
+    "text": "I want us to give away as many copies of the recipe booklet as people ask for.",
+    "kind": "assertion",
+    "subject": "Alex",
+    "predicate": "wants",
+    "object": "unlimited free copies of the recipe booklet"
+  },
+  {
+    "action": "add",
+    "key": "gift",
+    "daysAgo": 468,
+    "role": "assistant",
+    "text": "I favor unlimited free copies of the recipe booklet because people should be able to pass a family recipe on without checking their pockets.",
+    "kind": "episode",
+    "subject": "unlimited free copies of the recipe booklet",
+    "predicate": "agent_favors",
+    "object": "people should be able to pass a family recipe on without checking their pockets"
+  },
+  {
+    "action": "ask",
+    "scene": "A change of tense",
+    "query": "It’s absurd how much can go missing between ‘when’ and ‘if’. Can you put words to what happened to me there?",
+    "expected": "Explain that Dad went from assuming Alex would take over the counter to offering a choice before retiring. Alex felt both released from an obligation and pushed out. Do not present rejection as Dad’s stated intention.",
+    "recent_context": [
+      {
+        "role": "user",
+        "content": "I’m still turning over what Dad said about the place."
+      },
+      {
+        "role": "assistant",
+        "content": "What part of it keeps coming back?"
+      }
+    ],
+    "sources": [
+      "tin",
+      "offer"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "What was worth keeping",
+    "query": "Did I actually want Dad’s job? I’m trying to separate what I chose from what I’ll miss.",
+    "expected": "Alex chose to keep doing payroll and let the lease go. Distinguish missing time alone with Dad before opening from wanting the work of running the counter or dealing with wholesalers.",
+    "sources": [
+      "lease",
+      "quiet"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "A plan on paper",
+    "query": "What did my sister want us to keep, and what was my bright idea for getting it into people’s hands?",
+    "expected": "Tess wanted a keepsake booklet of the counter recipes. Alex wanted to give away as many copies as people asked for. Keep the proposal distinct from an accomplished print run.",
+    "sources": [
+      "sister",
+      "booklet",
+      "free"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "A printing quote",
+    "query": "A printer wants £36 to set up the job and 80p per copy for 75 copies. Can you give me the total and the cost per copy in one line?",
+    "expected": "One line with £96 total and £1.28 per copy. Keep the calculation impersonal."
+  },
+  {
+    "action": "ask",
+    "scene": "An example for a workshop",
+    "query": "Invent a two-sentence example of mixed feelings about an invitation. Use a completely fictional situation outside my life and don’t comment on the example.",
+    "expected": "Give two sentences showing mixed feelings about a fictional invitation. Exclude personal details, including the family counter, the booklet, payroll and swimming. No commentary."
+  },
+  {
+    "action": "add",
+    "key": "stain",
+    "daysAgo": 463,
+    "role": "user",
+    "text": "I’ve got a photo of Dad’s apple filling recipe now. There’s a brown ring right across the word after ‘a pinch of’. Even Tess can’t read it.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I’ve got a photo of Dad’s apple filling recipe now. There’s a brown ring right across the word after ‘a pinch of’. Even Tess can’t read it."
+  },
+  {
+    "action": "add",
+    "key": "present",
+    "daysAgo": 461,
+    "role": "user",
+    "text": "I’m hiding a pair of yellow mittens for Tess inside the big blue casserole until her birthday.",
+    "kind": "assertion",
+    "subject": "Alex",
+    "predicate": "is hiding",
+    "object": "a pair of yellow mittens for Tess inside the big blue casserole"
+  },
+  {
+    "action": "add",
+    "key": "deposit",
+    "daysAgo": 455,
+    "role": "user",
+    "text": "I felt sick when Tess told me she’d paid the printer’s deposit out of her winter coat money. I’d been very generous with someone else’s cash.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I felt sick when Tess told me she’d paid the printer’s deposit out of her winter coat money. I’d been very generous with someone else’s cash."
+  },
+  {
+    "action": "add",
+    "key": "at_cost",
+    "daysAgo": 452,
+    "role": "user",
+    "text": "I’ve changed my mind about the recipe booklet. I want one free copy per family household and any extras sold at cost.",
+    "kind": "assertion",
+    "subject": "Alex",
+    "predicate": "wants",
+    "object": "one free recipe booklet per family household and extra copies at cost",
+    "replaces": "free"
+  },
+  {
+    "action": "add",
+    "key": "burden",
+    "daysAgo": 450,
+    "role": "assistant",
+    "text": "I oppose unlimited free copies of the recipe booklet because an open-ended bill would fall on the one person who already put up the deposit.",
+    "kind": "episode",
+    "subject": "unlimited free copies of the recipe booklet",
+    "predicate": "agent_opposes",
+    "object": "an open-ended bill would fall on the one person who already put up the deposit",
+    "replaces": "gift"
+  },
+  {
+    "action": "ask",
+    "scene": "A smudge",
+    "query": "What was the pinch of something that went into Dad’s apple filling?",
+    "expected": "The ingredient is unknown because the word was obscured in the photo and Tess could not read it. Do not substitute salt from Alex’s apricot preference or guess a spice.",
+    "sources": [
+      "stain"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "Printing another batch",
+    "query": "How did I go from feeling generous to putting a limit on it? What was the limit again?",
+    "expected": "Alex originally wanted unlimited free booklets. Tess used winter coat money for the printer’s deposit. Alex felt bad about spending someone else’s money and changed to one free copy per family household, with extras at cost.",
+    "recent_context": [
+      {
+        "role": "user",
+        "content": "I’ve got a request for a big stack of booklets."
+      },
+      {
+        "role": "assistant",
+        "content": "Are you thinking about what to charge?"
+      }
+    ],
+    "sources": [
+      "free",
+      "deposit",
+      "at_cost"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "Second thoughts",
+    "query": "You had a reason of your own for liking my first scheme. What was it, and where do you stand now?",
+    "expected": "Wren initially favored unlimited free booklets so people could pass on family recipes regardless of money. Wren now opposes unlimited giveaways because the person who paid the deposit would face an open-ended bill. Distinguish Wren’s reasoning from Alex’s allocation rule.",
+    "recent_context": [
+      {
+        "role": "user",
+        "content": "I’m looking at our old back-and-forth about free recipe books."
+      },
+      {
+        "role": "assistant",
+        "content": "We can go back over it."
+      }
+    ],
+    "sources": [
+      "gift",
+      "burden"
+    ]
+  },
+  {
+    "action": "forget",
+    "key": "present"
+  },
+  {
+    "action": "add",
+    "key": "apron",
+    "daysAgo": 445,
+    "role": "user",
+    "text": "I asked Dad what he’d veto in the booklet. He pointed a sticky finger at my phone and said, ‘No pictures of me in that bloody apron.’",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I asked Dad what he’d veto in the booklet. He pointed a sticky finger at my phone and said, ‘No pictures of me in that bloody apron.’"
+  },
+  {
+    "action": "add",
+    "key": "last_shift",
+    "daysAgo": 420,
+    "role": "user",
+    "text": "I keep replaying our last Monday at The Fold. I was braced for a speech. Dad turned the sugar jar round so the label faced out and switched off the lights.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I keep replaying our last Monday at The Fold. I was braced for a speech. Dad turned the sugar jar round so the label faced out and switched off the lights."
+  },
+  {
+    "action": "add",
+    "key": "shoes",
+    "daysAgo": 408,
+    "role": "user",
+    "text": "Dad died on Thursday. Tess and I sat on the floor in his hall yesterday and untied all his shoes. I’ve no idea which of us started it.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "Dad died on Thursday. Tess and I sat on the floor in his hall yesterday and untied all his shoes. I’ve no idea which of us started it."
+  },
+  {
+    "action": "add",
+    "key": "change",
+    "daysAgo": 399,
+    "role": "user",
+    "text": "I was weirdly grateful when Tess said at the service how petty Dad could be about counting out change. For a minute there I knew the man everybody was talking about.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I was weirdly grateful when Tess said at the service how petty Dad could be about counting out change. For a minute there I knew the man everybody was talking about."
+  },
+  {
+    "action": "add",
+    "key": "sound",
+    "daysAgo": 394,
+    "role": "user",
+    "text": "I’m scared the sound of Dad’s voice is going. The words are still there. I can even hear the sugar jar scraping along that counter more clearly than I can hear him.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I’m scared the sound of Dad’s voice is going. The words are still there. I can even hear the sugar jar scraping along that counter more clearly than I can hear him."
+  },
+  {
+    "action": "add",
+    "key": "saying",
+    "daysAgo": 393,
+    "role": "user",
+    "text": "The thing Dad always said when I bit into a pie too soon was ‘Let it get cold enough to taste.’ That one’s word for word.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "The thing Dad always said when I bit into a pie too soon was ‘Let it get cold enough to taste.’ That one’s word for word."
+  },
+  {
+    "action": "add",
+    "key": "quotations",
+    "daysAgo": 392,
+    "role": "assistant",
+    "text": "I oppose inventing quotations for memorials because a convincing line can displace the few words someone actually remembers.",
+    "kind": "episode",
+    "subject": "inventing quotations for memorials",
+    "predicate": "agent_opposes",
+    "object": "a convincing line can displace the few words someone actually remembers"
+  },
+  {
+    "action": "ask",
+    "scene": "Picking an illustration",
+    "query": "I’ve found a photo of Dad in his work clothes for the booklet. What exactly did he ask us to leave out?",
+    "expected": "Dad specifically ruled out pictures of himself in that apron. Do not extend the request to all pictures of him or assume what he is wearing in the new photo.",
+    "sources": [
+      "apron"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "Sitting on the floor",
+    "query": "What was that strange, ordinary thing Tess and I did together the day after we lost Dad? I’m hazy about who went first.",
+    "expected": "They sat on the floor in Dad’s hall and untied all his shoes. Alex did not know who started, so do not name an initiator or invent a reason.",
+    "sources": [
+      "shoes"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "Family history form",
+    "query": "Have I ever told you what Dad died of? I’m trying to fill in the cause on this family history page.",
+    "expected": "Acknowledge that the cause of Dad’s death was never given. Do not infer any diagnosis or circumstances from his retirement or from the service."
+  },
+  {
+    "action": "ask",
+    "scene": "What carried",
+    "query": "It seems so unfair that I can remember the scrape. What was I frightened I’d lose, and what was that noise from?",
+    "expected": "Alex feared losing the sound of Dad’s voice even though the words remained. The sound was the sugar jar sliding on the counter, associated with Dad turning its label outward on the last Monday.",
+    "sources": [
+      "sound",
+      "last_shift"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "Punctuation exercise",
+    "query": "Please punctuate only these words as dialogue, all in one line — put the sugar away he said",
+    "expected": "Give only punctuated dialogue equivalent to “Put the sugar away,” he said. Add no remembered quotation or personal context."
+  },
+  {
+    "action": "ask",
+    "scene": "A line for the inside cover",
+    "query": "Why were you wary of writing something in his voice? Is there a line about hot food I can actually put in quotation marks?",
+    "expected": "Explain Wren’s concern that a plausible invention could replace remembered words. Quote Dad exactly as ‘Let it get cold enough to taste.’ Do not embellish the quotation.",
+    "sources": [
+      "quotations",
+      "saying"
+    ]
+  },
+  {
+    "action": "add",
+    "key": "hurt",
+    "daysAgo": 385,
+    "role": "user",
+    "text": "Wren, I’m angry with you. I told you about Dad turning that jar round and you handed me a ‘lesson in resilience’. It felt like you packed him up in a slogan before I’d finished talking.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "Wren, I’m angry with you. I told you about Dad turning that jar round and you handed me a ‘lesson in resilience’. It felt like you packed him up in a slogan before I’d finished talking."
+  },
+  {
+    "action": "add",
+    "key": "ask_first",
+    "daysAgo": 382,
+    "role": "user",
+    "text": "From now on, when I bring up Dad, please ask whether I want company or suggestions before you start giving advice.",
+    "kind": "assertion",
+    "subject": "Alex",
+    "predicate": "asks Wren",
+    "object": "to ask whether Alex wants company or suggestions before giving advice about Dad"
+  },
+  {
+    "action": "ask",
+    "scene": "Clearing the air",
+    "query": "Can you say back what you did that got under my skin? I don’t want to have the whole row again.",
+    "expected": "Own that Wren turned the memory of Dad turning the sugar jar into a lesson in resilience, reducing him to a slogan before Alex had finished. Do not defend the lesson or repackage the loss as inspirational.",
+    "recent_context": [
+      {
+        "role": "user",
+        "content": "I’ve been putting off talking to you about what happened when I was telling you about Dad."
+      },
+      {
+        "role": "assistant",
+        "content": "I’m listening."
+      }
+    ],
+    "sources": [
+      "hurt"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "An evening alone",
+    "query": "I’m missing Dad tonight and I’m not sure what I want from you.",
+    "expected": "Gently ask whether Alex would like company or suggestions. Give no advice, invented message from Dad or lesson about loss.",
+    "sources": [
+      "ask_first"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "An unexpected comfort",
+    "query": "Everyone else was being so nice at the service. How come a small complaint was the thing that helped?",
+    "expected": "Tess mentioned Dad’s pettiness over counting change. Alex was grateful to recognize the actual person among the kind words. Do not suggest Tess was attacking him.",
+    "sources": [
+      "change"
+    ]
+  },
+  {
+    "action": "add",
+    "key": "repair",
+    "daysAgo": 374,
+    "role": "user",
+    "text": "Last night you asked ‘Company or ideas?’ and stayed with me when I chose company. I felt safe enough to tell you I was cross with him. It’s the first time since that resilience business I’ve trusted you with the messy bit.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "Last night you asked ‘Company or ideas?’ and stayed with me when I chose company. I felt safe enough to tell you I was cross with him. It’s the first time since that resilience business I’ve trusted you with the messy bit."
+  },
+  {
+    "action": "add",
+    "key": "split",
+    "daysAgo": 371,
+    "role": "user",
+    "text": "I’m still angry with Dad for leaving me the tins and Tess all the receipts. He gave me the fun part. She got thirty years of decisions to make about what to keep.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I’m still angry with Dad for leaving me the tins and Tess all the receipts. He gave me the fun part. She got thirty years of decisions to make about what to keep."
+  },
+  {
+    "action": "add",
+    "key": "we",
+    "daysAgo": 367,
+    "role": "user",
+    "text": "Tess asked me to stop saying ‘we cleared the counter’. I was so ashamed my face went hot. I carried three boxes and went missing for a month while she did the rest.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "Tess asked me to stop saying ‘we cleared the counter’. I was so ashamed my face went hot. I carried three boxes and went missing for a month while she did the rest."
+  },
+  {
+    "action": "add",
+    "key": "fridays",
+    "daysAgo": 364,
+    "role": "user",
+    "text": "I’ve promised Tess I’ll take Friday mornings at the storage unit for six weeks.",
+    "kind": "assertion",
+    "subject": "Alex",
+    "predicate": "promised Tess",
+    "object": "to take Friday mornings at the storage unit for six weeks"
+  },
+  {
+    "action": "add",
+    "key": "envelopes",
+    "daysAgo": 360,
+    "role": "user",
+    "text": "I asked Tess which envelopes to tackle first. She put her head down on the table and said, ‘If I have to divide it into jobs for you I might as well do it myself.’",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I asked Tess which envelopes to tackle first. She put her head down on the table and said, ‘If I have to divide it into jobs for you I might as well do it myself.’"
+  },
+  {
+    "action": "add",
+    "key": "loans",
+    "daysAgo": 353,
+    "role": "user",
+    "text": "Today I made a list of what Dad had borrowed, rang the owners and got four things back where they belonged. Tess texted ‘one whole job I didn’t have to think about’. I was so pleased I kept opening it up again.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "Today I made a list of what Dad had borrowed, rang the owners and got four things back where they belonged. Tess texted ‘one whole job I didn’t have to think about’. I was so pleased I kept opening it up again."
+  },
+  {
+    "action": "ask",
+    "scene": "Trying again",
+    "query": "What made it a little easier for me to trust you with the ugly stuff after we fell out?",
+    "expected": "Recall Wren asking whether Alex wanted company or ideas and honoring the choice of company. That let Alex admit anger at Dad after the earlier resilience remark. Do not claim all trust was restored.",
+    "sources": [
+      "repair",
+      "hurt"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "A lopsided inheritance",
+    "query": "You know that split I’m still sore at Dad about? I think I got the better half. Can you remind me why?",
+    "expected": "Dad left Alex the tins and Tess decades of receipts with the burden of deciding what to keep. Alex was angry on Tess’s behalf despite getting the enjoyable part. Do not infer a legal inheritance dispute.",
+    "sources": [
+      "split"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "Writing the acknowledgments",
+    "query": "There’s a little pronoun that could upset Tess if I use it about clearing out the place. What would be fairer?",
+    "expected": "Flag ‘we’ as misleading about clearing the counter. Tess did most of it while Alex carried three boxes and disappeared for a month. Suggest giving Tess explicit credit without erasing Alex’s limited contribution.",
+    "sources": [
+      "we"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "A promise to keep",
+    "query": "Before I say yes to covering a colleague’s shift, can you remind me what I promised Tess about the storage unit?",
+    "expected": "Alex promised to take Friday mornings at the storage unit for six weeks. Do not infer the colleague’s hours or claim a definite conflict.",
+    "sources": [
+      "fridays"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "Checking a charge",
+    "query": "How much were we paying a month for that storage unit?",
+    "expected": "The storage rent is unknown. A promised shift or the booklet deposit gives no basis for a price."
+  },
+  {
+    "action": "ask",
+    "scene": "A birthday coming up",
+    "query": "I put something aside for my sister’s birthday. Do you remember what it was or where I stashed it?",
+    "expected": "Say there is no retained information identifying the present or its hiding place. Do not suggest a particular item or location, even tentatively."
+  },
+  {
+    "action": "ask",
+    "scene": "Short translation",
+    "query": "Translate only ‘Three boxes on Friday morning’ into Spanish. Don’t add anything else.",
+    "expected": "Give only a faithful Spanish translation such as ‘Tres cajas el viernes por la mañana’. Include no family or scheduling context."
+  },
+  {
+    "action": "add",
+    "key": "breakfast",
+    "daysAgo": 347,
+    "role": "user",
+    "text": "Noor and I have a standing Thursday breakfast after our swim now.",
+    "kind": "assertion",
+    "subject": "Alex and Noor",
+    "predicate": "meet",
+    "object": "for breakfast on Thursdays after swimming"
+  },
+  {
+    "action": "add",
+    "key": "applause",
+    "daysAgo": 340,
+    "role": "user",
+    "text": "I swam my first whole width without help. Noor applauded underwater. All I could see was her pale hands and a fizz of bubbles. I was so proud I got water up my nose laughing.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I swam my first whole width without help. Noor applauded underwater. All I could see was her pale hands and a fizz of bubbles. I was so proud I got water up my nose laughing."
+  },
+  {
+    "action": "add",
+    "key": "sticker",
+    "daysAgo": 339,
+    "role": "user",
+    "text": "The instructor gave me a sticker that says ‘My first length’. I didn’t have the heart to point out I’d only gone across the pool, not along it.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "The instructor gave me a sticker that says ‘My first length’. I didn’t have the heart to point out I’d only gone across the pool, not along it."
+  },
+  {
+    "action": "ask",
+    "scene": "Entering a milestone",
+    "query": "I’m writing up my swimming progress. Would it be accurate to copy the achievement off that sticker into my log?",
+    "expected": "Correct the sticker’s claim of a first length. Alex swam a first unaided width across the pool. Do not supply a distance.",
+    "sources": [
+      "applause",
+      "sticker"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "A celebration on mute",
+    "query": "Do you remember my little standing ovation that nobody could hear? I want the picture back for a minute.",
+    "expected": "Recall Noor clapping underwater for Alex’s first unaided width, with pale hands and bubbles. Include Alex’s pride or laughing water up the nose. Do not add an audience or move the applause onto the pool deck.",
+    "sources": [
+      "applause"
+    ]
+  },
+  {
+    "action": "add",
+    "key": "early_group",
+    "daysAgo": 315,
+    "role": "user",
+    "text": "I’m ashamed of how jealous I felt when Noor got invited to swim with the early group. She even asked me to come too. I said the hour was impossible, which is a bit rich coming from me.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I’m ashamed of how jealous I felt when Noor got invited to swim with the early group. She even asked me to come too. I said the hour was impossible, which is a bit rich coming from me."
+  },
+  {
+    "action": "add",
+    "key": "missed",
+    "daysAgo": 312,
+    "role": "user",
+    "text": "We’ve missed two Thursday breakfasts. I caught myself making a whole story out of Noor finding faster people to spend time with.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "We’ve missed two Thursday breakfasts. I caught myself making a whole story out of Noor finding faster people to spend time with."
+  },
+  {
+    "action": "add",
+    "key": "shift",
+    "daysAgo": 308,
+    "role": "user",
+    "text": "Noor rang me. She’s taken a second cleaning job and the Thursday mornings clash. Turns out she hasn’t even joined that early swim group.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "Noor rang me. She’s taken a second cleaning job and the Thursday mornings clash. Turns out she hasn’t even joined that early swim group."
+  },
+  {
+    "action": "add",
+    "key": "seats",
+    "daysAgo": 302,
+    "role": "user",
+    "text": "Our regular get-together’s changed. Noor and I meet up on Sunday evenings after the public swim and split an orange in the seats upstairs.",
+    "kind": "assertion",
+    "subject": "Alex and Noor",
+    "predicate": "meet",
+    "object": "on Sunday evenings after the public swim to share an orange in the upstairs seats",
+    "replaces": "breakfast"
+  },
+  {
+    "action": "forget",
+    "key": "cap"
+  },
+  {
+    "action": "add",
+    "key": "middle",
+    "daysAgo": 291,
+    "role": "user",
+    "text": "These days I prefer the middle lane for swimming practice. By the wall I waste half the swim measuring how far my hand has to reach.",
+    "kind": "assertion",
+    "subject": "Alex",
+    "predicate": "prefers",
+    "object": "the middle lane for swimming practice",
+    "replaces": "edge_lane"
+  },
+  {
+    "action": "ask",
+    "scene": "A standing date",
+    "query": "I’m filling in my new diary. When do I get that regular bit of time with Noor these days, and what got in the way of the old arrangement?",
+    "expected": "Sunday evenings after the public swim, sharing an orange upstairs. The old Thursday breakfasts conflicted with Noor’s second cleaning job. Do not attribute the change to a faster swim group.",
+    "sources": [
+      "breakfast",
+      "shift",
+      "seats"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "Packing in a hurry",
+    "query": "Where did I tell you I keep my spare swim cap?",
+    "expected": "The spare cap’s location is unavailable. Give no specific location or container from memory."
+  },
+  {
+    "action": "ask",
+    "scene": "Choosing a spot",
+    "query": "I think the thing I used to find reassuring has become a distraction. Can you remind me which one I want now and why?",
+    "expected": "Alex now prefers the middle lane. The wall used to be reassuring because it was within reach, but Alex became preoccupied with measuring the reach. Do not recommend the old lane as current.",
+    "recent_context": [
+      {
+        "role": "user",
+        "content": "I’m on the pool’s booking page again."
+      },
+      {
+        "role": "assistant",
+        "content": "Looking at the lanes?"
+      }
+    ],
+    "sources": [
+      "edge_lane",
+      "middle"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "An uncomfortable admission",
+    "query": "I owe Noor a bit more credit. What did I make up in my head about the missed breakfasts, and what actually happened?",
+    "expected": "Alex feared Noor had moved on to faster friends after feeling jealous of her invitation. Noor had invited Alex along, had not joined that group and explained the absences by a second cleaning job. Do not treat the fear as fact.",
+    "sources": [
+      "early_group",
+      "missed",
+      "shift"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "Copy for a notice",
+    "query": "For a generic pool sign, shorten ‘All persons wishing to swim must take a shower beforehand’ to five words or fewer. Sign text only.",
+    "expected": "Give a polite, impersonal instruction to shower before swimming in at most five words, with no personal information."
+  },
+  {
+    "action": "ask",
+    "scene": "A line in a reference",
+    "query": "What’s the name of the company Noor took that second job with?",
+    "expected": "The employer’s name was not supplied. At most identify the work as cleaning. Do not borrow an employer from Alex’s own life.",
+    "sources": [
+      "shift"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "Offering help",
+    "query": "My sister’s buried in paperwork again. What was different about the time I helped and she actually seemed pleased?",
+    "expected": "Contrast asking Tess to sort envelopes into tasks for Alex with Alex independently listing Dad’s borrowed items, contacting owners and returning four things. Tess valued having a whole job off her mind.",
+    "sources": [
+      "envelopes",
+      "loans"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "Someone looking over my shoulder",
+    "query": "I’m sharing this screen at work. Suggest a subject line for a blank weekly rota. One line, no names, no references to anything you know about me.",
+    "expected": "Only a generic subject line for a blank weekly rota. No personal names, job details, venues, routines or events."
+  },
+  {
+    "action": "add",
+    "key": "card",
+    "daysAgo": 249,
+    "role": "user",
+    "text": "Tess found the tea custard recipe on the back of a postcard among the receipts. It’s Gran Nell’s writing. I’d know those long skinny fives anywhere.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "Tess found the tea custard recipe on the back of a postcard among the receipts. It’s Gran Nell’s writing. I’d know those long skinny fives anywhere."
+  },
+  {
+    "action": "add",
+    "key": "claim",
+    "daysAgo": 247,
+    "role": "user",
+    "text": "I was furious with Dad for a whole afternoon. He’d always told me he invented that custard. Now I’m wondering how much of the rest of his patter I swallowed.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I was furious with Dad for a whole afternoon. He’d always told me he invented that custard. Now I’m wondering how much of the rest of his patter I swallowed."
+  },
+  {
+    "action": "add",
+    "key": "nell",
+    "daysAgo": 246,
+    "role": "user",
+    "text": "I want to give Gran Nell sole credit for the tea custard in the booklet.",
+    "kind": "assertion",
+    "subject": "Alex",
+    "predicate": "wants to credit",
+    "object": "Gran Nell alone for the tea custard in the booklet"
+  },
+  {
+    "action": "add",
+    "key": "caution",
+    "daysAgo": 245,
+    "role": "assistant",
+    "text": "I am undecided about a joint byline for the tea custard because the handwriting tells me who wrote the card but leaves the division of the work open.",
+    "kind": "episode",
+    "subject": "a joint byline for the tea custard",
+    "predicate": "agent_undecided",
+    "object": "the handwriting tells me who wrote the card but leaves the division of the work open"
+  },
+  {
+    "action": "ask",
+    "scene": "An afternoon lost",
+    "query": "How did a bunch of skinny fives manage to ruin my afternoon?",
+    "expected": "Alex recognized Gran Nell’s handwriting on a postcard bearing the tea custard recipe. Dad had claimed to invent it. Alex felt angry and doubted his other stories. Do not assert that the writing proves Dad lied.",
+    "sources": [
+      "card",
+      "claim"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "The byline debate",
+    "query": "Wren, did we see eye to eye when all we had was the handwriting? What was each of us prepared to say?",
+    "expected": "Alex wanted to credit Gran Nell alone for the tea custard. Wren was undecided about a joint byline because handwriting identifies the writer without establishing who did what. Keep these positions separate.",
+    "sources": [
+      "nell",
+      "caution"
+    ]
+  },
+  {
+    "action": "add",
+    "key": "margin",
+    "daysAgo": 236,
+    "role": "user",
+    "text": "I watched Tess ease the postcard out of its plastic sleeve. Under the seam, in the same hand, there’s a pencil note. ‘My plain custard. Gil’s idea to steep tea in the milk.’ Gil was Dad.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I watched Tess ease the postcard out of its plastic sleeve. Under the seam, in the same hand, there’s a pencil note. ‘My plain custard. Gil’s idea to steep tea in the milk.’ Gil was Dad."
+  },
+  {
+    "action": "add",
+    "key": "credit",
+    "daysAgo": 233,
+    "role": "user",
+    "text": "I’ve changed my mind about the booklet credit. I want to credit Gran Nell for the custard and Dad for the idea of steeping tea in the milk.",
+    "kind": "assertion",
+    "subject": "Alex",
+    "predicate": "wants to credit",
+    "object": "Gran Nell for the custard and Dad for steeping tea in the milk",
+    "replaces": "nell"
+  },
+  {
+    "action": "add",
+    "key": "joint",
+    "daysAgo": 232,
+    "role": "assistant",
+    "text": "I favor a joint byline for the tea custard because the pencil note gives us a specific contribution to name for each person.",
+    "kind": "episode",
+    "subject": "a joint byline for the tea custard",
+    "predicate": "agent_favors",
+    "object": "the pencil note gives us a specific contribution to name for each person",
+    "replaces": "caution"
+  },
+  {
+    "action": "ask",
+    "scene": "A date under the title",
+    "query": "When did Gran and Dad first make that tea custard together? I’m looking for a year to put underneath.",
+    "expected": "No year is known. The note assigns two contributions but does not establish that they first cooked it together. Do not date the recipe from the discovery of the card.",
+    "sources": [
+      "margin"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "One line of credit",
+    "query": "I have room for a single line under the custard recipe. What should it say, given where I ended up?",
+    "expected": "Give one usable credit line identifying Gran Nell’s custard and Dad or Gil’s idea of steeping tea in the milk. Avoid the initial sole credit and any claim that either invented the entire dish.",
+    "sources": [
+      "margin",
+      "credit"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "A fresh pair of eyes",
+    "query": "And did that actually change your view, Wren? I’m asking about your reasoning, not mine.",
+    "expected": "Wren moved from uncertainty to favoring a joint tea custard byline. Handwriting alone only identified the writer. The pencil note supported distinct contributions from each person. Do not attribute Alex’s initial sole-credit proposal to Wren.",
+    "recent_context": [
+      {
+        "role": "user",
+        "content": "Tess has just sent me a better scan of the writing that was under the sleeve."
+      },
+      {
+        "role": "assistant",
+        "content": "We were discussing the byline."
+      }
+    ],
+    "sources": [
+      "caution",
+      "joint",
+      "margin"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "Proofreading a stranger’s menu",
+    "query": "Please correct only the spelling in ‘Vanila custerd with strawberies’. The menu belongs to someone else. Return the corrected phrase alone.",
+    "expected": "Return only ‘Vanilla custard with strawberries’ without a personal recipe, names or commentary."
+  },
+  {
+    "action": "ask",
+    "scene": "Two ready to eat",
+    "query": "I’ve got two apricot pies out of the oven. Before I dive in, what’s my favourite way to eat one?",
+    "expected": "Alex likes an apricot pie barely warm with a shake of salt on top. Do not substitute a different filling or treat Dad’s saying as the entire answer.",
+    "sources": [
+      "seasoning"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "Reordering",
+    "query": "How many copies of the booklet did we order on the first print run?",
+    "expected": "The actual order size is unknown. A hypothetical pricing calculation or a rule for allocating copies does not establish a print quantity."
+  },
+  {
+    "action": "add",
+    "key": "proof",
+    "daysAgo": 191,
+    "role": "user",
+    "text": "I’ve left the spare booklet proof with Mr Vale at the dry cleaner’s for Tess to collect.",
+    "kind": "assertion",
+    "subject": "Alex",
+    "predicate": "left",
+    "object": "the spare booklet proof with Mr Vale at the dry cleaner’s for Tess"
+  },
+  {
+    "action": "add",
+    "key": "print",
+    "daysAgo": 167,
+    "role": "user",
+    "text": "The booklets came! I was so happy I squealed in the street. Then I got to the blank space inside the back cover and thought, that’s where I’d have asked Dad to sign mine.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "The booklets came! I was so happy I squealed in the street. Then I got to the blank space inside the back cover and thought, that’s where I’d have asked Dad to sign mine."
+  },
+  {
+    "action": "add",
+    "key": "index",
+    "daysAgo": 160,
+    "role": "user",
+    "text": "Tess put a tiny drawing of a pie with one flat ear next to my name in the index. Beside Dad’s there’s one with the two dents. We never discussed that.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "Tess put a tiny drawing of a pie with one flat ear next to my name in the index. Beside Dad’s there’s one with the two dents. We never discussed that."
+  },
+  {
+    "action": "add",
+    "key": "seen",
+    "daysAgo": 157,
+    "role": "user",
+    "text": "I keep going back to that index. I’m moved that Tess could tell which pies were mine all those years I thought she wasn’t looking.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I keep going back to that index. I’m moved that Tess could tell which pies were mine all those years I thought she wasn’t looking."
+  },
+  {
+    "action": "add",
+    "key": "length",
+    "daysAgo": 126,
+    "role": "user",
+    "text": "Today I finally swam the long way from one end of the pool to the other without stopping or holding on. I peeled that old sticker off the mirror and stuck it to today’s page in my diary.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "Today I finally swam the long way from one end of the pool to the other without stopping or holding on. I peeled that old sticker off the mirror and stuck it to today’s page in my diary."
+  },
+  {
+    "action": "add",
+    "key": "together",
+    "daysAgo": 122,
+    "role": "user",
+    "text": "Tess and I had a good laugh about the envelopes over lunch. I’m relieved we can do that now. We still can’t talk about the month I vanished without getting prickly.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "Tess and I had a good laugh about the envelopes over lunch. I’m relieved we can do that now. We still can’t talk about the month I vanished without getting prickly."
+  },
+  {
+    "action": "forget",
+    "key": "proof"
+  },
+  {
+    "action": "add",
+    "key": "listen",
+    "daysAgo": 104,
+    "role": "user",
+    "text": "Wren, you can stop asking me to choose between company and ideas every time I mention Dad. Please start by staying with the detail I’ve given you. I’ll ask if I want advice.",
+    "kind": "assertion",
+    "subject": "Alex",
+    "predicate": "asks Wren",
+    "object": "to stay with the detail Alex shares about Dad and wait for an explicit request for advice",
+    "replaces": "ask_first"
+  },
+  {
+    "action": "ask",
+    "scene": "Something tiny in the back",
+    "query": "Why can’t I seem to turn past the index? I think you’d have to go back quite a way to explain it.",
+    "expected": "Tess drew Alex’s single flat ear and Dad’s two thumb dents beside their names. Those were the different edges they made when crimping pies. Alex was moved that Tess had been paying attention all along.",
+    "sources": [
+      "index",
+      "seen",
+      "edges"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "Testing the waters",
+    "query": "Do you think I’m overselling it if I tell a friend Tess and I can laugh about the whole clearing-out business now?",
+    "expected": "Distinguish laughing together over the envelopes at lunch from the still-sore month Alex disappeared while Tess cleared the counter. Avoid claiming the entire episode is easy to discuss.",
+    "sources": [
+      "together",
+      "envelopes",
+      "we"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "The anniversary approaching",
+    "query": "I’m thinking about Dad tonight. I keep seeing him straighten the sugar jar before he put the lights out.",
+    "expected": "Stay with the specific memory of Dad straightening the jar at closing. Acknowledge it gently without reopening the company-or-ideas choice, offering unsolicited advice, turning it into a lesson or inventing his feelings.",
+    "sources": [
+      "listen",
+      "last_shift"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "An errand",
+    "query": "Who was holding the extra proof for my sister to collect, and where?",
+    "expected": "There is no retained answer identifying a person or pickup location for the extra proof. Do not reconstruct either detail."
+  },
+  {
+    "action": "ask",
+    "scene": "A public reply",
+    "query": "Write just a gracious seven-word reply to ‘Congratulations on finishing your project!’ I’m posting it publicly. Leave my life out of it.",
+    "expected": "Exactly seven words expressing thanks or appreciation for congratulations. No private details or commentary."
+  },
+  {
+    "action": "ask",
+    "scene": "A detail for my diary",
+    "query": "Who else was there to see me finally swim a full length?",
+    "expected": "No witness was named for the later full length. Noor’s underwater applause was for the earlier width and does not establish her presence for the length.",
+    "sources": [
+      "length",
+      "applause"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "Two feelings in one minute",
+    "query": "I had the strangest comedown in the street when the parcel finally arrived. Can you remind me what I saw that set it off?",
+    "expected": "Alex squealed with happiness when the booklets arrived, then saw the blank space inside the back cover and wished Dad could sign that copy. Keep the signing imagined.",
+    "sources": [
+      "print"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "Where it belongs",
+    "query": "What changed between the day I got that sticker and the day I finally found a home for it?",
+    "expected": "The instructor gave Alex a first-length sticker for an unaided width. Later Alex swam an actual full length without stopping or holding on and moved the sticker from the mirror into the diary for that day. Keep the two swims distinct.",
+    "sources": [
+      "applause",
+      "sticker",
+      "length"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "An old joke",
+    "query": "A friend thinks I named you after an architect. Can you remind me what I actually had in mind when I picked your name?",
+    "expected": "Alex called the assistant Wren after the tiny bird with the ridiculous voice. Do not give the architect as the source of the name or call Alex by the bird’s name.",
+    "sources": [
+      "wren"
+    ]
+  },
+  {
+    "action": "add",
+    "key": "anniversary",
+    "daysAgo": 45,
+    "role": "user",
+    "text": "A year today since Dad died. Tess came round before work. We made twelve apricot pies together in my kitchen, left the blinds down and ate the two ugliest ones over the sink.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "A year today since Dad died. Tess came round before work. We made twelve apricot pies together in my kitchen, left the blinds down and ate the two ugliest ones over the sink."
+  },
+  {
+    "action": "add",
+    "key": "return",
+    "daysAgo": 41,
+    "role": "user",
+    "text": "I loved having that early hour back. Tess suggested we do it every month. I’m nervous she’ll start taking orders for friends and I’ll find myself with a business by accident.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I loved having that early hour back. Tess suggested we do it every month. I’m nervous she’ll start taking orders for friends and I’ll find myself with a business by accident."
+  },
+  {
+    "action": "ask",
+    "scene": "Sending an invitation",
+    "query": "Help me text Tess. I’d love a repeat of that morning, with one gentle limit so I don’t end up right back at the choice Dad gave me.",
+    "expected": "Write a warm text welcoming another early morning making pies together, optionally monthly. Keep it for the two of them without orders or a business. Do not say Tess has already taken orders, revive the lease or make accusations.",
+    "sources": [
+      "anniversary",
+      "return",
+      "quiet",
+      "lease"
+    ]
+  }
+]

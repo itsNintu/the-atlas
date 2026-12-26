@@ -1,5 +1,4 @@
 import type { Decision } from './inference.ts';
-import { ownerAttributedEvent } from './memory-attribution.ts';
 
 const predicateName = (value: unknown) => String(value ?? '').normalize('NFKC').trim().toLowerCase().replace(/[\s-]+/g, '_');
 
@@ -50,15 +49,18 @@ function ownerRequirementDecision<T extends Pick<Decision, 'subject' | 'predicat
 
 /**
  * A narrow attribution-aware classifier for routine agent narration. Direct
- * owner messages and explicitly attributed owner requirements are never
- * operationalized. Task-routing reports remain operational even when their
+ * owner messages are excluded. Private inter-agent reports can preserve
+ * substantive constraints with their original speaker. Task-routing reports remain operational even when their
  * predicates contain words such as "requirement" or "directive".
  */
 function routineOperationalStatusCategory(claim: Pick<Decision, 'subject' | 'predicate' | 'object'>, event: { role?: string | null }) {
   if (!event || !['assistant', 'inter_agent'].includes(String(event.role))) return null;
   const predicate = predicateName(claim.predicate);
   if (!predicate) return null;
-  if (ownerAttributedEvent(event) && !(OWNER_ROUTINE_STATUS.test(predicate) && !OWNER_DIRECTIVE_CONTENT.test(String(claim.object ?? '')))) return null;
+  // Preserve a substantive constraint *as reported*. Neither the wording
+  // nor a quoted name establishes the speaker or changes write authority.
+  if (event.role === 'inter_agent' && OWNER_DIRECTIVE_CONTENT.test(String(claim.object ?? '')) &&
+      (OWNER_ROUTINE_STATUS.test(predicate) || TASK_MANAGEMENT_PREDICATE.test(predicate))) return null;
   const durableIntent = DURABLE_REQUIREMENT.test(predicate) && !DURABLE_OPERATIONAL_INTENT.test(predicate);
   if (TASK_MANAGEMENT_PREDICATE.test(predicate)) return 'task_management';
   if (ROUTINE_STATUS_PREDICATE.test(predicate)) return 'assistant_status';
@@ -90,4 +92,17 @@ export function decisionAfterOperationalFilter(decision: Decision, event: { role
 
 export function isOperationalStatusDecision(decision: Decision, event: { role?: string | null }) {
   return operationalStatusCategory(decision, event) !== null;
+}
+
+// A complete, single-sentence instruction explicitly limited to this response
+// is context only. Mixed statements, quotations and general discussion still
+// receive an independent curation decision.
+export function oneTurnOnly(event:any) {
+  if(event.role!=="user"||typeof event.content!=="string")return false;
+  const message=event.content.trim();
+  if(message.length>500 || /[;\n"“”]|[.!?]\s|\b(?:normally|usually|always|permanent|standing|in general)\b/i.test(message))return false;
+  const frame="(?:only |just )?(?:for|in|during) (?:this|the current|the next) (?:answer|reply|turn|response|message|chat|conversation|session|task)(?: only)?";
+  const request="(?:please )?(?:use|keep|make|be|answer|reply|respond|ask|write|limit|give|output|return|omit|skip|include|avoid|do not|don't)\\b";
+  return new RegExp("^"+frame+"[, :—-]+"+request,"i").test(message) ||
+    new RegExp("^"+request+".+ "+frame+"[.!]?$","i").test(message);
 }

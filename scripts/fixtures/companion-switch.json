@@ -1,0 +1,4042 @@
+[
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 160,
+    "key": "swe063",
+    "text": "In May I drove Grandma to the seaside. We stayed in the car with the windows down so she could smell the salt without getting sand in her shoes.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "In May I drove Grandma to the seaside. We stayed in the car with the windows down so she could smell the salt without getting sand in her shoes."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 159,
+    "key": "swe043",
+    "text": "All I wanted was new buttons on my navy coat. My tailor found a little brass key sewn into the lining.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "All I wanted was new buttons on my navy coat. My tailor found a little brass key sewn into the lining."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 158,
+    "key": "swe099",
+    "text": "The night before my sister Tess's wedding I was on her sofa with a needle and thread. Her dog had chewed through the ribbon on her veil.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "The night before my sister Tess's wedding I was on her sofa with a needle and thread. Her dog had chewed through the ribbon on her veil."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 157,
+    "key": "swe127",
+    "text": "I finally got to hear Dad's old jazz tape in the car. Halfway through the piano solo there's a little voice asking for more peas. Mine.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I finally got to hear Dad's old jazz tape in the car. Halfway through the piano solo there's a little voice asking for more peas. Mine."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 156,
+    "key": "swe032",
+    "text": "The tennis court was empty so I tried teaching Leo to ride his bike there. We took the pedals off so he could practice balancing without catching his shins.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "The tennis court was empty so I tried teaching Leo to ride his bike there. We took the pedals off so he could practice balancing without catching his shins."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 155,
+    "key": "swe054",
+    "text": "On the night bus north I was traveling alone. I gave up my window seat for a kid who wanted to watch the sunrise.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "On the night bus north I was traveling alone. I gave up my window seat for a kid who wanted to watch the sunrise."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 154,
+    "key": "swe106",
+    "text": "I listened to my own voice on the radio for the first time in Mom's kitchen. I couldn't get over how much I sounded like my sister Tess.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I listened to my own voice on the radio for the first time in Mom's kitchen. I couldn't get over how much I sounded like my sister Tess."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 153,
+    "key": "swe062",
+    "text": "I read the first chapter of our library book to my nephew Leo over the phone. He made me do the pirate's lines in Grandpa's voice.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I read the first chapter of our library book to my nephew Leo over the phone. He made me do the pirate's lines in Grandpa's voice."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 152,
+    "key": "swe026",
+    "text": "My ten-year school reunion was in the old gym. I recognized Ms. Kim from the way she tapped her ring on the glass before she spoke.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "My ten-year school reunion was in the old gym. I recognized Ms. Kim from the way she tapped her ring on the glass before she spoke."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 151,
+    "key": "swe004",
+    "text": "I took my first swim at the new pool on a weekday morning. I stayed in the slow lane because my shoulder was still stiff.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I took my first swim at the new pool on a weekday morning. I stayed in the slow lane because my shoulder was still stiff."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 150,
+    "key": "swe009",
+    "text": "My first pay from the print shop came in an envelope. I bought Dad lunch at the counter where he used to take me after school.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "My first pay from the print shop came in an envelope. I bought Dad lunch at the counter where he used to take me after school."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 149,
+    "key": "swe140",
+    "text": "At dawn I joined the bird walk at the marsh. We never saw the bittern, but I felt its call in my chest.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "At dawn I joined the bird walk at the marsh. We never saw the bittern, but I felt its call in my chest."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 148,
+    "key": "swe055",
+    "text": "I went to my twenty-year school reunion at a hotel. Ms. Kim spotted me first and called me by my old nickname, Stretch.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I went to my twenty-year school reunion at a hotel. Ms. Kim spotted me first and called me by my old nickname, Stretch."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 147,
+    "key": "swe133",
+    "text": "I replaced the buttons on my gray coat myself. I used red thread because that was all I could find in the hotel sewing kit.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I replaced the buttons on my gray coat myself. I used red thread because that was all I could find in the hotel sewing kit."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 146,
+    "key": "swe019",
+    "text": "I helped set up Dad's school reunion in his old gym. I had to climb a ladder to hang a banner over the basketball hoop.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I helped set up Dad's school reunion in his old gym. I had to climb a ladder to hang a banner over the basketball hoop."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 145,
+    "key": "swe122",
+    "text": "I wrote my first postcard to Leo from the mountains. I drew a little bear next to the stamp because he thought all mail came from bears.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I wrote my first postcard to Leo from the mountains. I drew a little bear next to the stamp because he thought all mail came from bears."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 144,
+    "key": "swe044",
+    "text": "I locked myself out of my apartment before work. The building manager came up in his pajamas and I felt awful about waking him.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I locked myself out of my apartment before work. The building manager came up in his pajamas and I felt awful about waking him."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 143,
+    "key": "swe151",
+    "text": "Over lunch I tried to show Dad how to make video calls on his tablet. He kept muting himself with the heel of his hand.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "Over lunch I tried to show Dad how to make video calls on his tablet. He kept muting himself with the heel of his hand."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 142,
+    "key": "swe066",
+    "text": "After my first job interview I rang Tess from the stairwell. I thought I'd blown it because I'd asked the interviewer what the company did.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "After my first job interview I rang Tess from the stairwell. I thought I'd blown it because I'd asked the interviewer what the company did."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 141,
+    "key": "swe021",
+    "text": "I got a flat on the bike ride to work. The guy at the newsstand held my coffee while I patched the tube.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I got a flat on the bike ride to work. The guy at the newsstand held my coffee while I patched the tube."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 140,
+    "key": "swe014",
+    "text": "For my first portrait class I worked from a photo of Dad. I spent so long on his eyebrows that I ran out of time for his ears.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "For my first portrait class I worked from a photo of Dad. I spent so long on his eyebrows that I ran out of time for his ears."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 139,
+    "key": "swe118",
+    "text": "I went for a Saturday morning swim at the new pool. The lifeguard lent me a pair of goggles from lost property after mine snapped.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I went for a Saturday morning swim at the new pool. The lifeguard lent me a pair of goggles from lost property after mine snapped."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 138,
+    "key": "swe136",
+    "text": "My sister Tess and I had a look through Mom's recipe box. We found her lemon cake on the back of an old bus timetable.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "My sister Tess and I had a look through Mom's recipe box. We found her lemon cake on the back of an old bus timetable."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 137,
+    "key": "swe082",
+    "text": "First thing I did when I started working at home was put my old desk up for sale. I couldn't get my chair under it without banging my knees.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "First thing I did when I started working at home was put my old desk up for sale. I couldn't get my chair under it without banging my knees."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 136,
+    "key": "swe086",
+    "text": "I took Dad to the early ferry and he handed me his watch through the car window. The strap had split again.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I took Dad to the early ferry and he handed me his watch through the car window. The strap had split again."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 135,
+    "key": "swe139",
+    "text": "I covered the door for Jo at the tiny cinema on Friday. A man paid for two tickets entirely in coins from a sock.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I covered the door for Jo at the tiny cinema on Friday. A man paid for two tickets entirely in coins from a sock."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 134,
+    "key": "swe008",
+    "text": "I looked after my friend Noor's dog while she was away for a wedding. The only way I could get him to take his pill was to hide it in a lump of cheese.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I looked after my friend Noor's dog while she was away for a wedding. The only way I could get him to take his pill was to hide it in a lump of cheese."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 133,
+    "key": "swe131",
+    "text": "The florist gave me a lift in his van when I locked my keys in the car before work. I went into the office covered in pollen.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "The florist gave me a lift in his van when I locked my keys in the car before work. I went into the office covered in pollen."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 132,
+    "key": "swe030",
+    "text": "I read the last chapter to my nephew Leo in the library garden. He went very quiet and put a leaf in the book to save that page.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I read the last chapter to my nephew Leo in the library garden. He went very quiet and put a leaf in the book to save that page."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 131,
+    "key": "swe111",
+    "text": "This time in the library garden I had Leo read me chapter one of his new pirate book. He skipped every word longer than his finger.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "This time in the library garden I had Leo read me chapter one of his new pirate book. He skipped every word longer than his finger."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 130,
+    "key": "swe129",
+    "text": "Bea and I spent all afternoon digging up my front garden. We unearthed a toy ambulance with a penny wedged in the doors.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "Bea and I spent all afternoon digging up my front garden. We unearthed a toy ambulance with a penny wedged in the doors."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 129,
+    "key": "swe001",
+    "text": "My blue bowl was stuck to the shelf when I opened the kiln after my first night class. I felt like crying.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "My blue bowl was stuck to the shelf when I opened the kiln after my first night class. I felt like crying."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 128,
+    "key": "swe040",
+    "text": "While Dad chopped onions in the kitchen I put on his jazz tape. He told me the pianist was his high school math teacher.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "While Dad chopped onions in the kitchen I put on his jazz tape. He told me the pianist was his high school math teacher."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 127,
+    "key": "swe070",
+    "text": "While Noor was away for work I watched her cat. I found her asleep in the fruit bowl on top of three lemons.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "While Noor was away for work I watched her cat. I found her asleep in the fruit bowl on top of three lemons."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 126,
+    "key": "swe015",
+    "text": "I was halfway up the stairs when my sister Tess rang after her job interview. She sounded so relieved she'd made it through the whole thing in French.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I was halfway up the stairs when my sister Tess rang after her job interview. She sounded so relieved she'd made it through the whole thing in French."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 125,
+    "key": "swe023",
+    "text": "I got halfway through my speech at my sister Tess's wedding and couldn't get another word out. She leaned over and finished my sentence for me.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I got halfway through my speech at my sister Tess's wedding and couldn't get another word out. She leaned over and finished my sentence for me."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 124,
+    "key": "swe010",
+    "text": "I picked up my last paycheck at the print shop. The owner slid a rubber stamp with my initials across the counter for me to keep.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I picked up my last paycheck at the print shop. The owner slid a rubber stamp with my initials across the counter for me to keep."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 123,
+    "key": "swe084",
+    "text": "Sam and I started out running by the river. We walked from the rowing club because my heel was rubbing raw.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "Sam and I started out running by the river. We walked from the rowing club because my heel was rubbing raw."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 122,
+    "key": "swe033",
+    "text": "I took Leo out for another bike lesson on the path by the pond. He pedaled all the way to the ice cream stand before he noticed I'd let go.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I took Leo out for another bike lesson on the path by the pond. He pedaled all the way to the ice cream stand before he noticed I'd let go."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 121,
+    "key": "swe102",
+    "text": "I left my red notebook in the library reading room. A librarian found my name and address on the grocery delivery slip I'd used as a bookmark.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I left my red notebook in the library reading room. A librarian found my name and address on the grocery delivery slip I'd used as a bookmark."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 120,
+    "key": "swe053",
+    "text": "I got caught in the rain on my way to meet Sam for coffee. She dried my scarf under the hand dryer while I ordered.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I got caught in the rain on my way to meet Sam for coffee. She dried my scarf under the hand dryer while I ordered."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 119,
+    "key": "swe042",
+    "text": "My first shift at the community kitchen was Saturday bread duty. I spent all morning sawing the burnt bottoms off fifty rolls.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "My first shift at the community kitchen was Saturday bread duty. I spent all morning sawing the burnt bottoms off fifty rolls."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 118,
+    "key": "swe101",
+    "text": "I called Dad on my tablet after dinner. I spent ten minutes giving him a tour of my ceiling before I noticed the camera was facing the wrong way.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I called Dad on my tablet after dinner. I spent ten minutes giving him a tour of my ceiling before I noticed the camera was facing the wrong way."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 117,
+    "key": "swe073",
+    "text": "I made Mom's lemon cake for my sister Tess's birthday. I left the sugar out of the cream cheese icing and Tess said it made her ears ring.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I made Mom's lemon cake for my sister Tess's birthday. I left the sugar out of the cream cheese icing and Tess said it made her ears ring."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 116,
+    "key": "swe103",
+    "text": "Dad looked exhausted when I met him off the late ferry that night. He told me he'd spent the whole crossing holding a shoebox for a woman with a sleeping baby.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "Dad looked exhausted when I met him off the late ferry that night. He told me he'd spent the whole crossing holding a shoebox for a woman with a sleeping baby."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 115,
+    "key": "swe037",
+    "text": "Weekday evenings at the new pool are a lot. I left after six lengths because the music from the water aerobics class was shaking my teeth.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "Weekday evenings at the new pool are a lot. I left after six lengths because the music from the water aerobics class was shaking my teeth."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 114,
+    "key": "swe120",
+    "text": "Mom sat for me in portrait class. She kept nodding off, so I gave up and drew her asleep.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "Mom sat for me in portrait class. She kept nodding off, so I gave up and drew her asleep."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 113,
+    "key": "swe059",
+    "text": "I borrowed Leo's scooter for a lap of the tennis court. I slid on a pile of leaves and landed on my backside.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I borrowed Leo's scooter for a lap of the tennis court. I slid on a pile of leaves and landed on my backside."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 112,
+    "key": "swe090",
+    "text": "On our May drive to the lake, Grandma made me pull over by a field. She wanted a photo of a calf I spotted standing in an old bathtub.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "On our May drive to the lake, Grandma made me pull over by a field. She wanted a photo of a calf I spotted standing in an old bathtub."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 111,
+    "key": "swe025",
+    "text": "I did the marsh walk at dusk with a guide. A little owl landed on the guide's bike seat while we were locking up.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I did the marsh walk at dusk with a guide. A little owl landed on the guide's bike seat while we were locking up."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 110,
+    "key": "swe005",
+    "text": "I drew Mom from a wedding photo in portrait class. I used chalk for her veil and got it all over my good black jeans.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I drew Mom from a wedding photo in portrait class. I used chalk for her veil and got it all over my good black jeans."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 109,
+    "key": "swe064",
+    "text": "I covered the snack counter for Jo for a Sunday matinee at the cinema. I burned the popcorn and opened the back door in a panic.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I covered the snack counter for Jo for a Sunday matinee at the cinema. I burned the popcorn and opened the back door in a panic."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 108,
+    "key": "swe006",
+    "text": "Before my first solo with the choir I was a wreck. Priya sent me a recording of herself singing the whole thing out of tune on purpose and I finally laughed.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "Before my first solo with the choir I was a wreck. Priya sent me a recording of herself singing the whole thing out of tune on purpose and I finally laughed."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 107,
+    "key": "swe093",
+    "text": "I took Grandma back to the seaside in October. We sat on the pier and she told me she'd proposed to Grandpa right there.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I took Grandma back to the seaside in October. We sat on the pier and she told me she'd proposed to Grandpa right there."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 106,
+    "key": "swe034",
+    "text": "The year I hosted the conference, I met Priya's train beforehand and held up a sign with our old band name. She laughed so hard she missed the exit.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "The year I hosted the conference, I met Priya's train beforehand and held up a sign with our old band name. She laughed so hard she missed the exit."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 105,
+    "key": "swe132",
+    "text": "It was blazing hot when I got to the café before Sam. I picked the table by the door because it was the only one with a breeze.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "It was blazing hot when I got to the café before Sam. I picked the table by the door because it was the only one with a breeze."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 104,
+    "key": "swe123",
+    "text": "I got Cal to cover my Friday shift at the cinema snack counter so I could see my nephew's school play.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I got Cal to cover my Friday shift at the cinema snack counter so I could see my nephew's school play."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 103,
+    "key": "swe056",
+    "text": "I sat by Priya before her first choir solo. I promised to look right at her if she lost her place, so she'd have a face to come back to.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I sat by Priya before her first choir solo. I promised to look right at her if she lost her place, so she'd have a face to come back to."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 102,
+    "key": "swe036",
+    "text": "Locked out of my apartment again, this time after work. I spent the wait for the locksmith playing cards on the stairs with the twins from next door.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "Locked out of my apartment again, this time after work. I spent the wait for the locksmith playing cards on the stairs with the twins from next door."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 101,
+    "key": "swe100",
+    "text": "My first paycheck from the bookstore went on a train ticket to see my sister Tess. She'd just had Leo and I was desperate to meet him.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "My first paycheck from the bookstore went on a train ticket to see my sister Tess. She'd just had Leo and I was desperate to meet him."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 100,
+    "key": "swe022",
+    "text": "Priya and I had time to kill before her train after the conference. She drew a map of her neighborhood on my paper coffee cup.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "Priya and I had time to kill before her train after the conference. She drew a map of her neighborhood on my paper coffee cup."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 99,
+    "key": "swe112",
+    "text": "I locked my keys in the car after work and called Tess for the spare. She turned up on roller skates.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I locked my keys in the car after work and called Tess for the spare. She turned up on roller skates."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 98,
+    "key": "swe074",
+    "text": "I picked up a used desk for my home office. The seller had penciled her kids' heights up the inside of one side panel and I left them there.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I picked up a used desk for my home office. The seller had penciled her kids' heights up the inside of one side panel and I left them there."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 97,
+    "key": "swe039",
+    "text": "My first talk at work was in person. I wrote the opening line on the inside of my wrist and sweated it right off.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "My first talk at work was in person. I wrote the opening line on the inside of my wrist and sweated it right off."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 96,
+    "key": "swe035",
+    "text": "Saturday evening at the new pool was magical. I could see the moon through the skylight every time I turned over to float.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "Saturday evening at the new pool was magical. I could see the moon through the skylight every time I turned over to float."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 95,
+    "key": "swe138",
+    "text": "I found the birthday card Dad wrote me when I turned eighteen. He'd spelled my middle name wrong and my mother had corrected it in green pen.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I found the birthday card Dad wrote me when I turned eighteen. He'd spelled my middle name wrong and my mother had corrected it in green pen."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 94,
+    "key": "swe058",
+    "text": "I helped Sam put up her show at the bakery. We hung the smallest photo low enough for her daughter to see it from her wheelchair.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I helped Sam put up her show at the bakery. We hung the smallest photo low enough for her daughter to see it from her wheelchair."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 93,
+    "key": "swe148",
+    "text": "My sister Tess and I missed the early ferry. We'd gone back to the car for her glasses. We could see it pulling away.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "My sister Tess and I missed the early ferry. We'd gone back to the car for her glasses. We could see it pulling away."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 92,
+    "key": "swe038",
+    "text": "I took Grandma to the lake in October. We fed the ducks the last of her peas and she gave each duck the name of a former boss.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I took Grandma to the lake in October. We fed the ducks the last of her peas and she gave each duck the name of a former boss."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 91,
+    "key": "swe104",
+    "text": "I tried the river run alone in the rain. The underpass was flooded, so I turned around at the old mill.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I tried the river run alone in the rain. The underpass was flooded, so I turned around at the old mill."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 90,
+    "key": "swe094",
+    "text": "When I helped take Sam's photos down at the bakery, there was a perfect pale rectangle behind each frame from all that sun.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "When I helped take Sam's photos down at the bakery, there was a perfect pale rectangle behind each frame from all that sun."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 89,
+    "key": "swe069",
+    "text": "I helped my neighbor Bea move her bookcase upstairs. We had to take the legs off to get it around the bend.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I helped my neighbor Bea move her bookcase upstairs. We had to take the legs off to get it around the bend."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 88,
+    "key": "swe031",
+    "text": "Mom needed a ride to her school reunion at a hotel, so I drove her. I stayed in the lobby with a crossword because she wasn't sure she'd want to stay long.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "Mom needed a ride to her school reunion at a hotel, so I drove her. I stayed in the lobby with a crossword because she wasn't sure she'd want to stay long."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 87,
+    "key": "swe089",
+    "text": "Well, I let the tailor shorten my gray coat. Now the hem lands right on the bruise on my knee, which is fun.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "Well, I let the tailor shorten my gray coat. Now the hem lands right on the bruise on my knee, which is fun."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 86,
+    "key": "swe134",
+    "text": "The green tent I lent Jo for the lake trip came back smelling of woodsmoke with an apology written on a marshmallow bag.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "The green tent I lent Jo for the lake trip came back smelling of woodsmoke with an apology written on a marshmallow bag."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 85,
+    "key": "swe124",
+    "text": "I called Sam from the café after my second interview. She told me to order cake and send her the bill, whatever happened.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I called Sam from the café after my second interview. She told me to order cake and send her the bill, whatever happened."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 84,
+    "key": "swe110",
+    "text": "At Leo's spring school fair I ran the raffle. His teacher won the giant bear and made it the class mascot.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "At Leo's spring school fair I ran the raffle. His teacher won the giant bear and made it the class mascot."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 83,
+    "key": "swe050",
+    "text": "Noor and I tried the new noodle place for lunch. My mild broth still burned, so she swapped bowls with me. Hers was gentler.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "Noor and I tried the new noodle place for lunch. My mild broth still burned, so she swapped bowls with me. Hers was gentler."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 82,
+    "key": "swe096",
+    "text": "Dad's radio interview about the allotments came on while I was in his kitchen. I could hear him rattling the change in his pocket the whole time.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "Dad's radio interview about the allotments came on while I was in his kitchen. I could hear him rattling the change in his pocket the whole time."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 81,
+    "key": "swe154",
+    "text": "I gave a talk at work over video. I put a photo of my friends next to the camera so I could pretend I was talking to them.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I gave a talk at work over video. I put a photo of my friends next to the camera so I could pretend I was talking to them."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 80,
+    "key": "swe041",
+    "text": "I went back to the noodle place with Noor for dinner. We sat at the counter and watched the cook pull a single noodle as long as his arm span.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I went back to the noodle place with Noor for dinner. We sat at the counter and watched the cook pull a single noodle as long as his arm span."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 79,
+    "key": "swe107",
+    "text": "I ran the hill loop with Sam before breakfast. She beat me to the top and took a very unflattering photo of me arriving.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I ran the hill loop with Sam before breakfast. She beat me to the top and took a very unflattering photo of me arriving."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 78,
+    "key": "swe105",
+    "text": "Look what I found, Mom's card from my thirtieth birthday. She'd taped in a parking ticket from the night I was born.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "Look what I found, Mom's card from my thirtieth birthday. She'd taped in a parking ticket from the night I was born."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 77,
+    "key": "swe092",
+    "text": "The year Priya hosted the conference, I got off my train and found Priya on the platform with a pair of dry socks for me. I'd texted her about the puddle.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "The year Priya hosted the conference, I got off my train and found Priya on the platform with a pair of dry socks for me. I'd texted her about the puddle."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 76,
+    "key": "swe029",
+    "text": "Cal and I had lunch at the noodle place. We split the bill down the middle and then realized we'd tipped twice.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "Cal and I had lunch at the noodle place. We split the bill down the middle and then realized we'd tipped twice."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 75,
+    "key": "swe045",
+    "text": "Cal and I were on the door for the Sunday matinee at the cinema. We let the last two people in for free because the card reader died.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "Cal and I were on the door for the Sunday matinee at the cinema. We let the last two people in for free because the card reader died."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 74,
+    "key": "swe017",
+    "text": "I took my blue bowl from Saturday pottery over to Mom's. She put her sewing clips in it on the spot.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I took my blue bowl from Saturday pottery over to Mom's. She put her sewing clips in it on the spot."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 73,
+    "key": "swe125",
+    "text": "I went back to night class and tried a white bowl this time. My thumb left a dent, which I decided was the best bit.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I went back to night class and tried a white bowl this time. My thumb left a dent, which I decided was the best bit."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 72,
+    "key": "swe113",
+    "text": "I dug over the back garden with Bea. We left a strip of nettles by the fence for the butterflies.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I dug over the back garden with Bea. We left a strip of nettles by the fence for the butterflies."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 71,
+    "key": "swe085",
+    "text": "Leo sent me a postcard from his first trip to the mountains. I had to laugh. He'd written the whole thing upside down to make me turn the snow into clouds.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "Leo sent me a postcard from his first trip to the mountains. I had to laugh. He'd written the whole thing upside down to make me turn the snow into clouds."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 70,
+    "key": "swe049",
+    "text": "A student bought my old office chair. He and I took turns pushing each other in it all the way to his dorm.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "A student bought my old office chair. He and I took turns pushing each other in it all the way to his dorm."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 69,
+    "key": "swe158",
+    "text": "I went through Mom's recipe box on my own and found a pressed violet tucked in with the gingerbread.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I went through Mom's recipe box on my own and found a pressed violet tucked in with the gingerbread."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 68,
+    "key": "swe135",
+    "text": "I took the late ferry home with my sister Tess. We had the whole top deck to ourselves and made up names for the lights on shore.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I took the late ferry home with my sister Tess. We had the whole top deck to ourselves and made up names for the lights on shore."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 67,
+    "key": "swe146",
+    "text": "I bought a used chair for my home office and the first time I leaned back I ended up flat on the carpet. The tilt lock was broken.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I bought a used chair for my home office and the first time I leaned back I ended up flat on the carpet. The tilt lock was broken."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 66,
+    "key": "swe051",
+    "text": "Just me on the hill loop that evening after work. I ran the last climb twice just to see the fox cubs again.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "Just me on the hill loop that evening after work. I ran the last climb twice just to see the fox cubs again."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 65,
+    "key": "swe083",
+    "text": "My sister Tess and I baked Mom's gingerbread for the school fair. We used the end of a clean thread spool to stamp little rings in it.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "My sister Tess and I baked Mom's gingerbread for the school fair. We used the end of a clean thread spool to stamp little rings in it."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 64,
+    "key": "swe152",
+    "text": "Cal and I met for coffee in the pouring rain. We put our identical black umbrellas by the door and he took mine home by mistake.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "Cal and I met for coffee in the pouring rain. We put our identical black umbrellas by the door and he took mine home by mistake."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 63,
+    "key": "swe116",
+    "text": "After my last choir show I got a note from Priya. She said the altos would be a lot less funny without me.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "After my last choir show I got a note from Priya. She said the altos would be a lot less funny without me."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 62,
+    "key": "swe143",
+    "text": "Before the sale Tess and I cleared out the furniture in our old house. We laughed when we found my missing front tooth in a tiny envelope behind a drawer.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "Before the sale Tess and I cleared out the furniture in our old house. We laughed when we found my missing front tooth in a tiny envelope behind a drawer."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 61,
+    "key": "swe076",
+    "text": "I did one last walk through our old house with Dad before the sale. He took the kitchen doorknob because Grandpa had turned it on his lathe.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I did one last walk through our old house with Dad before the sale. He took the kitchen doorknob because Grandpa had turned it on his lathe."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 60,
+    "key": "swe013",
+    "text": "I left a note for the upstairs neighbors about the piano after midnight. I rewrote it three times because I actually love hearing them play in the daytime.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I left a note for the upstairs neighbors about the piano after midnight. I rewrote it three times because I actually love hearing them play in the daytime."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 59,
+    "key": "swe075",
+    "text": "I went to Priya's last choir concert with a bunch of daffodils. She'd once told me roses made her think of funerals.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I went to Priya's last choir concert with a bunch of daffodils. She'd once told me roses made her think of funerals."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 58,
+    "key": "swe108",
+    "text": "I caught the night bus south alone and woke up with my cheek stuck to the route map. I had a blue line across my face for hours.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I caught the night bus south alone and woke up with my cheek stuck to the route map. I had a blue line across my face for hours."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 57,
+    "key": "swe121",
+    "text": "For my own photo show at the bakery I tried hanging the pictures by eye. Sam came over with a spirit level and straightened every last frame.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "For my own photo show at the bakery I tried hanging the pictures by eye. Sam came over with a spirit level and straightened every last frame."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 56,
+    "key": "swe081",
+    "text": "I borrowed Jo's green tent for the coast. I got no sleep because the zip tabs kept clinking together in the wind.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I borrowed Jo's green tent for the coast. I got no sleep because the zip tabs kept clinking together in the wind."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 55,
+    "key": "swe097",
+    "text": "Mom and I took the morning bus north. We got off a stop early and shared a taxi with the drummer from the band she'd just seen.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "Mom and I took the morning bus north. We got off a stop early and shared a taxi with the drummer from the band she'd just seen."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 54,
+    "key": "swe149",
+    "text": "The kids were full of questions when I gave a talk in person at Leo's school. I lost my place when a kid in the front row asked if I lived at work.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "The kids were full of questions when I gave a talk in person at Leo's school. I lost my place when a kid in the front row asked if I lived at work."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 53,
+    "key": "swe156",
+    "text": "I had dinner with Cal at the noodle place. The lights went out halfway through and I finished my soup by the light of his bike lamp.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I had dinner with Cal at the noodle place. The lights went out halfway through and I finished my soup by the light of his bike lamp."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 52,
+    "key": "swe078",
+    "text": "I signed up for the dawn bird walk in the woods. I got separated from the group when I stopped to tie my boot.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I signed up for the dawn bird walk in the woods. I got separated from the group when I stopped to tie my boot."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 51,
+    "key": "swe114",
+    "text": "Mixed luck at the rowing club's spring raffle. I won a lesson with the coach who'd told me I had the coordination of a fridge.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "Mixed luck at the rowing club's spring raffle. I won a lesson with the coach who'd told me I had the coordination of a fridge."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 50,
+    "key": "swe060",
+    "text": "Leo called to read me the end of his pirate book. I had to strain to hear him. He whispered the last line so he wouldn't wake his little brother.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "Leo called to read me the end of his pirate book. I had to strain to hear him. He whispered the last line so he wouldn't wake his little brother."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 49,
+    "key": "swe067",
+    "text": "I drew Dad from life for a portrait assignment. He insisted on posing in his referee shirt because he thought it made him look official.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I drew Dad from life for a portrait assignment. He insisted on posing in his referee shirt because he thought it made him look official."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 48,
+    "key": "swe153",
+    "text": "The bus lurched on the way back from Saturday pottery and I chipped my white bowl. I gave it to Priya for her succulents.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "The bus lurched on the way back from Saturday pottery and I chipped my white bowl. I gave it to Priya for her succulents."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 47,
+    "key": "swe068",
+    "text": "I made Dad a birthday card for his sixtieth with a drawing of the van he taught me to drive in. He framed it.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I made Dad a birthday card for his sixtieth with a drawing of the van he taught me to drive in. He framed it."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 46,
+    "key": "swe095",
+    "text": "I did the Wednesday bread shift at the community kitchen. We kept one loaf aside for the man who delivered our flour because it was his birthday.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I did the Wednesday bread shift at the community kitchen. We kept one loaf aside for the man who delivered our flour because it was his birthday."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 45,
+    "key": "swe145",
+    "text": "I called into Leo's class to give a talk by video. They held up paper signs with their questions because their microphone was broken.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I called into Leo's class to give a talk by video. They held up paper signs with their questions because their microphone was broken."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 44,
+    "key": "swe159",
+    "text": "I put in bulbs in the front garden with Dad. He used a wooden spoon to make the holes because I'd snapped the handle off the trowel.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I put in bulbs in the front garden with Dad. He used a wooden spoon to make the holes because I'd snapped the handle off the trowel."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 43,
+    "key": "swe080",
+    "text": "Leo took his scooter down by the pond and I tagged along. He stopped every few feet to move snails off the path, and I was so proud of him.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "Leo took his scooter down by the pond and I tagged along. He stopped every few feet to move snails off the path, and I was so proud of him."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 42,
+    "key": "swe065",
+    "text": "I bought one raffle ticket at Leo's autumn school fair and came home with a month of free window cleaning.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I bought one raffle ticket at Leo's autumn school fair and came home with a month of free window cleaning."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 41,
+    "key": "swe007",
+    "text": "Mom's turn for a video calling lesson. I showed her on her tablet after dinner. She practiced by ringing me from inside the pantry.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "Mom's turn for a video calling lesson. I showed her on her tablet after dinner. She practiced by ringing me from inside the pantry."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 40,
+    "key": "swe057",
+    "text": "I got a flat cycling home from work. I walked the bike to the shop and learned the hard way that they're closed on Mondays.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I got a flat cycling home from work. I walked the bike to the shop and learned the hard way that they're closed on Mondays."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 39,
+    "key": "swe150",
+    "text": "I took care of Noor's dog during a work trip. He'd only go out the back door if I went through backwards first.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I took care of Noor's dog during a work trip. He'd only go out the back door if I went through backwards first."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 38,
+    "key": "swe071",
+    "text": "The family upstairs left me a note about my piano practice. Their baby had started clapping along and they wanted to know what tune I was playing.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "The family upstairs left me a note about my piano practice. Their baby had started clapping along and they wanted to know what tune I was playing."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 37,
+    "key": "swe047",
+    "text": "I picked up a red notebook under my seat at the theater. I found the owner's email address on a sticker inside the cover and wrote to him.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I picked up a red notebook under my seat at the theater. I found the owner's email address on a sticker inside the cover and wrote to him."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 36,
+    "key": "swe079",
+    "text": "On the drive to work I heard Mom win a radio quiz. She knew the year the old bridge opened because she'd walked across it on opening day.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "On the drive to work I heard Mom win a radio quiz. She knew the year the old bridge opened because she'd walked across it on opening day."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 35,
+    "key": "swe088",
+    "text": "The two guys who'd come to fix my intercom helped me get my own bookcase upstairs. I didn't even have to ask. Absolute lifesavers.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "The two guys who'd come to fix my intercom helped me get my own bookcase upstairs. I didn't even have to ask. Absolute lifesavers."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 34,
+    "key": "swe024",
+    "text": "I met Cal for coffee in a heat wave. He turned his napkin into a fan for me, which was surprisingly effective.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I met Cal for coffee in a heat wave. He turned his napkin into a fan for me, which was surprisingly effective."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 33,
+    "key": "swe126",
+    "text": "I took my bookcase down to the curb with a free sign on it. A kid from across the street came back for it with a skateboard.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I took my bookcase down to the curb with a free sign on it. A kid from across the street came back for it with a skateboard."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 32,
+    "key": "swe077",
+    "text": "One morning in my own green tent on the coast, I woke up to a crab climbing my boot. I nearly took the roof off.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "One morning in my own green tent on the coast, I woke up to a crab climbing my boot. I nearly took the roof off."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 31,
+    "key": "swe128",
+    "text": "I shared Jo's tent at the lake. It rained so hard we dealt our cards into the lid of a biscuit tin to keep them dry.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I shared Jo's tent at the lake. It rained so hard we dealt our cards into the lid of a biscuit tin to keep them dry."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 30,
+    "key": "swe028",
+    "text": "Tess and I walked past our old house after Dad sold it. We were both relieved the new owners had left the chalk marks on the porch.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "Tess and I walked past our old house after Dad sold it. We were both relieved the new owners had left the chalk marks on the porch."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 29,
+    "key": "swe016",
+    "text": "My bike light fell off on the bridge as I rode to work in a downpour. A bus driver flashed his lights to let me know.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "My bike light fell off on the bridge as I rode to work in a downpour. A bus driver flashed his lights to let me know."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 28,
+    "key": "swe027",
+    "text": "Noor and I sat up the night before her wedding eating cereal straight from the box. She was scared she'd cry before she got down the aisle.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "Noor and I sat up the night before her wedding eating cereal straight from the box. She was scared she'd cry before she got down the aisle."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 27,
+    "key": "swe091",
+    "text": "At Noor's wedding I gave my speech in stocking feet. My heel had gone through a gap in the boards on the way up to the microphone.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "At Noor's wedding I gave my speech in stocking feet. My heel had gone through a gap in the boards on the way up to the microphone."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 26,
+    "key": "swe011",
+    "text": "I took my pictures down from the bakery on a wet Tuesday. The baker bought the one of the empty playground for his office.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I took my pictures down from the bakery on a wet Tuesday. The baker bought the one of the empty playground for his office."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 25,
+    "key": "swe109",
+    "text": "I had lunch with Mom over video on my tablet. We both held up our plates and we'd made exactly the same thing, egg salad on rye.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I had lunch with Mom over video on my tablet. We both held up our plates and we'd made exactly the same thing, egg salad on rye."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 24,
+    "key": "swe157",
+    "text": "Saturday was soup duty for me at the community kitchen. I stirred with a paddle almost as tall as me.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "Saturday was soup duty for me at the community kitchen. I stirred with a paddle almost as tall as me."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 23,
+    "key": "swe115",
+    "text": "I called in to a radio quiz from Dad's kitchen. I got the bridge question right and lost on the one about opera.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I called in to a radio quiz from Dad's kitchen. I got the bridge question right and lost on the one about opera."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 22,
+    "key": "swe119",
+    "text": "Back to the woods at dusk for the owls. I mistook a plastic bag in the branches for one and spent ages trying to focus on it.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "Back to the woods at dusk for the owls. I mistook a plastic bag in the branches for one and spent ages trying to focus on it."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 21,
+    "key": "swe052",
+    "text": "I wrote to my downstairs neighbor about my piano practice and offered to switch to mornings. She works nights, so we settled on four in the afternoon.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I wrote to my downstairs neighbor about my piano practice and offered to switch to mornings. She works nights, so we settled on four in the afternoon."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 20,
+    "key": "swe020",
+    "text": "After the sale Dad and I went back to the old house to collect some mail from the new owners. He cried when he saw a swing hanging from the tree he'd planted.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "After the sale Dad and I went back to the old house to collect some mail from the new owners. He cried when he saw a swing hanging from the tree he'd planted."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 19,
+    "key": "swe018",
+    "text": "When Dad and I planted bulbs out back he had a trick for getting the pattern right. He scattered flour in a big spiral so I could see where he wanted them to go.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "When Dad and I planted bulbs out back he had a trick for getting the pattern right. He scattered flour in a big spiral so I could see where he wanted them to go."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 18,
+    "key": "swe072",
+    "text": "I did the Wednesday soup shift at the community kitchen. I went home smelling like a bonfire after two hours roasting peppers on the grill.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I did the Wednesday soup shift at the community kitchen. I went home smelling like a bonfire after two hours roasting peppers on the grill."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 17,
+    "key": "swe117",
+    "text": "I ran the rowing club raffle in the autumn. Halfway through I realized I'd been reading out the prices on the prizes instead of the ticket numbers.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I ran the rowing club raffle in the autumn. Halfway through I realized I'd been reading out the prices on the prizes instead of the ticket numbers."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 16,
+    "key": "swe061",
+    "text": "My postcard to Leo from the desert had a little extra on it. I stuck a pinch of sand under clear tape so he could see the color.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "My postcard to Leo from the desert had a little extra on it. I stuck a pinch of sand under clear tape so he could see the color."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 15,
+    "key": "swe012",
+    "text": "I put Dad's old folk tape on in the car and it jammed. I wound the loose bit back in with the end of my sunglasses.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I put Dad's old folk tape on in the car and it jammed. I wound the loose bit back in with the end of my sunglasses."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 14,
+    "key": "swe003",
+    "text": "I rode my bike home from work in the rain and forgot I'd left a library book in the basket. I spent the evening drying the pages with a hair dryer.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I rode my bike home from work in the rain and forgot I'd left a library book in the basket. I spent the evening drying the pages with a hair dryer."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 13,
+    "key": "swe048",
+    "text": "I was waiting for my train after the conference when Priya called. I'd left my presentation clicker in her tote.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I was waiting for my train after the conference when Priya called. I'd left my presentation clicker in her tote."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 12,
+    "key": "swe147",
+    "text": "Mom's sixtieth birthday card was homemade. I sewed sixty little stars on it while I waited for my flight.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "Mom's sixtieth birthday card was homemade. I sewed sixty little stars on it while I waited for my flight."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 11,
+    "key": "swe137",
+    "text": "When I picked up my last check from the bookstore I found a row of tiny cats drawn along the bottom. Our stock clerk did that to every check she handled.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "When I picked up my last check from the bookstore I found a row of tiny cats drawn along the bottom. Our stock clerk did that to every check she handled."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 10,
+    "key": "swe130",
+    "text": "After rehearsal I left my black notebook at the theater. It spent a week in the prop cupboard because someone thought it was part of the set.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "After rehearsal I left my black notebook at the theater. It spent a week in the prop cupboard because someone thought it was part of the set."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 9,
+    "key": "swe046",
+    "text": "I found a note under my door from the pianist downstairs. She'd heard me trying to sing along and invited me over for a duet.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I found a note under my door from the pianist downstairs. She'd heard me trying to sing along and invited me over for a duet."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 8,
+    "key": "swe141",
+    "text": "The minute I put on Dad's folk tape in the kitchen, Mom was on her feet. Mom dropped the dish towel and taught me the steps to the second song.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "The minute I put on Dad's folk tape in the kitchen, Mom was on her feet. Mom dropped the dish towel and taught me the steps to the second song."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 7,
+    "key": "swe144",
+    "text": "I tried hemming my navy coat myself while watching a film. I managed to sew one pocket shut.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I tried hemming my navy coat myself while watching a film. I managed to sew one pocket shut."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 6,
+    "key": "swe002",
+    "text": "At the café after her interview, Sam slipped me a scrap of paper over coffee. I nearly choked laughing. It was a sketch of the interviewer's spectacular mustache.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "At the café after her interview, Sam slipped me a scrap of paper over coffee. I nearly choked laughing. It was a sketch of the interviewer's spectacular mustache."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 5,
+    "key": "swe155",
+    "text": "Mom brought soup for our morning bus south. We forgot the thermos lid was also a cup, so I fished a spare cup out of my bag and we shared that.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "Mom brought soup for our morning bus south. We forgot the thermos lid was also a cup, so I fished a spare cup out of my bag and we shared that."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 4,
+    "key": "swe160",
+    "text": "When my neighbor Bea moved out, I took her bookcase down to the curb. A roll of photo negatives fell out of the hollow base.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "When my neighbor Bea moved out, I took her bookcase down to the curb. A roll of photo negatives fell out of the hollow base."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 3,
+    "key": "swe098",
+    "text": "I found a black notebook on a windowsill in the library reading room. I turned it in at the children's desk because the main desk was closed.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I found a black notebook on a windowsill in the library reading room. I turned it in at the children's desk because the main desk was closed."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 2,
+    "key": "swe142",
+    "text": "The weekend Noor went to her cousin's wedding I was on cat duty. The cat dragged a whole oven mitt into my lap while I ate breakfast.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "The weekend Noor went to her cousin's wedding I was on cat duty. The cat dragged a whole oven mitt into my lap while I ate breakfast."
+  },
+  {
+    "action": "add",
+    "role": "user",
+    "daysAgo": 1,
+    "key": "swe087",
+    "text": "I got a desert postcard from Leo. He'd crossed out the printed sunset and drawn in the rain he'd actually seen.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "personal_moment",
+    "object": "I got a desert postcard from Leo. He'd crossed out the printed sunset and drawn in the rain he'd actually seen."
+  },
+  {
+    "action": "ask",
+    "scene": "swq001",
+    "query": "Why did Dad keep the kitchen doorknob when I went through the house with him before it sold?",
+    "expected": "Grandpa had made it himself on a lathe.",
+    "sources": [
+      "swe076"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq002",
+    "query": "Where did I turn back when the riverside path flooded on my solo run?",
+    "expected": "At the old mill.",
+    "sources": [
+      "swe104"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq003",
+    "query": "What is the correct spelling of the middle name Dad got wrong on my birthday card?",
+    "expected": "No supported answer.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "swq004",
+    "query": "Who made the chalk marks on the porch that Tess and I saw after the sale?",
+    "expected": "No supported answer.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "swq005",
+    "query": "What was the pirate's name in the first chapter I read Leo on the phone?",
+    "expected": "No supported answer.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "swq006",
+    "query": "Why did I move away from the window on the northbound overnight bus?",
+    "expected": "A child wanted to see the sunrise.",
+    "sources": [
+      "swe054"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq007",
+    "query": "What kind of soup did I stir with that huge paddle on Saturday?",
+    "expected": "No supported answer.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "swq008",
+    "query": "Where did the lifeguard get my replacement goggles during my weekend morning swim?",
+    "expected": "From the lost and found.",
+    "sources": [
+      "swe118"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq009",
+    "query": "What color was the guide's bike on my dusk visit to the marsh?",
+    "expected": "No supported answer.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "swq010",
+    "query": "What gear of mine did Priya call about as I was heading home by rail from the conference?",
+    "expected": "Your presentation remote.",
+    "sources": [
+      "swe048"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq011",
+    "query": "What kind of cake did I pick after Sam offered to pay?",
+    "expected": "No supported answer.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "swq012",
+    "query": "Who helped me get my shelves upstairs?",
+    "expected": "The two people who came to repair the intercom.",
+    "sources": [
+      "swe088"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq013",
+    "query": "What did Cal improvise a fan out of for me when we got coffee in the heat?",
+    "expected": "His napkin.",
+    "sources": [
+      "swe024"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq014",
+    "query": "Did Cal and I ever get that extra tip back after our noodle lunch?",
+    "expected": "No supported answer.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "swq015",
+    "query": "What did Leo say when he realized he was riding his bike without my help by the pond?",
+    "expected": "No supported answer.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "swq016",
+    "query": "What was written on the first page of the black notebook I turned in at the children's desk?",
+    "expected": "No supported answer.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "swq017",
+    "query": "What did Ms. Kim call me when she saw me at the hotel reunion?",
+    "expected": "Stretch.",
+    "sources": [
+      "swe055"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq018",
+    "query": "What made me soften my note about the late piano playing upstairs?",
+    "expected": "You enjoy hearing them play during the day.",
+    "sources": [
+      "swe013"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq019",
+    "query": "Where was I flying when I worked on Mom's sixtieth birthday card?",
+    "expected": "No supported answer.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "swq020",
+    "query": "What bird could I hear and even feel without spotting it on the early marsh walk?",
+    "expected": "A bittern.",
+    "sources": [
+      "swe140"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq021",
+    "query": "What did Mom use my weekend pottery bowl for?",
+    "expected": "Holding her sewing clips.",
+    "sources": [
+      "swe017"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq022",
+    "query": "What subject knocked me out of the radio contest I entered at Dad's place?",
+    "expected": "Opera.",
+    "sources": [
+      "swe115"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq023",
+    "query": "Who split a cab with Mom and me after we got off the northbound bus too soon?",
+    "expected": "The drummer from the band Mom had seen.",
+    "sources": [
+      "swe097"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq024",
+    "query": "What flaw did I end up liking on my white bowl in evening class?",
+    "expected": "The indentation from your thumb.",
+    "sources": [
+      "swe125"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq025",
+    "query": "Which card game did I play with Jo in the tent when it rained?",
+    "expected": "No supported answer.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "swq026",
+    "query": "What kind of soup did Mom bring on our morning bus south?",
+    "expected": "No supported answer.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "swq027",
+    "query": "What price did I list my old desk for?",
+    "expected": "No supported answer.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "swq028",
+    "query": "Why did the piano player below me suggest we try making music together?",
+    "expected": "She heard you singing along to her playing.",
+    "sources": [
+      "swe046"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq029",
+    "query": "How did Noor rescue me when the mild broth was still too spicy at our noodle lunch?",
+    "expected": "She traded bowls with you.",
+    "sources": [
+      "swe050"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq030",
+    "query": "How did my teacher react to the ears missing from my drawing of Dad?",
+    "expected": "No supported answer.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "swq031",
+    "query": "What did Leo want me to see in the snow when I rotated his mountain postcard?",
+    "expected": "Clouds.",
+    "sources": [
+      "swe085"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq032",
+    "query": "What was on the banner I put up for Dad's old classmates?",
+    "expected": "No supported answer.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "swq033",
+    "query": "Which of my photos sold to the baker while I was packing up the exhibition?",
+    "expected": "The empty playground picture.",
+    "sources": [
+      "swe011"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq034",
+    "query": "What name did the class give the bear from the school raffle I ran?",
+    "expected": "No supported answer.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "swq035",
+    "query": "What was I doing to salvage the rolls on my first Saturday on bread duty at the community kitchen?",
+    "expected": "Cutting off the scorched bottoms.",
+    "sources": [
+      "swe042"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq036",
+    "query": "What left that stripe on my face when I fell asleep on the overnight trip south?",
+    "expected": "The ink from the route map.",
+    "sources": [
+      "swe108"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq037",
+    "query": "Which song was my first solo with the choir?",
+    "expected": "No supported answer.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "swq038",
+    "query": "Why did I put a bear on the card I mailed Leo from the mountains?",
+    "expected": "He thought bears sent all the mail.",
+    "sources": [
+      "swe122"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq039",
+    "query": "Which mountain did Leo visit on the trip he sent me the upside-down postcard from?",
+    "expected": "No supported answer.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "swq040",
+    "query": "What tool did Sam bring to fix the crooked pictures at my bakery exhibit?",
+    "expected": "A spirit level.",
+    "sources": [
+      "swe121"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq041",
+    "query": "How did Dad mark the planting pattern for me behind the house?",
+    "expected": "He laid out a spiral in flour.",
+    "sources": [
+      "swe018"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq042",
+    "query": "Why did Bea and I spare those nettles behind the house?",
+    "expected": "You left them for butterflies.",
+    "sources": [
+      "swe113"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq043",
+    "query": "What did Mom fix on the card Dad gave me for my eighteenth?",
+    "expected": "The spelling of your middle name.",
+    "sources": [
+      "swe138"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq044",
+    "query": "Why did we put one of Sam's pictures so low when I helped at the bakery exhibit?",
+    "expected": "So Sam's daughter could see it from her wheelchair.",
+    "sources": [
+      "swe058"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq045",
+    "query": "Where did I buy the bookcase the intercom guys helped me get upstairs?",
+    "expected": "No supported answer.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "swq046",
+    "query": "What was Mom wearing on our video call over matching lunches?",
+    "expected": "No supported answer.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "swq047",
+    "query": "Where did I meet Sam after I turned back at the flooded river underpass?",
+    "expected": "No supported answer.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "swq048",
+    "query": "What failed on the secondhand chair that dumped me on the floor at home?",
+    "expected": "The tilt lock.",
+    "sources": [
+      "swe146"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq049",
+    "query": "Why did Noor's dog need the medicine I gave him during the wedding?",
+    "expected": "No supported answer.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "swq050",
+    "query": "Which movie was showing when I burned the popcorn while covering for Jo?",
+    "expected": "No supported answer.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "swq051",
+    "query": "What did Mom and I end up drinking our soup out of on the bus south?",
+    "expected": "The spare cup you had in your bag.",
+    "sources": [
+      "swe155"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq052",
+    "query": "How did I decorate Mom's sixtieth birthday card at the airport?",
+    "expected": "You stitched sixty small stars onto it.",
+    "sources": [
+      "swe147"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq053",
+    "query": "What kind of cereal did Noor and I share the night before her wedding?",
+    "expected": "No supported answer.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "swq054",
+    "query": "When I picked Dad up at night, what had he carried for the mother on the boat?",
+    "expected": "A shoebox.",
+    "sources": [
+      "swe103"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq055",
+    "query": "What gave me that smoky smell after my midweek soup shift?",
+    "expected": "Roasting peppers on the grill.",
+    "sources": [
+      "swe072"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq056",
+    "query": "What sent me rushing to air out the cinema during Jo's afternoon shift?",
+    "expected": "You scorched the popcorn.",
+    "sources": [
+      "swe064"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq057",
+    "query": "How old was Leo when I took the pedals off for his bike lesson?",
+    "expected": "No supported answer.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "swq058",
+    "query": "How long did the locksmith take to get to my apartment after work?",
+    "expected": "No supported answer.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "swq059",
+    "query": "What was Leo doing on our scooter outing by the pond that made me proud?",
+    "expected": "Moving snails out of harm's way.",
+    "sources": [
+      "swe080"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq060",
+    "query": "What had I left out in the rain on the bike ride home that I had to dry page by page?",
+    "expected": "A library book.",
+    "sources": [
+      "swe003"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq061",
+    "query": "What could I see overhead when I floated on my back at the pool on Saturday night?",
+    "expected": "The moon through the skylight.",
+    "sources": [
+      "swe035"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq062",
+    "query": "Where did I put Jo's apology after she returned my tent?",
+    "expected": "No supported answer.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "swq063",
+    "query": "Who did Dad say was playing piano on the tape when I put it on during dinner prep?",
+    "expected": "His high school math teacher.",
+    "sources": [
+      "swe040"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq064",
+    "query": "Who sat beside me on the bus when I chipped my white bowl?",
+    "expected": "No supported answer.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "swq065",
+    "query": "Where did I arrange to meet the man I emailed about the red notebook?",
+    "expected": "No supported answer.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "swq066",
+    "query": "How many people were on my dawn bird walk in the woods?",
+    "expected": "No supported answer.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "swq067",
+    "query": "What did Mom teach me while we listened to Dad's folk music in the kitchen?",
+    "expected": "The dance steps for the second song.",
+    "sources": [
+      "swe141"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq068",
+    "query": "Which song was playing when I gave up on my weeknight swim?",
+    "expected": "No supported answer.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "swq069",
+    "query": "What made the hole in the tube I patched by the newsstand?",
+    "expected": "No supported answer.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "swq070",
+    "query": "What was in the picture Sam and I hung low for her daughter at the bakery?",
+    "expected": "No supported answer.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "swq071",
+    "query": "What made me repeat the uphill stretch on my solo evening run?",
+    "expected": "You wanted another look at the fox cubs.",
+    "sources": [
+      "swe051"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq072",
+    "query": "How did I answer the child who asked me if I lived at work?",
+    "expected": "No supported answer.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "swq073",
+    "query": "Why did Dad pass me his watch when I dropped him off for the early ferry?",
+    "expected": "The band had broken again.",
+    "sources": [
+      "swe086"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq074",
+    "query": "Which page number did Leo mark when I finished reading to him?",
+    "expected": "No supported answer.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "swq075",
+    "query": "What caused the power cut while I was eating dinner with Cal?",
+    "expected": "No supported answer.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "swq076",
+    "query": "What did I announce by mistake while calling the fall draw at the rowing club?",
+    "expected": "The prices of the prizes.",
+    "sources": [
+      "swe117"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq077",
+    "query": "What did I draw on the card Dad put in a frame for his sixtieth?",
+    "expected": "The van he taught you to drive in.",
+    "sources": [
+      "swe068"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq078",
+    "query": "Which movie was I watching while I tried to hem my navy coat?",
+    "expected": "No supported answer.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "swq079",
+    "query": "Where did Priya and I go after her farewell choir concert?",
+    "expected": "No supported answer.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "swq080",
+    "query": "What happened to my sister's veil that had me up sewing the night before she got married?",
+    "expected": "Her dog chewed through the ribbon.",
+    "sources": [
+      "swe099"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq081",
+    "query": "What were Tess and I glad to see had survived on the porch after the sale?",
+    "expected": "The chalk marks.",
+    "sources": [
+      "swe028"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq082",
+    "query": "Why did I pick the gentlest lane for my first morning at the new pool?",
+    "expected": "Your shoulder was still stiff.",
+    "sources": [
+      "swe004"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq083",
+    "query": "Who kept me company while I waited for the locksmith at home at the end of the workday?",
+    "expected": "The twins from next door.",
+    "sources": [
+      "swe036"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq084",
+    "query": "What did Priya use as paper for the map she made me while we waited for her train?",
+    "expected": "Your disposable coffee cup.",
+    "sources": [
+      "swe022"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq085",
+    "query": "How old was the tallest child marked on the desk I bought used?",
+    "expected": "No supported answer.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "swq086",
+    "query": "What prize did I get in the rowing club's spring draw?",
+    "expected": "A lesson with the coach who'd teased you about your coordination.",
+    "sources": [
+      "swe114"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq087",
+    "query": "What did I accidentally close up while shortening my dark blue coat in front of a movie?",
+    "expected": "One of the pockets.",
+    "sources": [
+      "swe144"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq088",
+    "query": "Who lent me the needle I used to mend the ribbon on Tess's veil?",
+    "expected": "No supported answer.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "swq089",
+    "query": "How did I get the owner's contact details for the red notebook I found at the theater?",
+    "expected": "His email was on a sticker inside the cover.",
+    "sources": [
+      "swe047"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq090",
+    "query": "What little background sound did I pick up in Dad's radio interview about gardening?",
+    "expected": "Coins jingling in Dad's pocket.",
+    "sources": [
+      "swe096"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq091",
+    "query": "How much did Tess and I charge per piece of gingerbread at the school fair?",
+    "expected": "No supported answer.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "swq092",
+    "query": "Why couldn't the shop fix my bike tire when I was heading home from work?",
+    "expected": "The shop was closed for the day on Monday.",
+    "sources": [
+      "swe057"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq093",
+    "query": "Who did Grandma name the ducks after when I took her to the lake in the fall?",
+    "expected": "Her former bosses.",
+    "sources": [
+      "swe038"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq094",
+    "query": "Why are Mom's eyes shut in the portrait I did while she sat for me?",
+    "expected": "She kept falling asleep.",
+    "sources": [
+      "swe120"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq095",
+    "query": "How old was I on Dad's jazz tape when I asked for peas?",
+    "expected": "No supported answer.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "swq096",
+    "query": "What odd keepsake did Mom enclose for my thirtieth birthday?",
+    "expected": "A parking ticket from the night of your birth.",
+    "sources": [
+      "swe105"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq097",
+    "query": "How much was my share of the cab fare with Mom and the drummer?",
+    "expected": "No supported answer.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "swq098",
+    "query": "Why did we save a loaf for the delivery guy when I was on bread duty midweek?",
+    "expected": "It was the flour delivery man's birthday.",
+    "sources": [
+      "swe095"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq099",
+    "query": "What strange thing did I have to do to get the dog outside while Noor was away on business?",
+    "expected": "Go through the back door backwards first.",
+    "sources": [
+      "swe150"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq100",
+    "query": "How many nights did Jo borrow my tent for her lake trip?",
+    "expected": "No supported answer.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "swq101",
+    "query": "Where did my bike light land when it fell off on my rainy commute?",
+    "expected": "No supported answer.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "swq102",
+    "query": "How did Sam offer to treat me after my second interview?",
+    "expected": "She offered to pay for cake at the café.",
+    "sources": [
+      "swe124"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq103",
+    "query": "How did I start my first in-person work talk once the writing on my wrist disappeared?",
+    "expected": "No supported answer.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "swq104",
+    "query": "How did my sister and I make the circles on our school fair gingerbread?",
+    "expected": "You pressed the end of a thread spool into it.",
+    "sources": [
+      "swe083"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq105",
+    "query": "Why did I ask Cal to take my Friday concessions shift?",
+    "expected": "To see your nephew in his school play.",
+    "sources": [
+      "swe123"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq106",
+    "query": "How did Sam dry my wet scarf on our café stop?",
+    "expected": "She held it under the hand dryer.",
+    "sources": [
+      "swe053"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq107",
+    "query": "What had my sister been relieved to pull off when she called me about her interview?",
+    "expected": "Getting through the entire interview in French.",
+    "sources": [
+      "swe015"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq108",
+    "query": "Which flower did I find by the gingerbread recipe when I was sorting Mom's cards alone?",
+    "expected": "A pressed violet.",
+    "sources": [
+      "swe158"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq109",
+    "query": "What was the title of the show I was rehearsing when I lost my black notebook?",
+    "expected": "No supported answer.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "swq110",
+    "query": "What did I discover inside the bottom of my neighbor's bookcase as I took it outside?",
+    "expected": "A roll of film negatives.",
+    "sources": [
+      "swe160"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq111",
+    "query": "How did I recognize Ms. Kim at the reunion a decade after school?",
+    "expected": "She tapped her ring against a glass before speaking.",
+    "sources": [
+      "swe026"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq112",
+    "query": "Why did I steer clear of roses for Priya's farewell concert?",
+    "expected": "They reminded Priya of funerals.",
+    "sources": [
+      "swe075"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq113",
+    "query": "What did the owner give me as a keepsake when I collected my final print shop pay?",
+    "expected": "A rubber stamp bearing your initials.",
+    "sources": [
+      "swe010"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq114",
+    "query": "Who drew the little animals on my final paycheck from the bookstore?",
+    "expected": "The stock clerk.",
+    "sources": [
+      "swe137"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq115",
+    "query": "What song did I play that made the upstairs baby clap?",
+    "expected": "No supported answer.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "swq116",
+    "query": "What did Grandma want a picture of when she had me stop the car on our May trip to the lake?",
+    "expected": "A calf in an old bathtub.",
+    "sources": [
+      "swe090"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq117",
+    "query": "How did the neighbors upstairs respond to my note about the midnight piano playing?",
+    "expected": "No supported answer.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "swq118",
+    "query": "How did I get my umbrella back from Cal after our rainy coffee date?",
+    "expected": "No supported answer.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "swq119",
+    "query": "What was the odd thing the customer kept his change in when I filled in at the cinema entrance?",
+    "expected": "A sock.",
+    "sources": [
+      "swe139"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq120",
+    "query": "Which flowers got pollen all over me on the ride to work in the van?",
+    "expected": "No supported answer.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "swq121",
+    "query": "How did the student and I get the chair I sold him back to campus?",
+    "expected": "You took turns rolling each other in it.",
+    "sources": [
+      "swe049"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq122",
+    "query": "What did I need a ladder for when I was getting Dad's gym ready for the reunion?",
+    "expected": "Hanging a banner over the basketball hoop.",
+    "sources": [
+      "swe019"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq123",
+    "query": "How did Bea and I squeeze her shelves past the turn in the stairs?",
+    "expected": "You removed the legs.",
+    "sources": [
+      "swe069"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq124",
+    "query": "How long did Dad pose for my portrait in his referee shirt?",
+    "expected": "No supported answer.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "swq125",
+    "query": "How far did Leo get along the pond path before he realized I wasn't holding his bike?",
+    "expected": "All the way to the ice cream stand.",
+    "sources": [
+      "swe033"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq126",
+    "query": "What did Tess say to finish my sentence during my wedding speech?",
+    "expected": "No supported answer.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "swq127",
+    "query": "Where did Mom go to call me after our evening video lesson?",
+    "expected": "Inside the pantry.",
+    "sources": [
+      "swe007"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq128",
+    "query": "What was inside the box Dad told me about when I picked him up after the late ferry?",
+    "expected": "No supported answer.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "swq129",
+    "query": "What fooled me into thinking I'd spotted an owl in a tree on my evening visit to the woods?",
+    "expected": "A plastic bag caught in the branches.",
+    "sources": [
+      "swe119"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq130",
+    "query": "Where did Noor and I sit to watch the cook stretch noodles at dinner?",
+    "expected": "At the counter.",
+    "sources": [
+      "swe041"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq131",
+    "query": "What was the stock clerk's name at the bookstore I used to work for?",
+    "expected": "No supported answer.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "swq132",
+    "query": "What kind of tree did the leaf in our library book come from?",
+    "expected": "No supported answer.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "swq133",
+    "query": "What color were the spare goggles I borrowed on Saturday?",
+    "expected": "No supported answer.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "swq134",
+    "query": "What did the kid bring to haul away the shelves I was giving away?",
+    "expected": "A skateboard.",
+    "sources": [
+      "swe126"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq135",
+    "query": "How did I include a bit of the real desert on my postcard to Leo?",
+    "expected": "You taped some sand to the card.",
+    "sources": [
+      "swe061"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq136",
+    "query": "Which beach did I drive Grandma to in May?",
+    "expected": "No supported answer.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "swq137",
+    "query": "What startled me by my footwear when I camped at the seaside in my own tent?",
+    "expected": "A crab climbing your boot.",
+    "sources": [
+      "swe077"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq138",
+    "query": "Who won the huge stuffed animal when I did the spring raffle at Leo's school?",
+    "expected": "Leo's teacher.",
+    "sources": [
+      "swe110"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq139",
+    "query": "How old was the man I helped save a birthday loaf for on bread duty?",
+    "expected": "No supported answer.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "swq140",
+    "query": "Which opera did I get asked about when I called the radio station?",
+    "expected": "No supported answer.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "swq141",
+    "query": "How did I lose the others on my early morning woodland bird walk?",
+    "expected": "You stopped to tie a boot.",
+    "sources": [
+      "swe078"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq142",
+    "query": "Why did I take my shoes off to make the toast at Noor's wedding?",
+    "expected": "A heel got caught between the floorboards.",
+    "sources": [
+      "swe091"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq143",
+    "query": "Which room did Tess and I find the envelope with my tooth in?",
+    "expected": "No supported answer.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "swq144",
+    "query": "Who did I think I sounded like the first time I heard myself on air?",
+    "expected": "Your sister Tess.",
+    "sources": [
+      "swe106"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq145",
+    "query": "Who got the white bowl I damaged on the way home from the weekend workshop?",
+    "expected": "Priya got it for her succulents.",
+    "sources": [
+      "swe153"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq146",
+    "query": "What street was listed on the parking ticket Mom put in my birthday card?",
+    "expected": "No supported answer.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "swq147",
+    "query": "What did my lone ticket win me at the fall fair at Leo's school?",
+    "expected": "A month of free window cleaning.",
+    "sources": [
+      "swe065"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq148",
+    "query": "How did Jo and I stop the playing cards getting wet in her tent by the water?",
+    "expected": "You dealt them into a biscuit tin lid.",
+    "sources": [
+      "swe128"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq149",
+    "query": "What identical meal did Mom and I discover we'd made when we compared plates on camera?",
+    "expected": "Egg salad on rye bread.",
+    "sources": [
+      "swe109"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq150",
+    "query": "What was Noor's cat called, the one I found in the fruit bowl?",
+    "expected": "No supported answer.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "swq151",
+    "query": "What did I leave out of the frosting on my sister's birthday cake?",
+    "expected": "The sugar.",
+    "sources": [
+      "swe073"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq152",
+    "query": "How many coins did I count out of that sock at the cinema door?",
+    "expected": "No supported answer.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "swq153",
+    "query": "What job did I interview for before I called Tess from the stairwell?",
+    "expected": "No supported answer.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "swq154",
+    "query": "Why were the kids holding up written questions during my remote talk for Leo's class?",
+    "expected": "Their microphone wasn't working.",
+    "sources": [
+      "swe145"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq155",
+    "query": "Which bus route was on the back of Mom's cake recipe when I found it?",
+    "expected": "No supported answer.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "swq156",
+    "query": "Who did Mom end up sitting beside at the reunion I drove her to?",
+    "expected": "No supported answer.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "swq157",
+    "query": "How much was in my first pay envelope from the print shop?",
+    "expected": "No supported answer.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "swq158",
+    "query": "How old was Grandma when she proposed on the pier she showed me?",
+    "expected": "No supported answer.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "swq159",
+    "query": "What went wrong with my blue bowl when I first tried evening pottery?",
+    "expected": "It fused to the kiln shelf.",
+    "sources": [
+      "swe001"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq160",
+    "query": "How did I treat Dad with my first print shop wages?",
+    "expected": "You took him to lunch at your old after-school spot.",
+    "sources": [
+      "swe009"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq161",
+    "query": "How did I get Noor's dog to swallow his medicine while she was at the wedding?",
+    "expected": "You concealed it inside a piece of cheese.",
+    "sources": [
+      "swe008"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq162",
+    "query": "What did I use to reel the folk cassette back in when it jammed on the drive?",
+    "expected": "The end of your sunglasses.",
+    "sources": [
+      "swe012"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq163",
+    "query": "Which studio did I go to for the workshop where I made Mom's sewing clip bowl?",
+    "expected": "No supported answer.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "swq164",
+    "query": "How much was my ticket in the autumn raffle at Leo's school?",
+    "expected": "No supported answer.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "swq165",
+    "query": "What was my trick for making my video presentation at work feel like a chat with friends?",
+    "expected": "Putting their picture beside the camera.",
+    "sources": [
+      "swe154"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq166",
+    "query": "Why did I feel so bad about getting back into my place before work?",
+    "expected": "You'd woken the building manager up.",
+    "sources": [
+      "swe044"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq167",
+    "query": "What did I use for Mom's veil in the drawing that made such a mess of my jeans?",
+    "expected": "Chalk.",
+    "sources": [
+      "swe005"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq168",
+    "query": "What time did Dad's morning ferry leave after I dropped him off?",
+    "expected": "No supported answer.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "swq169",
+    "query": "What did I skid on while trying Leo's scooter on the court?",
+    "expected": "A pile of leaves.",
+    "sources": [
+      "swe059"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq170",
+    "query": "Which shoes did I wear on the river run that hurt my heel?",
+    "expected": "No supported answer.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "swq171",
+    "query": "Why did Dad's sound keep cutting out during my lunchtime tablet lesson?",
+    "expected": "The base of his hand kept hitting mute.",
+    "sources": [
+      "swe151"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq172",
+    "query": "How did Tess get to me with the spare car key at the end of my shift?",
+    "expected": "On roller skates.",
+    "sources": [
+      "swe112"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq173",
+    "query": "Who minded my drink while I fixed a puncture on the way to work?",
+    "expected": "The man at the newsstand.",
+    "sources": [
+      "swe021"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq174",
+    "query": "Why did I want rid of my desk when I started working from home?",
+    "expected": "There wasn't enough room for your knees.",
+    "sources": [
+      "swe082"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq175",
+    "query": "Which port did Tess and I sail from on the late crossing?",
+    "expected": "No supported answer.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "swq176",
+    "query": "Where did my missing rehearsal notebook end up when it got mistaken for scenery?",
+    "expected": "In the prop cupboard.",
+    "sources": [
+      "swe130"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq177",
+    "query": "What part did my nephew play in the show I asked Cal to cover my shift for?",
+    "expected": "No supported answer.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "swq178",
+    "query": "What kind of tree had Dad planted at our old house?",
+    "expected": "No supported answer.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "swq179",
+    "query": "What was the name of Dad's math teacher on the jazz recording I played in the kitchen?",
+    "expected": "No supported answer.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "swq180",
+    "query": "What helped me see my bowl during the blackout at dinner with Cal?",
+    "expected": "Cal's bicycle light.",
+    "sources": [
+      "swe156"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq181",
+    "query": "Who stepped in when I choked up during my speech at my sister's wedding?",
+    "expected": "Tess herself.",
+    "sources": [
+      "swe023"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq182",
+    "query": "Why did I use my first bookstore pay to go see my sister?",
+    "expected": "You wanted to meet her newborn son Leo.",
+    "sources": [
+      "swe100"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq183",
+    "query": "What did I use to stir the weekend batch of soup at the community kitchen?",
+    "expected": "A paddle nearly your own height.",
+    "sources": [
+      "swe157"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq184",
+    "query": "How long did Sam and I take to finish the hill loop before breakfast?",
+    "expected": "No supported answer.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "swq185",
+    "query": "What was Noor worried about when we were up snacking the night before she got married?",
+    "expected": "Crying before she made it down the aisle.",
+    "sources": [
+      "swe027"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq186",
+    "query": "What did Priya send that calmed my nerves before I sang alone for the first time with the choir?",
+    "expected": "A recording of herself deliberately singing the solo off key.",
+    "sources": [
+      "swe006"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq187",
+    "query": "What did Dad use in place of my broken trowel when we planted out front?",
+    "expected": "A wooden spoon.",
+    "sources": [
+      "swe159"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq188",
+    "query": "What did Priya's farewell note say my section would lose when I left the choir?",
+    "expected": "Some of its sense of humor.",
+    "sources": [
+      "swe116"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq189",
+    "query": "Which video app was I teaching Dad to use at lunch?",
+    "expected": "No supported answer.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "swq190",
+    "query": "How far away did the guide think the bittern was on my early marsh walk?",
+    "expected": "No supported answer.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "swq191",
+    "query": "What did the family upstairs want to know about the music their baby liked hearing me play?",
+    "expected": "What the tune was called.",
+    "sources": [
+      "swe071"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq192",
+    "query": "How much did the tailor charge to shorten my gray coat?",
+    "expected": "No supported answer.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "swq193",
+    "query": "What was in that little envelope Tess and I dug out before the old place sold?",
+    "expected": "Your missing front tooth.",
+    "sources": [
+      "swe143"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq194",
+    "query": "Which library book did I soak in my bike basket?",
+    "expected": "No supported answer.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "swq195",
+    "query": "Why did I give the notebook I found at the library to the children's staff?",
+    "expected": "The main desk was closed.",
+    "sources": [
+      "swe098"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq196",
+    "query": "What did my sister and I double back for before we missed the morning boat?",
+    "expected": "Tess's glasses.",
+    "sources": [
+      "swe148"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq197",
+    "query": "Why did Grandma and I leave the windows open when we parked by the sea in May?",
+    "expected": "So she could smell the sea air while staying out of the sand.",
+    "sources": [
+      "swe063"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq198",
+    "query": "What traces of the previous owner's family did I keep on my secondhand desk?",
+    "expected": "Her children's height marks in pencil.",
+    "sources": [
+      "swe074"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq199",
+    "query": "What spices besides ginger were listed on the recipe I found with that pressed violet?",
+    "expected": "No supported answer.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "swq200",
+    "query": "Where did Jo write her apology when she gave my smoky tent back after the lake?",
+    "expected": "On a bag of marshmallows.",
+    "sources": [
+      "swe134"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq201",
+    "query": "How did I get to work when I shut my keys in the car that morning?",
+    "expected": "You caught a lift in the florist's van.",
+    "sources": [
+      "swe131"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq202",
+    "query": "What did Noor's cat bring me at breakfast on the wedding weekend?",
+    "expected": "An oven mitt.",
+    "sources": [
+      "swe142"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq203",
+    "query": "When did I get the remote back that I'd left in Priya's bag at the conference?",
+    "expected": "No supported answer.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "swq204",
+    "query": "What did the key from my navy coat open?",
+    "expected": "No supported answer.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "swq205",
+    "query": "Which street did Priya mark as hers on the map she drew for me at the station?",
+    "expected": "No supported answer.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "swq206",
+    "query": "Who was standing next to Mom in the wedding photo I drew from?",
+    "expected": "No supported answer.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "swq207",
+    "query": "Which company interviewed Tess in French before she rang me?",
+    "expected": "No supported answer.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "swq208",
+    "query": "What kept me awake in the tent Jo lent me for the seaside trip?",
+    "expected": "The zipper pulls kept knocking together.",
+    "sources": [
+      "swe081"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq209",
+    "query": "Where did I find Noor's cat napping during her work trip?",
+    "expected": "In the fruit bowl on top of three lemons.",
+    "sources": [
+      "swe070"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq210",
+    "query": "Who showed me how to rescue the burnt rolls at the community kitchen?",
+    "expected": "No supported answer.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "swq211",
+    "query": "Where did the owl perch on my evening outing at the marsh?",
+    "expected": "On the guide's bicycle seat.",
+    "sources": [
+      "swe025"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq212",
+    "query": "What had Sam drawn for me after her interview when we met for coffee?",
+    "expected": "The interviewer's mustache.",
+    "sources": [
+      "swe002"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq213",
+    "query": "What did Leo draw to replace the sunset on the card he sent me from the desert?",
+    "expected": "The rain he'd seen.",
+    "sources": [
+      "swe087"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq214",
+    "query": "Where did Noor travel for work when I was doing that backwards walk for her dog?",
+    "expected": "No supported answer.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "swq215",
+    "query": "How did Mom know the answer about the bridge in the radio quiz I heard on my commute?",
+    "expected": "She'd walked across it the day it opened.",
+    "sources": [
+      "swe079"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq216",
+    "query": "Which town was I driving through when my folk cassette got stuck?",
+    "expected": "No supported answer.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "swq217",
+    "query": "Which station was I listening to when Dad's interview about allotments came on?",
+    "expected": "No supported answer.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "swq218",
+    "query": "How did Leo pick which words to skip while reading aloud to me outside?",
+    "expected": "He skipped words longer than his finger.",
+    "sources": [
+      "swe111"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq219",
+    "query": "When did I book the lesson I won in the rowing club draw?",
+    "expected": "No supported answer.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "swq220",
+    "query": "Whose umbrella did Cal leave with after we met at the café on that wet day?",
+    "expected": "Yours.",
+    "sources": [
+      "swe152"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq221",
+    "query": "What was I asking for in the childhood recording I heard over the jazz in the car?",
+    "expected": "More peas.",
+    "sources": [
+      "swe127"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq222",
+    "query": "What turned up inside my dark blue coat while I was having the buttons replaced?",
+    "expected": "A small brass key.",
+    "sources": [
+      "swe043"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq223",
+    "query": "How much did the baker pay me for the photo he chose for his office?",
+    "expected": "No supported answer.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "swq224",
+    "query": "What part of my place did I accidentally show Dad on our evening video call?",
+    "expected": "Your ceiling.",
+    "sources": [
+      "swe101"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq225",
+    "query": "What did Dad order when I took him to lunch with my first wages?",
+    "expected": "No supported answer.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "swq226",
+    "query": "How much did I pay at the café while Sam was drying my scarf?",
+    "expected": "No supported answer.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "swq227",
+    "query": "What did I remove from Leo's bike for his balance lesson on the court?",
+    "expected": "The pedals.",
+    "sources": [
+      "swe032"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq228",
+    "query": "What game did Tess and I play up on deck on the way home?",
+    "expected": "You invented names for the lights along the shore.",
+    "sources": [
+      "swe135"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq229",
+    "query": "What brand was the tablet I used for that accidental ceiling tour with Dad?",
+    "expected": "No supported answer.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "swq230",
+    "query": "What name did Grandma give the first duck we fed together at the lake in October?",
+    "expected": "No supported answer.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "swq231",
+    "query": "What topic did Leo's class ask me to cover when I spoke to them on video?",
+    "expected": "No supported answer.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "swq232",
+    "query": "Why didn't Cal and I charge the final pair at the afternoon screening?",
+    "expected": "The card reader stopped working.",
+    "sources": [
+      "swe045"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq233",
+    "query": "How many flights did Bea and I carry her bookcase up?",
+    "expected": "No supported answer.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "swq234",
+    "query": "How long did my postcard with the sand take to reach Leo?",
+    "expected": "No supported answer.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "swq235",
+    "query": "How many laps did I manage on my first weekday morning at the new pool?",
+    "expected": "No supported answer.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "swq236",
+    "query": "Why did I stitch the buttons onto my gray coat in red?",
+    "expected": "Red was the only thread in the hotel's sewing kit.",
+    "sources": [
+      "swe133"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq237",
+    "query": "What question from the audience threw me during my visit to Leo's school?",
+    "expected": "A child asked whether you lived at work.",
+    "sources": [
+      "swe149"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq238",
+    "query": "How did the bus driver signal that I'd lost a light on my rainy commute?",
+    "expected": "He flashed the bus headlights.",
+    "sources": [
+      "swe016"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq239",
+    "query": "Why did I wait around in the hotel when I took Mom to see her old classmates?",
+    "expected": "She thought she might want to leave early.",
+    "sources": [
+      "swe031"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq240",
+    "query": "How much did I get from the student for my old office chair?",
+    "expected": "No supported answer.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "swq241",
+    "query": "What did Cal and I accidentally pay twice when we shared the check at our noodle lunch?",
+    "expected": "The tip.",
+    "sources": [
+      "swe029"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq242",
+    "query": "Whose voice did my nephew want for the pirate when I read to him by phone?",
+    "expected": "His grandpa's voice.",
+    "sources": [
+      "swe062"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq243",
+    "query": "Where had I put my opening words for that first face-to-face talk at work?",
+    "expected": "On the inside of your wrist.",
+    "sources": [
+      "swe039"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq244",
+    "query": "Why did Sam and I slow to a walk on the riverside route?",
+    "expected": "Your heel was getting rubbed raw.",
+    "sources": [
+      "swe084"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq245",
+    "query": "How much did I pay for the evening pottery class where I made the blue bowl?",
+    "expected": "No supported answer.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "swq246",
+    "query": "How old was Leo when I sent him the postcard with the bear?",
+    "expected": "No supported answer.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "swq247",
+    "query": "What did Sam do at the summit of our morning run that caught me looking rough?",
+    "expected": "She took an unflattering picture as you reached the top.",
+    "sources": [
+      "swe107"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq248",
+    "query": "What year did the bridge from the quiz I heard Mom win on the radio open?",
+    "expected": "No supported answer.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "swq249",
+    "query": "What did Grandma tell me she'd done on the pier where we sat in October?",
+    "expected": "She'd asked Grandpa to marry her there.",
+    "sources": [
+      "swe093"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq250",
+    "query": "What was left on the bakery wall after I helped Sam pack up her show?",
+    "expected": "A pale rectangle where each frame had been.",
+    "sources": [
+      "swe094"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq251",
+    "query": "What made me choose a seat near the café entrance while waiting for Sam in the heat?",
+    "expected": "Only that table caught a breeze.",
+    "sources": [
+      "swe132"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq252",
+    "query": "Why did Leo lower his voice at the end of the story he read to me on the phone?",
+    "expected": "His little brother was asleep.",
+    "sources": [
+      "swe060"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq253",
+    "query": "How did I get the nickname Ms. Kim used at the hotel?",
+    "expected": "No supported answer.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "swq254",
+    "query": "Which café did Sam and I go to on that really hot day?",
+    "expected": "No supported answer.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "swq255",
+    "query": "What question made me think I'd ruined my first interview when I called Tess?",
+    "expected": "You asked what the company did.",
+    "sources": [
+      "swe066"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq256",
+    "query": "What year was stamped on the coin in the toy Bea and I dug up?",
+    "expected": "No supported answer.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "swq257",
+    "query": "What did Leo use for a bookmark when I finished the story outdoors with him?",
+    "expected": "A leaf.",
+    "sources": [
+      "swe030"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq258",
+    "query": "What feature did I leave out of Dad's picture because I got stuck on his eyebrows?",
+    "expected": "His ears.",
+    "sources": [
+      "swe014"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq259",
+    "query": "Which tune did the downstairs pianist want to play for our duet?",
+    "expected": "No supported answer.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "swq260",
+    "query": "What did Dad want to wear when he modeled for my drawing assignment?",
+    "expected": "His referee shirt.",
+    "sources": [
+      "swe067"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq261",
+    "query": "What time did I agree on with my neighbor downstairs for my piano practice?",
+    "expected": "Four in the afternoon.",
+    "sources": [
+      "swe052"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq262",
+    "query": "Who helped me up when I fell off Leo's scooter on the court?",
+    "expected": "No supported answer.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "swq263",
+    "query": "What drove me out of the pool so early on my weeknight swim?",
+    "expected": "The water aerobics music was painfully loud.",
+    "sources": [
+      "swe037"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq264",
+    "query": "What did I promise to do if Priya got lost during her debut choir solo?",
+    "expected": "Make eye contact with her.",
+    "sources": [
+      "swe056"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq265",
+    "query": "What was Noor's broth called on the menu when we traded bowls at lunch?",
+    "expected": "No supported answer.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "swq266",
+    "query": "Which flowers did Dad and I plant in the spiral behind the house?",
+    "expected": "No supported answer.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "swq267",
+    "query": "What clue helped the librarian trace my red notebook back to me?",
+    "expected": "A grocery delivery slip you had used to mark your place.",
+    "sources": [
+      "swe102"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq268",
+    "query": "What did Priya bring me at the station after my run-in with the puddle?",
+    "expected": "A dry pair of socks.",
+    "sources": [
+      "swe092"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq269",
+    "query": "What was the name of our old band that I put on Priya's station sign?",
+    "expected": "No supported answer.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "swq270",
+    "query": "Where did Tess keep my spare key before she skated over to bring it to me?",
+    "expected": "No supported answer.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "swq271",
+    "query": "Which seat did I move to after giving up the window on the overnight bus north?",
+    "expected": "No supported answer.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "swq272",
+    "query": "Where did my gray coat end up hitting me after the alterations?",
+    "expected": "Right on your bruised knee.",
+    "sources": [
+      "swe089"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq273",
+    "query": "What set Dad off when we went to get our mail from the new owners?",
+    "expected": "Seeing a swing in the tree he'd planted.",
+    "sources": [
+      "swe020"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq274",
+    "query": "What color was the toy ambulance I found out front with Bea?",
+    "expected": "No supported answer.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "swq275",
+    "query": "What had Mom written the lemon cake recipe on in the box my sister and I went through?",
+    "expected": "The reverse of an old bus schedule.",
+    "sources": [
+      "swe136"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq276",
+    "query": "What did I put on the sign to welcome Priya at the station ahead of the conference?",
+    "expected": "The name of your old band.",
+    "sources": [
+      "swe034"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq277",
+    "query": "Who conducted the choir for Priya's first solo when I sat next to her?",
+    "expected": "No supported answer.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "swq278",
+    "query": "Who was in the photos on the film I found while moving Bea's shelves?",
+    "expected": "No supported answer.",
+    "sources": []
+  },
+  {
+    "action": "ask",
+    "scene": "swq279",
+    "query": "What little vehicle did Bea and I dig out of the soil in front of my place?",
+    "expected": "A toy ambulance.",
+    "sources": [
+      "swe129"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "swq280",
+    "query": "What was the name of Sam's daughter, the one we hung the photo low for?",
+    "expected": "No supported answer.",
+    "sources": []
+  }
+]

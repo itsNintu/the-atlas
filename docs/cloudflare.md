@@ -13,12 +13,60 @@
 The Worker preserves the existing Atlas API and bundled graph/dashboard. The Durable Object is
 the single writer. Do not run the WSL writer against the production brain after cutover.
 
+### Atlas Connect v1
+
+The [hosted service](connector-evidence.md#hosted-service-verification) went live on 14 December
+2026. Use [the connector guide](connectors.md) for new clients. A Worker deployment does not
+enroll a device or replace an existing observer.
+Run `bun run build:cloudflare` for a **dry run only**, then `bun run test:connect-worker` to
+exercise the actual dry-run bundle in local `workerd`. The test uses synthetic input, its own
+SQLite storage, no Internet access and the earlier of the installed and configured compatibility
+dates. It routes all alarm-driven provider calls to a single fixed synthetic loopback responder.
+The report includes both dates. Use `bun run test:connect-worker --runtime "$WORKERD"` to check
+the configured date with an absolute path to a trusted, sufficiently recent local binary.
+Fresh writes advance a later idle alarm. Provider holds continue to apply at claim time.
+Never use the deployment or migration
+commands below as verification against an existing brain. A protected release needs separate
+approval, a verified backup and an isolated rehearsal. Keep clients stopped until discovery
+returns the expected protocol, principal, proof status, policy and grants.
+
+The existing schema-2 startup path adds the connector, grant-epoch, event-visibility, delivery
+and reply tables and lookup indexes even when the Durable Object serving index is already
+initialized. A stopped import carries these records with the source rows. Pending two-party
+upgrade approvals are local to the issuing authority and must be repeated. Re-embedding skips
+unsupported, expired, excluded and unauthorized statements and rechecks live support before
+writing the result. Review skipped counts separately. Re-embedding can disclose data to the
+configured provider and requires approval.
+
+### Companion owner access
+
+A Worker upgrade leaves protected MCP connections in guest mode by default.
+Neither `THE_ATLAS_MCP_OWNER_AGENTS` nor `THREADATLAS_MCP_OWNER_AGENTS` can
+restore owner access on Cloudflare, even if retained by `--keep-vars`. Legacy
+clients without protected headers keep their existing grant-based reads.
+Enrolled agents still use Connect for capture.
+
+For a trusted host that verifies the person and the private audience,
+use a dedicated agent for [manual capture](companion.md#check-the-connection).
+Configure `THE_ATLAS_HOSTED_MCP_OWNERS` privately as a comma-separated
+list of exact `workspace_id/agent_id` pairs. Bare slugs are ignored.
+Leave it unset when no host needs owner access. The setting changes
+speaker attribution for protected requests. It cannot grant permissions,
+enroll clients or opt previous messages into companion processing.
+Have the host confirm the destination and speaker after a deployment
+or configuration change. Verify guest isolation with the same credential.
+See [companion hosts](contract.md#companion-hosts).
+
+Cloudflare cannot use a Linux subscription sign-in. An enabled Worker
+requires its own direct API route and JEV configuration to process memory
+jobs. Keep subscription credentials on the machine where the user signed in.
+
 ## Release
 
 Run from the repository in WSL with a Node runtime supported by Wrangler:
 
 ```sh
-bun install
+bun install --frozen-lockfile
 bun run check
 bun run build:cloudflare
 bun x wrangler deploy --keep-vars
@@ -33,11 +81,18 @@ credential-owner flow; do not copy them into shell history or evidence.
 Cloudflare rejects `redirect: "error"`. Provider fetches use `redirect: "manual"` together with
 the existing response-status validation, so HTTP redirects are still not followed.
 
-A new Worker version does not necessarily evict a live Durable Object. After changing its class,
-use the protected operations restart below or an equivalent supported Durable Object reset.
+A new Worker version does not necessarily evict a live Durable Object immediately.
+[Cloudflare defers updates by default](https://developers.cloudflare.com/durable-objects/deployments/durable-objects-code-updates/).
+Compare a changed asset and an authenticated API response with the release after propagation.
+An HTTP 200 on `/healthz` alone cannot establish which version is active. When an immediate
+restart is necessary, use the protected operations restart below or a supported Durable Object reset.
 `DurableObjectState.abort()` discards in-memory state while retaining SQLite storage.
 
 ## Provision an additional hosted agent
+
+The following procedure provisions a **legacy bearer**. For host proof and the narrower
+audience choices, use `connect enroll`. To preserve a prior binding see
+[the two-approval upgrade](connector-recovery.md#keep-an-existing-agent).
 
 Use the ordinary workspace administrator credential, not a migration/operations token or a
 stopped local SQLite database. `scripts/hosted-provision-agent.py` uses Python 3's standard library:

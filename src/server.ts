@@ -1,14 +1,20 @@
-import { setting, databasePath } from "./config.ts";
+import { configuredReader } from "./local-reader.ts";
+import { booleanSetting, setting, databasePath } from "./config.ts";
 import { Store } from "./store.ts";
 import { App } from "./app.ts";
 import { Worker } from "./worker.ts";
-import { MemoryWorker } from "./memory.ts";
+import { MemoryWorker, memoryTokens } from "./memory.ts";
 import { SCHEMA_VERSION } from "./schema.ts";
 
+const reader=configuredReader();
 const store = new Store(databasePath());
 const app = new App(store),
   worker = new Worker(store),
-  memoryWorker = new MemoryWorker(store);
+  memoryWorker = new MemoryWorker(store,app.memory.inference);
+if (reader) app.memory.reader=reader;
+// Pay the one-time BPE construction cost before readiness on the persistent
+// server. Worker imports and offline commands keep their lazy initialization.
+memoryTokens("");
 const server = Bun.serve({
   hostname: setting("HOST") ?? "127.0.0.1",
   port: Number(setting("PORT") ?? 8787),
@@ -16,11 +22,11 @@ const server = Bun.serve({
   idleTimeout: 60,
   fetch: (r) => app.fetch(r),
 });
-let stopping = false;
+const shutdown=new AbortController();
 async function work(runOnce: () => Promise<boolean>) {
   let processed = 0;
-  while (!stopping) {
-    if (setting("WORKER") !== "false") {
+  while (!shutdown.signal.aborted) {
+    if (booleanSetting("WORKER")) {
       try {
         if (await runOnce()) {
           if (++processed % 16 === 0) await Bun.sleep(1);
@@ -44,7 +50,7 @@ const memoryConcurrency =
 const loop = Promise.all([
   work(() => worker.runOnce()),
   ...Array.from({ length: memoryConcurrency }, () =>
-    work(() => memoryWorker.runOnce()),
+    work(() => memoryWorker.runOnce(shutdown.signal)),
   ),
 ]);
 console.log(
@@ -53,12 +59,12 @@ console.log(
     url: server.url.toString(),
     api_version: "v1",
     schema_version: SCHEMA_VERSION,
-    worker_enabled: setting("WORKER") !== "false",
+    worker_enabled: booleanSetting("WORKER") === true,
   }),
 );
 async function stop() {
-  if (stopping) return;
-  stopping = true;
+  if (shutdown.signal.aborted) return;
+  shutdown.abort();
   await server.stop(true);
   await loop;
   if (memoryWorker.inference.close) await memoryWorker.inference.close();

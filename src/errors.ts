@@ -17,6 +17,20 @@ export function fail(
 ): never {
   throw new ApiError(status, code, message, retryable);
 }
+
+// Driver, runtime and network exceptions can contain request material.
+// Only fixed categories can leave the request as an unexpected error.
+export function diagnosticCategory(error:unknown) {
+  if(!(error instanceof Error))return "internal_error";
+  if(error.name==="TimeoutError" || error.name==="AbortError")return "request_interrupted";
+  if(error.name==="SQLiteError"){
+    const code=(error as {code?:string}).code;
+    if(code==="SQLITE_BUSY" || code==="SQLITE_LOCKED")return "storage_busy";
+    if(code==="SQLITE_FULL")return "storage_full";
+    return "storage_error";
+  }
+  return "internal_error";
+}
 export function object(x: unknown): Record<string, any> {
   if (!x || typeof x !== "object" || Array.isArray(x))
     fail(400, "invalid_request", "Expected JSON object");

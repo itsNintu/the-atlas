@@ -5,10 +5,10 @@ import { Store } from "./store.ts";
 import { DurableObjectSQLite } from "./sqlite.ts";
 import { Worker as SourceWorker } from "./worker.ts";
 import { MemoryWorker } from "./memory.ts";
-import { ApiError } from "./errors.ts";
-import { setting, sleep } from "./config.ts";
+import { ApiError, diagnosticCategory } from "./errors.ts";
+import { booleanSetting, setting, sleep } from "./config.ts";
 import {
-  migrationAuthorized, migrationManifest, importMigrationBatch, finalizeMigration,
+  migrationAuthorized, migrationManifest, importMigrationBatch, finalizeMigration, reembedMemories,
 } from "./migration.ts";
 import indexHtml from "../ui/index.html";
 import brainHtml from "../ui/brain.html";
@@ -38,7 +38,14 @@ type AtlasEnvironment = Record<string, any> & {
 function configureEnvironment(env: AtlasEnvironment) {
   for (const [key, value] of Object.entries(env))
     if (typeof value === "string") process.env[key] = value;
-  process.env.THE_ATLAS_WORKER = env.THE_ATLAS_WORKER ?? "true";
+  process.env.THE_ATLAS_WORKER = setting("WORKER",env) ?? "true";
+  // The Connect release ignored both legacy owner aliases. A Worker
+  // deployment with --keep-vars can still carry them. Require a fresh,
+  // tenant-qualified opt-in and mask any old value even when absent.
+  const owners = env.THE_ATLAS_HOSTED_MCP_OWNERS;
+  process.env.THE_ATLAS_MCP_OWNER_AGENTS = typeof owners === "string"
+    ? owners.split(",").map(pair => pair.trim()).filter(pair => /^[^/\s]+\/[^/\s]+$/.test(pair)).join(",")
+    : "";
 }
 
 export class AtlasDurableObject extends DurableObject<AtlasEnvironment> {
@@ -53,7 +60,7 @@ export class AtlasDurableObject extends DurableObject<AtlasEnvironment> {
     this.store = new Store("cloudflare-durable-object", new DurableObjectSQLite(ctx.storage));
     this.app = new App(this.store, undefined, assets);
     this.sourceWorker = new SourceWorker(this.store);
-    this.memoryWorker = new MemoryWorker(this.store);
+    this.memoryWorker = new MemoryWorker(this.store,this.app.memory.inference);
     if (!setting("MIGRATION_TOKEN")) ctx.blockConcurrencyWhile(async () => {
       const pending = this.store.one(`SELECT COUNT(*) AS n FROM memory_jobs
         WHERE status IN ('queued','running','retry')`);
@@ -62,13 +69,16 @@ export class AtlasDurableObject extends DurableObject<AtlasEnvironment> {
   }
 
   async ensureAlarm(delay = 25) {
-    if (process.env.THE_ATLAS_WORKER === "false" || setting("MIGRATION_TOKEN")) return;
-    if (!await this.ctx.storage.getAlarm()) await this.ctx.storage.setAlarm(Date.now() + delay);
+    if (!booleanSetting("WORKER") || setting("MIGRATION_TOKEN")) return;
+    // A fresh event may arrive while the idle alarm is still seconds away.
+    // Never postpone an earlier alarm, including one for a provider probe.
+    const desired=Date.now()+delay,existing=await this.ctx.storage.getAlarm();
+    if (existing===null || existing>desired) await this.ctx.storage.setAlarm(desired);
   }
 
   async pump() {
     if (setting("MIGRATION_TOKEN")) return { worked: false, maintenance: true };
-    if (process.env.THE_ATLAS_WORKER === "false") return { worked: false };
+    if (!booleanSetting("WORKER")) return { worked: false };
     let worked = false;
     // Bound each invocation. Another alarm/cron continues durable leases; no
     // permanent process, localhost service, or second SQLite writer is needed.
@@ -84,31 +94,6 @@ export class AtlasDurableObject extends DurableObject<AtlasEnvironment> {
 
   async runScheduled() {
     return this.pump();
-  }
-
-  async reembedMemories() {
-    const model = process.env.THE_ATLAS_EMBEDDING_MODEL ?? "text-embedding-3-small";
-    let updated = 0;
-    while (true) {
-      const rows = this.store.all(
-        "SELECT id,subject,predicate,object FROM memories WHERE embedding_model<>? OR embedding_json IS NULL ORDER BY id LIMIT 24",
-        model,
-      );
-      if (!rows.length) break;
-      const embedded = await this.memoryWorker.inference.embed(
-        rows.map((row) => `${row.subject} ${row.predicate} ${row.object}`),
-      );
-      if (embedded.model !== model || embedded.vectors.length !== rows.length)
-        throw new ApiError(503, "invalid_embedding", "Hosted embedding model/count mismatch", true);
-      this.store.transaction(() => {
-        rows.forEach((row, index) => this.store.run(
-          "UPDATE memories SET embedding_json=?,embedding_model=? WHERE id=?",
-          JSON.stringify(embedded.vectors[index]), embedded.model, row.id,
-        ));
-      });
-      updated += rows.length;
-    }
-    return { updated, model };
   }
 
   async alarm() {
@@ -172,12 +157,12 @@ export class AtlasDurableObject extends DurableObject<AtlasEnvironment> {
             await response.body?.cancel();
             return Response.json({ network: "ok", status: response.status });
           } catch (error) {
-            return Response.json({ network: "failed", error: String(error), cause: String((error as any)?.cause ?? "") }, { status: 503 });
+            return Response.json({ network: "failed", error: diagnosticCategory(error) }, { status: 503 });
           }
         }
         if (request.method === "POST" && url.pathname.endsWith("/reembed")) {
           await request.json();
-          return Response.json(await this.reembedMemories());
+          return Response.json(await reembedMemories(this.memoryWorker.memory));
         }
         if (request.method === "POST" && url.pathname.endsWith("/finalize")) {
           const body = await request.json() as any;
@@ -206,7 +191,9 @@ export class AtlasDurableObject extends DurableObject<AtlasEnvironment> {
       }
     }
     const response = await this.app.fetch(request);
-    if (!["GET", "HEAD"].includes(request.method) && (url.pathname.startsWith("/v1/") || url.pathname === "/mcp"))
+    if (response.ok && !["GET", "HEAD"].includes(request.method) &&
+        (url.pathname==="/v1/events" || url.pathname.startsWith("/v1/sources") ||
+         /^\/v1\/(?:memory\/)?jobs\/[^/]+\/(?:retry|reprocess)$/.test(url.pathname) || url.pathname==="/mcp"))
       this.ctx.waitUntil(this.ensureAlarm(10));
     return response;
   }

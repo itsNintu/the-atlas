@@ -1,4 +1,4 @@
-import { setting } from "./config.ts";
+import { compatibleAPIKey, compatibleBaseURL, embeddingModel, extractionModel, openAIRoute, providerURL } from "./config.ts";
 import { ApiError, fail } from "./errors.ts";
 import { assertions, type Assertion } from "./store.ts";
 
@@ -9,33 +9,33 @@ export interface ExtractionProvider {
   embed(texts: string[]): Promise<number[][]>;
 }
 export function providerStatus() {
+  const route = openAIRoute();
+  const key = compatibleAPIKey();
+  const extraction_model = extractionModel("gpt-4.1-mini"), embedding_model = embeddingModel();
+  const configured = !!key && !!providerURL(compatibleBaseURL(), true) && !!extraction_model && !!embedding_model;
   return {
-    configured: !!(
-      setting("PROVIDER_API_KEY") || process.env.OPENAI_API_KEY
-    ),
+    configured,
     provider: "openai_compatible",
-    extraction_model:
-      setting("EXTRACTION_MODEL") ?? "gpt-4.1-mini",
-    embedding_model:
-      setting("EMBEDDING_MODEL") ?? "text-embedding-3-small",
-    action:
-      "Set THE_ATLAS_PROVIDER_API_KEY (or OPENAI_API_KEY), optional THE_ATLAS_PROVIDER_BASE_URL and model variables; restart, then retry the failed job. Assertions mode works without any provider.",
+    extraction_model, embedding_model,
+    action: route === "subscription"
+      ? "The subscription route disables API-based fact extraction and hybrid recall. Use assertions and lexical recall."
+      : route === "invalid"
+      ? "Invalid THE_ATLAS_OPENAI_ROUTE. Set it to subscription for native OAuth or leave it unset for API-first selection."
+      : key && (!extraction_model || !embedding_model)
+      ? "Check THE_ATLAS_EXTRACTION_MODEL and THE_ATLAS_EMBEDDING_MODEL. Use nonempty names without control characters."
+      : key && !configured
+      ? "Check THE_ATLAS_PROVIDER_BASE_URL. Use HTTPS or loopback HTTP without credentials, query or fragment."
+      : "Set THE_ATLAS_PROVIDER_API_KEY (or OPENAI_API_KEY), optional THE_ATLAS_PROVIDER_BASE_URL and model variables; restart, then retry the failed job. Assertions mode works without any provider.",
   };
 }
 export class OpenAICompatible implements ExtractionProvider {
   readonly name = "openai_compatible";
   readonly embedding_model = providerStatus().embedding_model;
   private async call(path: string, body: unknown): Promise<any> {
-    const key =
-      setting("PROVIDER_API_KEY") || process.env.OPENAI_API_KEY;
+    const key = compatibleAPIKey();
     if (!key) fail(503, "provider_unavailable", providerStatus().action, false);
-    const base =
-      setting("PROVIDER_BASE_URL") ?? "https://api.openai.com/v1";
-    const url = new URL(base);
-    if (
-      url.protocol !== "https:" &&
-      !["localhost", "127.0.0.1", "[::1]"].includes(url.hostname)
-    )
+    const url = providerURL(compatibleBaseURL(), true);
+    if (!url)
       fail(
         503,
         "provider_configuration",
@@ -43,7 +43,8 @@ export class OpenAICompatible implements ExtractionProvider {
       );
     let response: Response;
     try {
-      response = await fetch(base.replace(/\/$/, "") + path, {
+      response = await fetch(url.href.replace(/\/$/, "") + path, {
+        verbose:false,
         method: "POST",
         redirect: "manual",
         headers: {
@@ -87,8 +88,10 @@ export class OpenAICompatible implements ExtractionProvider {
     payload: unknown,
     source_timestamp: string,
   ): Promise<Assertion[]> {
+    const model = providerStatus().extraction_model;
+    if (!model) fail(503, "provider_configuration", "Check THE_ATLAS_EXTRACTION_MODEL");
     const result = await this.call("/chat/completions", {
-      model: providerStatus().extraction_model,
+      model,
       temperature: 0,
       response_format: { type: "json_object" },
       messages: [
@@ -119,6 +122,7 @@ export class OpenAICompatible implements ExtractionProvider {
   }
   async embed(texts: string[]): Promise<number[][]> {
     if (!texts.length) return [];
+    if (!this.embedding_model) fail(503, "provider_configuration", "Check THE_ATLAS_EMBEDDING_MODEL");
     const result = await this.call("/embeddings", {
       model: this.embedding_model,
       input: texts,

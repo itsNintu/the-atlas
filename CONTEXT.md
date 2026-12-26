@@ -1,5 +1,119 @@
 # Current project context
 
+## 2026-12-25 Companion and Connect integration in this checkout
+
+The [companion guide](docs/companion.md) covers the TypeScript and Python message
+loops, read-only stdio bridge and HTTP MCP. This checkout includes the
+Connect changes through `13d085e`, including the deployed `e61af2d` lineage.
+Claude Code uses the [Connect plugin](plugins/atlas-memory/README.md).
+Use a separate bound agent and the protected host protocol for manual
+companion capture. Enrolled clients retain read-only MCP tools. Do not
+replay a journal or install a second capture path. Start with
+`bun run demo:companion` for a 19-scene synthetic walkthrough. The emotional
+state, including affection and concern about an ending, is simulated. Earlier
+opinions and changes of mind need surviving, attributed evidence.
+
+The host controls speaker verification, audience, capture and whether to expose
+personal details. Keep history withheld when the audience is uncertain.
+The optional local reader and embeddings are off by default. The
+[evaluation](docs/companion-evaluation.md) separates retrieval from the host's
+answer. The [local checks](docs/measurements.md) cover synthetic data.
+These changes have not been deployed. The local Worker, browser and client
+tests use synthetic stores. Linux can run the companion without a desktop.
+The [host kit](docs/companion-kit.md) exports the clients separately from the
+server. A protected owner can revisit an incident and an assistant opinion,
+compare both speakers' reasons and withdraw a standing support request.
+The clients distinguish an unsupported part from a surviving answer.
+
+### Continuing in a fresh workspace
+
+Use the branch containing this entry. Read [AGENTS.md](AGENTS.md) and the
+[companion contract](docs/contract.md#companion-hosts) before changing behavior.
+Use Bun 1.4.4 and Python 3.10 or newer with SSL support on Linux.
+The following checks need no provider credentials or saved data.
+
+```sh
+bun install --frozen-lockfile
+bun run check
+bun run demo:companion
+bun run test:companion-cloud
+bun test
+bun run test:e2e
+```
+
+For a retrieval baseline, run `bun --no-env-file examples/local-reader/measure.ts off stories`.
+The [reader guide](examples/local-reader/README.md) covers rebuilding the optional
+adapter from the committed synthetic curriculum. Weights, credentials and local
+databases stay outside Git. The [evaluation notes](docs/companion-evaluation.md#what-the-whole-lookup-costs)
+record the comparison. Track both missing and extra sources when changing recall.
+
+The cloud rehearsal has 56 checks for both message loops, owner, guest
+and shared turns, a speaker change, rehearsed lines, stdio, restart, reprocessing,
+correction and deletion. Its authored
+decisions cover an explicit assertion, a standing request, a withdrawal
+without a new claim, an incident with an earlier assistant view and
+two speakers' reasons for a proposal. Each client makes 59 support and
+review reads, nine incident reads, twelve comparisons of reasons and
+twelve reads about who called whom. The last group checks the original
+occasion, a weak repeat, an approved correction and deletion.
+Eight pairs of turns check that the message loops skip capture on a
+restricted turn and resume it for the next ordinary exchange. The trial also
+edits two scripted lines after erasing the instructions that assigned them.
+Neither can set or retire a real request. A separate conversation stays queued.
+The separate [subscription measurements](docs/companion-evaluation.md#native-extraction)
+used real OAuth HTTP/SSE on Linux with synthetic messages and no storage.
+They did not run through JEV.
+
+On December 26 the [isolated worker trials](docs/companion-evaluation.md#live-companion-worker)
+used live JEV and subscription Luna on Linux. An initial admission miss
+led to a companion-only clarification for everyday firsthand events.
+The incident, reasons and support trials then verified 12 jobs and 44
+protected reads with synthetic messages in disposable stores. No live
+history or production deployment was involved. To [repeat the trials](docs/companion.md#test-a-subscription-on-a-cloud-machine),
+check JEV admission and routing before testing each lifecycle. On Linux
+pin `THE_ATLAS_OPENAI_ROUTE=subscription` for the ongoing worker when
+using the subscription. The [configuration](docs/operations.md#atlas-native-luna-and-jev)
+also requires a separate embedding service or explicit lexical retrieval.
+The [Connect release checks](docs/connector-evidence.md) have their own
+provider requirements.
+
+Use `bun run bench:companion:support` for a standing request, a one-turn
+exception, a pending withdrawal, its approval and removal. This checks
+source selection and client instructions. The
+[host comparisons](docs/companion-evaluation.md#can-the-host-use-what-it-gets)
+evaluate the generated replies separately.
+
+Use `bun run bench:companion:mixed`, `bun run bench:companion:speakers`
+and `bun run bench:companion:details` to check source selection across
+withdrawals. Several similar events can still lead to the wrong surviving
+account. Measure that separately from reuse of a deleted citation. Always
+check both a direct answer by itself and the same answer among alternatives.
+
+## 2026-12-14 Atlas Connect v1 service deployed
+
+Worker `feaf42b9-a2d3-45c5-9663-a7227458caf3` from `e61af2d` took 100% of traffic.
+The release kept the existing SQLite Durable Object, migration tag, scheduled trigger and bindings.
+All 13 existing agent credentials passed connector discovery, job and graph reads after activation.
+Compared with the pre-release checks, principal identities and readable scopes matched. The seven
+checked assets matched the release. Automatic MCP discovery remained read-only. See
+[verification](docs/connector-evidence.md#hosted-service-verification) for the test boundary.
+
+Use this release or a descendant for future deployments. Older source lacks Connect's grant,
+withdrawal and delivery protections. No connector key upgrade, local observer replacement, journal
+replay or account-wide installation was part of the server release. Legacy Hermes journal recovery
+and stock Paradev signer integration remain separate. The original candidate record follows.
+
+## 2026-12-13 Atlas Connect v1 candidate
+
+The December 13 candidate had local, synthetic verification only. No deployment, live activation, grant
+change, production history review or provider run is included. Read [the guide](docs/connectors.md),
+[protocol](docs/connect-protocol.md), [recovery](docs/connector-recovery.md) and
+[verification](docs/connector-evidence.md) before cutover. The deployed notes below describe
+earlier versions. New clients require signed owner turns or native sender admission. The browser
+remains read-only. The service accepts only direct native digestion with JEV and defers memory work
+when configuration is incomplete. Review the additive tables on an isolated backup and keep
+existing journals and the previous Claude outbox separate. Restore no old grants implicitly.
+
 ## 2026-11-24 MCP and Claude Code plugin - deployed
 
 Worker `99670c52-fdda-409b-b62c-e5cb1929f71e` (PR 1), then a protected operations restart: `/mcp` returned

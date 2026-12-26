@@ -4,6 +4,10 @@ Run these from the repository root using a supported Bun runtime. No private ser
 The CLI prints JSON and reads JSON files or stdin. Use `--credential-file FILE`, `--url URL`, and
 `--idempotency-key KEY` as needed. Never put a real bearer token in a command-line argument or URL.
 
+For the portable companion, follow the [agent setup](companion.md#local-agent-setup).
+The steps here exercise the deterministic project and space API. Its grants are separate
+from an agent's conversation binding.
+
 ## 1. Install, bootstrap, diagnose
 
 ```sh
@@ -155,6 +159,19 @@ IDs/tombstones and non-content audit events remain. External provider copies and
 backups are not remotely erased; see operations.
 
 ## More principals, without printing credentials
+
+For a **local conversation agent**, run this once after bootstrap on the database host.
+
+```sh
+bun run cli provision-agent --agent-id wren --credential-file data/wren.credentials.json
+```
+
+This creates a dedicated non-admin principal, an immutable agent binding, memory grants
+and a private credential. The [authorization contract](contract.md#authorization) lists
+the scopes, including the shared user and business scopes. Protect this credential as
+carefully as the conversations. Use a different filename and slug for each new agent.
+Use `--admin-credential` and `--db` for a nondefault local workspace. The optional `--url`
+specifies the origin to record in the new file. Provisioning makes no HTTP requests.
 
 ```sh
 printf '%s' '{"name":"Research agent","kind":"agent"}' | bun run cli api POST /v1/principals

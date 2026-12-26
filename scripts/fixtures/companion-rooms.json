@@ -1,0 +1,2042 @@
+[
+  {
+    "action": "add",
+    "key": "r01a",
+    "daysAgo": 120,
+    "role": "user",
+    "text": "I rode the library's cargo bike out to the allotments with a crate of large-print novels. On the way back I wedged a rolled-up seed catalogue under the strap to stop the empty crate rattling.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I rode the library's cargo bike out to the allotments with a crate of large-print novels. On the way back I wedged a rolled-up seed catalogue under the strap to stop the empty crate rattling."
+  },
+  {
+    "action": "add",
+    "key": "r01b",
+    "daysAgo": 119,
+    "role": "user",
+    "text": "I did the library bike run to the lido before it opened. The swimming club returned so many paperbacks I ended up walking the bike up the hill.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I did the library bike run to the lido before it opened. The swimming club returned so many paperbacks I ended up walking the bike up the hill."
+  },
+  {
+    "action": "ask",
+    "scene": "room01a",
+    "query": "On my library run to the allotments, what did I use to quieten the empty box?",
+    "expected": "The speaker tucked a rolled seed catalogue under the strap.",
+    "sources": [
+      "r01a"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "room01b",
+    "query": "Why did I have to push the library bike for part of the trip from the pool?",
+    "expected": "The swimmers had handed back a heavy load of paperbacks. Walking the bike uphill was the result.",
+    "sources": [
+      "r01b"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "room01c",
+    "query": "Which street did I take when the library bike had a flat on the way to the station?",
+    "expected": "No ride to the station with a puncture is recorded, so the street is unknown.",
+    "sources": []
+  },
+  {
+    "action": "add",
+    "key": "r02a",
+    "daysAgo": 118,
+    "role": "user",
+    "text": "Halfway through choir rehearsal in Accra the lights flickered back on. Kofi was on his knees under the keyboard getting it going again. I kept giving the singers their starting notes on a little pitch pipe until he was ready.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "Halfway through choir rehearsal in Accra the lights flickered back on. Kofi was on his knees under the keyboard getting it going again. I kept giving the singers their starting notes on a little pitch pipe until he was ready."
+  },
+  {
+    "action": "add",
+    "key": "r02b",
+    "daysAgo": 117,
+    "role": "user",
+    "text": "At the choir concert in the courtyard I was the one on keyboard. Kofi gave everyone their first note from his phone when I had to go and pin down the sheet music in the wind.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "At the choir concert in the courtyard I was the one on keyboard. Kofi gave everyone their first note from his phone when I had to go and pin down the sheet music in the wind."
+  },
+  {
+    "action": "ask",
+    "scene": "room02a",
+    "query": "Who dealt with the keys when the lights came back, and what was my part?",
+    "expected": "Kofi took care of the keyboard. The speaker supplied pitches on a pitch pipe.",
+    "sources": [
+      "r02a"
+    ],
+    "recent_context": [
+      {
+        "role": "user",
+        "content": "I'm sorting out my choir notes from Accra."
+      },
+      {
+        "role": "assistant",
+        "content": "Was there a particular rehearsal you wanted to remember?"
+      }
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "room02b",
+    "query": "How did Kofi give the singers their pitch while I rescued the music at the outdoor concert?",
+    "expected": "He used his phone to sound the first note.",
+    "sources": [
+      "r02b"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "room02c",
+    "query": "What did I play for the choir's radio audition?",
+    "expected": "There is no account of the speaker playing at a radio audition.",
+    "sources": []
+  },
+  {
+    "action": "add",
+    "key": "r03a",
+    "daysAgo": 116,
+    "role": "user",
+    "text": "I sold my last two wonky blue mugs at the Penang night market to a woman who wanted them for her paintbrushes.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I sold my last two wonky blue mugs at the Penang night market to a woman who wanted them for her paintbrushes."
+  },
+  {
+    "action": "add",
+    "key": "r03b",
+    "daysAgo": 115,
+    "role": "user",
+    "text": "I bought a pair of blue mugs at a studio sale in Ipoh. The potter had put them on the seconds table because the handles turned pink in the kiln.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I bought a pair of blue mugs at a studio sale in Ipoh. The potter had put them on the seconds table because the handles turned pink in the kiln."
+  },
+  {
+    "action": "ask",
+    "scene": "room03a",
+    "query": "What did the night market customer have in mind for my misshapen mugs?",
+    "expected": "She meant to use the mugs as holders for paintbrushes.",
+    "sources": [
+      "r03a"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "room03b",
+    "query": "What was the flaw in the two cups I picked up at the potter's sale?",
+    "expected": "Firing had turned their handles pink.",
+    "sources": [
+      "r03b"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "room03c",
+    "query": "Who did I give the blue mug with the chipped rim to?",
+    "expected": "No gift of a chipped mug appears in the memories, so the recipient is unknown.",
+    "sources": []
+  },
+  {
+    "action": "add",
+    "key": "r04a",
+    "daysAgo": 114,
+    "role": "user",
+    "text": "I was on the finish line at a school regatta in Dunedin, calling out the lane numbers for Bea to write down. A pair of ducks came through before any of the boats.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I was on the finish line at a school regatta in Dunedin, calling out the lane numbers for Bea to write down. A pair of ducks came through before any of the boats."
+  },
+  {
+    "action": "add",
+    "key": "r04b",
+    "daysAgo": 113,
+    "role": "user",
+    "text": "Bea called the starts at the club's novice regatta while I wiped each crew's name off the whiteboard as they left the pontoon.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "Bea called the starts at the club's novice regatta while I wiped each crew's name off the whiteboard as they left the pontoon."
+  },
+  {
+    "action": "ask",
+    "scene": "room04a",
+    "query": "How did Bea and I split the work at the end of the school races?",
+    "expected": "The speaker called the lane numbers and Bea recorded them.",
+    "sources": [
+      "r04a"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "room04b",
+    "query": "What was I doing with the board at the start?",
+    "expected": "The speaker erased each crew's name once the crew left the pontoon.",
+    "sources": [
+      "r04b"
+    ],
+    "recent_context": [
+      {
+        "role": "user",
+        "content": "Bea and I helped at two regattas. I'm trying to get our jobs straight."
+      },
+      {
+        "role": "assistant",
+        "content": "Do you want to start with the novice event at the club?"
+      }
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "room04c",
+    "query": "What colour flag did I wave to restart the race that got called back?",
+    "expected": "No recalled race or restart flag is documented.",
+    "sources": []
+  },
+  {
+    "action": "add",
+    "key": "r05a",
+    "daysAgo": 112,
+    "role": "user",
+    "text": "I took the long way to the bakery in Cork to pick up the wedding cake. I wanted to see which of the lanes had speed bumps before I put it in the car.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I took the long way to the bakery in Cork to pick up the wedding cake. I wanted to see which of the lanes had speed bumps before I put it in the car."
+  },
+  {
+    "action": "add",
+    "key": "r05b",
+    "daysAgo": 111,
+    "role": "user",
+    "text": "Two lads moved their bags off the back seat for me on the bus across Cork. I had a birthday cake in one hand and a washing basket in the other. In the end I sat with the basket upside down between my knees and the cake box balanced on top.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "Two lads moved their bags off the back seat for me on the bus across Cork. I had a birthday cake in one hand and a washing basket in the other. In the end I sat with the basket upside down between my knees and the cake box balanced on top."
+  },
+  {
+    "action": "ask",
+    "scene": "room05a",
+    "query": "Why did I drive around before collecting the wedding order?",
+    "expected": "The speaker was checking the lanes for speed bumps ahead of transporting the cake.",
+    "sources": [
+      "r05a"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "room05b",
+    "query": "Where did I rest the birthday cake on that bus journey?",
+    "expected": "It sat on an upside-down washing basket between the speaker's knees.",
+    "sources": [
+      "r05b"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "room05c",
+    "query": "What did the taxi driver lend me to keep the christening cake level?",
+    "expected": "The speaker has not described a taxi ride with a christening cake or a loan from its driver.",
+    "sources": []
+  },
+  {
+    "action": "add",
+    "key": "r06a",
+    "daysAgo": 110,
+    "role": "user",
+    "text": "I spent my first evening at the stained glass co-op cutting scrap into little diamonds for a porch window. Most of mine came out too narrow, so I made a sun catcher with them instead.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I spent my first evening at the stained glass co-op cutting scrap into little diamonds for a porch window. Most of mine came out too narrow, so I made a sun catcher with them instead."
+  },
+  {
+    "action": "add",
+    "key": "r06b",
+    "daysAgo": 109,
+    "role": "user",
+    "text": "I got the glass diamonds right on the second porch window by tracing round a playing card I'd cut to size.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I got the glass diamonds right on the second porch window by tracing round a playing card I'd cut to size."
+  },
+  {
+    "action": "ask",
+    "scene": "room06a",
+    "query": "Did anything come of the scraps I cut too thin at the co-op?",
+    "expected": "Yes. The speaker made a sun catcher out of the narrow diamonds.",
+    "sources": [
+      "r06a"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "room06b",
+    "query": "How did I get the glass pieces consistent for the second porch panel?",
+    "expected": "The speaker traced a template made from a trimmed playing card.",
+    "sources": [
+      "r06b"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "room06c",
+    "query": "What did I end up charging for the matching transom?",
+    "expected": "There is no record of a matching transom order or its price.",
+    "sources": [],
+    "recent_context": [
+      {
+        "role": "user",
+        "content": "I'm updating my list of stained glass projects. I did two porch windows at the co-op."
+      },
+      {
+        "role": "assistant",
+        "content": "Would it help to go through the pieces one at a time?"
+      }
+    ]
+  },
+  {
+    "action": "add",
+    "key": "r07a",
+    "daysAgo": 108,
+    "role": "user",
+    "text": "I did the Tamil commentary for the first six overs of our office cricket match in Chennai. My cousin took over in English when I went out to bat.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I did the Tamil commentary for the first six overs of our office cricket match in Chennai. My cousin took over in English when I went out to bat."
+  },
+  {
+    "action": "add",
+    "key": "r07b",
+    "daysAgo": 107,
+    "role": "user",
+    "text": "I covered the last six overs of the alumni match in English for the college radio station. My cousin was at the crease and I kept catching myself using his nickname on air.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I covered the last six overs of the alumni match in English for the college radio station. My cousin was at the crease and I kept catching myself using his nickname on air."
+  },
+  {
+    "action": "ask",
+    "scene": "room07a",
+    "query": "At our office cricket game, when did my cousin take the mic?",
+    "expected": "The cousin began the English commentary after the first six overs, when the speaker went out to bat.",
+    "sources": [
+      "r07a"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "room07b",
+    "query": "What habit kept slipping into my college radio coverage of the alumni game?",
+    "expected": "The speaker kept referring to the cousin by his nickname on air.",
+    "sources": [
+      "r07b"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "room07c",
+    "query": "Can you remember the score I read out at tea during the charity cricket broadcast?",
+    "expected": "A charity broadcast and tea score are both missing from the account.",
+    "sources": []
+  },
+  {
+    "action": "add",
+    "key": "r08a",
+    "daysAgo": 106,
+    "role": "user",
+    "text": "The cinema ticket I pulled out of my clean jeans in a Marseille laundrette was still readable, so I put it back in my wallet.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "The cinema ticket I pulled out of my clean jeans in a Marseille laundrette was still readable, so I put it back in my wallet."
+  },
+  {
+    "action": "add",
+    "key": "r08b",
+    "daysAgo": 105,
+    "role": "user",
+    "text": "I found someone's ferry ticket in a dryer at the campsite outside Cassis. I pinned it to the corkboard above the change machine with a spare earring.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I found someone's ferry ticket in a dryer at the campsite outside Cassis. I pinned it to the corkboard above the change machine with a spare earring."
+  },
+  {
+    "action": "ask",
+    "scene": "room08a",
+    "query": "Why did I hang on to the ticket that went through the wash in my jeans?",
+    "expected": "The printing on the cinema ticket was still readable.",
+    "sources": [
+      "r08a"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "room08b",
+    "query": "How did I put up the lost ticket from the campsite laundry?",
+    "expected": "The speaker used an earring to pin the ferry ticket to a corkboard above the change machine.",
+    "sources": [
+      "r08b"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "room08c",
+    "query": "Was it a single or a return on that train ticket I left in the washing machine?",
+    "expected": "The speaker has given no details of a train ticket left in a washer. Neither fare type is established.",
+    "sources": []
+  },
+  {
+    "action": "add",
+    "key": "r09a",
+    "daysAgo": 104,
+    "role": "user",
+    "text": "Nobody else had reached the estuary boardwalk when a spoonbill stepped out from under it. I got a picture before I'd even opened my notebook. Later I copied the time off the photo for the first entry in the bird count.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "Nobody else had reached the estuary boardwalk when a spoonbill stepped out from under it. I got a picture before I'd even opened my notebook. Later I copied the time off the photo for the first entry in the bird count."
+  },
+  {
+    "action": "add",
+    "key": "r09b",
+    "daysAgo": 103,
+    "role": "user",
+    "text": "I wrote down the time as soon as I heard the bittern on the marsh survey. By the time I had my camera out, all I got was a picture of moving reeds.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I wrote down the time as soon as I heard the bittern on the marsh survey. By the time I had my camera out, all I got was a picture of moving reeds."
+  },
+  {
+    "action": "ask",
+    "scene": "room09a",
+    "query": "Where did the time for the first entry at the estuary come from?",
+    "expected": "The speaker copied the timestamp from the spoonbill photograph.",
+    "sources": [
+      "r09a"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "room09b",
+    "query": "Did I get the bittern on camera at the marsh or just hear it?",
+    "expected": "The speaker heard it and recorded the time. Only reeds appeared in the photograph.",
+    "sources": [
+      "r09b"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "room09c",
+    "query": "Do you remember how many herons I tallied at the reservoir count?",
+    "expected": "The memory contains no count of herons at a reservoir.",
+    "sources": []
+  },
+  {
+    "action": "add",
+    "key": "r10a",
+    "daysAgo": 102,
+    "role": "user",
+    "text": "My first job backstage at the puppet theatre in Prague was working the rain. I rolled dried peas around in a biscuit tin as the fox crossed the bridge.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "My first job backstage at the puppet theatre in Prague was working the rain. I rolled dried peas around in a biscuit tin as the fox crossed the bridge."
+  },
+  {
+    "action": "add",
+    "key": "r10b",
+    "daysAgo": 101,
+    "role": "user",
+    "text": "I had to say my last line twice as the fox in the matinee because the rain effect drowned me out on the bridge.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I had to say my last line twice as the fox in the matinee because the rain effect drowned me out on the bridge."
+  },
+  {
+    "action": "ask",
+    "scene": "room10a",
+    "query": "How did I make the sound for that crossing?",
+    "expected": "The speaker rolled dried peas around in a biscuit tin to imitate rain.",
+    "sources": [
+      "r10a"
+    ],
+    "recent_context": [
+      {
+        "role": "user",
+        "content": "What was my first backstage job in Prague?"
+      },
+      {
+        "role": "assistant",
+        "content": "You worked the rain effect for a puppet show with a fox crossing a bridge."
+      }
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "room10b",
+    "query": "Why did I repeat myself when I had the part of the fox?",
+    "expected": "The rain effect was so loud during the bridge scene that the speaker repeated the last line.",
+    "sources": [
+      "r10b"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "room10c",
+    "query": "Who handled the lights the day I filled in as the badger?",
+    "expected": "There is no mention of a performance as the badger or who ran the lights that day.",
+    "sources": []
+  },
+  {
+    "action": "add",
+    "key": "r11a",
+    "daysAgo": 100,
+    "role": "user",
+    "text": "A whole roll of black and white film and I only made one print in the Halifax community darkroom. It's the shot I took of a tugboat coming through the gap between the two halves of the lift bridge.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "A whole roll of black and white film and I only made one print in the Halifax community darkroom. It's the shot I took of a tugboat coming through the gap between the two halves of the lift bridge."
+  },
+  {
+    "action": "add",
+    "key": "r11b",
+    "daysAgo": 99,
+    "role": "user",
+    "text": "At the open day in the Halifax darkroom I showed a visitor how to print her tugboat negative. We cropped out a row of parked cars along the bottom and left the gulls in.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "At the open day in the Halifax darkroom I showed a visitor how to print her tugboat negative. We cropped out a row of parked cars along the bottom and left the gulls in."
+  },
+  {
+    "action": "ask",
+    "scene": "room11a",
+    "query": "Which shot on my monochrome film made it onto paper in the darkroom?",
+    "expected": "It was the tugboat seen between the two halves of the lift bridge.",
+    "sources": [
+      "r11a"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "room11b",
+    "query": "Which bit did we cut out of her picture?",
+    "expected": "They removed the parked cars at the bottom of the image. The gulls stayed in.",
+    "sources": [
+      "r11b"
+    ],
+    "recent_context": [
+      {
+        "role": "user",
+        "content": "Did I help anyone make a print on the darkroom open day?"
+      },
+      {
+        "role": "assistant",
+        "content": "Yes, you helped a visitor print a shot of a tugboat."
+      }
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "room11c",
+    "query": "What exposure did I use for the colour portrait of the harbour pilot?",
+    "expected": "An exposure for a colour picture of the pilot is not given.",
+    "sources": []
+  },
+  {
+    "action": "add",
+    "key": "r12a",
+    "daysAgo": 98,
+    "role": "user",
+    "text": "I sharpened skates at the rink in Tampere on Saturday and took payment in coffee vouchers. Mine all went to the bus driver who'd brought the junior team.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I sharpened skates at the rink in Tampere on Saturday and took payment in coffee vouchers. Mine all went to the bus driver who'd brought the junior team."
+  },
+  {
+    "action": "add",
+    "key": "r12b",
+    "daysAgo": 97,
+    "role": "user",
+    "text": "At the rink on Sunday I swapped two coffee vouchers for new laces and used them on my left skate.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "At the rink on Sunday I swapped two coffee vouchers for new laces and used them on my left skate."
+  },
+  {
+    "action": "ask",
+    "scene": "room12a",
+    "query": "Who got what I earned sharpening skates?",
+    "expected": "The speaker passed all the coffee vouchers to the driver who brought the junior team.",
+    "sources": [
+      "r12a"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "room12b",
+    "query": "How much did the replacement laces cost me at the rink, and which foot needed them?",
+    "expected": "They cost two coffee vouchers and the speaker relaced the left skate.",
+    "sources": [
+      "r12b"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "room12c",
+    "query": "Did I pay cash or use a voucher when I hired a helmet at the rink?",
+    "expected": "The speaker hasn't said anything about hiring a helmet. The payment method is unknown.",
+    "sources": []
+  },
+  {
+    "action": "add",
+    "key": "r13a",
+    "daysAgo": 96,
+    "role": "user",
+    "text": "The visitor from Leeds I lent my drop spindle to at the Borders wool fair brought it back with green yarn still wound round the shaft.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "The visitor from Leeds I lent my drop spindle to at the Borders wool fair brought it back with green yarn still wound round the shaft."
+  },
+  {
+    "action": "add",
+    "key": "r13b",
+    "daysAgo": 95,
+    "role": "user",
+    "text": "I borrowed a drop spindle from the lady at the dye stall when I ran a spinning demo at the county show. I left a little skein of my own indigo yarn in her basket as a thank you.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I borrowed a drop spindle from the lady at the dye stall when I ran a spinning demo at the county show. I left a little skein of my own indigo yarn in her basket as a thank you."
+  },
+  {
+    "action": "ask",
+    "scene": "room13a",
+    "query": "What came back with my spindle at the wool fair?",
+    "expected": "The visitor had left some green yarn wound around the shaft.",
+    "sources": [
+      "r13a"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "room13b",
+    "query": "How did I thank the person whose spinning gear I used for the demonstration?",
+    "expected": "The speaker put a small skein of their own indigo yarn in the dye seller's basket.",
+    "sources": [
+      "r13b"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "room13c",
+    "query": "What's the name of the woodworker who made the spindle I bought after the workshop?",
+    "expected": "The account does not identify a spindle purchase after a workshop or its maker.",
+    "sources": []
+  },
+  {
+    "action": "add",
+    "key": "r14a",
+    "daysAgo": 94,
+    "role": "user",
+    "text": "I walked the western stretch of the Brisbane river path for the council map project, dotting in the drinking fountains in blue on my printout.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I walked the western stretch of the Brisbane river path for the council map project, dotting in the drinking fountains in blue on my printout."
+  },
+  {
+    "action": "add",
+    "key": "r14b",
+    "daysAgo": 93,
+    "role": "user",
+    "text": "I cycled the eastern section of the river path with the revised council map. I rang the map team from under the rail bridge because they'd put the bike repair stand on the wrong bank.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I cycled the eastern section of the river path with the revised council map. I rang the map team from under the rail bridge because they'd put the bike repair stand on the wrong bank."
+  },
+  {
+    "action": "ask",
+    "scene": "room14a",
+    "query": "On the part of the Brisbane path I covered on foot, how did I record water stops?",
+    "expected": "The speaker marked fountains with blue dots on a paper copy of the map.",
+    "sources": [
+      "r14a"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "room14b",
+    "query": "What was wrong with the council map when I checked the river path by bike?",
+    "expected": "The repair stand was shown on the opposite bank of the river.",
+    "sources": [
+      "r14b"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "room14c",
+    "query": "Where did I suggest putting the new kilometre markers?",
+    "expected": "The memories say nothing about a proposal for kilometre markers.",
+    "sources": [],
+    "recent_context": [
+      {
+        "role": "user",
+        "content": "I'm putting together notes on that Brisbane river path map I checked for the council."
+      },
+      {
+        "role": "assistant",
+        "content": "Would you like to split them up by section of the path?"
+      }
+    ]
+  },
+  {
+    "action": "add",
+    "key": "r15a",
+    "daysAgo": 92,
+    "role": "user",
+    "text": "I took a crate of old highlife records to the listening club in Lagos. The sleeve of the first LP was split, so I held it up from underneath while Femi talked about the cover art.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I took a crate of old highlife records to the listening club in Lagos. The sleeve of the first LP was split, so I held it up from underneath while Femi talked about the cover art."
+  },
+  {
+    "action": "add",
+    "key": "r15b",
+    "daysAgo": 91,
+    "role": "user",
+    "text": "The paper sleeve on the highlife record Femi lent me for Sunday lunch kept shedding flakes in the grooves when I put it on. Before I gave it back I dug out a fresh sleeve and slipped the disc into that.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "The paper sleeve on the highlife record Femi lent me for Sunday lunch kept shedding flakes in the grooves when I put it on. Before I gave it back I dug out a fresh sleeve and slipped the disc into that."
+  },
+  {
+    "action": "ask",
+    "scene": "room15a",
+    "query": "Why was I supporting that record cover from below at the club?",
+    "expected": "The sleeve of the first LP had split.",
+    "sources": [
+      "r15a"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "room15b",
+    "query": "What did I change before giving Femi back the record I played over lunch?",
+    "expected": "The speaker replaced the flaking paper sleeve with a fresh one.",
+    "sources": [
+      "r15b"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "room15c",
+    "query": "Which highlife track did Femi and I pick for the club's anniversary dance?",
+    "expected": "No track choice for an anniversary dance has been shared.",
+    "sources": []
+  },
+  {
+    "action": "add",
+    "key": "r16a",
+    "daysAgo": 90,
+    "role": "user",
+    "text": "I took just ten bucks for Dad's folding workbench at our Winnipeg garage sale because one leg wobbled. It was the first thing to go.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I took just ten bucks for Dad's folding workbench at our Winnipeg garage sale because one leg wobbled. It was the first thing to go."
+  },
+  {
+    "action": "add",
+    "key": "r16b",
+    "daysAgo": 89,
+    "role": "user",
+    "text": "At the neighbourhood sale I came home with a folding workbench for Dad. It was already packed into the back of the hatchback when I spotted the little vice tucked under the top.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "At the neighbourhood sale I came home with a folding workbench for Dad. It was already packed into the back of the hatchback when I spotted the little vice tucked under the top."
+  },
+  {
+    "action": "ask",
+    "scene": "room16a",
+    "query": "How much did I get for Dad's old bench and why so little?",
+    "expected": "The speaker took ten dollars because one leg was wobbly.",
+    "sources": [
+      "r16a"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "room16b",
+    "query": "Was there anything extra on the workbench I bought for Dad?",
+    "expected": "Yes, a small vice was tucked underneath the top. The speaker noticed it after loading the car.",
+    "sources": [
+      "r16b"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "room16c",
+    "query": "How much did I spend getting the folding bench delivered from the hardware shop?",
+    "expected": "There is no hardware shop delivery charge in the speaker's account.",
+    "sources": []
+  },
+  {
+    "action": "add",
+    "key": "r17a",
+    "daysAgo": 88,
+    "role": "user",
+    "text": "I waited tables on the upper deck of a dinner boat on the Nile. Every evening I took the empty dessert plates down first so I could bring the mint tea up on the same tray.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I waited tables on the upper deck of a dinner boat on the Nile. Every evening I took the empty dessert plates down first so I could bring the mint tea up on the same tray."
+  },
+  {
+    "action": "add",
+    "key": "r17b",
+    "daysAgo": 87,
+    "role": "user",
+    "text": "I joined a lunch cruise on the Nile with my aunt. We had our mint tea before the pudding arrived because I wanted us up on deck when we went through the lock.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I joined a lunch cruise on the Nile with my aunt. We had our mint tea before the pudding arrived because I wanted us up on deck when we went through the lock."
+  },
+  {
+    "action": "ask",
+    "scene": "room17a",
+    "query": "Which came first on my rounds, clearing the sweets or serving tea?",
+    "expected": "The speaker cleared the dessert plates first and used the tray again to bring up mint tea.",
+    "sources": [
+      "r17a"
+    ],
+    "recent_context": [
+      {
+        "role": "user",
+        "content": "Which deck did I work on when I waited tables on the Nile dinner boat?"
+      },
+      {
+        "role": "assistant",
+        "content": "You waited tables on the upper deck."
+      }
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "room17b",
+    "query": "How come my aunt and I had tea so early on the cruise?",
+    "expected": "The speaker wanted them to be on deck in time to see the boat go through the lock.",
+    "sources": [
+      "r17b"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "room17c",
+    "query": "Where did I seat the tour party that came aboard for breakfast?",
+    "expected": "There is no information about a breakfast party or its seating.",
+    "sources": []
+  },
+  {
+    "action": "add",
+    "key": "r18a",
+    "daysAgo": 86,
+    "role": "user",
+    "text": "My neighbour and I spent three weekends building a brick oven in our Wellington garden. The first flatbread came out with a black edge and the rest were lovely. I slid a tray of plums in as the bricks cooled.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "My neighbour and I spent three weekends building a brick oven in our Wellington garden. The first flatbread came out with a black edge and the rest were lovely. I slid a tray of plums in as the bricks cooled."
+  },
+  {
+    "action": "add",
+    "key": "r18b",
+    "daysAgo": 85,
+    "role": "user",
+    "text": "I helped my neighbour christen his new garden oven with roast plums. After we'd eaten those I rolled out dough for a batch of flatbreads to take to work.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I helped my neighbour christen his new garden oven with roast plums. After we'd eaten those I rolled out dough for a batch of flatbreads to take to work."
+  },
+  {
+    "action": "ask",
+    "scene": "room18a",
+    "query": "What went in our garden oven in Wellington while it was losing heat?",
+    "expected": "The speaker put in a tray of plums after baking the flatbread.",
+    "sources": [
+      "r18a"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "room18b",
+    "query": "At my neighbour's place, had we already eaten the fruit by the time I started rolling dough?",
+    "expected": "Yes, the roast plums came before the speaker rolled the flatbread dough.",
+    "sources": [
+      "r18b"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "room18c",
+    "query": "Can you remind me what temperature I got the oven up to when we tried pizza stones?",
+    "expected": "No temperature from a pizza stone trial is recorded.",
+    "sources": []
+  },
+  {
+    "action": "add",
+    "key": "r19a",
+    "daysAgo": 84,
+    "role": "user",
+    "text": "I lettered the flower stall price board in Nairobi by hand, tracing round a bottle cap for every zero.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I lettered the flower stall price board in Nairobi by hand, tracing round a bottle cap for every zero."
+  },
+  {
+    "action": "add",
+    "key": "r19b",
+    "daysAgo": 83,
+    "role": "user",
+    "text": "I fixed a new price board to the front of the fruit stall at the arcade. I used the long ties off a bundle of carnations because my string kept snapping.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I fixed a new price board to the front of the fruit stall at the arcade. I used the long ties off a bundle of carnations because my string kept snapping."
+  },
+  {
+    "action": "ask",
+    "scene": "room19a",
+    "query": "How come the zeros looked so even on the board I lettered?",
+    "expected": "The speaker traced each zero around a bottle cap.",
+    "sources": [
+      "r19a"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "room19b",
+    "query": "What held it in place in the end?",
+    "expected": "The speaker fastened the board with long ties taken from a bundle of carnations.",
+    "sources": [
+      "r19b"
+    ],
+    "recent_context": [
+      {
+        "role": "user",
+        "content": "I'm trying to remember hanging the new sign at the fruit stall."
+      },
+      {
+        "role": "assistant",
+        "content": "Was that the price board at the arcade?"
+      }
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "room19c",
+    "query": "Whose stencil did I borrow to paint the opening hours on the fish stall?",
+    "expected": "The fish stall lettering job and the owner of any stencil are unknown.",
+    "sources": []
+  },
+  {
+    "action": "add",
+    "key": "r20a",
+    "daysAgo": 82,
+    "role": "user",
+    "text": "I did the sound check for the folk session in a pub in Galway. I moved the fiddle player's chair off a loose floorboard and the thump in the microphone stopped.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I did the sound check for the folk session in a pub in Galway. I moved the fiddle player's chair off a loose floorboard and the thump in the microphone stopped."
+  },
+  {
+    "action": "add",
+    "key": "r20b",
+    "daysAgo": 81,
+    "role": "user",
+    "text": "Two tunes into the parish hall folk session I swapped seats with the accordion player so I could see the caller from behind my fiddle.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "Two tunes into the parish hall folk session I swapped seats with the accordion player so I could see the caller from behind my fiddle."
+  },
+  {
+    "action": "ask",
+    "scene": "room20a",
+    "query": "What solved the thumping noise while I was setting up for the folk session in the pub?",
+    "expected": "Moving the fiddler's chair away from a loose floorboard stopped the sound.",
+    "sources": [
+      "r20a"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "room20b",
+    "query": "Who traded seats with me when I couldn't see the caller?",
+    "expected": "The accordion player swapped chairs with the speaker.",
+    "sources": [
+      "r20b"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "room20c",
+    "query": "Which tune did I open with when I led the session at the hotel?",
+    "expected": "No opening tune is given for a hotel session led by the speaker.",
+    "sources": []
+  },
+  {
+    "action": "add",
+    "key": "r21a",
+    "daysAgo": 80,
+    "role": "user",
+    "text": "I kayaked out from the beach at Hvar before sunrise with a dry bag full of clean towels for the swim guides. I knew which cove to aim for by the yellow door on the boathouse.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I kayaked out from the beach at Hvar before sunrise with a dry bag full of clean towels for the swim guides. I knew which cove to aim for by the yellow door on the boathouse."
+  },
+  {
+    "action": "add",
+    "key": "r21b",
+    "daysAgo": 79,
+    "role": "user",
+    "text": "At dusk I paddled straight past the swim guides' cove on my way to pick up the wet towels. One of them flashed a bike light at me and I turned the kayak round.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "At dusk I paddled straight past the swim guides' cove on my way to pick up the wet towels. One of them flashed a bike light at me and I turned the kayak round."
+  },
+  {
+    "action": "ask",
+    "scene": "room21a",
+    "query": "What landmark did I steer towards on the morning towel delivery by kayak?",
+    "expected": "A yellow boathouse door marked the cove.",
+    "sources": [
+      "r21a"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "room21b",
+    "query": "How did the guides get my attention when I overshot the cove on collection?",
+    "expected": "One of them flashed a bicycle light at the speaker.",
+    "sources": [
+      "r21b"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "room21c",
+    "query": "How many towels did I have to replace after my kayak tipped over?",
+    "expected": "No capsize or resulting loss of towels was reported.",
+    "sources": []
+  },
+  {
+    "action": "add",
+    "key": "r22a",
+    "daysAgo": 78,
+    "role": "user",
+    "text": "I spent a morning in the costume store at a museum in Kyoto, sewing cotton loops onto a set of replica jackets. That way the kids could hang them back up on the low pegs themselves.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I spent a morning in the costume store at a museum in Kyoto, sewing cotton loops onto a set of replica jackets. That way the kids could hang them back up on the low pegs themselves."
+  },
+  {
+    "action": "add",
+    "key": "r22b",
+    "daysAgo": 77,
+    "role": "user",
+    "text": "There were thirty of us on the class visit to the museum and only ten minutes to get everyone into those replica jackets. I handed each pupil a coloured felt square on the way in. They matched it to a jacket lining and everyone got the right size first go.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "There were thirty of us on the class visit to the museum and only ten minutes to get everyone into those replica jackets. I handed each pupil a coloured felt square on the way in. They matched it to a jacket lining and everyone got the right size first go."
+  },
+  {
+    "action": "ask",
+    "scene": "room22a",
+    "query": "Who were the loops I stitched onto those museum clothes meant to help, and how?",
+    "expected": "Children could use the cotton loops to put the jackets back on the low pegs themselves.",
+    "sources": [
+      "r22a"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "room22b",
+    "query": "How did I work out which museum jacket would fit each pupil?",
+    "expected": "The speaker handed out coloured felt squares that matched the linings by size.",
+    "sources": [
+      "r22b"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "room22c",
+    "query": "How long did it take me to mend the torn cuff?",
+    "expected": "There is no account of a torn cuff being repaired or how long that took.",
+    "sources": [],
+    "recent_context": [
+      {
+        "role": "user",
+        "content": "Remember those replica jackets at the museum in Kyoto?"
+      },
+      {
+        "role": "assistant",
+        "content": "Yes, the ones the children tried on. What do you want to know about them?"
+      }
+    ]
+  },
+  {
+    "action": "add",
+    "key": "r23a",
+    "daysAgo": 76,
+    "role": "user",
+    "text": "I practised my school fête coin trick in the lift at work in Colombo because three mirrored walls showed me exactly when the coin peeked through my fingers.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I practised my school fête coin trick in the lift at work in Colombo because three mirrored walls showed me exactly when the coin peeked through my fingers."
+  },
+  {
+    "action": "add",
+    "key": "r23b",
+    "daysAgo": 75,
+    "role": "user",
+    "text": "I took my card trick to the school fête and got a boy in the front row to shuffle. He split the pack so neatly that I asked him to stay up there as my assistant.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I took my card trick to the school fête and got a boy in the front row to shuffle. He split the pack so neatly that I asked him to stay up there as my assistant."
+  },
+  {
+    "action": "ask",
+    "scene": "room23a",
+    "query": "What made the lift a good place for my sleight of hand practice?",
+    "expected": "Mirrors on three sides let the speaker see when the coin became visible between their fingers.",
+    "sources": [
+      "r23a"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "room23b",
+    "query": "Why did I recruit someone from the audience during the card trick at the fête?",
+    "expected": "The boy in the front row handled the pack neatly when asked to shuffle.",
+    "sources": [
+      "r23b"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "room23c",
+    "query": "Did I use silk or cotton scarves for the disappearing knot at the fête?",
+    "expected": "There is no description of a disappearing knot routine or the fabric used.",
+    "sources": []
+  },
+  {
+    "action": "add",
+    "key": "r24a",
+    "daysAgo": 74,
+    "role": "user",
+    "text": "I took the ridge route up Table Mountain with Jules. She carried our flask and I had the stove, so we waited for each other at the saddle to make coffee.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I took the ridge route up Table Mountain with Jules. She carried our flask and I had the stove, so we waited for each other at the saddle to make coffee."
+  },
+  {
+    "action": "add",
+    "key": "r24b",
+    "daysAgo": 73,
+    "role": "user",
+    "text": "Jules was already well ahead of me with the mugs by the time I stopped at the stream on the way down the gorge. I had the coffee flask this time, so I drank out of the lid.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "Jules was already well ahead of me with the mugs by the time I stopped at the stream on the way down the gorge. I had the coffee flask this time, so I drank out of the lid."
+  },
+  {
+    "action": "ask",
+    "scene": "room24a",
+    "query": "Between Jules and me, who had the stove on the climb?",
+    "expected": "The speaker carried the stove on the way up. Jules had the flask.",
+    "sources": [
+      "r24a"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "room24b",
+    "query": "Why was I using a lid as a cup by the stream?",
+    "expected": "Jules had gone ahead with the mugs, so the speaker used the lid of the flask.",
+    "sources": [
+      "r24b"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "room24c",
+    "query": "What snack did Jules and I split on the cable car back down?",
+    "expected": "There is no record of a snack shared on a cable car descent.",
+    "sources": []
+  },
+  {
+    "action": "add",
+    "key": "r25a",
+    "daysAgo": 72,
+    "role": "user",
+    "text": "I stayed late at the animation studio in Buenos Aires to record footsteps for a scene set in the snow. I pressed a bag of cornflour between my palms in front of the mic.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I stayed late at the animation studio in Buenos Aires to record footsteps for a scene set in the snow. I pressed a bag of cornflour between my palms in front of the mic."
+  },
+  {
+    "action": "add",
+    "key": "r25b",
+    "daysAgo": 71,
+    "role": "user",
+    "text": "The director liked the footsteps on sand when I played them at half speed for our studio's beach scene. Pity about the dog barking in the background. I cut that bit out.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "The director liked the footsteps on sand when I played them at half speed for our studio's beach scene. Pity about the dog barking in the background. I cut that bit out."
+  },
+  {
+    "action": "ask",
+    "scene": "room25a",
+    "query": "How did I get that crunch without going outside?",
+    "expected": "The speaker squeezed a bag of cornflour between their hands near the microphone.",
+    "sources": [
+      "r25a"
+    ],
+    "recent_context": [
+      {
+        "role": "user",
+        "content": "Which scene kept me late at the studio in Buenos Aires?"
+      },
+      {
+        "role": "assistant",
+        "content": "You stayed to record the sound of walking on snow."
+      }
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "room25b",
+    "query": "What did I have to edit out of the beach scene audio I played at half speed?",
+    "expected": "A dog barking in the background had to be removed.",
+    "sources": [
+      "r25b"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "room25c",
+    "query": "Where did I record the footsteps for the scene on the gravel drive?",
+    "expected": "There is no source for the recording location of gravel drive footsteps.",
+    "sources": []
+  },
+  {
+    "action": "add",
+    "key": "r26a",
+    "daysAgo": 70,
+    "role": "user",
+    "text": "Two cartons of desk fans were missing from the pallet I checked in at the Rotterdam warehouse. I circled the short count on the delivery slip and got the driver's initials beside it.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "Two cartons of desk fans were missing from the pallet I checked in at the Rotterdam warehouse. I circled the short count on the delivery slip and got the driver's initials beside it."
+  },
+  {
+    "action": "add",
+    "key": "r26b",
+    "daysAgo": 69,
+    "role": "user",
+    "text": "I was driving the van when a shop sent back two cartons of desk fans. The manager broke the seal on one to show me the stands had been packed without screws.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I was driving the van when a shop sent back two cartons of desk fans. The manager broke the seal on one to show me the stands had been packed without screws."
+  },
+  {
+    "action": "ask",
+    "scene": "room26a",
+    "query": "How did I document the shortage when I checked in the fans at the warehouse?",
+    "expected": "The speaker circled the short count on the delivery slip and got the driver's initials.",
+    "sources": [
+      "r26a"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "room26b",
+    "query": "What was missing from that box?",
+    "expected": "The screws for the fan stands were missing.",
+    "sources": [
+      "r26b"
+    ],
+    "recent_context": [
+      {
+        "role": "user",
+        "content": "How many cartons of desk fans came back when I had the van?"
+      },
+      {
+        "role": "assistant",
+        "content": "The shop returned two. The manager opened one to show you the problem."
+      }
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "room26c",
+    "query": "How much of a discount did I negotiate on the fans with cracked grilles?",
+    "expected": "No discount for damaged grilles has been discussed.",
+    "sources": []
+  },
+  {
+    "action": "add",
+    "key": "r27a",
+    "daysAgo": 68,
+    "role": "user",
+    "text": "I made fraction strips out of old calendars for maths club in Dhaka. February got a page to itself and I had the group fold it into four equal weeks.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I made fraction strips out of old calendars for maths club in Dhaka. February got a page to itself and I had the group fold it into four equal weeks."
+  },
+  {
+    "action": "add",
+    "key": "r27b",
+    "daysAgo": 67,
+    "role": "user",
+    "text": "I went through a leap year calendar at maths club with the older group. We used the extra day in February to work out which birthdays would move forward two weekdays that year.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I went through a leap year calendar at maths club with the older group. We used the extra day in February to work out which birthdays would move forward two weekdays that year."
+  },
+  {
+    "action": "ask",
+    "scene": "room27a",
+    "query": "Which month did I use for teaching quarters at maths club and what did the group do with it?",
+    "expected": "The speaker used February, which the group folded into four equal weeks.",
+    "sources": [
+      "r27a"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "room27b",
+    "query": "What were the older learners figuring out with the leap year example?",
+    "expected": "They worked out which birthdays would shift forward by two days of the week.",
+    "sources": [
+      "r27b"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "room27c",
+    "query": "How many pupils entered the calendar puzzle I set for the district maths contest?",
+    "expected": "No district competition entry count is available.",
+    "sources": []
+  },
+  {
+    "action": "add",
+    "key": "r28a",
+    "daysAgo": 66,
+    "role": "user",
+    "text": "I lost both labels at the Harare seed swap but I could still pick out my chilli trays by the star pattern I'd punched for drainage.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I lost both labels at the Harare seed swap but I could still pick out my chilli trays by the star pattern I'd punched for drainage."
+  },
+  {
+    "action": "add",
+    "key": "r28b",
+    "daysAgo": 65,
+    "role": "user",
+    "text": "I took two trays of tomatoes home from the Harare seed swap. The labels were fine but I had to ask the organiser which grower used those cut-down milk cartons so I could give them back.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I took two trays of tomatoes home from the Harare seed swap. The labels were fine but I had to ask the organiser which grower used those cut-down milk cartons so I could give them back."
+  },
+  {
+    "action": "ask",
+    "scene": "room28a",
+    "query": "How could I pick out my pepper trays after the tags went missing at the seed swap?",
+    "expected": "The speaker recognised the star pattern of the drainage holes.",
+    "sources": [
+      "r28a"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "room28b",
+    "query": "What did I want to find out from the seed swap organiser about the tomatoes?",
+    "expected": "The speaker needed to identify the grower who used cut-down milk cartons so the containers could be returned.",
+    "sources": [
+      "r28b"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "room28c",
+    "query": "How many aubergine plants did I trade for the chilli seeds?",
+    "expected": "The speaker did not describe a trade of aubergine plants for chilli seeds.",
+    "sources": []
+  },
+  {
+    "action": "add",
+    "key": "r29a",
+    "daysAgo": 64,
+    "role": "user",
+    "text": "I carried a paper carp in the lantern parade in Taipei. I tied two coins inside its tail to keep it from flipping over in the breeze.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I carried a paper carp in the lantern parade in Taipei. I tied two coins inside its tail to keep it from flipping over in the breeze."
+  },
+  {
+    "action": "add",
+    "key": "r29b",
+    "daysAgo": 63,
+    "role": "user",
+    "text": "I watched the lantern parade from above my uncle's shop this year. I lowered a spool of thread on a string to a woman whose paper carp had lost a fin.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I watched the lantern parade from above my uncle's shop this year. I lowered a spool of thread on a string to a woman whose paper carp had lost a fin."
+  },
+  {
+    "action": "ask",
+    "scene": "room29a",
+    "query": "What kept the fish I carried in the parade from turning upside down?",
+    "expected": "The speaker tied a couple of coins inside its tail as ballast.",
+    "sources": [
+      "r29a"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "room29b",
+    "query": "How did I help the woman with the damaged lantern from my spot above the street?",
+    "expected": "The speaker lowered a spool of thread on a string from above the shop.",
+    "sources": [
+      "r29b"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "room29c",
+    "query": "Who did I get to repaint the scales after the rain?",
+    "expected": "No rain damage or repainting of the scales is described.",
+    "sources": [],
+    "recent_context": [
+      {
+        "role": "user",
+        "content": "I want to write about the lantern parade I walked in. Which animal was my lantern?"
+      },
+      {
+        "role": "assistant",
+        "content": "You carried a paper carp."
+      }
+    ]
+  },
+  {
+    "action": "add",
+    "key": "r30a",
+    "daysAgo": 62,
+    "role": "user",
+    "text": "I finally got on the high score list on the pinball machine at the bowling alley. The alley cat had been sitting on my bag the entire time and it seemed only fair to give her some credit. I put her initials up instead of mine.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I finally got on the high score list on the pinball machine at the bowling alley. The alley cat had been sitting on my bag the entire time and it seemed only fair to give her some credit. I put her initials up instead of mine."
+  },
+  {
+    "action": "add",
+    "key": "r30b",
+    "daysAgo": 61,
+    "role": "user",
+    "text": "I spent a lunch break fixing the score display on the pinball machine in our staff room. I reseated a loose plug and the thousands digit came back.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I spent a lunch break fixing the score display on the pinball machine in our staff room. I reseated a loose plug and the thousands digit came back."
+  },
+  {
+    "action": "ask",
+    "scene": "room30a",
+    "query": "Whose initials did I put on the pinball leaderboard at the lanes, and why?",
+    "expected": "The speaker used the alley cat's initials because she had been sitting on the speaker's bag.",
+    "sources": [
+      "r30a"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "room30b",
+    "query": "Which part of the score was missing on the pinball machine I repaired at work?",
+    "expected": "It was the thousands digit that returned after the speaker reseated a plug.",
+    "sources": [
+      "r30b"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "room30c",
+    "query": "How many free games did I win in the pinball league final?",
+    "expected": "The speaker gave no league final result or free game total.",
+    "sources": []
+  },
+  {
+    "action": "add",
+    "key": "r31a",
+    "daysAgo": 60,
+    "role": "user",
+    "text": "The goat I led round the junior ring at the Vermont fair stopped dead beside the judges' table. I borrowed a handful of oats from the next entrant to get her moving again.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "The goat I led round the junior ring at the Vermont fair stopped dead beside the judges' table. I borrowed a handful of oats from the next entrant to get her moving again."
+  },
+  {
+    "action": "add",
+    "key": "r31b",
+    "daysAgo": 59,
+    "role": "user",
+    "text": "While I was giving out rosettes in the senior ring I held a young handler's goat so he could fetch the number he'd left in the barn.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "While I was giving out rosettes in the senior ring I held a young handler's goat so he could fetch the number he'd left in the barn."
+  },
+  {
+    "action": "ask",
+    "scene": "room31a",
+    "query": "How did I get her going again, and who helped?",
+    "expected": "The speaker coaxed the goat along with oats borrowed from the next entrant.",
+    "sources": [
+      "r31a"
+    ],
+    "recent_context": [
+      {
+        "role": "user",
+        "content": "I remember getting stuck by the judges' table at the fair in Vermont."
+      },
+      {
+        "role": "assistant",
+        "content": "Was that when your goat stopped in the junior ring?"
+      }
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "room31b",
+    "query": "Why did the young handler need me to hold his goat in the senior ring?",
+    "expected": "He'd left his number at the barn and needed someone to mind the goat while he fetched it.",
+    "sources": [
+      "r31b"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "room31c",
+    "query": "What prize did I get for the goat cheese I entered in the dairy tent?",
+    "expected": "No dairy tent entry or cheese prize is established.",
+    "sources": []
+  },
+  {
+    "action": "add",
+    "key": "r32a",
+    "daysAgo": 58,
+    "role": "user",
+    "text": "On the first morning of the translators' conference in Amman I handed out badges at the Arabic desk. A delegate taught me to slide a folded map behind each badge so the name would face forwards.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "On the first morning of the translators' conference in Amman I handed out badges at the Arabic desk. A delegate taught me to slide a folded map behind each badge so the name would face forwards."
+  },
+  {
+    "action": "add",
+    "key": "r32b",
+    "daysAgo": 57,
+    "role": "user",
+    "text": "On the last day in Amman I returned my conference badge at the Arabic desk but kept the cord with the little brass key for my book exchange locker.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "On the last day in Amman I returned my conference badge at the Arabic desk but kept the cord with the little brass key for my book exchange locker."
+  },
+  {
+    "action": "ask",
+    "scene": "room32a",
+    "query": "Whose idea was the folded map trick at registration and what was it for?",
+    "expected": "A delegate suggested putting a map behind each badge to keep the name facing forward.",
+    "sources": [
+      "r32a"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "room32b",
+    "query": "Why did I keep part of my conference pass when I handed it back in Amman?",
+    "expected": "The cord held a little brass key for the speaker's book exchange locker.",
+    "sources": [
+      "r32b"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "room32c",
+    "query": "Was there a fee for the replacement badge I ordered after the conference dinner?",
+    "expected": "The speaker hasn't described ordering a replacement badge or paying a fee.",
+    "sources": []
+  },
+  {
+    "action": "add",
+    "key": "r33a",
+    "daysAgo": 56,
+    "role": "user",
+    "text": "I made guava jelly for the Saturday stall in Bridgetown. I set the jars on yesterday's cricket pages to catch the drips and ended up with the scores stuck to the bottoms.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I made guava jelly for the Saturday stall in Bridgetown. I set the jars on yesterday's cricket pages to catch the drips and ended up with the scores stuck to the bottoms."
+  },
+  {
+    "action": "add",
+    "key": "r33b",
+    "daysAgo": 55,
+    "role": "user",
+    "text": "The jars of guava jelly were clunking together in my bag so I went back to the bus stand stall in Bridgetown and asked the seller to wrap each one in newspaper.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "The jars of guava jelly were clunking together in my bag so I went back to the bus stand stall in Bridgetown and asked the seller to wrap each one in newspaper."
+  },
+  {
+    "action": "ask",
+    "scene": "room33a",
+    "query": "How did the cricket results end up on the jars I filled?",
+    "expected": "The speaker stood the jars on the newspaper's cricket pages to catch drips and the scores stuck to the bases.",
+    "sources": [
+      "r33a"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "room33b",
+    "query": "Why did I ask for each jar to be wrapped on its own at the bus stand?",
+    "expected": "They were knocking against each other in the speaker's bag.",
+    "sources": [
+      "r33b"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "room33c",
+    "query": "What size jar of guava jelly did I post to my sister for Christmas?",
+    "expected": "There is no account of a Christmas parcel of jelly or the jar size.",
+    "sources": []
+  },
+  {
+    "action": "add",
+    "key": "r34a",
+    "daysAgo": 54,
+    "role": "user",
+    "text": "I missed the first round of the Madrid chess open when my train got stuck outside Zaragoza. By the time I reached the hall my clubmate had about a minute left on his clock. I got to see him finish the game with a knight fork.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I missed the first round of the Madrid chess open when my train got stuck outside Zaragoza. By the time I reached the hall my clubmate had about a minute left on his clock. I got to see him finish the game with a knight fork."
+  },
+  {
+    "action": "add",
+    "key": "r34b",
+    "daysAgo": 53,
+    "role": "user",
+    "text": "I booked us seats with a table for the train home from the Madrid chess open. We spent most of the ride hunched over my travel set looking for a way out of the rook ending I'd lost.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I booked us seats with a table for the train home from the Madrid chess open. We spent most of the ride hunched over my travel set looking for a way out of the rook ending I'd lost."
+  },
+  {
+    "action": "ask",
+    "scene": "room34a",
+    "query": "How much of the chess open did the train delay cost me, and what did I catch when I arrived?",
+    "expected": "The speaker missed the first round and arrived in time to see a clubmate finish with a knight fork.",
+    "sources": [
+      "r34a"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "room34b",
+    "query": "What did we end up analysing at that table?",
+    "expected": "They used the travel set to look for a way out of a rook ending the speaker had lost.",
+    "sources": [
+      "r34b"
+    ],
+    "recent_context": [
+      {
+        "role": "user",
+        "content": "Did I manage to book seats with a table on the train home from the Madrid chess open?"
+      },
+      {
+        "role": "assistant",
+        "content": "Yes, you got a table for the return journey."
+      }
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "room34c",
+    "query": "Which opening did I use when I played the stationmaster during the delay?",
+    "expected": "There is no record of playing the stationmaster or of a choice of opening.",
+    "sources": []
+  },
+  {
+    "action": "add",
+    "key": "r35a",
+    "daysAgo": 52,
+    "role": "user",
+    "text": "I sorted a box of postcards for the local history room in Valparaíso. Where the postmark had faded I put the card in order by the date the sender had written beside the greeting.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I sorted a box of postcards for the local history room in Valparaíso. Where the postmark had faded I put the card in order by the date the sender had written beside the greeting."
+  },
+  {
+    "action": "add",
+    "key": "r35b",
+    "daysAgo": 51,
+    "role": "user",
+    "text": "I put a dozen postcards in the history room display in order of how many cranes you could see on the waterfront, starting with an empty quay.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I put a dozen postcards in the history room display in order of how many cranes you could see on the waterfront, starting with an empty quay."
+  },
+  {
+    "action": "ask",
+    "scene": "room35a",
+    "query": "When the stamp marks were too faint, how did I date the cards for the collection?",
+    "expected": "The speaker used the handwritten date beside the sender's greeting.",
+    "sources": [
+      "r35a"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "room35b",
+    "query": "What determined the order of the dozen postcards I put on show?",
+    "expected": "The number of waterfront cranes in each view set the order, beginning with an empty quay.",
+    "sources": [
+      "r35b"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "room35c",
+    "query": "Which of the postcards did I choose for the cover of the history room's calendar?",
+    "expected": "The account gives no calendar cover selection.",
+    "sources": []
+  },
+  {
+    "action": "add",
+    "key": "r36a",
+    "daysAgo": 50,
+    "role": "user",
+    "text": "I kept the chipped moon tile till last when I laid the underpass mosaic in Lisbon. The missing corner left just enough room for a bolt.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I kept the chipped moon tile till last when I laid the underpass mosaic in Lisbon. The missing corner left just enough room for a bolt."
+  },
+  {
+    "action": "add",
+    "key": "r36b",
+    "daysAgo": 49,
+    "role": "user",
+    "text": "I helped take down a section of the underpass mosaic when the council widened the steps. I numbered the moon tiles on the back in soft pencil as they came off.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I helped take down a section of the underpass mosaic when the council widened the steps. I numbered the moon tiles on the back in soft pencil as they came off."
+  },
+  {
+    "action": "ask",
+    "scene": "room36a",
+    "query": "Why did I save a damaged piece for the end of the moon design?",
+    "expected": "The chip left room for a bolt in the final gap.",
+    "sources": [
+      "r36a"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "room36b",
+    "query": "How did I keep track of where the mosaic pieces went during the work on the steps?",
+    "expected": "The speaker numbered the backs of the moon tiles in soft pencil during removal.",
+    "sources": [
+      "r36b"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "room36c",
+    "query": "What shade of grout did I choose when we added the stars in the underpass?",
+    "expected": "The memory provides no grout colour for an addition of stars.",
+    "sources": []
+  },
+  {
+    "action": "add",
+    "key": "r37a",
+    "daysAgo": 48,
+    "role": "user",
+    "text": "I called the figures at a barn dance near Perth. Half the hall went left when I said right, so I started pointing people towards the supper table or the band instead.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I called the figures at a barn dance near Perth. Half the hall went left when I said right, so I started pointing people towards the supper table or the band instead."
+  },
+  {
+    "action": "add",
+    "key": "r37b",
+    "daysAgo": 47,
+    "role": "user",
+    "text": "When the caller lost her voice at the next barn dance I passed her my whistle from the front set so she could signal the changes.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "When the caller lost her voice at the next barn dance I passed her my whistle from the front set so she could signal the changes."
+  },
+  {
+    "action": "ask",
+    "scene": "room37a",
+    "query": "How did I make the directions clearer when I was calling the dance?",
+    "expected": "The speaker referred to the supper table and the band to mark directions in the hall.",
+    "sources": [
+      "r37a"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "room37b",
+    "query": "From the front set, how did I help the dance caller carry on?",
+    "expected": "The speaker lent her a whistle to signal changes when she lost her voice.",
+    "sources": [
+      "r37b"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "room37c",
+    "query": "What was the name of the last dance on my programme?",
+    "expected": "The final dance on the programme is unspecified.",
+    "sources": [],
+    "recent_context": [
+      {
+        "role": "user",
+        "content": "Where was it I called the figures at that barn dance?"
+      },
+      {
+        "role": "assistant",
+        "content": "It was near Perth."
+      }
+    ]
+  },
+  {
+    "action": "add",
+    "key": "r38a",
+    "daysAgo": 46,
+    "role": "user",
+    "text": "At the print shop in Toronto I caught a typo on a stack of takeaway menus just before we folded them. I had to run the whole lot through again to put the missing zero back on the family meal price.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "At the print shop in Toronto I caught a typo on a stack of takeaway menus just before we folded them. I had to run the whole lot through again to put the missing zero back on the family meal price."
+  },
+  {
+    "action": "add",
+    "key": "r38b",
+    "daysAgo": 45,
+    "role": "user",
+    "text": "I picked up the folded menus for our takeaway on my way into work and spent the lull before lunch crossing out the old closing time with a black pen.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I picked up the folded menus for our takeaway on my way into work and spent the lull before lunch crossing out the old closing time with a black pen."
+  },
+  {
+    "action": "ask",
+    "scene": "room38a",
+    "query": "What made me rerun the menus before folding?",
+    "expected": "The price of the family meal was missing a zero.",
+    "sources": [
+      "r38a"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "room38b",
+    "query": "On the takeaway menus I collected, did I fix the hours by hand or have them printed again?",
+    "expected": "The speaker crossed out the old closing time by hand with a black pen.",
+    "sources": [
+      "r38b"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "room38c",
+    "query": "How many menus did I leave at the hotel reception for visitors?",
+    "expected": "There is no count for a delivery of menus to a hotel.",
+    "sources": []
+  },
+  {
+    "action": "add",
+    "key": "r39a",
+    "daysAgo": 44,
+    "role": "user",
+    "text": "I did the morning handover at the observatory in Sutherland and left a sketch of where the dome was sticking. I drew it on the back of an empty tea carton because the logbook was full.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I did the morning handover at the observatory in Sutherland and left a sketch of where the dome was sticking. I drew it on the back of an empty tea carton because the logbook was full."
+  },
+  {
+    "action": "add",
+    "key": "r39b",
+    "daysAgo": 43,
+    "role": "user",
+    "text": "I took over the evening shift at the observatory with a fresh logbook under my arm. I taped the engineer's diagram of the dome drive inside the front cover so we could find the reset switch under the dim red lights.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I took over the evening shift at the observatory with a fresh logbook under my arm. I taped the engineer's diagram of the dome drive inside the front cover so we could find the reset switch under the dim red lights."
+  },
+  {
+    "action": "ask",
+    "scene": "room39a",
+    "query": "What did I use in place of the full logbook to show the fault at handover?",
+    "expected": "The speaker sketched the sticking point on the back of an empty tea carton.",
+    "sources": [
+      "r39a"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "room39b",
+    "query": "Whose drawing did I put in the new observatory logbook, and what were we trying to locate?",
+    "expected": "The speaker taped in the engineer's dome drive diagram to help locate the reset switch.",
+    "sources": [
+      "r39b"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "room39c",
+    "query": "Which part did I order for the dome after the power cut?",
+    "expected": "There is no record of ordering a replacement part after a power cut.",
+    "sources": []
+  },
+  {
+    "action": "add",
+    "key": "r40a",
+    "daysAgo": 42,
+    "role": "user",
+    "text": "A whole takeaway bowl of bottle tops came out of one storm drain in Seoul. I fished them out with kitchen tongs on a street cleanup and the rest of the team hadn't even finished our block by then.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "A whole takeaway bowl of bottle tops came out of one storm drain in Seoul. I fished them out with kitchen tongs on a street cleanup and the rest of the team hadn't even finished our block by then."
+  },
+  {
+    "action": "add",
+    "key": "r40b",
+    "daysAgo": 41,
+    "role": "user",
+    "text": "I ran the sorting table at our next cleanup. I put a pair of kitchen tongs on each end so people could lift the metal caps out of the pile of plastic ones.",
+    "kind": "episode",
+    "subject": "Speaker",
+    "predicate": "shared_experience",
+    "object": "I ran the sorting table at our next cleanup. I put a pair of kitchen tongs on each end so people could lift the metal caps out of the pile of plastic ones."
+  },
+  {
+    "action": "ask",
+    "scene": "room40a",
+    "query": "How much did I get out of there, and what did I use?",
+    "expected": "The speaker collected a takeaway bowlful of bottle tops using kitchen tongs.",
+    "sources": [
+      "r40a"
+    ],
+    "recent_context": [
+      {
+        "role": "user",
+        "content": "I'm writing up the street cleanup in Seoul for our group."
+      },
+      {
+        "role": "assistant",
+        "content": "Do you want to start with the storm drain you worked on?"
+      }
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "room40b",
+    "query": "Why did I put utensils at both ends of the sorting table?",
+    "expected": "People could use the tongs to separate metal caps from plastic ones.",
+    "sources": [
+      "r40b"
+    ]
+  },
+  {
+    "action": "ask",
+    "scene": "room40c",
+    "query": "What did the recycling centre pay me for the bottle tops I took in?",
+    "expected": "The speaker shared no account of taking caps to a recycling centre for payment.",
+    "sources": []
+  }
+]

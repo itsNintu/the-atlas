@@ -1,0 +1,15 @@
+{
+  "$schema": "https://paradev.com/schemas/marketplace/1.0.0.json",
+  "name": "the-atlas",
+  "description": "Explicit, source-linked memory review in a paired chat.",
+  "owner": { "name": "The Atlas maintainers" },
+  "plugins": [
+    {
+      "name": "atlas-memory-review",
+      "description": "Check remembered facts and sources using separately authorized Atlas tools.",
+      "category": "Productivity",
+      "source": "./plugins/paradev",
+      "version": "1.1.0"
+    }
+  ]
+}

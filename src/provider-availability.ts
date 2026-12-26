@@ -1,12 +1,20 @@
 import { randomUUID } from 'node:crypto';
-import { setting } from './config.ts';
+import { jevAPIKey, jevModel, jevURL, nativeConfiguration, setting } from './config.ts';
 import { ApiError } from './errors.ts';
 import type { Store } from './store.ts';
+import type { SignInStatus } from './native-luna.ts';
 
 export const DEFAULT_PROVIDER_HOLD_MS = 300_000;
 export const MAX_PROVIDER_HOLD_MS = 31 * 86_400_000;
 const JEV_PROBE_LEASE_MS = 60_000;
 type Provider = 'luna' | 'jev';
+
+// A transport may fail or hang during cancellation. Preserve the original
+// status and whitelisted headers. No upstream body or cleanup exception
+// belongs in a worker receipt.
+export function discardProviderBody(body?: {cancel():Promise<unknown>} | null) {
+  try { void body?.cancel().catch(()=>{}); } catch {}
+}
 
 function duration(value: string | null): number | undefined {
   if (!value) return undefined;
@@ -89,6 +97,15 @@ export function lunaClaimState(store: Store, at: number) {
   if ((hold.probe_token && hold.probe_until > at) || hold.hold_until > at) return { blocked: true, probe: false };
   return { blocked: false, probe: true };
 }
+// An older job may still be waiting for admission or renewal when a
+// different request hits capacity. At expiry, only the scheduler's
+// designated probe may send. Other jobs can rejoin the ordinary queue.
+export function lunaRetryAt(store: Store, token: string, at = Date.now()): number | undefined {
+  const hold=store.one("SELECT hold_until,probe_token,probe_until FROM memory_provider_holds WHERE provider='luna'");
+  if (!hold) return;
+  if (hold.hold_until>at) return hold.hold_until;
+  if (hold.probe_token!==token || hold.probe_until<=at) return at;
+}
 export function startLunaProbe(store: Store, token: string, at: number, leaseMs: number) {
   store.run("UPDATE memory_provider_holds SET probe_token=?,probe_until=?,updated_at=? WHERE provider='luna'", token, at + Math.max(1000, leaseMs), new Date(at).toISOString());
 }
@@ -113,12 +130,12 @@ export function beginJevRequest(store: Store, at = Date.now()) {
   });
 }
 
-export function providerDiagnostics(store: Store, at = Date.now()) {
+export function providerDiagnostics(store: Store, at = Date.now(),signIn?:SignInStatus) {
   const native = setting('NATIVE_WORKER') === 'true';
   const one = (provider: Provider, configured: boolean) => {
-    if (!configured) return { configured, state: 'not_configured', reason: null, upstream_status: null, upstream_category: null, next_probe_at: null, probe_due: false };
+    // A configuration change cannot release a persisted provider hold.
     const hold = store.one('SELECT * FROM memory_provider_holds WHERE provider=?', provider);
-    if (!hold) return { configured, state: 'available', reason: null, upstream_status: null, upstream_category: null, next_probe_at: null, probe_due: false };
+    if (!hold) return { configured, state: configured ? 'available' : 'not_configured', reason: null, upstream_status: null, upstream_category: null, next_probe_at: null, probe_due: false };
     const probing = !!hold.probe_token && hold.probe_until > at;
     const nextProbe = probing ? hold.probe_until : hold.hold_until;
     return {
@@ -128,7 +145,7 @@ export function providerDiagnostics(store: Store, at = Date.now()) {
     };
   };
   return {
-    luna: one('luna', native),
-    jev: one('jev', native && !!setting('JEV_API_KEY')),
+    luna: one('luna', native && signIn?.ready !== false && nativeConfiguration().configured),
+    jev: one('jev', native && !signIn?.jevConflict && !!jevAPIKey() && !!jevURL() && !!jevModel()),
   };
 }

@@ -72,6 +72,7 @@ test("clean slate physically purges all derived projections, preserves custody, 
     f.store.run("INSERT INTO memory_reconciliations VALUES (?,?,?,?,?)", old1.receipt.job_id, old1.source.id, first, "{}", now());
     f.store.run("INSERT INTO memory_changes VALUES (?,?,?,?,?,?,?)", id("change"), old1.source.id, first, null, "conflict", at, now());
     const change = f.store.one("SELECT id FROM memory_changes WHERE target_id=?", first);
+    f.store.run("INSERT INTO memory_episode_change_jobs VALUES (?,?)",change.id,old1.receipt.job_id);
     f.store.run("INSERT INTO memory_change_invalidations VALUES (?,?,?,?,?,?)", change.id, old1.receipt.job_id, actor.id, "old_repair", "old-proof", now());
     f.store.run("INSERT INTO memory_recalls VALUES (?,?,?,?,?,?)", "recall_old", actor.id, "builder", "shared-old-thread", JSON.stringify([first]), now());
     f.store.run("INSERT INTO memory_feedback VALUES (?,?,?,?)", "recall_old", old1.source.id, JSON.stringify([first]), now());
@@ -85,6 +86,10 @@ test("clean slate physically purges all derived projections, preserves custody, 
 
     const review = memory.reviewAdmission(actor, "builder", old1.receipt.job_id, first, 1, "session_local_owner_correction");
     expect(review.demoted).toBe(true);
+    // Exercise the new receipt tables too. A review must preserve historical
+    // custody, including descendants. Reset alone physically purges this set.
+    f.store.run("INSERT INTO memory_delivery_links VALUES(?,?,?,?,?)","recall_old",second,actor.id,"business:alex",null);
+    f.store.run("INSERT INTO memory_reply_receipts VALUES(?,?)",old2.source.id,"recall_old");
     const reprocess = memory.reprocess(actor, "builder", old1.receipt.job_id, 1, "old_reprocess");
     expect(reprocess.status).toBe("queued");
     const nonterminalMemoryBefore = f.store.one("SELECT COUNT(*) AS n FROM memory_jobs WHERE status IN ('queued','running','retry')").n;
@@ -92,12 +97,16 @@ test("clean slate physically purges all derived projections, preserves custody, 
     expect(f.store.one("SELECT COUNT(*) n FROM memories").n).toBe(2);
     expect(f.store.one("SELECT COUNT(*) n FROM memory_search").n).toBe(2);
     expect(f.store.one("SELECT COUNT(*) n FROM facts").n).toBe(1);
+    f.store.run("INSERT INTO memory_preference_sources SELECT event_pk,NULL FROM memory_supports LIMIT 1");
+    f.store.run("INSERT INTO memory_request_exclusions SELECT event_pk FROM memory_supports LIMIT 1");
+    f.store.run("INSERT INTO memory_request_witnesses SELECT memory_id,event_pk,NULL FROM memory_supports LIMIT 1");
+    f.store.run("INSERT INTO memory_view_exclusions SELECT memory_id,event_pk,'retention',? FROM memory_supports LIMIT 1",now());
     for (const table of DERIVED_PURGE_TABLES)
       expect(f.store.one(`SELECT COUNT(*) AS n FROM "${table}"`).n, table).toBeGreaterThan(0);
 
     const preservedTables = [
       "workspaces", "principals", "credentials", "projects", "spaces", "grants", "sources", "revisions",
-      "idempotency", "audit", "memory_bindings", "memory_grants", "memory_events", "memory_roots", "memory_heads",
+      "idempotency", "audit", "memory_bindings", "memory_grants", "memory_events", "memory_roots", "memory_source_references", "memory_heads",
       "memory_reprocess_requests", "memory_reconsider_requests", "memory_curation_metrics",
     ];
     const snapshots = Object.fromEntries(preservedTables.map(table => [table, f.store.all(`SELECT * FROM "${table}" ORDER BY rowid`)]));

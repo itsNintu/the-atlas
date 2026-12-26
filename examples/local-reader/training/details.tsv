@@ -1,0 +1,1982 @@
+# Synthetic episode passages and questions. Each group starts a numbered list of text fragments.
+# Q rows have a question, answer span (or -), first passage, then alternatives. Numbers join fragments in order.
+
+@	detail-fruit-swap
+1	I took a dented colander of blood oranges to our neighborhood produce swap.
+2	The cloth on my swap table had a long snag right down the middle.
+3	Rosa handed me the very last jar of plum jam she had, still sticky under the lid.
+4	I walked over to our neighborhood produce swap with my old shopping cart.
+5	I took fruit to our neighborhood produce swap in a dented colander from home.
+6	The cloth on my swap table was canary yellow, with a snag right down the middle.
+7	I tucked the recipe cards away for the long walk home along the canal.
+8	My table at the swap wobbled until I wedged a folded flyer under one leg.
+9	I tucked the recipe cards inside my hat for the walk home.
+10	I got the last jar of plum jam, still sticky under the lid despite a good wipe.
+11	The jam stall had a pile of recipe cards for people to take home.
+12	I read the recipe cards on the walk home and missed my turning.
+Q	Which fruit did I bring to the neighborhood produce swap?	blood oranges	1 2 3	4 2 3	5 2 3
+Q	What color was the cloth on my table at the produce swap?	canary yellow	1 6 3 7	1 8 3 7	1 2 3 7
+Q	Who gave me the last jar of plum jam at the produce swap?	Rosa	1 6 3 9	1 6 10 9	1 6 11 9
+Q	Where did I tuck the recipe cards for the walk home from the produce swap?	inside my hat	5 8 3 9	5 8 3 12	5 8 3 7
+
+@	detail-porch-radio
+1	I spent Sunday trying to get the old porch radio working again.
+2	I got the screws out of the case without stripping any of the little heads.
+3	My neighbor lent me a pair of long pliers to reach inside the radio.
+4	The first thing I heard came through perfectly clear for once.
+5	I spent hours trying to get the old porch radio working again.
+6	I finally got around to working on the radio that lives on our porch.
+7	I got six screws out of the case without stripping any of the heads.
+8	My neighbor lent me a tool to reach all the way inside the radio.
+9	I kept the screws from the case in a lid off a pickle jar.
+10	My neighbor came over to look at the loose wire and stayed for coffee.
+11	The first thing I heard on the radio was a shipping forecast, perfectly clear for once.
+12	I could turn the volume up again without that horrible crackling noise.
+Q	Which day of the week did I spend fixing the porch radio?	Sunday	1 2 3 4	5 2 3 4	6 2 3 4
+Q	How many screws did I take out of the radio case?	six	1 7 8 4	1 9 8 4	1 2 8 4
+Q	What tool did I borrow from my neighbor to reach inside the porch radio?	long pliers	6 3	6 10	6 8
+Q	What was playing when I first got the porch radio to make a sound?	a shipping forecast	5 11	5 12	5 4
+
+@	detail-dance-shoes
+1	I wore my old suede shoes to my first ever swing class at the union hall down the street.
+2	Two teachers were over by the piano working on a turn between songs.
+3	I kept landing on my partner's left foot and saying sorry under my breath.
+4	I marked my place on the floor during the break so I could find it again.
+5	I went to my first swing class at the union hall with a change of shoes.
+6	I wore my old shoes to my first swing class at the union hall down the street.
+7	Bea showed me the rock step in slow motion between songs.
+8	I saw the rock step done in slow motion between songs.
+9	I left my water bottle on the floor to mark my place during the break.
+10	I kept stepping on my partner's toes and saying sorry under my breath.
+11	I kept losing the beat every time my partner tried to make conversation.
+12	I spent the break on the floor stretching my legs with the other beginners.
+Q	What material were the shoes I wore to my first swing class made of?	suede	1 2 3 4	5 2 3 4	6 2 3 4
+Q	Who showed me the rock step at my first swing class?	Bea	5 7 3	5 2 3	5 8 3
+Q	Which foot did I keep stepping on during my first swing class?	left foot	6 7 3 9	6 7 10 9	6 7 11 9
+Q	What object did I use to mark my place on the dance floor during the break?	my water bottle	6 3 9	6 3 12	6 3 4
+
+@	detail-book-return
+1	I reached the library drop box with my overdue books at 8:15 according to the clock tower.
+2	I put the bird guide through the slot first and heard a soft thump.
+3	A tiny purple mitten was caught by its cuff on the handle of the box.
+4	I left a stray mitten in plain sight so a kid could spot it on the way in.
+5	I lugged my overdue books up the steep hill to the library drop box.
+6	I checked the clock tower as I reached the library drop box with my overdue books.
+7	I left the stray mitten on the stone lion's paw so a kid could see it.
+8	I had to hold the slot open with my elbow to get the books through.
+9	I put my first book through the slot and heard a soft thump.
+10	A tiny mitten was caught on the handle of the box by its cuff.
+11	A strip of shiny yellow tape ran around the handle of the box.
+12	I shook the rain off the mitten and looked up and down the empty steps.
+Q	At what time did I reach the library drop box with my overdue books?	8:15	1 2 3 4	5 2 3 4	6 2 3 4
+Q	Which of my books did I slide into the library drop box first?	the bird guide	1 2 7	1 8 7	1 9 7
+Q	What color was the mitten I found caught on the library drop box handle?	purple	6 9 3 4	6 9 10 4	6 9 11 4
+Q	What did I set the mitten on after finding it at the library drop box?	on the stone lion's paw	1 2 10 7	1 2 10 4	1 2 10 12
+
+@	detail-herb-cuttings
+1	I came home from the allotments with some lemon balm cuttings in wet newspaper.
+2	For rooting the cuttings I used a mustard jar with the label still on.
+3	I gave the strongest rooted cutting away to brighten up a windowsill garden.
+4	I came home from the allotments with herb cuttings wrapped up in wet newspaper.
+5	I went round the allotments asking if anyone had herb cuttings to spare.
+6	I trimmed each of the cuttings just below a pair of leaves for rooting.
+7	I left the label on the container I used for rooting the cuttings.
+8	It took nine days for me to spot the first thin roots.
+9	Several days went by before I spotted the first thin roots.
+10	I sketched the new roots in the margin of my gardening notebook.
+11	I gave the strongest rooted cutting to Uncle Walt for his windowsill garden.
+12	My sister sent me a picture of her windowsill garden bursting with parsley.
+Q	Which herb did I get cuttings of during my visit to the allotments?	lemon balm	1 2 3	4 2 3	5 2 3
+Q	What kind of container did I use for rooting the herb cuttings?	a mustard jar	1 2	1 6	1 7
+Q	How many days passed before I noticed roots on the herb cuttings?	nine	4 8	4 9	4 10
+Q	Who did I give the strongest of my rooted herb cuttings to?	Uncle Walt	1 7 11	1 7 3	1 7 12
+
+@	detail-ferry-seat
+1	I made it onto the 7:40 ferry out to the island craft fair despite the long line.
+2	A boy on the ferry practiced his instrument all the way across without stopping.
+3	The woman with the cart gave me extra milk for my tea.
+4	I bought a return ticket for the island ferry on my way to the craft fair.
+5	I caught a ferry out to the island for the craft fair despite the long line.
+6	I found a place to sit beside the lifebelts out of the wind.
+7	I treated myself to a snack from the cart to have with my tea.
+8	I managed to find a place to sit out of the wind and spray.
+9	I put my bag on the luggage rack as the boat filled up.
+10	A boy on the ferry practiced the tin whistle all the way across without once stopping.
+11	I got a currant bun from the cart to have with my tea.
+12	A boy in a wool cap on the ferry had sheet music pinned to his sleeve.
+Q	What time was my ferry to the island craft fair due to leave?	7:40	1 2 3	4 2 3	5 2 3
+Q	What was I sitting beside on the ferry to the island craft fair?	the lifebelts	4 6 7	4 8 7	4 9 7
+Q	Which instrument was the boy practicing on my ferry ride to the fair?	tin whistle	5 10 11	5 2 11	5 12 11
+Q	Which baked treat did I buy from the ferry cart to have with my tea?	a currant bun	1 10 11	1 10 7	1 10 3
+
+@	detail-laundry-line
+1	I was hanging out the sheets when the brass hook on my washing line snapped in two.
+2	Some of my sheets landed in the gooseberry bushes, of all places.
+3	I patched my favorite sheet with a scrap of gingham that almost matched.
+4	I heard a sharp snap from the washing line as I was hanging out my sheets.
+5	I was out in the yard trying to peg my sheets to the washing line.
+6	Three of my sheets landed in the gooseberry bushes, of all places.
+7	I borrowed Gita's stepladder to get the line back up before the rain.
+8	I pulled a torn pillowcase out of the gooseberry bushes by the path.
+9	My younger cousin held the end of the line while I went looking for a stepladder.
+10	I borrowed a stepladder and got the line back up before the rain started.
+11	I found something that almost matched and patched the tear in my favorite sheet.
+12	I measured the tear in my favorite sheet against the length of my thumb.
+Q	What snapped on my washing line while I was hanging out the sheets?	the brass hook	1 2 3	4 2 3	5 2 3
+Q	How many of my sheets fell into the gooseberry bushes?	Three	5 6 7 3	5 8 7 3	5 2 7 3
+Q	Whose stepladder did I borrow to put the washing line back up?	Gita's	1 8 7	1 8 9	1 8 10
+Q	What did I use to patch the tear in my favorite sheet?	a scrap of gingham	1 8 3	1 8 11	1 8 12
+
+@	detail-train-sketch
+1	I was sketching a sleeping terrier when my train stopped just outside the tunnel.
+2	I held my pencil almost flat to work in the shadows on the page.
+3	I got my sketchbook steady again once the train started moving.
+4	I had my sketchbook open on my knees when the train stopped near the tunnel.
+5	I was halfway through a sketch when my train stopped just outside the tunnel.
+6	I worked in the shadows with my 4B pencil, holding it almost flat.
+7	When we started moving again I steadied the sketchbook on my suitcase.
+8	I used the side of my thumb to soften the shadows in the sketch.
+9	The conductor asked if it was all right to take a picture of my drawing.
+10	I nearly dropped my pencil under the seat when the train started moving again.
+11	I got asked if it was all right to take a picture of my drawing.
+12	A passenger came through looking for a seat while I put the finishing touches on my drawing.
+Q	What was I drawing when my train stopped outside the tunnel?	a sleeping terrier	1 2 3	4 2 3	5 2 3
+Q	What grade of pencil did I use for the shadows in my train sketch?	4B	1 6 7	1 2 7	1 8 7
+Q	What did I rest my sketchbook on to steady it when the train moved again?	my suitcase	1 2 7 9	1 2 10 9	1 2 3 9
+Q	Who asked to photograph my drawing on the train?	The conductor	1 6 3 9	1 6 3 11	1 6 3 12
+
+@	detail-dumpling-night
+1	I had the neighbors over for dumpling folding in my kitchen on March 16.
+2	Min taught me the pleated fold using a spare wrapper dusted with flour.
+3	I put twenty-four dumplings in the freezer on a tray lined with paper.
+4	I cleared my kitchen counters to make room for the neighbors on dumpling night.
+5	I had the neighbors over for dumpling folding in my kitchen for a change.
+6	I grated daikon for the filling and squeezed out the juice with a towel.
+7	I washed the grater while the filling cooled off in a big bowl.
+8	I grated the vegetable for the filling and squeezed out the juice with a towel.
+9	My guests made a neat row of pleated dumplings on a floured tray.
+10	I learned the pleated fold on a spare wrapper dusted with flour.
+11	I put the extra dumplings in the freezer on a tray lined with paper.
+12	I made labels for the freezer bags so I could tell the fillings apart.
+Q	On what date did I host the dumpling folding night in my kitchen?	March 16	1 2 3	4 2 3	5 2 3
+Q	What vegetable did I grate for the dumpling filling?	daikon	4 6 3	4 7 3	4 8 3
+Q	Who taught me to pleat the wrappers at my dumpling night?	Min	5 2	5 9	5 10
+Q	How many dumplings did I freeze after our folding night?	twenty-four	5 3	5 11	5 12
+
+@	detail-quilt-border
+1	I picked rust red for the border of my picnic quilt after much dithering.
+2	I had to unpick the top right corner because the fabric had puckered.
+3	I used the last of my green thread to stitch my initials on the back.
+4	I finally picked a color for the border of my picnic quilt after much dithering.
+5	I sat at home with my picnic quilt looking through fabric samples for the border.
+6	I spread the quilt across the ping pong table to check the width of the border.
+7	I stitched a tiny pear beside my initials on the back of the quilt.
+8	I spread the whole quilt out flat to check the width of the border.
+9	I checked the border width twice with a tape measure I keep in my bag.
+10	I ran a warm iron over each of the corners before putting the quilt away.
+11	I had to unpick a corner of the quilt because the fabric had puckered so badly.
+12	I stitched a tiny design beside my initials on the back of the quilt.
+Q	What color did I pick for the border of my picnic quilt?	rust red	1 2 3	4 2 3	5 2 3
+Q	Where did I lay out the picnic quilt to check the border width?	across the ping pong table	5 6 7	5 8 7	5 9 7
+Q	Which corner of the picnic quilt did I have to unpick?	top right	1 8 2 3	1 8 10 3	1 8 11 3
+Q	What image did I embroider beside my initials on the picnic quilt?	a tiny pear	1 7	1 3	1 12
+
+@	detail-chalk-maze
+1	My nephew and I drew a chalk maze on the driveway behind the bakery.
+2	I drew all the walls in a single color to make the maze easier to follow.
+3	My little sister was the first one through the whole thing, skipping most of the way.
+4	My nephew helped me plan a chalk maze with a dead end in every corner.
+5	My nephew and I found a smooth patch of ground for our chalk maze.
+6	I drew every one of the maze walls in sky blue so the paths would stand out.
+7	I wore a stick of white chalk down to a nub drawing arrows at the entrance.
+8	I left exactly four exits, each wide enough for a scooter.
+9	I watched the first finisher skip most of the way through.
+10	The narrowest path through the maze was barely wide enough for a scooter.
+11	I made sure the exits were each wide enough for a scooter.
+12	One of the kids tried to get through the maze by walking backward.
+Q	Where did my nephew and I draw our chalk maze?	on the driveway behind the bakery	1 2 3	4 2 3	5 2 3
+Q	Which color of chalk did I use to draw the walls of the maze?	sky blue	5 6	5 2	5 7
+Q	How many exits did I leave in our chalk maze?	four	1 8 9	1 10 9	1 11 9
+Q	Who was the first to finish my chalk maze?	My little sister	5 8 3	5 8 9	5 8 12
+
+@	detail-cafe-poems
+1	I read my poems in public for the first time at a cafe called Apple Peel.
+2	I'd written my opening poem on the back of a grocery receipt, of all things.
+3	I got five minutes to read, including the bit where I introduced myself.
+4	I ordered a honey latte afterward and let my hands warm up around the cup.
+5	I had to rearrange the chairs at the cafe for my first public poetry reading.
+6	My first public poetry reading took place in a tiny cafe.
+7	I wrote the title of my opening poem in giant letters I could read without glasses.
+8	I'd filled the back of the scrap of paper with my opening poem.
+9	The host put a kitchen timer on a stool to keep the readers on schedule.
+10	My reading slot included the time it took me to introduce myself.
+11	I warmed my hands around the cup of something hot I ordered afterward.
+12	I waited in line to order a drink afterward and chatted with the other readers.
+Q	Which cafe did I read my poems at for the first time?	Apple Peel	1 2 3 4	5 2 3 4	6 2 3 4
+Q	What did I use as scrap paper for the opening poem at my first public reading?	a grocery receipt	1 2	1 7	1 8
+Q	How long was the slot I got for my first public poetry reading?	five minutes	1 8 3 4	1 8 9 4	1 8 10 4
+Q	What drink did I order after my first poetry reading?	a honey latte	6 2 10 4	6 2 10 11	6 2 10 12
+
+@	detail-sofa-lift
+1	Owen from upstairs helped me carry a secondhand sofa up to my apartment.
+2	I got stuck turning the sofa around a particularly tight landing.
+3	I had to measure the stairs before bringing a secondhand sofa up to my apartment.
+4	I had help carrying my secondhand sofa up to the apartment.
+5	I pulled off the slipcover and found green corduroy on the sofa underneath.
+6	I got stuck turning the sofa around the landing on the third floor.
+7	I rolled up the cotton slipcover and tied it with string for the climb upstairs.
+8	I pulled off the slipcover to see the upholstery underneath.
+9	I kept an eye on the light fittings every time the sofa went round a bend.
+10	I unscrewed the short wooden legs to fit the sofa through my apartment door.
+11	I had to unscrew a bit of the sofa to fit it through my apartment door.
+12	I held my apartment door open with an old boot while we lined the sofa up.
+Q	Who helped me carry the secondhand sofa up to my apartment?	Owen from upstairs	1 2	3 2	4 2
+Q	What fabric was on my secondhand sofa under the slipcover?	green corduroy	4 5 6	4 7 6	4 8 6
+Q	Which floor did I get stuck on with the sofa during the move?	third floor	1 7 6	1 7 9	1 7 2
+Q	What part of the sofa did I take off to get through my apartment door?	the short wooden legs	4 7 6 10	4 7 6 11	4 7 6 12
+
+@	detail-seed-library
+1	I donated a packet of runner bean seeds to the little seed library by the park.
+2	I wrote my initials on the flap in case anyone had questions about the seeds.
+3	I slid my packet onto the bottom shelf where there was still a little room.
+4	I picked up a leaflet on collecting flower seeds and read it on the way home.
+5	I dropped a packet of my own seeds at the little seed library by the park.
+6	I carried a few seeds to the little seed library by the park in my coat pocket.
+7	I'd written 2023 on the packet in thick black pen to show the harvest year.
+8	I took some flower seeds home to plant in the strip along our fence.
+9	I marked the harvest year on my packet with a thick black pen.
+10	I found a little room for my packet on one of the shelves.
+11	I brushed the grit off the shelves with my glove before putting the packet away.
+12	I came away with some hollyhock seeds for the strip along our fence.
+Q	What kind of seeds did I donate to the little seed library by the park?	runner bean	1 2 3 4	5 2 3 4	6 2 3 4
+Q	What year did I write on my seed packet as the harvest year?	2023	1 7 8	1 2 8	1 9 8
+Q	Which shelf did I put my donated seeds on at the park seed library?	the bottom shelf	6 7 3	6 7 10	6 7 11
+Q	What flower did I take seeds for on my visit to the park seed library?	hollyhock	6 7 3 12	6 7 3 8	6 7 3 4
+
+@	detail-fish-tank
+1	On the day before New Year's Eve I gave my aquarium its first deep clean since the move.
+2	I used an old toothbrush from the bathroom to scrub the little ornaments clean.
+3	I counted eleven snails clinging to the underside of the lid in one patch.
+4	My aquarium finally got its first deep clean since the move.
+5	I laid down towels all around my aquarium for the first deep clean since the move.
+6	A whole patch of snails was clinging to the underside of the lid.
+7	I settled the ceramic castle back into the tank with both hands.
+8	I used something from the bathroom to scrub the little ornaments clean.
+9	I rinsed all the ornaments in a bowl I keep for the aquarium.
+10	I watched a snail stretch its feelers out toward the edge of the lid.
+11	I set the ceramic castle back down in the far left corner of the tank.
+12	I put the tall plants along the back of the tank once everything was clean.
+Q	When did I give my aquarium its first deep clean after the move?	the day before New Year's Eve	1 2 3	4 2 3	5 2 3
+Q	Which household item did I use to scrub the aquarium ornaments?	an old toothbrush	1 2 6 7	1 8 6 7	1 9 6 7
+Q	How many snails did I count on the aquarium lid while I was cleaning?	eleven	4 2 3 7	4 2 6 7	4 2 10 7
+Q	Where in the tank did I put the little ceramic castle after cleaning it?	in the far left corner	1 9 3 11	1 9 3 12	1 9 3 7
+
+@	detail-winter-coats
+1	I spent the winter coat drive sorting donations in the school music room.
+2	I started with the same little check on every coat that came my way.
+3	I turned the pockets of the children's coats inside out to check the seams.
+4	I signed up to sort donations at the school's winter coat drive with a couple of friends.
+5	I spent the winter coat drive sorting donations inside the school.
+6	I checked the zipper first on every single coat that came my way.
+7	I tied orange tags on all the adult coats before they went onto the racks.
+8	I set aside the coats that needed small repairs before they could go out.
+9	I found a toy ambulance tucked deep in the pocket of a child's coat.
+10	I felt a little lump deep in the pocket of a child's coat.
+11	I tied blue tags on the toddler sizes so we could pull them out quickly.
+12	I tagged all the adult coats before they went onto the racks.
+Q	Which school room did I work in at the winter coat drive?	in the school music room	1 2 3	4 2 3	5 2 3
+Q	What was the first thing I checked on each coat at the donation drive?	the zipper	4 6 7	4 8 7	4 2 7
+Q	What did I find inside the pocket of a child's coat at the drive?	a toy ambulance	1 9 7	1 3 7	1 10 7
+Q	What color tags did I use for adult coats at the donation drive?	orange	1 8 7	1 8 11	1 8 12
+
+@	detail-museum-locker
+1	At the clock museum I put my rucksack in locker number 218 and kept the key.
+2	The key hung from a cork ball almost as big as my fist.
+3	My favorite was the tower clock with the dancing goats, even though it was silent.
+4	I had to empty my water bottle to squeeze my rucksack into a locker at the clock museum.
+5	I put my rucksack in a locker at the clock museum and kept the key.
+6	I liked one of the silent clocks best of all.
+7	At a quarter to four I collected my bag just ahead of a school group.
+8	The key had a fob almost as big as my fist.
+9	I carried the key in my hand in case I lost it in the galleries.
+10	I went back to the lockers for my bag just ahead of a school group.
+11	I counted the tiny windows on the face of a working station clock.
+12	I helped a school group find the lockers where they'd left their lunch bags.
+Q	What was my locker number when I visited the clock museum?	218	1 2 3	4 2 3	5 2 3
+Q	What object served as the fob on my locker key at the clock museum?	a cork ball	1 2 6 7	1 8 6 7	1 9 6 7
+Q	Which clock did I like best on my museum visit?	the tower clock with the dancing goats	4 2 3 10	4 2 6 10	4 2 11 10
+Q	What time did I collect my bag from the lockers at the clock museum?	a quarter to four	5 8 3 7	5 8 3 12	5 8 3 10
+
+@	detail-balcony-comet
+1	I finally saw the comet from my balcony on October 19 after a string of cloudy nights.
+2	I was using a pair of borrowed binoculars for the occasion.
+3	I kept it in view for a while before the clouds closed in again.
+4	I took a blanket out to my balcony to watch for the comet through the clouds.
+5	After a string of cloudy nights I finally spotted the comet from my balcony.
+6	I was using a pair of binoculars I borrowed from my cousin Pia.
+7	I could just make out the comet in the sky across the valley.
+8	I had it in view for about twelve minutes before the clouds closed in again.
+9	I turned the little wheel on the binoculars until the lights across the street looked sharp.
+10	I could just make out the comet above the water tower across the valley.
+11	I used the moon to get my bearings before I started looking for the comet.
+12	I waited half an hour for a second glimpse after the clouds rolled in.
+Q	What date did I finally spot the comet from my balcony?	October 19	1 2 3	4 2 3	5 2 3
+Q	Who lent me binoculars for my balcony comet watch?	my cousin Pia	1 6 7 8	1 9 7 8	1 2 7 8
+Q	Which landmark did I see the comet just above?	the water tower	5 6 10 8	5 6 7 8	5 6 11 8
+Q	How long was I able to see the comet before the clouds came back?	twelve minutes	5 7 8	5 7 12	5 7 3
+
+@	detail-pottery-stamp
+1	I carved a crescent moon into my maker's stamp at pottery class.
+2	I made the stamp out of plaster left over from a friend's art project.
+3	I set aside some wet clay to see how deep an impression the stamp could make.
+4	Between classes I kept the stamp in a tea tin so it wouldn't get chipped.
+5	I carved a little shape into my maker's stamp at pottery class.
+6	I nearly ruined my maker's stamp at pottery class by carving too close to the edge.
+7	I tried it first on the underside of a piece I'd made last week.
+8	I sanded the stamp flat on a sheet of fine sandpaper from my friend's workshop.
+9	I made the stamp with material left over from a friend's art project.
+10	I tried it first on the underside of a small milk jug I'd made last week.
+11	I put the stamp away between classes to keep it from getting chipped.
+12	I packed my carving tools in a pencil case to take home after class.
+Q	What shape did I carve into my maker's stamp at pottery class?	a crescent moon	1 2 3 4	5 2 3 4	6 2 3 4
+Q	What was the stamp I carved at pottery class made of?	plaster	1 2 7	1 8 7	1 9 7
+Q	Which piece of pottery did I try my new stamp on first?	a small milk jug	1 8 10 11	1 8 3 11	1 8 7 11
+Q	Where did I store my maker's stamp between pottery classes?	in a tea tin	1 9 4	1 9 12	1 9 11
+
+@	detail-river-picnic
+1	Dani chose the spot for our river picnic and I brought the lunch.
+2	I saw ducks splashing in the shallows while I sat on the blanket.
+3	I put some flat stones in the basket to take home for painting.
+4	I took a basket of lunch down a muddy trail for our river picnic.
+5	Someone else chose our river picnic spot while I took care of lunch.
+6	I spread olive tapenade right to the edges of the bread for my sandwiches.
+7	A moorhen walked right across my blanket as if it owned the riverbank.
+8	I cut the bread for the sandwiches extra thick so it would hold together.
+9	I made sure the filling went all the way to the edges of my sandwich bread.
+10	A bird walked right across my blanket as if it owned the riverbank.
+11	I slipped seven flat stones into the basket to take home for painting.
+12	I showed the kids how to skip flat stones across the narrow part of the river.
+Q	Who picked the spot for my picnic down by the river?	Dani	1 2 3	4 2 3	5 2 3
+Q	Which spread did I use on my sandwiches for the river picnic?	olive tapenade	1 6 7	1 8 7	1 9 7
+Q	What kind of bird walked right across my picnic blanket by the river?	A moorhen	5 7	5 10	5 2
+Q	How many flat stones did I take home from the river picnic?	seven	1 6 11	1 6 3	1 6 12
+
+@	detail-choir-rehearsal
+1	My first rehearsal with the harbor choir fell on a Thursday evening when it poured.
+2	My part felt surprisingly comfortable once we'd sung through it a few times.
+3	Fran at the piano offered me a lift home when we finished up.
+4	I hummed the last song all the way home and forgot the middle verse.
+5	It poured all evening at my first rehearsal with the harbor choir.
+6	I stood outside the door working up the nerve to join my first harbor choir rehearsal.
+7	I ended up singing second alto, which felt surprisingly comfortable after a few runs.
+8	Halfway home I realized I'd left something behind at rehearsal.
+9	I leaned over to share a copy of the music with the singer next to me.
+10	I got an offer of a lift home when the rehearsal finished.
+11	A couple of singers stayed behind to wheel the piano back into the corner.
+12	Halfway home I realized I'd left my polka dot scarf behind at rehearsal.
+Q	Which evening of the week was my first rehearsal with the harbor choir?	Thursday	1 2 3 4	5 2 3 4	6 2 3 4
+Q	What part did I sing at my first harbor choir rehearsal?	second alto	1 7 8	1 2 8	1 9 8
+Q	Who offered me a lift home after my first harbor choir rehearsal?	Fran at the piano	1 7 3 8	1 7 10 8	1 7 11 8
+Q	What did I realize I'd left behind at my first harbor choir rehearsal?	my polka dot scarf	5 3 12	5 3 4	5 3 8
+
+@	detail-biscuit-batch
+1	For the biscuits I mailed my brother, I worked orange zest straight into the dough.
+2	I used the back of a slotted spoon to press a pattern into each biscuit.
+3	I stuffed folded napkins around the outside of the tin to pad the parcel.
+4	I mixed the flavoring into the dough for the biscuits I mailed my brother.
+5	I made the dough for my brother's parcel of biscuits while I waited for the oven to warm up.
+6	I managed to fit eighteen biscuits into the tin without breaking a single one.
+7	I slipped something between the layers to keep them from sticking together.
+8	I brushed a bit of milk onto the tops before I slid the tray into the oven.
+9	I pressed a pattern into each biscuit with the back of a kitchen utensil.
+10	I tapped the lid of the tin to check whether the biscuits rattled inside.
+11	I got the biscuits into the tin without breaking a single one.
+12	I put strips of waxed paper between the layers so they wouldn't stick together.
+Q	What flavor did I add to the dough for the biscuits I mailed to my brother?	orange zest	1 2 3	4 2 3	5 2 3
+Q	Which kitchen tool did I press into each biscuit to make the pattern on top?	a slotted spoon	1 2 6 7	1 8 6 7	1 9 6 7
+Q	How many biscuits did I fit in the tin for my brother?	eighteen	1 2 6	1 2 10	1 2 11
+Q	What did I put between the layers in my brother's biscuit tin?	waxed paper	5 6 12	5 6 7	5 6 3
+
+@	detail-climbing-shoes
+1	I bought my first pair of climbing shoes at the gym's gear sale for very little money.
+2	I wound up with a European size 39, smaller than my usual shoes.
+3	The laces were electric pink and just long enough for a double knot.
+4	I felt glued to the wall on the first route I tried in them.
+5	I got my first pair of climbing shoes for very little money.
+6	I tried on my first pair of climbing shoes with a hole in my sock.
+7	I christened them on the easy slab beside the stairs and felt glued to the wall.
+8	I compared the numbers on the tongues to make sure I had a matching pair.
+9	The European size I wound up with was smaller than my usual shoes.
+10	The laces were just long enough for me to tie a double knot.
+11	The soles had white streaks of chalk along the edges from the previous owner.
+12	I ran into a friend on the bouldering mats and showed off my new shoes.
+Q	Where did I buy my first pair of climbing shoes?	at the gym's gear sale	1 2 3 4	5 2 3 4	6 2 3 4
+Q	What size climbing shoes did I end up with on my first purchase?	39	5 2 3 7	5 8 3 7	5 9 3 7
+Q	What color were the laces on my first climbing shoes?	electric pink	5 9 3	5 9 10	5 9 11
+Q	Which route did I try first in my new climbing shoes?	the easy slab beside the stairs	1 3 7	1 3 12	1 3 4
+
+@	detail-piano-tuner
+1	Nell Porter came to tune my old upright piano and asked for a quiet room.
+2	I showed the tuner the key that stuck down whenever I played a chord.
+3	I kept my hands off the keys the whole time the tuner was working.
+4	The person who came to tune my old upright piano asked for a quiet room.
+5	I moved the armchair away from my old upright piano to make room for the tuner.
+6	I showed the tuner how middle C stuck down whenever I played a chord.
+7	Something fell out onto my shoe when the tuner took the front off.
+8	I played a slow scale so the tuner could hear the notes that buzzed.
+9	When the front came off, a paper fan fell out and landed on my shoe.
+10	I kept my hands off the keys for an hour and a half while the tuner worked.
+11	The tuner took the front off and showed me how the hammers worked.
+12	I made tea in the kitchen and listened to the tuner play the same notes over and over.
+Q	What was the name of the tuner who came to work on my upright piano?	Nell Porter	1 2 3	4 2 3	5 2 3
+Q	Which key on my upright piano did I point out for sticking?	middle C	1 6 7	1 2 7	1 8 7
+Q	What fell out of my piano when the tuner opened it?	a paper fan	1 9 10	1 7 10	1 11 10
+Q	For how many hours did I leave the piano alone while it was being tuned?	an hour and a half	4 7 10	4 7 3	4 7 12
+
+@	detail-shoe-repair
+1	I left my favorite boots at the cobbler on April 27 to get the heels fixed.
+2	I went with rubber for the new heels to cut down the noise on stairs.
+3	The quote came to thirty dollars for the pair, less than I expected.
+4	I put the claim ticket away carefully so I could find it later.
+5	I took my favorite boots to the cobbler for new heels and nearly forgot to bring cash.
+6	I dropped my favorite boots at the cobbler in April to get the heels fixed.
+7	The quote for the pair came in lower than I expected.
+8	I asked the cobbler to leave the soles alone because they still had plenty of grip.
+9	I chose a quieter material for the new heels with our stairs in mind.
+10	The cobbler wrote an estimate on the back of a business card and pushed it across the counter.
+11	I tucked the claim ticket behind my bus pass where I knew it would be safe.
+12	I wrote my initials on the claim ticket in case I left it on the counter.
+Q	What day of the month did I drop my boots off at the cobbler in April?	27	1 2 3 4	5 2 3 4	6 2 3 4
+Q	What material did I choose for the replacement heels on my boots?	rubber	6 2 7	6 8 7	6 9 7
+Q	How much did the cobbler quote me for fixing both boot heels?	thirty dollars	1 3 4	1 10 4	1 7 4
+Q	Where did I put my boot repair claim ticket for safekeeping?	behind my bus pass	1 9 3 11	1 9 3 12	1 9 3 4
+
+@	detail-kite-tail
+1	My granddad helped me build a kite for the windy weekend we'd been promised.
+2	I cut up an old shower curtain for the tail and tied the strips end to end.
+3	I picked out two straight pieces of balsa for the frame.
+4	I had help from family building a kite for the windy weekend we'd been promised.
+5	I spread out the bits for a homemade kite on the floor ahead of the windy weekend.
+6	I ran until I was out of breath trying to get it up on the first flight.
+7	I made the tail from strips I cut myself and tied end to end.
+8	I drew a big pair of eyes on the kite so I could tell which way it faced.
+9	For the first flight I took it to the old cricket pitch and ran until I was out of breath.
+10	I picked out two straight pieces of wood for the frame.
+11	I tied the frame together with fishing line left over from a camping trip.
+12	I spent the first flight trying to stop the string from digging into my fingers.
+Q	Which relative helped me make a kite for the windy weekend?	My granddad	1 2 3	4 2 3	5 2 3
+Q	What did I cut up to make the tail of my homemade kite?	an old shower curtain	1 2 3 6	1 7 3 6	1 8 3 6
+Q	What type of wood did I use for the kite frame?	balsa	1 2 3 9	1 2 10 9	1 2 11 9
+Q	Where did I launch my homemade kite for the first time?	the old cricket pitch	1 2 9	1 2 12	1 2 6
+
+@	detail-coffee-grind
+1	I got a hand crank coffee grinder for my thirtieth birthday and had to try it right away.
+2	My first batch of beans came from Guatemala, according to the little bag.
+3	I had to brace the grinder against my hip to turn the handle smoothly.
+4	My birthday present was a hand crank coffee grinder with instructions in tiny print.
+5	I got a hand crank coffee grinder for my birthday and tried it right away.
+6	It took eighty turns of the handle to get through that first batch of beans.
+7	I warmed my favorite mug with hot water before making the coffee.
+8	I tore the corner off the bag and tipped a few beans into the grinder.
+9	I read where my first batch of beans came from on the little bag.
+10	I drank my first cup of the coffee black for once.
+11	I counted every turn of the handle until the first batch was done.
+12	I made that first cup in a French press and drank it black for once.
+Q	Which birthday did I get the hand crank coffee grinder for?	thirtieth	1 2 3	4 2 3	5 2 3
+Q	Where was the first coffee I tried in my hand grinder grown?	Guatemala	1 2 6 7	1 8 6 7	1 9 6 7
+Q	How many turns of the handle did I count for my first batch of ground coffee?	eighty	1 2 6 10	1 2 11 10	1 2 3 10
+Q	What did I brew my first cup of hand ground coffee in?	a French press	4 9 12	4 9 10	4 9 7
+
+@	detail-ticket-booth
+1	I started selling tickets at the school carnival at half past ten with a pocket full of change.
+2	I had to lean out of the booth to see the line for the big slide around the corner.
+3	The strips of ten tickets I sold were a bit of a bargain.
+4	I handed the booth over to Mr Bell and went in search of a hot dog.
+5	I drew the short straw and got the ticket booth for my shift at the school carnival.
+6	I started my shift selling tickets at the school carnival with a pocket full of change.
+7	I had a clear view of the little train going around directly across from my ticket booth.
+8	I had a good view of the ride going round directly across from my booth.
+9	I sold strips of ten tickets for four dollars each, a bit of a bargain.
+10	I tore the tickets into strips of ten and held them down with my pencil case.
+11	I passed the spare change to the treasurer before I headed out for lunch.
+12	I handed over the booth at the end of my shift and went looking for a hot dog.
+Q	What time did I start my shift selling tickets at the school carnival?	half past ten	1 2 3 4	5 2 3 4	6 2 3 4
+Q	Which ride was directly opposite my ticket booth at the school carnival?	the little train	1 7 3	1 8 3	1 2 3
+Q	How much did I charge for a strip of ten school carnival tickets?	four dollars	1 9 4	1 3 4	1 10 4
+Q	Who took over from me in the carnival ticket booth?	Mr Bell	1 7 4	1 7 11	1 7 12
+
+@	detail-stairwell-echo
+1	I was carrying my clarinet home from practice when I noticed the echo in our stairwell.
+2	I stopped on the fourth floor and clapped once to test the echo.
+3	The twins next door called a cheerful answer back to me through their closed door.
+4	I heard my own steps coming back at me in our stairwell on the way home from practice.
+5	I noticed the echo in our stairwell while carrying my instrument home from practice.
+6	I called out macaroni just to hear all the syllables come bouncing back.
+7	I counted the steps as I went up to see whether the echo would throw me off.
+8	I stopped partway up the stairs and clapped once to test the echo.
+9	I tried humming a note and listening for it to come back down the stairwell.
+10	I called out a long word just to hear the syllables come bouncing back.
+11	I got a cheerful answer from someone on the other side of a door.
+12	I could hear a television playing behind a door and decided to keep the noise down.
+Q	What instrument was I carrying when I discovered the echo in our stairwell?	clarinet	1 2 3	4 2 3	5 2 3
+Q	Which floor did I stand on to test the stairwell echo?	the fourth floor	1 2 6	1 7 6	1 8 6
+Q	What word did I call out to hear it come back in the stairwell?	macaroni	1 2 6 3	1 2 9 3	1 2 10 3
+Q	Who answered me through a door while I was playing with the echo?	The twins next door	5 7 6 3	5 7 6 11	5 7 6 12
+
+@	detail-garden-bench
+1	I built my mother a garden bench just five feet long to fit her little patio.
+2	I rounded the ends of the arms with a tool I bought secondhand.
+3	I added a little carving under the seat as a surprise for her.
+4	I borrowed a workbench and set out to build my mother a seat for her garden.
+5	I built my mother a garden bench to fit the length of her little patio.
+6	I cut all the slats from one cedar board with a knot near the end.
+7	I rounded off the ends of the arms with a hand rasp I got secondhand.
+8	I spaced the slats with an old ruler so the gaps would come out even.
+9	I cut all the slats from one board with a knot near the end of it.
+10	I smoothed the seat with sandpaper until I could run a cloth over it without catching.
+11	I carved her childhood nickname under the seat as a little surprise for her.
+12	I touched up the finish under the seat before carrying the bench over to her place.
+Q	What length was the garden bench I built for my mother?	five feet	1 2 3	4 2 3	5 2 3
+Q	What sort of wood did I use for the slats of my mother's garden bench?	cedar	4 6 7	4 8 7	4 9 7
+Q	Which tool did I use to round off the ends of the bench arms?	a hand rasp	1 6 7	1 6 10	1 6 2
+Q	What did I carve underneath the seat of my mother's garden bench?	her childhood nickname	5 9 2 11	5 9 2 12	5 9 2 3
+
+@	detail-yard-sale
+1	My first yard sale customer arrived at 6:50 in the morning while I was still pricing things.
+2	The first thing to go was a chipped soup tureen I'd had for ages.
+3	I kept running short of one kind of coin despite starting with a full roll of them.
+4	I hauled off the unsold clothes in a couple of heavy sacks before it could rain.
+5	My first yard sale customer arrived while I was still busy putting price tags on things.
+6	There I was on the lawn setting up my first yard sale in years.
+7	I kept running out of quarters, even with a whole roll to start with.
+8	The leftover clothes went straight to the church thrift shop in a couple of sacks.
+9	The first thing I sold was something I'd had hanging around the house for ages.
+10	The old toaster drew a crowd but nobody seemed to want to buy it.
+11	People kept asking if I could break a twenty for them.
+12	I put the unsold books in a box by the gate for anyone to take.
+Q	What time did my first customer show up at the yard sale?	6:50 in the morning	1 2 3 4	5 2 3 4	6 2 3 4
+Q	What was the first thing I sold at the yard sale?	a chipped soup tureen	1 2 7 8	1 9 7 8	1 10 7 8
+Q	Which coin did I keep running short of at my yard sale?	quarters	6 2 7 8	6 2 11 8	6 2 3 8
+Q	Where did I take my unsold yard sale clothes?	the church thrift shop	5 2 7 8	5 2 7 4	5 2 7 12
+
+@	detail-cat-flap
+1	I settled on the name Turnip for the stray cat that kept using our cat flap.
+2	Unlike my own tabby, the stray had a white tail tip I could always spot.
+3	I found the stray fast asleep in my knitting basket, snoring a bit.
+4	A stray cat took to coming through our cat flap like it paid rent.
+5	It took me forever to settle on a name for the stray using our cat flap.
+6	I put a little food on a saucer as my first peace offering.
+7	There was a telltale difference between the stray's tail and my tabby's.
+8	My own tabby watched the newcomer from a safe distance up on the fridge.
+9	My first peace offering to the stray was a little plain chicken on a saucer.
+10	I left a dish of water beside the cat flap in case the visitor was thirsty.
+11	I watched the stray chase its own shadow along the kitchen wall.
+12	I could hear the stray snoring a bit when I found it fast asleep.
+Q	What did I name the stray cat that started using our cat flap?	Turnip	1 2 3	4 2 3	5 2 3
+Q	How could I tell the stray apart from my own tabby by the tail?	a white tail tip	1 2 6	1 7 6	1 8 6
+Q	What food did I first offer the stray that came through the cat flap?	plain chicken	5 2 9	5 2 10	5 2 6
+Q	Where did I find the stray napping after it came through the flap?	in my knitting basket	5 2 6 3	5 2 6 11	5 2 6 12
+
+@	detail-poster-paste
+1	Jude and I made posters for a neighborhood puppet show at my place.
+2	I used something from the kitchen as a guide to trace the circles.
+3	The first poster I hung up came out slightly crooked despite all that measuring.
+4	Jude came over with poster supplies and we cleared my kitchen table.
+5	Jude and I got together at my place to make posters for an upcoming event.
+6	For the circles I traced around a saucer from the kitchen.
+7	I mixed blue and white for the background right on the paper.
+8	Jude filled in the circles with paint while I penciled in the date.
+9	My first poster went up in the deli window slightly crooked.
+10	The background paint took ages to dry in my cold kitchen.
+11	I mixed the two background colors right on the paper while it was still damp.
+12	Jude took a stack of the posters over to the youth center.
+Q	Which upcoming event was I making posters for with Jude?	a neighborhood puppet show	1 2 3	4 2 3	5 2 3
+Q	What did I use as a stencil for the circles on my posters with Jude?	a saucer	1 6 7	1 8 7	1 2 7
+Q	Which two colors did I mix for the background of our posters?	blue and white	5 7 9	5 10 9	5 11 9
+Q	Where did I hang the first of the posters I made with Jude?	in the deli window	5 6 9	5 6 12	5 6 3
+
+@	detail-potluck-dish
+1	I brought spinach lasagna to our building potluck in my biggest pan.
+2	Someone had thoughtfully saved me a seat near the heater.
+3	I went back for seconds of the roast squash salad before it ran out.
+4	Cleo was the one who took my pan home by mistake after the potluck was over.
+5	My contribution to the building potluck took up my biggest pan.
+6	I nearly missed the building potluck because I couldn't find a clean oven mitt.
+7	Mara from the basement flat saved me a seat near the heater.
+8	I asked around for the recipe for the rice pudding at the far end of the table.
+9	My pan went home with somebody else by mistake after the potluck was over.
+10	A neighbor pulled up a stool for a late arrival.
+11	I found a lid that looked like mine in the pile of clean dishes.
+12	I went back for a second helping of my favorite dish before it ran out.
+Q	What dish did I take to the apartment building potluck?	spinach lasagna	1 2 3 4	5 2 3 4	6 2 3 4
+Q	Who saved me a seat at the building potluck?	Mara from the basement flat	5 7 8 9	5 2 8 9	5 10 8 9
+Q	Which dish did I go back for seconds of at the building potluck?	the roast squash salad	1 2 3 11	1 2 8 11	1 2 12 11
+Q	Who took my pan home by mistake after the building potluck?	Cleo	5 3 4	5 3 11	5 3 9
+
+@	detail-evening-bike
+1	My chain came off on Maple Crescent halfway through my evening bike ride.
+2	I covered my fingers with a bread bag to keep off the grease.
+3	A woman walking a greyhound stopped to hold my bike while I fixed the chain.
+4	I had to stop on my evening bike ride to deal with a loose chain.
+5	My chain came off halfway through what was supposed to be an easy evening bike ride.
+6	I was grateful for the extra pair of hands holding my bike while I worked on the chain.
+7	I found something to put over my fingers so I could avoid the chain grease.
+8	I had my fingers covered to keep the chain grease off them.
+9	A bus driver slowed down to see if I needed a ride.
+10	Once the chain was back on I walked the bike for two blocks just to be sure.
+11	I spun the pedals backward a few times to make sure the chain would stay put.
+12	I walked the bike a little way after the chain was back on, just to be sure.
+Q	On which street did my bike chain come off during my evening ride?	Maple Crescent	1 2 3	4 2 3	5 2 3
+Q	What did I use to keep the chain grease off my fingers on my evening ride?	a bread bag	1 2 6	1 7 6	1 8 6
+Q	Who stopped to hold my bike while I got the chain back on?	A woman walking a greyhound	5 7 3	5 7 9	5 7 6
+Q	How far did I walk the bike once the chain was back on?	two blocks	1 8 3 10	1 8 3 11	1 8 3 12
+
+@	detail-mural-bricks
+1	I started my first shift on the brick wall mural right after lunch.
+2	They gave me my favorite bit of the design to paint, which made my day.
+3	I used a stiff round brush to get paint right down into the gaps between bricks.
+4	I got a dot of white on the brim of my cap leaning over a wet patch.
+5	I signed in for my first shift painting the mural on the old brick wall.
+6	It was my first shift helping paint the mural across the old brick wall.
+7	I got to paint the fox's tail, easily my favorite bit of the design.
+8	I managed to get a splash of burnt sienna on my sneakers that never washed out.
+9	The rest of the crew stood back to check how the design looked from across the road.
+10	It took a bit of brush work to get paint down between all those bricks.
+11	I dabbed at the flat faces of the bricks with a sponge to give them some texture.
+12	I managed to get a splash of paint on my sneakers that never came out.
+Q	When did I start my first shift painting the brick wall mural relative to lunch?	right after lunch	1 2 3 4	5 2 3 4	6 2 3 4
+Q	What part of the mural design was I assigned to paint?	the fox's tail	1 7 8	1 2 8	1 9 8
+Q	Which brush did I use to get paint into the gaps between bricks?	a stiff round brush	1 7 3 8	1 7 10 8	1 7 11 8
+Q	What color paint did I spill on my sneakers at the mural wall?	burnt sienna	5 2 8	5 2 4	5 2 12
+
+@	detail-record-stall
+1	I went digging for calypso at the record stall in the flea market.
+2	The seller gave me a deal on the whole lot, sleeves and all.
+3	The bag I used to carry the records home had a big picture printed on the side.
+4	I spent most of my flea market visit crouched over a crate at the record stall.
+5	I went to the flea market record stall looking for a particular style of music.
+6	The seller let me have the lot for eight pounds, sleeves and all.
+7	I carried the bag of records against my chest to keep the corners from bending.
+8	I gave the first record a careful wipe with my velvet brush at home.
+9	The records in the new arrivals box cost more than I wanted to pay.
+10	I carried my flea market finds home in a bag printed with a leaping trout.
+11	I put on side B of the first record as soon as I got home.
+12	As soon as I got home I put one side of the first record on to play.
+Q	Which type of music was I hunting for at the flea market record stall?	calypso	1 2 3	4 2 3	5 2 3
+Q	What price did I pay for my flea market records altogether?	eight pounds	1 6 7 8	1 9 7 8	1 2 7 8
+Q	What picture was printed on the bag I used to carry my flea market records home?	a leaping trout	5 9 10	5 9 3	5 9 7
+Q	Which side of the first record did I play as soon as I got home?	side B	1 3 11	1 3 8	1 3 12
+
+@	detail-pool-lengths
+1	I took lane seven on my first morning back at the pool.
+2	I kept a careful count of my full lengths, even the really slow ones.
+3	The first thing I put on after toweling off was my thick socks.
+4	I stood shivering on the tiles my first morning back at the pool.
+5	I picked an empty lane for my first morning back at the pool.
+6	I warmed up with an easy backstroke, counting the ceiling beams.
+7	I did sixteen full lengths in all, even counting the slow ones.
+8	I picked an easy stroke for the warmup and took my time with it.
+9	My warmup took longer than planned because my goggles kept slipping off.
+10	I stopped every few lengths to catch my breath by the ladder.
+11	I toweled off and started getting dressed as fast as I could in the cold.
+12	I wrapped my wet suit in the towel after getting dressed.
+Q	Which lane did I use on my first morning back at the pool?	lane seven	1 2 3	4 2 3	5 2 3
+Q	What stroke did I do for my warmup on my first day back swimming?	backstroke	4 6 7	4 8 7	4 9 7
+Q	How many full lengths did I swim on my first morning back?	sixteen	4 6 7 3	4 6 2 3	4 6 10 3
+Q	What did I put on first after drying off at the pool?	my thick socks	1 8 3	1 8 11	1 8 12
+
+@	detail-late-cake
+1	I took so long picking up my aunt's birthday cake that I missed the number 43 bus.
+2	The cake was heart shaped and a tight fit in the bakery box.
+3	In the end my cousin Jess gave me and the cake a lift.
+4	I reached the party twenty minutes late and out of breath, still clutching the cake box.
+5	I rushed to the bus stop with my aunt's birthday cake balanced on one hand.
+6	Picking up my aunt's birthday cake took so long that I missed my bus.
+7	A stranger at the stop offered to hold the cake while I found my phone.
+8	I was so relieved to see all the icing intact when the box finally came open.
+9	The bakery box had a little window so I could admire the icing.
+10	The shape made it a tight fit in the standard box from the bakery.
+11	I did manage to get a lift for me and the cake in the end.
+12	I got to the party late and out of breath, still clutching the box.
+Q	Which bus did I miss while I was picking up my aunt's birthday cake?	the number 43	1 2 3 4	5 2 3 4	6 2 3 4
+Q	What shape was my aunt's birthday cake?	heart shaped	6 2 7 8	6 9 7 8	6 10 7 8
+Q	Who gave me a ride with my aunt's birthday cake in the end?	my cousin Jess	6 2 3	6 2 11	6 2 7
+Q	How many minutes late was I getting to my aunt's birthday with the cake?	twenty minutes late	1 3 4	1 3 12	1 3 8
+
+@	detail-hallway-bulb
+1	My hallway light went out at 9:05 at night right in the middle of a good chapter.
+2	I went hunting and found a spare bulb still tucked in its original carton.
+3	Once the shade was back in place I finally settled down with my book again.
+4	I looked up from my book to see what was wrong with the light in my hallway.
+5	I was in the middle of a good chapter when my hallway light went out.
+6	I found a spare bulb under the kitchen sink in its original carton.
+7	My housemate Leon held the flashlight so I could see the socket.
+8	I checked the printing on the spare bulb against the old one.
+9	I put the frosted glass shade back on and returned to my book.
+10	I had someone hold a flashlight to give me a better view of the socket.
+11	I borrowed a flashlight with a bright beam that reached right up to the ceiling.
+12	I gave the shade a good dusting before I climbed down and picked up my book.
+Q	What time did the light in my hallway go out while I was reading?	9:05 at night	1 2 3	4 2 3	5 2 3
+Q	Where in the house did I find the carton with the spare bulb for the hallway?	under the kitchen sink	1 6 7	1 2 7	1 8 7
+Q	Who held the flashlight for me when I changed the hallway bulb?	My housemate Leon	1 7 9	1 10 9	1 11 9
+Q	What kind of shade did I put back on the hallway light after changing the bulb?	frosted glass	5 7 9	5 7 3	5 7 12
+
+@	detail-honey-stall
+1	My first turn on the market honey stall was in August, in sticky weather to match.
+2	Before noon I'd sold thirteen jars and almost run out of bags.
+3	I got the mushroom grower to watch my honey while I went to get lunch.
+4	Nobody warned me how sticky things get when you work the honey stall at the market.
+5	I got sticky weather to match for my first turn on the market honey stall.
+6	I had buckwheat honey out for people to try on little sticks.
+7	I had a jar of honey open for people to sample on little sticks.
+8	I cut a honeycomb into squares to sell by weight.
+9	Before noon I'd already had to wipe down the counter several times.
+10	By noon I'd sold enough jars to nearly run out of bags.
+11	I bought lunch from the woman making flatbreads across the aisle.
+12	One of the nearby vendors watched the honey stall while I went to get lunch.
+Q	Which month was my first turn running the honey stall at the market?	August	1 2 3	4 2 3	5 2 3
+Q	What kind of honey did I offer for tasting at the stall?	buckwheat honey	1 6 2 3	1 7 2 3	1 8 2 3
+Q	How many jars did I sell before noon at the honey stall?	thirteen	4 6 2 3	4 6 9 3	4 6 10 3
+Q	Which nearby vendor watched my honey stall while I got lunch?	the mushroom grower	1 6 9 3	1 6 9 11	1 6 9 12
+
+@	detail-hotel-book
+1	I was staying in Port Larch when I found a note tucked in a book at my hotel.
+2	I had the book open at page 126 when I spotted it.
+3	The writing on the note was in violet ink, all loops and curls.
+4	It turned out to be a recipe in a beautifully steady hand.
+5	I picked up a battered book in my hotel room and out fell a handwritten note.
+6	I found a handwritten note in a book in my hotel room while I was away.
+7	The ink had bled a little around the loops and curls of the writing.
+8	I spotted it when I opened the book somewhere near the middle.
+9	I went back to the title page to see who had owned the book.
+10	It turned out to be a recipe for pear butter in a beautifully steady hand.
+11	The paper was pale green with a pattern of overlapping leaves on it.
+12	I took a picture of the recipe and slipped the note back inside.
+Q	What town was I staying in when I found a handwritten note in my hotel book?	Port Larch	1 2 3 4	5 2 3 4	6 2 3 4
+Q	What page number did I have my hotel book open to when I spotted the note?	126	6 2 7	6 8 7	6 9 7
+Q	What color ink was the note I found in my hotel book written in?	violet	1 8 3 10	1 8 7 10	1 8 11 10
+Q	What was the handwritten note in my hotel book a recipe for?	pear butter	5 3 10	5 3 12	5 3 4
+
+@	detail-balcony-chair
+1	I hauled the old kitchen rocker onto my balcony to watch the storm come in.
+2	I saw a blue tarpaulin peel right off the roof across the street.
+3	I counted eight seconds between the first flash of lightning and the first clap of thunder.
+4	When the rain got close I propped the chair up against the wall to drain.
+5	I dragged a chair out onto my balcony to watch the storm come in.
+6	I made room for a chair among the flowerpots so I could watch the storm from my balcony.
+7	When the rain reached me I threw the cushion onto my bed to keep it dry.
+8	I saw a line of pigeons leave the roof across the street all at once.
+9	Something came loose from the roof across the street and blew away before my eyes.
+10	I whisked the cushion away to keep it dry when the rain reached the balcony.
+11	I could feel the first roll of thunder through the arm of the chair.
+12	I counted the seconds between the first flash of lightning and the clap of thunder.
+Q	Which chair did I carry out onto my balcony to watch the storm?	the old kitchen rocker	1 2 3 4	5 2 3 4	6 2 3 4
+Q	What did I see blow off the roof opposite my balcony in the storm?	a blue tarpaulin	1 2 3 7	1 8 3 7	1 9 3 7
+Q	How many seconds did I count from the first flash to the thunder on the balcony?	eight seconds	5 2 3 10	5 2 11 10	5 2 12 10
+Q	Where did I put the chair cushion when the rain reached my balcony?	onto my bed	6 11 7	6 11 10	6 11 4
+
+@	detail-chores-chart
+1	My flatmate Noor drew up the first kitchen chore chart for our house.
+2	I had to switch weeks with a housemate who was going away in the summer.
+3	I kept a pen on a string next to the chart so everyone could mark things off.
+4	We made sure to hang the kitchen chart right at eye level for everyone to see.
+5	One of us drew up our very first kitchen chore chart for the shared house.
+6	I came home to find a new chore chart for our shared kitchen.
+7	In the first week I was down for cleaning the oven, a job I'd been dodging.
+8	We hung the kitchen chart on the pantry door at eye level for everyone to see.
+9	In the first week I got a job I'd been managing to dodge for ages.
+10	I drew a little star next to each job on the chart as soon as I'd finished it.
+11	I put my own little mark next to each job as I finished it.
+12	I put clear tape over the corners to keep the chart from tearing.
+Q	Who drew up the first kitchen chore chart in my shared house?	My flatmate Noor	1 2 3 4	5 2 3 4	6 2 3 4
+Q	What kitchen chore was I assigned in the first week of our chart?	cleaning the oven	6 7 3 8	6 2 3 8	6 9 3 8
+Q	What symbol did I draw on our chore chart to mark a finished job?	a little star	1 9 10 4	1 9 11 4	1 9 3 4
+Q	What did we hang the chore chart on in my shared kitchen?	on the pantry door	6 7 10 8	6 7 10 4	6 7 10 12
+
+@	detail-volleyball-team
+1	I met my new volleyball team at the courts behind the ice rink for our first practice.
+2	We started with underhand serves until our arms were warm.
+3	Coach Jo taped my loose knee pad back in place between drills.
+4	I wore mismatched knee pads to my first practice with the new volleyball team.
+5	I finally met my new volleyball team in person at our first practice.
+6	They gave me jersey number 17, the same one I wore at school.
+7	I traded my jersey for a bigger size so I could move my shoulders freely.
+8	The number on my new jersey was the same one I had at school.
+9	The first drill got our arms warmed up in no time at all.
+10	We took turns gathering up stray balls during the drills.
+11	I borrowed a strip of tape from another player whose shoes kept coming untied.
+12	Someone helped me tape my loose knee pad back in place between drills.
+Q	Where did I meet my new volleyball team for our first practice?	at the courts behind the ice rink	1 2 3	4 2 3	5 2 3
+Q	What number did I get on my volleyball jersey at the first practice?	17	5 6	5 7	5 8
+Q	Which drill did we start with at my first volleyball practice?	underhand serves	4 6 2 3	4 6 9 3	4 6 10 3
+Q	Who taped my loose knee pad at volleyball practice?	Coach Jo	5 6 10 3	5 6 10 11	5 6 10 12
+
+@	detail-bus-stop-gloves
+1	I went all the way back to the mill stop looking for my missing gloves.
+2	My gloves had mustard yellow stripes that made them easy to pick out.
+3	I asked a man selling roasted chestnuts if he'd seen my gloves.
+4	I got off one bus and caught another back to look for my gloves at the stop.
+5	I went all the way back to the bus stop looking for my missing gloves.
+6	They turned up behind the route map with the fingers sticking out.
+7	The stripes on my gloves made them really easy to pick out in a crowd.
+8	I tried to remember whether I'd put my scarf away with the gloves.
+9	I asked the driver of the next bus about the lost property office.
+10	I asked a man at a street stall whether he'd seen my missing gloves.
+11	I caught sight of the fingers sticking out and got both gloves back.
+12	I checked under the bench for the gloves and came up with a soggy newspaper.
+Q	Which bus stop did I go back to when I lost my gloves?	the mill stop	1 2 3	4 2 3	5 2 3
+Q	What color stripes were on the gloves I lost at the bus stop?	mustard yellow	1 2 3 6	1 7 3 6	1 8 3 6
+Q	What was the person I asked about my lost gloves selling?	roasted chestnuts	5 2 3 6	5 2 9 6	5 2 10 6
+Q	Where exactly did I find the missing gloves at the stop?	behind the route map	4 10 6	4 10 11	4 10 12
+
+@	detail-lake-skip
+1	On our camping trip Aunt Beth taught me to skim stones across the lake.
+2	I saved the stone with the most promising shape for what turned out to be my best throw.
+3	I got nine skips on my best try before the stone went under.
+4	I gathered the leftovers into my sun hat to carry them back to camp.
+5	I finally had a lesson in skimming stones across the lake on our camping trip.
+6	I spent most of our camping trip at the lake trying to skim stones.
+7	My best throw of the trip came with a stone shaped just like a guitar pick.
+8	I gathered up the leftover stones and carried them back to camp for later.
+9	I kept a little pile of stones down by my feet so I could practice without stopping.
+10	I kept count on my best try right up until the stone sank.
+11	I lost track of the skips on my first throw when a canoe went past.
+12	I stopped to rinse the mud off my hands before heading back to camp.
+Q	Who taught me to skim stones on the lake during my camping trip?	Aunt Beth	1 2 3 4	5 2 3 4	6 2 3 4
+Q	What shape of stone worked best for me at the lake?	a guitar pick	5 7 3 8	5 2 3 8	5 9 3 8
+Q	How many skips did I get on my best throw at the lake?	nine skips	5 7 3 4	5 7 10 4	5 7 11 4
+Q	What did I put the leftover throwing stones in to bring them back to camp?	my sun hat	6 2 11 4	6 2 11 12	6 2 11 8
+
+@	detail-blind-bake
+1	My first go at blind baking was for a lemon chess pie I promised the neighbors.
+2	I filled the lined shell with dry lentils to hold the pastry down.
+3	I baked the shell for fourteen minutes before I lifted the weights out.
+4	I heard a crack as I pulled the pie crust out of the oven.
+5	I tried blind baking for the first time to make a pie I'd promised the neighbors.
+6	The neighbors were coming over and there I was trying to blind bake a pie crust for the first time.
+7	I let the bare crust take on a little color once the weights were out.
+8	The crimped rim cracked as I pulled the crust out of the oven.
+9	I put some weight in the lined shell to keep the pastry from puffing up.
+10	I crumpled the baking paper before fitting it into the corners of the pie shell.
+11	I kept an eye on the time and lifted the weights out partway through baking.
+12	I made a patch with a scrap of raw dough before pouring in the filling.
+Q	What sort of pie was I making when I tried blind baking for the first time?	a lemon chess pie	1 2 3 4	5 2 3 4	6 2 3 4
+Q	What did I use to weigh down the crust on my first try at blind baking?	dry lentils	1 2 7 8	1 9 7 8	1 10 7 8
+Q	How long did I bake the empty crust before taking out the weights?	fourteen minutes	6 9 3 8	6 9 7 8	6 9 11 8
+Q	Which part of my pie crust cracked when I took it out of the oven?	The crimped rim	5 10 8	5 10 4	5 10 12
+
+@	detail-photo-walk
+1	I brought a folding film camera on my first walk with the photography club.
+2	I borrowed a yellow filter to bring out the shape of the clouds.
+3	By the time I reached the end of the roll I'd taken thirty-six shots in all.
+4	I tucked a lens cloth into my pocket for my first camera club walk.
+5	I took an old camera of mine on my first walk with the photography club.
+6	My first shot was of a row of wet bicycles shining in the sun.
+7	Someone else in our group stopped to photograph the reflections in a shop window.
+8	I took my first shot of something that caught the sunlight just right.
+9	I marked the roll with the date and put it aside for developing.
+10	I borrowed a cloth to wipe a smudge off the front of my lens.
+11	I tried a borrowed filter to bring out the shape of the clouds over the rooftops.
+12	I got to the end of the roll and counted up all the shots I'd taken.
+Q	What style of film camera did I bring on my first photo walk with the club?	a folding film camera	1 2 3	4 2 3	5 2 3
+Q	What did I photograph first on the camera club walk?	a row of wet bicycles	5 6 3	5 7 3	5 8 3
+Q	Which filter did I borrow on my first camera club walk?	a yellow filter	1 2 9	1 10 9	1 11 9
+Q	How many photos did I take in all on my first club walk?	thirty-six	1 8 2 3	1 8 2 9	1 8 2 12
+
+@	detail-grandma-teacup
+1	After Grandma moved house I got the cup with the painted bees from her tea set.
+2	I asked my brother to take the bends slowly on the way home with the cup.
+3	I helped Grandma pack her teacups when she moved to a smaller house.
+4	After Grandma moved house I got to keep one cup from her lovely tea set.
+5	I wrapped the cup in a wool mitten for the bumpy drive back.
+6	Back home I put the cup on display above the bread bin.
+7	The first tea I made in it tasted just like the tea Grandma served.
+8	I wrapped the cup up carefully for the bumpy drive back to my place.
+9	I only fill the cup halfway now because it gets too hot to hold.
+10	Once I got home I put the cup on display where everyone would notice it.
+11	I gave the cup a gentle wash as soon as I got home.
+12	The first tea I made in it was jasmine green tea, just like hers.
+Q	Which of my grandmother's teacups did I get after she moved house?	the cup with the painted bees	1 2	3 2	4 2
+Q	What did I wrap Grandma's teacup in for the drive home?	a wool mitten	1 5 6 7	1 2 6 7	1 8 6 7
+Q	Where did I display Grandma's cup once I got home?	above the bread bin	4 2 6 9	4 2 10 9	4 2 11 9
+Q	What kind of tea did I first drink out of Grandma's cup at home?	jasmine green tea	1 6 12	1 6 7	1 6 9
+
+@	detail-chess-clock
+1	I played my first timed chess game against my barber, Sal.
+2	I pushed a pawn too far and couldn't defend it.
+3	I put the pieces away and asked for another game.
+4	I tried a chess clock for the first time in a friendly game.
+5	I sat down opposite a familiar face for my first timed chess game.
+6	I started with fifteen minutes on my side of the clock.
+7	A fork cost me my queen just as I was feeling clever.
+8	We agreed to a draw with both clocks still running.
+9	I checked the time on my clock just before we started.
+10	I kept hitting my clock with the wrong hand.
+11	Both clocks were still running when we finally finished playing.
+12	I lost a piece to a fork just as I was feeling clever.
+Q	Who did I play in my first timed chess game?	my barber, Sal	1 2 3	4 2 3	5 2 3
+Q	How much time did I have on my clock at the start of my first timed chess game?	fifteen minutes	1 6 7 8	1 9 7 8	1 10 7 8
+Q	Which piece did I lose to a fork in my first timed chess game?	my queen	5 6 7 11	5 6 12 11	5 6 2 11
+Q	What result did I get in my first game of timed chess?	a draw	5 9 8	5 9 3	5 9 11
+
+@	detail-paint-samples
+1	I came home with ten paint samples for the front door.
+2	The swatches went on old cereal boxes I cut into squares.
+3	I held the door swatches side by side in direct sunlight.
+4	I kept the sample cards in case the fence needed doing too.
+5	My front door badly needed painting, so off I went for samples.
+6	I came home with a handful of paint samples for the front door.
+7	Just before sunset I compared the door swatches side by side in direct sunlight.
+8	I settled on deep teal after changing my mind twice.
+9	I numbered the swatches on the back in pencil.
+10	I cut matching squares for the swatches and numbered them on the back.
+11	I held the samples up against the letterbox to check for clashes.
+12	It took two changes of mind to settle on a shade.
+Q	How many paint samples did I get for the front door?	ten	1 2 3 4	5 2 3 4	6 2 3 4
+Q	What did I paint the test swatches for my door on?	old cereal boxes	1 2 7 8	1 9 7 8	1 10 7 8
+Q	What time of day did I compare the door swatches in direct sunlight?	Just before sunset	6 9 7 8	6 9 3 8	6 9 11 8
+Q	Which paint color did I settle on for my front door?	deep teal	1 10 8	1 10 4	1 10 12
+
+@	detail-crane-folds
+1	My seatmate Emi taught me to fold paper cranes on a rainy train ride.
+2	My first crane started out as a page from the timetable.
+3	My stop came up just as I got the hang of folding the beak.
+4	I carried the cranes in my empty lunchbox on the walk from the station.
+5	I learned to fold paper cranes from my seatmate on a rainy train ride.
+6	Rain kept us from seeing much on the train so I tried folding paper cranes.
+7	I used a scrap of paper I had handy for my first crane.
+8	I messed up the first crane's wings and had to flatten it out.
+9	I had five finished cranes by the time we reached my stop.
+10	I walked from the station thinking of other birds I might learn to fold.
+11	I had a little flock of finished cranes when we reached my stop.
+12	I packed the cranes up carefully for the walk from the station.
+Q	What was the name of the person who taught me to fold paper cranes on the rainy train ride?	Emi	1 2 3 4	5 2 3 4	6 2 3 4
+Q	What paper did I use for my first crane on the train?	a page from the timetable	5 2 4	5 7 4	5 8 4
+Q	How many paper cranes did I finish before we reached my stop?	five	1 9 10	1 11 10	1 3 10
+Q	Where did I put the paper cranes for the walk from the station?	in my empty lunchbox	5 4	5 10	5 12
+
+@	detail-freezer-labels
+1	I mistook frozen red pepper soup for tomato sauce and finally started labeling things.
+2	The frozen fruit went into the top drawer in zip bags.
+3	I finally started labeling freezer tubs after mistaking a frozen soup for tomato sauce.
+4	I got tired of guessing what was in my freezer tubs and made some labels.
+5	I wrote each label on blue painter's tape with a fat pen.
+6	I put the cooking date next to the name on each tub.
+7	I put the soup tubs away in pairs to save space.
+8	I cut the tape with kitchen scissors and stuck the ends to the counter.
+9	I labeled everything with strips of tape and a fat pen.
+10	I added a date beside the name of the food on every tub.
+11	I drew little peppers on the labels of anything spicy.
+12	The soup tubs now live in the middle drawer stacked in pairs.
+Q	Which soup did I mistake for tomato sauce before I labeled my freezer containers?	red pepper soup	1 2	3 2	4 2
+Q	What kind of tape did I put my freezer labels on?	blue painter's tape	1 5 6 7	1 8 6 7	1 9 6 7
+Q	What did the date I put beside the food name on each freezer label refer to?	the cooking date	1 9 6 2	1 9 10 2	1 9 11 2
+Q	Where in my freezer did I put the labeled tubs of soup?	in the middle drawer	1 5 11 12	1 5 11 7	1 5 11 2
+
+@	detail-mending-jeans
+1	I tore the right knee of my favorite jeans climbing a fence.
+2	The striped canvas I used for the patch came straight from my scrap bag.
+3	I caught my favorite jeans on a fence and got a nasty rip.
+4	I tore a knee in my favorite jeans climbing a fence.
+5	I used short lengths of thread so I wouldn't get tangled up.
+6	My scrap bag had just enough fabric for a patch.
+7	I pinned the patch on from inside the trouser leg.
+8	I worked blanket stitch all around the edge to keep it neat.
+9	I took my time sewing it on and even stopped for tea.
+10	I went all around the edge with the same stitch to keep it neat.
+11	Sewing it on took me forty minutes with a break for tea.
+12	I wore the jeans around the house to see if the patch rubbed.
+Q	Which knee of my favorite jeans tore when I climbed the fence?	right knee	1 2	3 2	4 2
+Q	What fabric did I patch my torn jeans with?	striped canvas	3 2 5	3 6 5	3 7 5
+Q	Which stitch did I use round the edges of the patch on my jeans?	blanket stitch	1 6 8 9	1 6 10 9	1 6 5 9
+Q	How long did I spend sewing the patch onto my favorite jeans?	forty minutes	1 2 5 11	1 2 5 9	1 2 5 12
+
+@	detail-grandpa-tapes
+1	The first of Grandpa's cassettes I played had 1987 written on it.
+2	I had to turn the volume way up to make out any voices.
+3	I could hear the accordion bellows creak between songs.
+4	I used a pencil stub to wind the loose tape back in.
+5	I found a box of Grandpa's cassettes and borrowed a player.
+6	The first of Grandpa's cassettes I played had a year scribbled on it.
+7	My aunt Liv was the first voice I knew through all that hiss.
+8	I recognized a voice right away despite all the hiss on the tape.
+9	Grandpa was playing a wedding march on his accordion.
+10	Grandpa was playing a familiar tune on his battered accordion.
+11	I had to wind the loose tape back into the cassette a bit at a time.
+12	I cleaned the tape heads before I put the cassette away again.
+Q	What year was written on the first cassette of Grandpa's that I played?	1987	1 2 3 4	5 2 3 4	6 2 3 4
+Q	Whose voice did I recognize first on Grandpa's tape?	My aunt Liv	1 7 4	1 2 4	1 8 4
+Q	What kind of tune was Grandpa playing on the cassette I found?	a wedding march	6 7 9 4	6 7 10 4	6 7 3 4
+Q	What tool did I use to wind the slack tape back into Grandpa's cassette?	a pencil stub	1 7 10 4	1 7 10 11	1 7 10 12
+
+@	detail-town-hall
+1	I volunteered to give roof tours for the town hall open day.
+2	They pinned a lime green badge to my shirt collar.
+3	Jules from reception brought me coffee in a real mug.
+4	My break came just before the mayor's speech, a rare bit of luck.
+5	I volunteered for a shift helping with the town hall open day.
+6	I signed in at the town hall for my open day shift.
+7	I watched the mayor practice a speech in front of the portrait gallery.
+8	My name was spelled wrong on the badge again.
+9	They pinned a big volunteer badge to my shirt collar.
+10	I found a plate of biscuits tucked behind the sign-in book.
+11	Someone brought me a welcome cup of coffee in a real mug.
+12	I got a break at a particularly lucky moment in the program.
+Q	What was I volunteering to do at the town hall open day?	give roof tours	1 2 3 4	5 2 3 4	6 2 3 4
+Q	What color volunteer badge did I wear at the town hall open day?	lime green	1 2 7	1 8 7	1 9 7
+Q	Who brought me coffee on my town hall volunteer shift?	Jules from reception	5 3	5 10	5 11
+Q	When did I get my break in relation to the mayor's speech?	just before the mayor's speech	1 9 11 4	1 9 11 12	1 9 11 7
+
+@	detail-busker-rain
+1	I stopped in the rain to hear a busker play the marimba.
+2	A kid counted out coins while I looked for some change.
+3	I asked for a song for a friend who was on the phone.
+4	I got a little present for helping cover the gear.
+5	I stopped in the rain to listen to a busker play.
+6	I shared a dripping awning with a busker during a rain shower.
+7	I watched the tips pile up in a striped sock of all things.
+8	I held down a loose corner of the cover as the wind picked up.
+9	I watched the busker's tips pile up despite the rain.
+10	I asked for a birthday song for a friend on the phone.
+11	I got a homemade sticker for helping cover up the gear.
+12	I held up my phone so a friend could hear the music too.
+Q	What instrument was the busker playing when I stopped in the rain?	the marimba	1 2 3 4	5 2 3 4	6 2 3 4
+Q	Where did the busker I heard in the rain keep the tips?	in a striped sock	6 7 3 8	6 9 3 8	6 2 3 8
+Q	What kind of song did I ask the busker to play for my friend in the rain?	a birthday song	1 10 11	1 3 11	1 12 11
+Q	What did the busker give me for helping cover the gear in the rain?	a homemade sticker	1 9 11	1 9 8	1 9 4
+
+@	detail-orchard-map
+1	A retired groundskeeper handed me a map of the old orchard drawn in ink.
+2	There was a quince tree at the very end of the path.
+3	I turned left when I reached the orchard gate on my way out.
+4	I set off into the old orchard with a hand drawn map.
+5	I was given a map of the old orchard carefully drawn in ink.
+6	I found the well marked with a black triangle.
+7	A fruit tree stood right at the end of the path.
+8	I folded up the map as I passed through the orchard gate.
+9	I found a special symbol marking the well on the map.
+10	I paced out the distance between the well and the path.
+11	I could see a pair of rabbits at the end of the path.
+12	I paused at the orchard gate to pick a direction on my way out.
+Q	Who gave me the hand drawn map of the old orchard?	A retired groundskeeper	1 2 3	4 2 3	5 2 3
+Q	What symbol marked the well on the orchard map I used?	a black triangle	1 6 7 8	1 9 7 8	1 10 7 8
+Q	Which type of fruit tree did I find at the very end of the orchard path?	a quince tree	4 10 2	4 10 7	4 10 11
+Q	Which direction did I turn at the orchard gate on my way out?	left	1 6 3	1 6 8	1 6 12
+
+@	detail-festival-shift
+1	I worked in the lost and found tent at the lantern festival.
+2	I was on duty from 3:30 in the afternoon and it flew by.
+3	Kit from my book club sat next to me for the whole shift.
+4	I came home with a paper dragon that lit up from inside.
+5	I volunteered for a shift in a tent at the lantern festival.
+6	I worked inside one of the tents at the lantern festival.
+7	My time on duty flew by once I got settled.
+8	I checked in with a volunteer in a reflective vest.
+9	A friend waved at me from the lantern making table.
+10	I had company in the seat beside me for the whole shift.
+11	I took home a festival lantern that lit up from inside.
+12	I helped pack the spare lanterns into boxes when my shift ended.
+Q	Which tent did I work in at the lantern festival?	the lost and found tent	1 2 3 4	5 2 3 4	6 2 3 4
+Q	What time did I go on duty at the lantern festival?	3:30 in the afternoon	1 2 3	1 7 3	1 8 3
+Q	Who sat next to me on my lantern festival shift?	Kit from my book club	1 3 4	1 9 4	1 10 4
+Q	What was the shape of the lantern I took home after my festival shift?	a paper dragon	6 8 3 4	6 8 3 11	6 8 3 12
+
+@	detail-park-run
+1	I volunteered at the park run for the first time on May 11.
+2	I was in charge of scanning barcodes until my fingers went numb.
+3	I fastened my vest with a safety pin because the straps were broken.
+4	I had a toasted teacake at the cafe when we finished.
+5	I walked to the park for my first shift helping with the run.
+6	It was my first time volunteering at the weekly park run.
+7	On top of my raincoat I wore volunteer vest number 32.
+8	I got the last free chair in the cafe when we finished.
+9	I kept at my assigned job until my fingers went numb from the cold.
+10	I watched the timekeepers compare notes over a shared clipboard.
+11	I ate something at the cafe once we were all done.
+12	I wore a numbered volunteer vest over my bright raincoat.
+Q	What date was my first time volunteering at the park run?	May 11	1 2 3 4	5 2 3 4	6 2 3 4
+Q	Which job did I do on my first shift at the park run?	scanning barcodes	1 2 7 8	1 9 7 8	1 10 7 8
+Q	What was the number on my park run volunteer vest?	32	1 2 7 11	1 2 3 11	1 2 12 11
+Q	What did I eat at the cafe after my first park run shift?	a toasted teacake	1 9 3 4	1 9 3 11	1 9 3 8
+
+@	detail-opera-glasses
+1	I borrowed opera glasses from my great aunt for the matinee.
+2	My ticket put me in row L, right on the aisle.
+3	I could just make out the time on the stage clock through the glasses.
+4	I kept the glasses in my coat sleeve during the interval.
+5	I borrowed opera glasses from someone in the family for the matinee.
+6	I snapped the case shut on my borrowed opera glasses and headed to the matinee.
+7	I cleaned a thumbprint off the glasses as the interval came to an end.
+8	I checked my row on the ticket and found my aisle seat.
+9	I squeezed past a row of knees to get to the spare programs.
+10	Through the opera glasses I could see the stage clock read twenty past seven.
+11	I saw a stagehand adjust the hands on a clock during a scene change.
+12	I kept the glasses safely tucked away during the interval.
+Q	Which relative lent me opera glasses for the matinee?	my great aunt	1 2 3 4	5 2 3 4	6 2 3 4
+Q	Which row was my seat in for the matinee with the borrowed opera glasses?	row L	1 2 3 7	1 8 3 7	1 9 3 7
+Q	What time did the stage clock show when I looked through my opera glasses?	twenty past seven	1 9 10 4	1 9 3 4	1 9 11 4
+Q	Where did I keep the borrowed opera glasses during the interval?	in my coat sleeve	1 8 10 4	1 8 10 12	1 8 10 7
+
+@	detail-garage-band
+1	I suggested The Pocket Ladders as a name for our garage band.
+2	I played a borrowed bass at our first practice with barely any idea how.
+3	At 8:45 my neighbor asked us to call it a night.
+4	I put forward a name for our little garage band.
+5	I got together with the garage band to brainstorm names before practice.
+6	At our first practice we got all the way through two songs, counting the messy one.
+7	I could hardly play my instrument at our first practice.
+8	I spent the first practice following the beat of the drummer's foot.
+9	I counted only the songs we got all the way through at our first practice, even the messy one.
+10	We started over several times when the guitar kept coming unplugged.
+11	I helped wind up the cables before we closed the garage for the night.
+12	My neighbor eventually asked us to call it a night.
+Q	What name did I suggest for our little garage band?	The Pocket Ladders	1 2 3	4 2 3	5 2 3
+Q	Which instrument did I play at our first garage band practice?	a borrowed bass	1 2 6 3	1 7 6 3	1 8 6 3
+Q	How many songs did my garage band get through at the first practice?	two songs	1 6	1 9	1 10
+Q	What time did my neighbor ask the garage band to stop playing?	8:45	1 8 3	1 8 11	1 8 12
+
+@	detail-watercolor-class
+1	I tried my hand at painting sweet peas during my first watercolor lesson.
+2	I held the edges of the paper down with binder clips from my desk.
+3	A drop of Prussian blue landed on my nice white border.
+4	I arrived at my first watercolor lesson with a new pad of paper.
+5	I tried my hand at a flower painting in my first watercolor lesson.
+6	I found a flat spot to lay my painting while it dried.
+7	I held the edges of the paper down with something from my desk.
+8	I wet the center of the paper with a broad flat brush.
+9	I laid my painting on the radiator shelf to dry.
+10	I tested a dab of red on a scrap of paper first.
+11	I managed to drip paint on the white border of my picture.
+12	I left the brushes to dry on a folded towel.
+Q	Which flower did I paint in my first watercolor lesson?	sweet peas	1 2 3	4 2 3	5 2 3
+Q	What did I use to hold down the edges of my watercolor paper?	binder clips	5 2 6	5 7 6	5 8 6
+Q	What color did I accidentally drip on the white border of my watercolor?	Prussian blue	4 7 3 9	4 7 10 9	4 7 11 9
+Q	Where did I lay my first watercolor to dry?	on the radiator shelf	1 3 9	1 3 12	1 3 6
+
+@	detail-market-fiddle
+1	I had a fiddle lesson at a quarter past two at the music shop by the market.
+2	I started tuning with the A string, as usual.
+3	My teacher had me play several bars without lifting the bow.
+4	We finished up working on a polka that always trips me up.
+5	I made it to the music shop by the market just in time for my fiddle lesson.
+6	I hurried past the market stalls on my way to a fiddle lesson at the music shop.
+7	My teacher had me play four bars without lifting the bow.
+8	I tuned the open strings in my usual order.
+9	I checked the pegs to see which one kept slipping.
+10	My teacher counted time while I practiced keeping the bow straight.
+11	We finished up with a few exercises for my stiff fingers.
+12	We finished with a dance rhythm that always trips me up.
+Q	What time was my fiddle lesson at the music shop by the market?	a quarter past two	1 2 3 4	5 2 3 4	6 2 3 4
+Q	Which open string did I tune first in my fiddle lesson?	the A string	5 2 7 4	5 8 7 4	5 9 7 4
+Q	How many bars was I supposed to play without lifting the bow?	four bars	1 2 7	1 2 3	1 2 10
+Q	Which dance rhythm did I work on at the market music shop?	a polka	1 8 3 4	1 8 3 11	1 8 3 12
+
+@	detail-flower-delivery
+1	I sent Iris flowers at work for her first promotion.
+2	I noticed too late that I'd misspelled a word on the little card.
+3	I sent my friend Iris flowers at work to celebrate.
+4	I called the florist about delivering flowers to my friend Iris at work.
+5	I went for white tulips in a bunch tied with string.
+6	I only noticed later that I'd misspelled the word congratulations on the little card.
+7	I asked for the flowers to be wrapped in brown paper.
+8	I chose a single kind of flower tied in a bunch with string.
+9	I filled the little card right to the edge with my big handwriting.
+10	The night porter signed for the flowers after a delivery delay.
+11	The florist sent me a picture of the flowers outside the office.
+12	The delivery ran late but someone did sign for the flowers.
+Q	For which occasion did I send my friend Iris flowers at work?	her first promotion	1 2	3 2	4 2
+Q	What kind of flowers did I choose for Iris at work?	white tulips	3 5 6	3 7 6	3 8 6
+Q	Which word did I misspell on the card I sent Iris with her flowers?	congratulations	1 5 6	1 5 2	1 5 9
+Q	Who signed for the flowers I sent to Iris's workplace?	The night porter	4 5 10	4 5 11	4 5 12
+
+@	detail-shed-key
+1	I found the missing shed key in the cuff of my gardening trousers.
+2	I got a spare made at Pine Street Hardware while I waited.
+3	I hooked a wooden tag shaped like a leaping fish onto the original so it wouldn't vanish again.
+4	I finally found the missing shed key after turning the house upside down.
+5	I'd just found the missing shed key when my neighbor came over.
+6	It had the number twelve engraved on the head.
+7	I gave the spare key to my neighbor in a plain envelope.
+8	I recognized the engraving on the head of the key.
+9	It took a good wipe to get the dirt off the key.
+10	I tested the new spare in the lock before I did anything else.
+11	A shop cut a spare shed key for me while I waited.
+12	I put a big wooden tag on the original key to keep it from disappearing again.
+Q	Where did I finally find the lost shed key?	in the cuff of my gardening trousers	1 2 3	4 2 3	5 2 3
+Q	What was engraved on the head of my shed key?	the number twelve	1 6 2 7	1 8 2 7	1 9 2 7
+Q	Which shop made a spare copy of my shed key for me?	Pine Street Hardware	1 8 2	1 8 10	1 8 11
+Q	What shape was the tag I attached to the original shed key to keep track of it?	a leaping fish	5 9 2 3	5 9 2 7	5 9 2 12
+
+@	detail-brass-polish
+1	I tried the new brass polish on the front door knocker first.
+2	I cut up a faded undershirt to make my own polishing cloths.
+3	The cloth turned almost black as soon as I rubbed the brass.
+4	I picked out a brass fitting to try my new polish on first.
+5	I put down newspaper before I opened my new tin of brass polish.
+6	My cloth changed color as soon as I rubbed the brass.
+7	I made polishing cloths out of some worn out clothing.
+8	I put on an old apron to keep the polish off my clothes.
+9	I went on to polish eight drawer handles until I could see my face in them.
+10	I folded the cloth to get a fresh corner for buffing.
+11	I kept going on the brass drawer handles until I could see my face in them.
+12	I tightened a loose handle on the dresser while I was at it.
+Q	What was the first brass item I cleaned with my new polish?	the front door knocker	1 2 3	4 2 3	5 2 3
+Q	Which piece of old clothing did I cut up for polishing brass?	a faded undershirt	4 2 6	4 7 6	4 8 6
+Q	What color did my cloth turn when I rubbed the brass?	almost black	1 3 9	1 6 9	1 10 9
+Q	How many brass drawer handles did I polish after that first test?	eight drawer handles	4 8 3 9	4 8 3 11	4 8 3 12
+
+@	detail-window-seat
+1	I had a window seat on the right side of the plane for my sunrise flight.
+2	I saw the first streaks of pink light up the clouds.
+3	I handed my empty cup back to the crew before landing.
+4	I leaned into my window seat hoping to catch the sunrise from the plane.
+5	I managed to get a window seat on my sunrise flight.
+6	Just before sunrise I spotted a frozen river down below.
+7	I asked for apple juice when the drinks cart came by.
+8	I checked the floor under my seat before I got off the plane.
+9	I spotted something on the ground just before the sun came up.
+10	I ordered a cold drink when the cart came by my seat.
+11	I left my crossword book in the seat pocket, as I discovered later.
+12	It dawned on me later that I'd left something in the seat pocket.
+Q	Which side of the plane was my window seat on for the sunrise flight?	the right side	1 2 3	4 2 3	5 2 3
+Q	What did I spot on the ground just before the sun came up on my flight?	a frozen river	1 6 7 8	1 9 7 8	1 2 7 8
+Q	Which drink did I order from the cart on my sunrise flight?	apple juice	5 9 7	5 9 3	5 9 10
+Q	Which item did I leave in the seat pocket on the sunrise flight?	my crossword book	1 9 11	1 9 12	1 9 8
+
+@	detail-map-pins
+1	When I put the first pin in my kitchen wall map it went into Uruguay.
+2	I set aside green pins for places I'd only visited.
+3	I'd already backed the map with a sheet of cork cut to size.
+4	I had three pins left over when I finished the map.
+5	I hung a big map in my kitchen and got out a box of pins.
+6	I put the very first pin in the map on my kitchen wall.
+7	I picked dark blue pins for places I'd lived in.
+8	I still had pins to spare by the time I finished the map.
+9	I gave places I'd lived in a color of their own.
+10	The backing was something I had cut to fit the map exactly.
+11	I'd fixed the map to its backing with double-sided tape.
+12	I marked the legend on the map in the same colors as the pins.
+Q	Which country did I put the first pin in on my kitchen wall map?	Uruguay	1 2 3 4	5 2 3 4	6 2 3 4
+Q	What color map pins did I pick for places I'd lived in?	dark blue	6 7 3 8	6 2 3 8	6 9 3 8
+Q	Which material did I use as backing for my pinned kitchen map?	a sheet of cork	1 7 3	1 7 10	1 7 11
+Q	How many pins did I have left when I finished my kitchen map?	three pins	6 7 4	6 7 12	6 7 8
+
+@	detail-terrarium-build
+1	I made my first terrarium in a glass cookie jar with a heavy lid.
+2	I made a drainage layer at the bottom before the soil went in.
+3	I tucked a button fern into the last empty space.
+4	I spread out some newspaper and got to work on my first terrarium.
+5	I made my first terrarium in a spare container with a heavy lid.
+6	I started with aquarium gravel under the layer of soil.
+7	I tucked one final plant into the last little empty space.
+8	I wiped down the glass so the light could get through.
+9	I scooped the soil in with a long spoon from the kitchen.
+10	I used chopsticks to press the soil around each plant.
+11	I set the finished terrarium on the sewing table for the indirect light.
+12	I found a place for it with plenty of indirect light.
+Q	What did I use as the container for my first terrarium?	a glass cookie jar	1 2 3	4 2 3	5 2 3
+Q	What material did I use for the drainage layer under the soil in my terrarium?	aquarium gravel	1 6 7 8	1 2 7 8	1 9 7 8
+Q	Which plant went into my terrarium last?	a button fern	5 6 3	5 6 7	5 6 10
+Q	Where did I put my finished terrarium to get indirect light?	on the sewing table	1 3 11	1 3 12	1 3 8
+
+@	detail-jigsaw-table
+1	I tackled a puzzle with a thousand pieces over the snowy weekend.
+2	The picture showed a crowded fish market in amazing detail.
+3	I sorted all the straight edges into a bowl before I started.
+4	I tracked down the missing last piece and it still fit.
+5	I tackled a huge jigsaw puzzle over the snowy weekend indoors.
+6	I gave up on going out in the snow and spent my weekend on a jigsaw.
+7	For once I finished a whole section of the puzzle before starting the border.
+8	The picture on the box was too small to be much help.
+9	The picture was packed with people and tiny details.
+10	For once I put the sky together before even starting work on the border.
+11	I found the last piece under a chair leg and it still fit.
+12	I slid the finished puzzle onto a board to show everyone later.
+Q	How many pieces were in the puzzle I worked on over the snow weekend?	a thousand pieces	1 2 3 4	5 2 3 4	6 2 3 4
+Q	What place was shown in the picture on my snowy weekend jigsaw?	a crowded fish market	6 2 7 4	6 8 7 4	6 9 7 4
+Q	Which part of the jigsaw did I assemble before the border for a change?	the sky	6 8 10	6 8 3	6 8 7
+Q	Where did I find the last puzzle piece of the snowy weekend?	under a chair leg	5 2 10 11	5 2 10 12	5 2 10 4
+
+@	detail-sock-drawer
+1	Monday morning seemed as good a time as any to sort my sock drawer.
+2	I folded the matched pairs together and stood them on end.
+3	I found a stray sock covered in tiny bicycles clinging to my sweater.
+4	I spent a quiet morning getting my sock drawer in order.
+5	I gave up looking for a matching pair and emptied my sock drawer.
+6	I still had fourteen singles after matching up the pairs.
+7	I found a stray patterned sock clinging to the back of my sweater.
+8	I had a heap of lone socks left after matching up all the pairs.
+9	I turned the oldest odd socks into finger puppets for my niece.
+10	I shook out my sweaters in case more socks were hiding in them.
+11	I put the oldest odd socks to use making something for my niece.
+12	I gave the socks with worn heels to my sister for her craft box.
+Q	Which morning did I decide to sort my sock drawer?	Monday morning	1 2 3	4 2 3	5 2 3
+Q	How many single socks were left after I sorted the pairs?	fourteen singles	4 6 7	4 2 7	4 8 7
+Q	What pattern was on the missing sock I found stuck to my sweater?	tiny bicycles	1 6 3 9	1 6 10 9	1 6 7 9
+Q	What did I turn the oldest mismatched socks into?	finger puppets	1 8 3 9	1 8 3 11	1 8 3 12
+
+@	detail-roller-skates
+1	I traded my spare skateboard to my neighbor in exchange for an old pair of roller skates.
+2	They had cherry red wheels that spun for ages.
+3	I practiced stopping against the sofa before I dared go outside.
+4	My first real trick was a one foot glide, however wobbly.
+5	I gave my neighbor something I wasn't using in exchange for some old roller skates.
+6	My neighbor let me try an old pair of roller skates before we agreed on a trade.
+7	I got brave enough to go for my first spin outdoors.
+8	I gave the wheels a spin and they kept going for ages.
+9	I tightened the nut on a wheel that rattled.
+10	I took my first outdoor spin on the empty tennis court.
+11	I worked on stopping smoothly so I could practice tricks later.
+12	I managed a first trick on the skates despite all the wobbling.
+Q	What did I trade for my neighbor's old roller skates?	my spare skateboard	1 2 3 4	5 2 3 4	6 2 3 4
+Q	What color wheels did my neighbor's old skates have?	cherry red	1 2 7 4	1 8 7 4	1 9 7 4
+Q	Which outdoor spot did I choose for my first spin on the roller skates?	on the empty tennis court	6 8 10 4	6 8 3 4	6 8 7 4
+Q	Which trick did I learn first on those old roller skates?	a one foot glide	1 10 4	1 10 11	1 10 12
+
+@	detail-library-talk
+1	I invited Mrs Dale to sit with me at the library gardening talk.
+2	I raised my hand to ask about growing a vegetable in heavy soil.
+3	Filling in the survey got me a little freebie to take home.
+4	I found the signup sheet and put my name down for the next talk.
+5	I slid into the library gardening talk just as they dimmed the lights.
+6	I saved a seat at the library gardening talk for someone I'd invited.
+7	I put up my hand to ask about growing asparagus in heavy soil.
+8	I borrowed a pen from the speaker to fill in the survey.
+9	I took notes on adding compost to heavy garden soil.
+10	I got a packet of dill seeds for filling in the survey.
+11	I signed up for the next talk just after the tea break.
+12	I poured a cup of tea for the speaker during the break.
+Q	Who did I invite to sit with me at the library gardening talk?	Mrs Dale	1 2 3 4	5 2 3 4	6 2 3 4
+Q	Which vegetable did I ask about at the library gardening talk?	asparagus	5 7 8	5 2 8	5 9 8
+Q	What free item did I get for filling out a survey at the gardening talk?	a packet of dill seeds	5 10 4	5 8 4	5 3 4
+Q	When did I sign up for the next talk relative to the refreshment break?	just after the tea break	1 2 11	1 2 12	1 2 4
+
+@	detail-coastal-cabin
+1	I booked the little cabin on the coast for a stay in February.
+2	I fumbled with the key before I found the trick to the lock.
+3	I watched fishing boats go past the kitchen window most mornings.
+4	I wrote the words bring slippers in the guestbook as a tip for the next people.
+5	I saw a picture of a tiny coastal cabin and booked it on the spot.
+6	I booked a few nights away in a little cabin on the coast.
+7	The key was hidden inside a hollow wooden duck when I arrived.
+8	I could make out an island from the kitchen window on clear mornings.
+9	I flipped back through the guestbook to see where other people had come from.
+10	I found the key in its hiding place when I arrived at the cabin.
+11	I could see Plover Island from the kitchen window on clear mornings.
+12	I left a practical tip for the next visitors in the guestbook.
+Q	Which month was my stay at the little coastal cabin booked for?	February	1 2 3 4	5 2 3 4	6 2 3 4
+Q	What was the cabin key hidden inside when I arrived?	a hollow wooden duck	1 7 8 9	1 10 8 9	1 2 8 9
+Q	Which island could I see from the cabin kitchen window?	Plover Island	5 10 11 4	5 10 8 4	5 10 3 4
+Q	What did I write in the cabin guestbook as a tip for the next visitors?	bring slippers	1 8 4	1 8 9	1 8 12
+
+@	detail-potato-sack
+1	I teamed up with cousin Rudy for the sack race at our family picnic.
+2	I nearly knocked something over as we crossed the finish line.
+3	It was such a close finish we had to ask where we'd placed.
+4	I took my shoes off to run the sack race at our family picnic.
+5	I found a partner for the sack race at our family picnic.
+6	We squeezed into an old coffee sack and practiced hopping in time.
+7	I was laughing too hard to get out of the sack after we finished.
+8	I rolled down the sides of the sack so we both had a good grip.
+9	We squeezed into a big sack and practiced hopping in time.
+10	I nearly took out the lemonade stand at the finish line.
+11	We ended up in second place after a finish that was almost too close to call.
+12	I lost my balance right at the finish line and sat down hard.
+Q	Who was my partner in the family picnic sack race?	cousin Rudy	1 2 3	4 2 3	5 2 3
+Q	What kind of sack did my partner and I use in the picnic race?	an old coffee sack	1 6 2 7	1 8 2 7	1 9 2 7
+Q	What did I almost knock over at the finish line of our sack race?	the lemonade stand	1 10 11	1 2 11	1 12 11
+Q	What place did my team finish in the picnic sack race?	second place	1 6 11	1 6 3	1 6 7
+
+@	detail-zipper-fix
+1	I got wax on the zipper of my canvas duffel trying to fix it.
+2	My brother Cal was the one who suggested using wax on the stuck zipper.
+3	When I looked closely at the zipper I could see two bent teeth.
+4	I rigged up a new way to pull the slider after the tab broke off.
+5	I tried a wax trick on the stuck zipper of a bag I often use.
+6	I got wax on the zipper of a bag I was trying to fix.
+7	A closer look turned up some bent teeth on the zipper.
+8	I was trying out someone else's tip about using wax on a stuck zipper.
+9	I tried brushing dirt out of the zipper before I reached for the wax.
+10	I pushed the slider back a little so I could see where the teeth caught.
+11	I slipped a split key ring through the slider when the pull broke.
+12	I saved the broken pull in case I could mend it later.
+Q	Which bag was I trying to fix when I got wax on the zipper?	my canvas duffel	1 2 3 4	5 2 3 4	6 2 3 4
+Q	Who suggested using wax to unstick my bag zipper?	My brother Cal	1 2 7 4	1 8 7 4	1 9 7 4
+Q	How many teeth were bent on the zipper I tried to fix with wax?	two bent teeth	6 2 3	6 2 7	6 2 10
+Q	What did I use to pull the zipper when the little tab broke off?	a split key ring	6 2 11	6 2 4	6 2 12
+
+@	detail-neighborhood-walk
+1	I set off on the neighborhood history walk at ten past nine.
+2	We stopped first at the old silk mill for a look inside.
+3	I sketched an archway with a row of flowers carved in the stone.
+4	I joined the neighborhood history walk with a notebook in my pocket.
+5	I checked the time as I set off on the neighborhood history walk.
+6	Our guide was a former postman who knew nearly every household.
+7	We admired the painted signs above the shops as we walked.
+8	We got a look inside the building at our first stop.
+9	I copied 1894 from the stone above an archway into my notebook.
+10	I copied the year carved above an old stone archway into my notebook.
+11	I met someone who grew up in the same block as my parents.
+12	Our guide seemed to know nearly every household along the route.
+Q	What time did I set out on the neighborhood history walk?	ten past nine	1 2 3	4 2 3	5 2 3
+Q	Which building was the first stop on my neighborhood history walk?	the old silk mill	1 2 3 6	1 7 3 6	1 8 3 6
+Q	What year was carved over the archway I saw on the history walk?	1894	1 9 6	1 3 6	1 10 6
+Q	Who led my neighborhood history walk?	a former postman	5 6	5 11	5 12
+
+@	detail-laundromat-book
+1	I was using machine number 14 at the laundromat when I found a poetry book.
+2	The book was wedged behind the change machine, cover facing out.
+3	Inside the cover someone had written Robin West in pencil.
+4	I marked my place with a bus transfer when the dryer buzzed.
+5	I found a poetry book at the laundromat on a day I'd brought nothing to read.
+6	I was waiting on my machine at the laundromat when I found a book of poems.
+7	There was a full name penciled inside the front cover.
+8	I grabbed something to mark my place when the dryer buzzed.
+9	I read the first poem while I waited in line for change.
+10	The book had been tucked away with its cover facing out.
+11	I traced the faded lettering on the spine with my finger.
+12	I looked up from the poems to make sure my dryer was still going.
+Q	Which machine number did I get at the laundromat when I found the poetry book?	number 14	1 2 3 4	5 2 3 4	6 2 3 4
+Q	Where at the laundromat did I find the poetry book?	behind the change machine	6 2 7 8	6 9 7 8	6 10 7 8
+Q	What name was written inside the poetry book I found with my washing?	Robin West	1 3 8	1 7 8	1 11 8
+Q	What did I use to mark my page in the laundromat poetry book?	a bus transfer	6 3 4	6 3 12	6 3 8
+
+@	detail-tea-blend
+1	My homemade winter tea blend started with loose Assam in a big bowl.
+2	I toasted the fennel seeds in a dry pan before adding them to the blend.
+3	I left one kind of dried fruit out of the second batch because it stuck together.
+4	I spent a cold afternoon in the kitchen putting together my own winter tea blend.
+5	I tipped the tea for my homemade winter blend into a big bowl.
+6	I made the second batch in a smaller bowl to keep it separate.
+7	I wrote Frosty Toes on the jars in my best fancy script.
+8	I crushed the spices with the bottom of a mug before mixing them in.
+9	I toasted one of the spices in a dry pan before adding it to the mix.
+10	I left dried cherries out of the second batch because they stuck together.
+11	I tied a little list of the ingredients around the neck of each jar.
+12	I gave the blend a name and wrote it on the jars in my fanciest script.
+Q	Which tea did I start with when I made my own blend for winter?	loose Assam	1 2 3	4 2 3	5 2 3
+Q	What spice did I toast before adding it to my winter tea?	fennel seeds	5 2 6 7	5 8 6 7	5 9 6 7
+Q	Which dried fruit did I leave out of the second batch of winter tea?	dried cherries	5 8 10	5 8 3	5 8 6
+Q	What name did I write on the jars of my homemade winter tea?	Frosty Toes	1 9 10 7	1 9 10 11	1 9 10 12
+
+@	detail-park-fountain
+1	I reached the park fountain at nine on the dot for the sketching meetup.
+2	I filled six pages in my sketchbook before my fingers got cold.
+3	I got to the park fountain just in time for our sketching meetup.
+4	I nearly missed our sketching meetup by going to the wrong fountain in the park.
+5	Lin from the evening class shared a tin of colored pencils with me.
+6	I caught a quick sketch of an animal perched on the rim of the fountain.
+7	The lid of the pencil tin made a useful tray for shavings.
+8	Someone at the meetup shared a tin of colored pencils with me.
+9	I sketched a squirrel perched right on the rim of the fountain.
+10	I sketched the water splashing against the rim of the fountain.
+11	I kept filling pages of my sketchbook until my fingers got too cold.
+12	I left the sketchbook open so the ink could dry before I packed up.
+Q	What time did I get to the park fountain for the sketching meetup?	nine on the dot	1 2	3 2	4 2
+Q	Who shared a tin of colored pencils with me by the fountain?	Lin from the evening class	1 5 6	1 7 6	1 8 6
+Q	What animal did I sketch on the rim of the fountain?	a squirrel	3 5 9	3 5 6	3 5 10
+Q	How many pages of my sketchbook did I fill at the fountain?	six pages	1 5 10 2	1 5 10 11	1 5 10 12
+
+@	detail-bakery-queue
+1	I queued for pistachio twists when the new bakery opened its doors.
+2	I counted twenty-two people ahead of me when I joined the queue.
+3	A baker came down the line taking orders on a little pad.
+4	I stood in line for a particular pastry on the new bakery's opening day.
+5	I got in line at the new bakery to see what all the fuss was about.
+6	Someone from the bakery handed me a slice of malt loaf to taste.
+7	I counted everyone ahead of me as soon as I joined the queue.
+8	The queue behind me grew to twice its length while I waited.
+9	I waited half an hour before I made it through the bakery door.
+10	A member of the bakery staff handed me a sample to try in line.
+11	I shuffled along with the queue until I got through the bakery door.
+12	The bell on the bakery door jingled every time they let someone inside.
+Q	Which pastry did I queue up for on opening day at the new bakery?	pistachio twists	1 2 3	4 2 3	5 2 3
+Q	How many people were ahead of me when I joined the bakery line?	twenty-two people	1 2 6	1 7 6	1 8 6
+Q	What did the bakery staff hand me to sample in line?	a slice of malt loaf	1 6 9	1 3 9	1 10 9
+Q	How long was my wait to get inside the new bakery?	half an hour	5 6 9	5 6 11	5 6 12
+
+@	detail-birthday-banner
+1	I made a big paper birthday banner for my godson Toby.
+2	I drew the outlines lightly so I could erase my mistakes.
+3	I strung the banner across the garden gate for the party.
+4	I drew the letters of a birthday banner on paper across my living room floor.
+5	I made a big paper banner as a birthday surprise for someone special.
+6	I checked with my ruler and each letter stood ten inches tall.
+7	I threaded the letters onto red shoelaces tied end to end.
+8	I used a ruler to make all the letters the same height.
+9	I asked a friend to hold one end of the banner while I tied the other.
+10	I punched holes in the top corners of every letter before stringing them up.
+11	I tied short lengths together and threaded the letters on one by one.
+12	I hung the birthday banner where everyone at the party could see it.
+Q	Whose birthday was I making the big paper banner for?	my godson Toby	1 2 3	4 2 3	5 2 3
+Q	How tall did I make the letters on the paper birthday banner?	ten inches	5 6 7 3	5 8 7 3	5 2 7 3
+Q	What did I use to string the birthday banner together?	red shoelaces	1 6 7 9	1 6 10 9	1 6 11 9
+Q	Where did I hang the paper birthday banner for the party?	across the garden gate	5 6 10 3	5 6 10 9	5 6 10 12
+
+@	detail-radio-quiz
+1	I called in to the local radio quiz on a Tuesday just for fun.
+2	The host read the possible subjects twice so I could think it over.
+3	My prize was a pair of cinema passes that came in the mail.
+4	I rang the local radio station to have a go at their quiz for fun.
+5	I finally got through to the local radio quiz after a string of busy signals.
+6	For my round I picked old cartoons out of all the subjects.
+7	A little prize for taking part turned up in the mail.
+8	I picked my favorite subject from the list for my round.
+9	I got seven out of ten right, even with the nerves.
+10	I got more answers right than I expected with all those nerves.
+11	I knew the answer to the last question just as the buzzer sounded.
+12	The host said my name on air before moving on to the next caller.
+Q	Which day of the week did I call in to the local radio quiz?	a Tuesday	1 2 3	4 2 3	5 2 3
+Q	Which subject did I choose for my round on the radio quiz?	old cartoons	1 6 7	1 8 7	1 2 7
+Q	How many answers did I get right in my radio quiz round?	seven out of ten	1 2 9 3	1 2 10 3	1 2 11 3
+Q	What prize did the radio host send me for taking part?	a pair of cinema passes	1 6 11 3	1 6 11 12	1 6 11 7
+
+@	detail-ice-tray
+1	I froze fresh basil from the garden into ice cubes for our summer drinks.
+2	I balanced the flexible tray on a plate so it wouldn't spill.
+3	For my second tray I swapped the water for white grape juice.
+4	I cleared space in the freezer for a tray of summer drink cubes with herbs in them.
+5	I put a fresh herb from the garden into ice cubes for summer drinks.
+6	The tray made hexagonal cubes, if you can call them cubes.
+7	I tried fruit juice in place of water for my second tray.
+8	My neighbor Dev got the first taste in a glass of soda.
+9	The tray made ice in an unusual shape for a change.
+10	The first person to try the herb cubes had them in a glass of soda.
+11	I put the second tray in the freezer after clearing out the first.
+12	I set out a jug of soda with a bowl of the cubes beside it.
+Q	Which fresh herb did I freeze into ice cubes for summer drinks?	fresh basil	1 2 3	4 2 3	5 2 3
+Q	What shape of ice did my tray make for the summer herb drinks?	hexagonal	1 6 7 8	1 2 7 8	1 9 7 8
+Q	Which fruit juice did I use instead of water for my second tray of herb ice?	white grape juice	1 3 10	1 7 10	1 11 10
+Q	Who tried my herb ice cubes before anyone else?	My neighbor Dev	4 2 11 8	4 2 11 10	4 2 11 12
+
+@	detail-bookbinding
+1	At bookbinding class I folded sixteen sheets for my first handmade notebook.
+2	I made the sewing holes with a scratch awl lent to me in class.
+3	I decorated the cover with a pressed fern I'd saved for months.
+4	I signed up for bookbinding class to learn how to make my own notebook.
+5	I folded a stack of paper for my first handmade notebook at bookbinding class.
+6	I sewed the spine with waxed linen from a spool the teacher passed around.
+7	I measured the gaps between the sewing holes with a metal ruler.
+8	I borrowed a tool in class to make the holes for sewing.
+9	I sewed the spine with thread from a spool the teacher passed around.
+10	I pulled the thread snug after every stitch along the spine.
+11	I decorated the cover with something I'd been saving for months.
+12	I weighed the cover down with a dictionary until the glue was dry.
+Q	How many sheets did I fold for the notebook I made at bookbinding class?	sixteen sheets	1 2 3	4 2 3	5 2 3
+Q	What tool did I use to make the sewing holes in my notebook?	a scratch awl	1 2 6 3	1 7 6 3	1 8 6 3
+Q	What kind of thread did I bind my first notebook with?	waxed linen	1 2 6	1 2 9	1 2 10
+Q	What did I put on the cover of my first notebook as a decoration?	a pressed fern	1 10 3	1 10 11	1 10 12
+
+@	detail-packing-list
+1	I wrote padded shorts at the top of my packing list for the cycling trip.
+2	I packed the rain gear in a bag I could get into quickly.
+3	I checked the total weight of my bags once they were all packed.
+4	I filled a notebook page with a packing list for my cycling trip.
+5	I wrote the first item on my cycling trip packing list in big letters right at the top.
+6	The rain gear went into the left pannier where I could reach it quickly.
+7	To save weight I took the hardback novel back out of my luggage.
+8	I rolled up my rain gear as tight as I could before packing it.
+9	All packed and ready, my bags weighed eleven kilos together.
+10	I weighed the loaded bags on the bathroom scales out of curiosity.
+11	I took something bulky out of my luggage to keep the weight down.
+12	I tried riding around the block with my bags on to check the balance.
+Q	What was the first item I put on my packing list for the cycling trip?	padded shorts	1 2 3	4 2 3	5 2 3
+Q	Which bag did I put my rain gear in for the cycling trip?	the left pannier	1 6 7 3	1 2 7 3	1 8 7 3
+Q	What did I take out of my cycling luggage to save weight?	the hardback novel	1 8 7 9	1 8 10 9	1 8 11 9
+Q	How much did my packed cycling bags weigh in total?	eleven kilos	1 9	1 12	1 3
+
+@	detail-charity-shop
+1	I'd gone into the charity shop for a mixing bowl and came out with a lamp.
+2	Under a layer of dust I found that the base was made of hammered copper.
+3	I paid six pounds fifty for it after a quick test.
+4	I found a place for the lamp at home the very same day.
+5	I was poking around a charity shop when a little lamp caught my eye.
+6	I went into the charity shop for something else entirely and came out with a lamp.
+7	I gave the lamp a home by the record player that very day.
+8	The base was so dusty I had to rub it to see what it was made of.
+9	The shade had a row of funny little tassels all the way around.
+10	I bought a spare bulb at the counter on my way out.
+11	I tested it quickly and paid the price on the label.
+12	I put a little felt pad under the lamp to keep it from scratching the furniture.
+Q	What was I shopping for when I found the lamp in the charity shop?	a mixing bowl	1 2 3 4	5 2 3 4	6 2 3 4
+Q	What was the base of my charity shop lamp made from?	hammered copper	1 2 3 7	1 8 3 7	1 9 3 7
+Q	How much did I pay for the charity shop lamp?	six pounds fifty	1 3	1 10	1 11
+Q	Where did I set up the charity shop lamp at home?	by the record player	6 8 7	6 8 4	6 8 12
+
+@	detail-river-lock
+1	My uncle Des took me to see a canal lock in action for the first time.
+2	The first boat through had Whistling Kettle painted on the side.
+3	I watched the water creep up past a set of marks on the wall.
+4	I had company on my first outing to see a canal lock in action.
+5	I went to see the canal lock working and got a front row view.
+6	I watched the first boat edge in with inches to spare.
+7	I read the name painted on the side of the first boat through.
+8	I timed the lock filling at seven and a half minutes by my watch.
+9	I used my watch to time how long the lock took to fill.
+10	After the boats went through I walked along the eastern bank until I got hungry.
+11	After the boats went through I followed one bank of the canal until I got hungry.
+12	I stopped to read the notice about ducks on the way back from the lock.
+Q	Who took me to see the canal lock working for the first time?	My uncle Des	1 2 3	4 2 3	5 2 3
+Q	What name did I see painted on the first boat through the lock?	Whistling Kettle	4 2	4 6	4 7
+Q	How long did the lock take to fill when I timed it?	seven and a half minutes	4 7 8	4 7 9	4 7 3
+Q	Which bank of the canal did I walk along after watching the lock?	the eastern bank	4 10	4 11	4 12
+
+@	detail-rain-barrel
+1	I installed my sister Rae's spare rain barrel next to the shed.
+2	I tried my largest watering can under the rain barrel tap to check the clearance.
+3	I stretched a cover over the top to keep the leaves out.
+4	The barrel filled right to the top sooner than I expected it to.
+5	I made space next to the shed to install a secondhand rain barrel.
+6	I installed a spare rain barrel somebody had given me next to the shed.
+7	I raised it on a pair of paving slabs to get the tap a bit higher.
+8	I stretched a piece of window screen over the top to keep the leaves out.
+9	I put a solid base under it to get the tap a bit higher off the ground.
+10	It filled right to the top three days later, much faster than I thought.
+11	I bent the downpipe a little so water would hit the center of the barrel.
+12	I checked the ground for leaks the first time the barrel filled up.
+Q	Whose spare rain barrel did I install by my shed?	my sister Rae's	1 2 3 4	5 2 3 4	6 2 3 4
+Q	What objects did I use as a base to raise the tap on my rain barrel?	a pair of paving slabs	1 7 8	1 2 8	1 9 8
+Q	Which material did I stretch over the rain barrel as a leaf cover?	a piece of window screen	1 8 10	1 3 10	1 11 10
+Q	How long after I set up the rain barrel did it first fill to the top?	three days later	5 7 11 10	5 7 11 4	5 7 11 12
+
+@	detail-train-platform
+1	I took the 6:18 express to see my sister graduate and nearly slept through my stop.
+2	I asked the person in front to help me get my bag onto the rack.
+3	I got off at Moss End and walked the rest of the way.
+4	I took the express train to my sister's graduation and nearly slept through my stop.
+5	I left for my sister's graduation by train with a huge bouquet in my arms.
+6	It left from platform five after a last minute change.
+7	I sat beside a traveling piano teacher who shared a newspaper with me.
+8	I took the stairs two at a time to reach the platform before the whistle.
+9	There was a last minute platform change just before we left.
+10	I called my sister from the station to tell her I was nearly there.
+11	The person sitting next to me kindly shared a newspaper during the trip.
+12	I got off the train and walked the rest of the way to the ceremony.
+Q	What time was the train I took to see my sister on her graduation day?	6:18	1 2 3	4 2 3	5 2 3
+Q	Which platform did my train to the graduation leave from?	platform five	1 6 7 3	1 8 7 3	1 9 7 3
+Q	Who did I sit next to on the train to my sister's graduation?	a traveling piano teacher	4 9 7 10	4 9 11 10	4 9 2 10
+Q	Which station did I get off at for my sister's graduation?	Moss End	1 6 2 3	1 6 2 10	1 6 2 12
+
+@	detail-toast-contest
+1	For the village jam contest I entered apricot jam from my summer batch.
+2	I won a ribbon for my jam and pinned it up in the kitchen.
+3	My entry for the village jam contest came from a batch I made in summer.
+4	I took a full jar of my own jam down to the village tasting contest.
+5	My jar got number 63 for the blind tasting at the long table.
+6	I watched the judges spread my jam on little squares of bread.
+7	I set my jar on the table and stood back while the judges got ready.
+8	They numbered my jar for the blind tasting at the long table.
+9	I saw the judges spread my jam on sourdough toast cut into little squares.
+10	I brought home a green ribbon for the jam and pinned it up in the kitchen.
+11	The judges passed around clean spoons between samples of jam.
+12	I took the nearly empty jar home and scraped out the last of the jam.
+Q	Which jam did I enter in the village jam tasting contest?	apricot jam	1 2	3 2	4 2
+Q	What number was I given for my jam in the blind tasting?	number 63	1 5 6	1 7 6	1 8 6
+Q	What bread did the judges spread my jam on at the contest?	sourdough toast	4 9 10	4 6 10	4 11 10
+Q	What color ribbon did my jam win at the village tasting?	a green ribbon	1 5 10	1 5 2	1 5 12
+
+@	detail-pier-fishing
+1	I took my nephew fishing off the pier on Saturday despite the drizzle.
+2	I baited my hook with a piece of squid and cast out past the posts.
+3	My nephew got a bite while I was fiddling with the handle on my reel.
+4	I packed up the rods for a trip to the pier with my nephew.
+5	I took my nephew fishing off the pier despite the miserable drizzle.
+6	A gust of wind blew one of my things over the edge of the pier.
+7	I baited my hook and cast my line out just beyond the posts.
+8	My nephew used a bit of shrimp on his hook and let the line straight down.
+9	The first fish on my line was a small mackerel, barely longer than my hand.
+10	I managed to lose my lucky cap over the edge in a gust of wind.
+11	The first fish I reeled in was barely longer than my hand.
+12	I pulled our tackle box back from the edge when the wind picked up.
+Q	What day of the week did I take my nephew fishing off the pier?	Saturday	1 2 3	4 2 3	5 2 3
+Q	What bait did I put on my hook at the pier with my nephew?	a piece of squid	1 2 6	1 7 6	1 8 6
+Q	What species was the first fish I reeled in at the pier?	a small mackerel	1 7 9 10	1 7 11 10	1 7 3 10
+Q	What did I lose over the edge of the pier on our fishing trip?	my lucky cap	5 2 10	5 2 6	5 2 12
+
+@	detail-screen-print
+1	For my first screen print at the community shop I put a sleeping badger on my shirt.
+2	I read the washing instructions for the new print and wrote them down.
+3	I went to the community print shop to put my own design on a shirt for my first screen print.
+4	I brought a clean shirt to the community print shop to try screen printing for the first time.
+5	I chose a pale lavender shirt so the print would show up clearly.
+6	I made three passes with the squeegee to get an even layer of ink.
+7	I pulled the shirt tight over the board to get all the wrinkles out.
+8	I chose the color of the shirt to help the print show up clearly.
+9	Lydia at the front desk showed me how to set the ink with heat.
+10	I scraped the extra ink from the squeegee back into its pot.
+11	I worked the squeegee back and forth to get an even layer of ink.
+12	I got a demonstration of how to set the ink with heat.
+Q	What design did I print on my shirt at the community print shop?	a sleeping badger	1 2	3 2	4 2
+Q	What color was the shirt I used for my first screen print?	pale lavender	3 5 6	3 7 6	3 8 6
+Q	How many passes did I make with the squeegee on my first screen print?	three passes	4 6 9	4 10 9	4 11 9
+Q	Who showed me how to set the ink on my printed shirt?	Lydia at the front desk	1 5 9	1 5 12	1 5 2
+
+@	detail-pasta-class
+1	I learned to make orecchiette by hand at the little cooking school.
+2	I worked with a baker named Evie and we shared a board.
+3	I ate my pasta with a generous helping of sauce while it was still hot.
+4	I signed up for a pasta lesson at the little cooking school across the square.
+5	I learned to shape pasta by hand at the little cooking school.
+6	I kneaded semolina flour and warm water into a stiff dough.
+7	I ate my share of the handmade pasta with walnut sauce while it was still hot.
+8	I kept the ball of dough under a damp cloth between batches.
+9	I worked the flour and warm water together until I had a stiff dough.
+10	My partner and I worked side by side on the same board.
+11	The teacher came over to check my progress and dust my board with flour.
+12	I packed the extra pasta in a little box to cook at home.
+Q	Which pasta shape did I learn to make at the little cooking school?	orecchiette	1 2 3	4 2 3	5 2 3
+Q	What type of flour did I knead into my dough at pasta class?	semolina flour	4 6 7	4 8 7	4 9 7
+Q	Who was my partner at the cooking school for the pasta lesson?	a baker named Evie	5 6 2 3	5 6 10 3	5 6 11 3
+Q	Which sauce did I have with my handmade pasta at the school?	walnut sauce	4 6 10 7	4 6 10 3	4 6 10 12
+
+@	detail-driving-lesson
+1	My first driving lesson began at a quarter to eight in the morning and I was wide awake.
+2	My instructor introduced herself as June and shook my hand.
+3	I practiced starting and stopping in an empty supermarket lot until it felt smooth.
+4	I finished the lesson with reversing in a straight line, which took real concentration.
+5	I was waiting by the curb when the car arrived for my first driving lesson.
+6	I was wide awake by the time my first driving lesson began.
+7	My instructor shook my hand as she introduced herself.
+8	My instructor asked me to say which pedal did what.
+9	I adjusted the seat until I could use the pedals without stretching.
+10	I practiced starting and stopping in a quiet spot until it felt smooth.
+11	I wrote down what to practice next once I was out of the car.
+12	The last maneuver of the lesson took more concentration than I thought it would.
+Q	What time did my first driving lesson begin?	a quarter to eight in the morning	1 2 3 4	5 2 3 4	6 2 3 4
+Q	What was the name of my first driving instructor?	June	6 2	6 7	6 8
+Q	Where did I practice starting and stopping the car at my first lesson?	in an empty supermarket lot	1 3	1 9	1 10
+Q	What maneuver did I practice last in my first driving lesson?	reversing in a straight line	5 7 4	5 7 11	5 7 12
+
+@	detail-birdhouse
+1	I made my nephew a birdhouse out of scrap pine from a shelf project.
+2	I drilled the opening an inch and a half across, just as planned.
+3	I tried the hinges a few times to be sure nothing would catch.
+4	I let my nephew pick a hanging spot while I fetched the ladder.
+5	I made my nephew a birdhouse from leftover wood from a shelf project.
+6	My nephew drew a picture of the birdhouse he wanted me to build.
+7	I sanded the opening smooth and blew away the dust.
+8	I checked the width of the opening against my plan while I drilled.
+9	I put hinges on the back panel so we could clean the house out.
+10	I fitted hinges to one panel so we could open it up for cleaning.
+11	I hung it on the old plum tree where he could see it from his room.
+12	I hung it in sight of his bedroom window so he could keep watch.
+Q	What wood did I use to build the birdhouse for my nephew?	scrap pine	1 2 3 4	5 2 3 4	6 2 3 4
+Q	How wide did I make the entry hole in my nephew's birdhouse?	an inch and a half	1 2 3	1 7 3	1 8 3
+Q	Which side of the birdhouse did I hinge for cleaning?	the back panel	5 7 9	5 7 3	5 7 10
+Q	What kind of tree did I hang my nephew's birdhouse on?	on the old plum tree	1 7 9 11	1 7 9 12	1 7 9 4
+
+@	detail-secondhand-atlas
+1	I was twelve years old when I bought a secondhand road atlas at camp.
+2	I discovered a pressed four leaf clover between the pages near the index.
+3	I traced my route home with a turquoise pen I borrowed from a bunkmate.
+4	I bought a secondhand road atlas at camp when I was a kid.
+5	I spent most of my pocket money at camp on a secondhand road atlas.
+6	I borrowed a pen from a bunkmate to trace the route home.
+7	I passed the atlas on to my youngest cousin Ben when I outgrew it.
+8	I turned to the index to look for the village where camp was held.
+9	I noticed a little keepsake tucked between the pages near the index.
+10	I handed the atlas down when I outgrew it so someone else could enjoy it.
+11	I drew a circle around the campsite on the map before packing up.
+12	I taped up the torn cover before giving the atlas away.
+Q	How old was I when I bought the secondhand road atlas at camp?	twelve years old	1 2 3	4 2 3	5 2 3
+Q	What did I discover between the pages of the road atlas from camp?	a pressed four leaf clover	5 2 6 7	5 8 6 7	5 9 6 7
+Q	What color pen did I use to trace my route home in the atlas?	a turquoise pen	1 8 3 10	1 8 6 10	1 8 11 10
+Q	Who got my secondhand road atlas when I outgrew it?	my youngest cousin Ben	1 2 3 7	1 2 3 12	1 2 3 10
+
+@	detail-pickled-onions
+1	I pickled onions for the picnic in cider vinegar with a pinch of sugar.
+2	I got even slices with a mandoline set as thin as it would go.
+3	I checked the lid twice before putting the jar in my picnic bag.
+4	My aunt Suki asked me for the recipe between bites of her sandwich.
+5	I made a batch of pickled onions to take to the family picnic.
+6	I made my picnic onions with vinegar and a pinch of sugar.
+7	I put a towel under the chopping board so it wouldn't slide.
+8	I set the blade as thin as it would go to get even slices.
+9	I left the onions in the brine for two full days before packing them up.
+10	I let them sit in the brine for a good while before packing them up.
+11	I got a request for the recipe from someone halfway through a sandwich.
+12	I passed the jar around with the sandwiches and got it back empty.
+Q	What kind of vinegar did I use to pickle onions for the picnic?	cider vinegar	1 2 3 4	5 2 3 4	6 2 3 4
+Q	Which utensil did I use to slice the picnic onions evenly?	a mandoline	6 2 4	6 7 4	6 8 4
+Q	How long did I let the onions pickle before packing them for the picnic?	two full days	1 8 9 4	1 8 10 4	1 8 3 4
+Q	Who asked me for the pickled onion recipe at the family picnic?	My aunt Suki	1 7 4	1 7 11	1 7 12
+
+@	detail-theater-bell
+1	I picked up a program at the theater just as the first bell rang.
+2	I could hardly squeeze my knees into the space between the rows.
+3	I got to the stage door five minutes after the curtain call to ask for an autograph.
+4	I bought a program at the theater and counted the cast members in the lobby.
+5	I remember the sound of the first bell and the smell of my new theater program.
+6	My seat was up in the second balcony with an excellent view.
+7	I bought my ice cream before I saw the stage fight that everyone was talking about.
+8	I had an excellent view of the whole stage from my seat.
+9	The stage fight drew a bigger cheer from the audience than any of the jokes.
+10	That ice cream and the stage fight everyone talked about were my highlights.
+11	I checked the time at the curtain call and again at the stage door while hunting for autographs.
+12	I stood at the stage door with a pen borrowed from a fellow theatergoer.
+Q	When did I pick up the theater program in relation to the first bell?	just as the first bell rang	1 2 3	4 2 3	5 2 3
+Q	Which level of the theater did I sit on that night?	the second balcony	1 6 7	1 2 7	1 8 7
+Q	When did I buy my ice cream at the theater in relation to the stage fight?	before I saw the stage fight	5 8 7	5 8 9	5 8 10
+Q	How soon after the curtain call did I reach the stage door?	five minutes after the curtain call	1 2 7 3	1 2 7 11	1 2 7 12
+
+@	detail-bread-timing
+1	I fed my sourdough starter the night before mixing the dough for my first rye loaf.
+2	I used wet fingers to mix in the ingredient that came right after the salt.
+3	I gave the dough a forty-minute rest between the final fold and shaping.
+4	I used some of my sourdough starter for my first loaf of rye bread.
+5	I noted the times I fed the starter and mixed the dough for my first rye loaf.
+6	Right after the salt I mixed in toasted caraway seeds with wet fingers.
+7	I cut into the rye loaf just after breakfast to see how it turned out.
+8	I weighed the salt on a little scale I normally use for coffee.
+9	I left the dough to rest between the final fold and shaping the loaf.
+10	I dusted a board with flour so the dough wouldn't stick during shaping.
+11	I cut a slice from the middle to get a good look at the crumb.
+12	I remember breakfast that day and the thrill of cutting the loaf to inspect the crumb.
+Q	When did I feed my sourdough starter in relation to starting the dough?	the night before mixing the dough	1 2 3	4 2 3	5 2 3
+Q	What did I mix into my first rye loaf right after the salt?	toasted caraway seeds	5 6 3 7	5 2 3 7	5 8 3 7
+Q	How long was the pause between my last fold and shaping the rye loaf?	a forty-minute rest	4 6 3	4 6 9	4 6 10
+Q	When did I cut into my rye bread relative to breakfast?	just after breakfast	1 6 7	1 6 11	1 6 12
+
+@	detail-bridge-walk
+1	I started my walk to the footbridge an hour before sunrise to look for otters.
+2	The last thing I passed before the bridge was the derelict boathouse.
+3	The first thing I saw swim under the bridge was a water vole.
+4	The rain started ten minutes after I left the bridge and I got soaked.
+5	I can picture both the sunrise that day and my walk to the footbridge to look for otters.
+6	I walked to the footbridge hoping for a glimpse of the otters.
+7	I took a photo of the last landmark I passed before reaching the bridge.
+8	The final stretch of path to the bridge had puddles deep enough to soak my boots.
+9	Rain was part of the walk too and I ended up soaked to the skin.
+10	I had a good view of the first animal to swim under the bridge.
+11	I could hear ducks calling from the reeds upstream of the bridge.
+12	I wrung out my wet gloves when I got home from the bridge.
+Q	When did I set out for the footbridge in relation to sunrise?	an hour before sunrise	1 2 3 4	5 2 3 4	6 2 3 4
+Q	Which landmark did I pass immediately before reaching the footbridge?	the derelict boathouse	1 2	1 7	1 8
+Q	What did I see swim under the bridge first on my walk?	a water vole	1 2 3 9	1 2 10 9	1 2 11 9
+Q	How long after I left the footbridge did it start to rain?	ten minutes after I left the bridge	1 8 3 4	1 8 3 12	1 8 3 9
+
+@	detail-new-desk
+1	My new desk arrived two days before the chair for my study.
+2	I took a picture of the drawer with just the first item in it.
+3	Both the desk and the chair for my study came by delivery van.
+4	I made a patch of space in my study for a new desk and chair.
+5	I attached the drawer runners first, working on the floor with the top upside down.
+6	I fitted the first parts on the floor with the desktop upside down.
+7	I spread the hardware out on a white sheet so I'd spot any missing screws.
+8	I got the feet level before hiding the cords along the back of the desk.
+9	Getting the feet level and hiding the cords took most of my patience.
+10	I ran the cords along the back of the desk in a bundle.
+11	The very first thing I put in the drawer was my old brass ruler.
+12	I tested the drawer a few times to see if it would slide smoothly.
+Q	When did my desk arrive compared with the new chair?	two days before the chair	1 2	3 2	4 2
+Q	What was the first part I attached to my new desk?	the drawer runners	1 5	1 6	1 7
+Q	When did I level the feet on my new desk in relation to hiding the cords?	before hiding the cords	1 6 8 2	1 6 9 2	1 6 10 2
+Q	What was the first thing I put in the drawer of my new desk?	my old brass ruler	4 8 11	4 8 2	4 8 12
+
+@	detail-dance-recital
+1	My favorite memory is giving my daughter flowers right after the recital while she was still in costume.
+2	I caught her waving at me from the wings during her first number.
+3	I borrowed my husband's phone to get a few still pictures of the dancers.
+4	As soon as I'd packed her costume I called her grandmother to share the news.
+5	I have a photo of my daughter in her recital costume holding the flowers I gave her.
+6	I carried a bunch of flowers to my daughter's dance recital in the school hall.
+7	Her first number was the ribbon dance and I caught a wave from her in the wings.
+8	I watched her teacher count the dancers in from the side of the stage.
+9	I started recording ten minutes before the interval and nearly filled my phone.
+10	I nearly filled my phone recording the recital and had to keep checking the storage.
+11	I had news to share the minute I finished packing up her costume.
+12	I put the hairpins in a bag so they wouldn't catch on the costume.
+Q	When did I hand my daughter her flowers relative to the recital?	right after the recital	1 2 3 4	5 2 3 4	6 2 3 4
+Q	Which dance was my daughter in first at the recital?	the ribbon dance	5 7 4	5 8 4	5 2 4
+Q	How long before the interval did I start recording the recital?	ten minutes before the interval	5 8 9	5 8 3	5 8 10
+Q	What did I do immediately after packing up my daughter's costume?	called her grandmother	1 7 9 4	1 7 9 11	1 7 9 12
+
+@	detail-sunroom-plants
+1	I repotted the sunroom orchids the weekend before my holiday so I could keep an eye on them.
+2	First up for a bigger pot was the one with spotted leaves.
+3	I made notes on repotting the sunroom orchids in the same calendar as my holiday plans.
+4	I went through my holiday photos and some pictures of the sunroom orchids in their new pots.
+5	I waited four days after repotting to return the orchids to the sill.
+6	The first bit of new growth I noticed on the repotted orchids was a bright green root tip.
+7	I picked out the first orchid to get a bigger pot and loosened its roots.
+8	I washed the new pots and lined them up in order of size.
+9	I took a close photo of the first new growth on the repotted plants.
+10	I scrubbed the windowsill before I put the pots back in place.
+11	I waited a while after repotting to move the orchids back to the windowsill.
+12	I wrote down the repotting date so I could keep track of their growth.
+Q	When did I repot the sunroom orchids in relation to my holiday?	the weekend before my holiday	1 2	3 2	4 2
+Q	Which orchid did I move to a bigger pot first?	the one with spotted leaves	1 2 5 6	1 7 5 6	1 8 5 6
+Q	How many days after repotting did I return the orchids to the windowsill?	four days	1 2 5 9	1 2 10 9	1 2 11 9
+Q	What was the first sign of new growth I noticed on the repotted orchids?	a bright green root tip	4 6	4 12	4 9
+
+@	detail-pool-party
+1	I put the drinks on ice an hour before the pool party so they'd be cold.
+2	My friend Hugo was first through the gate and helped me put out chairs.
+3	We cut the cake before the relay race, which was my idea.
+4	I planned a pool party and filled a spare tub with ice for the drinks.
+5	I used a whole bag of ice to keep the drinks cold for my pool party.
+6	I finally found the missing pool goggles the morning after the last guest left.
+7	I waved to my neighbors as they came in through the garden gate.
+8	The first person through the gate helped me set out the chairs.
+9	I blew a whistle to mark the start of the relay race.
+10	I had a hand in organizing both the relay race and the cake cutting.
+11	The last guest to leave took a stray towel home by mistake.
+12	I spent ages looking for the missing goggles around the pool that weekend.
+Q	How long before my pool party started did I put the drinks on ice?	an hour before the pool party	1 2 3	4 2 3	5 2 3
+Q	Who was the first person to arrive at my pool party?	My friend Hugo	4 2 3 6	4 7 3 6	4 8 3 6
+Q	When did we cut the cake at my pool party in relation to the relay race?	before the relay race	1 3	1 9	1 10
+Q	When did I finally find the missing pool goggles relative to the last guest leaving?	the morning after the last guest left	4 3 6	4 3 11	4 3 12
+
+@	detail-goat-farm
+1	With my borrowed boots on I reached the goat farm just as milking began.
+2	The first goat I fed took food straight out of my hand.
+3	I had a little routine to follow before I went into the cheese room.
+4	I looked through my goat pictures on the bus ride back home.
+5	I wore borrowed boots for my trip to watch milking at the goat farm.
+6	I took a wrong turn on the way to see the goats being milked at the farm.
+7	The first goat I fed was called Pancake and she ate out of my hand.
+8	I changed into clean shoes right before I went into the cheese room.
+9	I had to keep an eye on the goats trying to nibble my pockets.
+10	I waited for the bus for twenty-five minutes after the tour ended.
+11	The farmer pointed out the racks of cheese through a small window in the door.
+12	I had a wait for the bus home when the farm tour ended.
+Q	When did I get to the goat farm compared with the start of milking?	just as milking began	1 2 3 4	5 2 3 4	6 2 3 4
+Q	What was the name of the first goat I got to feed?	Pancake	6 7 8 4	6 9 8 4	6 2 8 4
+Q	What did I do just before I went into the cheese room at the farm?	changed into clean shoes	1 2 8 10	1 2 3 10	1 2 11 10
+Q	How long did I wait after the farm tour ended for the bus home?	twenty-five minutes	5 7 10	5 7 12	5 7 4
+
+@	detail-photo-exhibit
+1	I hung my prints in the cafe the afternoon before opening night with help from the owner.
+2	I hung the picture of the foggy pier closest to the cafe entrance because it was my biggest print.
+3	The first person to buy a print at the cafe asked me to sign it.
+4	I was working on the layout of my print exhibition in the cafe right up to opening week.
+5	The cafe owner helped me hang my prints for the opening night of my show.
+6	The baker across the street bought my first print and asked me to sign it.
+7	I gave the cafe owner a small print when we cleared the walls.
+8	I put my biggest print nearest the cafe entrance so it had room to breathe.
+9	I moved the coat hooks away from the wall by the entrance.
+10	A teacher asked if I did commissions and took one of my cards.
+11	I took the prints down exactly three weeks after opening and packed them in cardboard.
+12	I packed up the prints in cardboard when my time at the cafe was up.
+Q	When did I hang my prints relative to opening night at the cafe?	the afternoon before opening night	1 2 3	4 2 3	5 2 3
+Q	What was the subject of the print I hung closest to the cafe entrance?	the foggy pier	1 2 6 7	1 8 6 7	1 9 6 7
+Q	Who bought the first print I sold at the cafe?	The baker across the street	5 8 6	5 8 3	5 8 10
+Q	How long after my cafe show opened did I take it down?	exactly three weeks after opening	5 3 11	5 3 7	5 3 12
+
+@	detail-kitchen-timer
+1	I started my kitchen timer as soon as the eggs hit the water for breakfast.
+2	When the timer rang I turned off the burner first, as fast as I could.
+3	I heard the timer ticking again half an hour after breakfast from the other room.
+4	I used the kitchen timer to keep track of the eggs in the water for breakfast.
+5	I put a pot of water on for my breakfast eggs and reached for the kitchen timer.
+6	I buttered my toast before peeling the eggs so the butter would melt.
+7	I tested the little dial on the timer to see why it had stuck.
+8	The moment the timer rang I knew I had to act fast with those eggs.
+9	I could hear the timer ringing all the way from the hall.
+10	I buttered my toast right to the edges while it was still warm.
+11	Peeling the eggs and buttering the toast both took longer than I expected.
+12	I heard the kitchen timer ticking from the other room again that day.
+Q	When did I start the kitchen timer in relation to putting the eggs in the water?	as soon as the eggs hit the water	1 2 3	4 2 3	5 2 3
+Q	What was my first move at the stove when the egg timer rang?	turned off the burner	1 2 6 7	1 8 6 7	1 9 6 7
+Q	When did I butter my breakfast toast in relation to peeling the eggs?	before peeling the eggs	1 2 6 3	1 2 10 3	1 2 11 3
+Q	How soon after breakfast did I notice my kitchen timer was still ticking?	half an hour after breakfast	4 10 3	4 10 7	4 10 12

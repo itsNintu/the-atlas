@@ -146,5 +146,14 @@ test('covering freshness equals old aggregate through scope overlap, dates, revi
   f.event('new-epoch');compare();
   const plan=f.s.all('EXPLAIN QUERY PLAN '+freshnessSQL,...Array(8).fill('')).map(x=>x.detail).join('\n');
   expect(plan).toContain('COVERING INDEX memory_event_freshness');expect(plan).toContain('COVERING INDEX memory_head_event');expect(plan).not.toMatch(/SCAN e\b/);
+  for (const scopes of [['agent:builder'],['agent:builder','user:alex'],['agent:builder','business:alex']]) {
+    const explain = { one: (sql:string, ...params:unknown[]) => f.s.all("EXPLAIN QUERY PLAN "+sql,...params).map(row=>row.detail).join("\n") } as unknown as typeof f.s;
+    const access = recallFreshness(explain,f.a.workspace_id,'builder',scopes,at,at);
+    expect(access).toContain("LIST SUBQUERY");
+    expect(access).not.toMatch(/SCAN (e|h|m|x)\b/);
+    for (const index of ['memory_alias_scope','memory_equivalence_scope','memory_invalidation_scope']) {
+      expect(access).toContain(index+" (workspace_id=? AND scope=?)");
+    }
+  }
  }finally{f.s.close()}
 });

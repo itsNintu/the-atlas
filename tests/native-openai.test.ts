@@ -43,12 +43,27 @@ test('native API credential selects direct regular OpenAI Responses with the ded
   }
 });
 
+test("a canceled memory job stops before the direct API request and retains its cause",async()=>{
+  let calls=0;
+  const worker=new NativeOpenAIWorker({apiKey:"fixture-key",fetch:(async (_url:unknown):Promise<Response>=>{
+    calls++;
+    throw new Error("unexpected request");
+  }) as typeof fetch});
+  const canceled=new Error("source no longer current");
+  await expect(worker.structured({},"Curate memory",()=>{ throw canceled; })).rejects.toBe(canceled);
+  expect(calls).toBe(0);
+});
+
 test('direct OpenAI payment/capacity responses share native hold classification without persisting response bodies', async () => {
   for (const status of [402, 429]) {
     const sensitive = `sensitive API response ${status}`;
+    let sent:RequestInit|undefined;
     const worker = new NativeOpenAIWorker({
       apiKey: 'fixture-key', projectId: 'proj_fixture', now: () => Date.parse('2026-11-08T00:00:00Z'),
-      fetch: (async () => new Response(sensitive, { status, headers: { 'Retry-After': '120' } })) as any,
+      fetch: (async (_url:unknown,init?:RequestInit) => {
+        sent=init;
+        return new Response(sensitive, { status, headers: { 'Retry-After': '120' } });
+      }) as typeof fetch,
     });
     try {
       await worker.structured({}, 'Curate communication');
@@ -62,6 +77,21 @@ test('direct OpenAI payment/capacity responses share native hold classification 
       expect(isLunaCapacity(error)).toBe(true);
       expect(error.message).not.toContain(sensitive);
       expect(JSON.stringify(error.details)).not.toContain(sensitive);
+      expect(sent).toMatchObject({verbose:false});
     }
+  }
+});
+
+test("a failed stream cancellation cannot leak an upstream error or hide the API status",async()=>{
+  for(const status of [401,402,403,429,503]){
+    const worker=new NativeOpenAIWorker({apiKey:"fixture",fetch:(async(_url:unknown)=>{
+      const stream=new ReadableStream({cancel(){throw Error("private account detail");}});
+      return new Response(stream,{status});
+    }) as typeof fetch});
+    const error=await worker.structured({},"synthetic").then(()=>null,e=>e);
+    const quota=status===402 || status===429;
+    expect(error).toMatchObject({code:quota?"native_quota":status===503?"native_unavailable":"native_auth_required",
+      retryable:quota || status===503});
+    expect(String(error)).not.toContain("private");
   }
 });

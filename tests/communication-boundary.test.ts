@@ -122,7 +122,8 @@ test('failed current execution sources demote deterministically without provider
     expect(f.store.one('SELECT job_id,event_pk,memory_id,model FROM memory_admission_reviews WHERE id=?', sharedReview.review_id)).toEqual({ job_id: shared.job_id, event_pk: shared.source.id, memory_id: shared.memory, model: 'owner_directive' });
     for (const target of [shared, own]) {
       const row = f.store.one('SELECT * FROM memories WHERE id=?', target.memory);
-      expect(f.memory.effective(row, at, before)).not.toBeNull();
+      expect(f.store.one("SELECT event_pk FROM memory_supports WHERE memory_id=?",row.id).event_pk).toBe(shared.source.id);
+      expect(f.memory.effective(row, at, before)).toBeNull();
       expect(f.memory.effective(row, at, now())).toBeNull();
     }
     expect(f.inputs).toHaveLength(0); expect(f.audits).toHaveLength(0);

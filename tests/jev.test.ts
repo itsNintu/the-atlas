@@ -2,11 +2,11 @@ import { test, expect } from 'bun:test';
 import { JevClient, admissionQuestion, graphAreaQuestion, relationshipQuestion } from '../src/jev.ts';
 
 function withEnv(url: string, fn: () => Promise<void>) {
-  const old = { key: process.env.THE_ATLAS_JEV_API_KEY, url: process.env.THE_ATLAS_JEV_URL };
-  process.env.THE_ATLAS_JEV_API_KEY = 'fixture-key'; process.env.THE_ATLAS_JEV_URL = url;
+  const env = { THE_ATLAS_JEV_API_KEY: 'fixture-key', THE_ATLAS_JEV_URL: url, THE_ATLAS_JEV_MODEL: 'jev-fixture' };
+  const old = Object.fromEntries(Object.keys(env).map(key => [key, process.env[key]]));
+  Object.assign(process.env, env);
   return fn().finally(() => {
-    for (const [name, value] of Object.entries(old)) {
-      const key = name === 'key' ? 'THE_ATLAS_JEV_API_KEY' : 'THE_ATLAS_JEV_URL';
+    for (const [key, value] of Object.entries(old)) {
       if (value === undefined) delete process.env[key]; else process.env[key] = value;
     }
   });
@@ -32,12 +32,31 @@ test('every JEV request carries exactly one typed question and one validated ans
       expect(results.map(x => x.choice)).toEqual(['durable_candidate', 'area_0', 'relevant']);
       expect(bodies).toHaveLength(3);
       for (const body of bodies) {
+        expect(body.model).toBe('jev-fixture');
         expect(Object.keys(body.questions)).toEqual(['decision']);
         expect(Object.keys(body.questions.decision.criteria).length).toBeGreaterThan(0);
         expect(body.state).not.toHaveProperty('questions');
       }
       expect(bodies[0].questions.decision.instructions).not.toBe(bodies[1].questions.decision.instructions);
       expect(bodies[1].questions.decision.instructions).not.toBe(bodies[2].questions.decision.instructions);
+    });
+  } finally { await server.stop(true); }
+});
+
+test('a mismatched JEV response model is rejected without disclosing either model name', async () => {
+  const server = Bun.serve({ hostname: '127.0.0.1', port: 0, fetch() {
+    return Response.json({ model: 'private-upstream-model', usage: { input_tokens: 1, output_tokens: 1 },
+      answers: { decision: { type: 'choice', choice: 'irrelevant', confidence: 1,
+        probabilities: { relevant: 0, irrelevant: 1, uncertain: 0 } } } });
+  } });
+  try {
+    await withEnv(server.url.href, async () => {
+      const error = await new JevClient().auditRelationship({}).then(() => null, e => e);
+      expect(error).toMatchObject({
+        status: 503, code: 'jev_invalid_response', retryable: true,
+        message: 'JEV response model does not match the requested model',
+      });
+      expect(error.details).toEqual({});
     });
   } finally { await server.stop(true); }
 });
@@ -78,4 +97,35 @@ test('question builders never combine admission, graph area and relationship jud
   expect(admissionQuestion().instructions).not.toContain('graph area');
   expect(graphAreaQuestion([{ id: 'area_0', label: 'fictional' }]).instructions).not.toContain('standing preference');
   expect(relationshipQuestion().instructions).toContain('only this candidate');
+});
+
+test('only an explicitly offered JEV criterion can select a route',async()=>{
+  const server=Bun.serve({hostname:'127.0.0.1',port:0,fetch(){
+    return Response.json({model:'jev-fixture',usage:{input_tokens:1,output_tokens:1},
+      answers:{decision:{type:'choice',choice:'constructor',confidence:1,probabilities:{
+        durable_candidate:1,session_episode:0,session_context:0,noise:0,uncertain:0}}}});
+  }});
+  try{
+    await withEnv(server.url.href,async()=>{
+      await expect(new JevClient().auditAdmission({})).rejects.toMatchObject({code:'jev_invalid_response'});
+    });
+  }finally{await server.stop(true)}
+});
+
+test("a failed stream cancellation preserves the bounded JEV decision error and retry state",async()=>{
+  await withEnv("http://localhost",async()=>{
+    const original=globalThis.fetch;
+    try {
+      for(const status of [401,402,429,503]){
+        globalThis.fetch=(async(_url:unknown)=>{
+          const stream=new ReadableStream({cancel(){throw Error("private upstream body");}});
+          return new Response(stream,{status});
+        }) as typeof fetch;
+        const error=await new JevClient().auditAdmission({}).then(()=>null,e=>e);
+        expect(error).toMatchObject({code:"jev_http_error",retryable:status===429 || status===503,
+          details:{upstream_status:status}});
+        expect(String(error)).not.toContain("private");
+      }
+    } finally {globalThis.fetch=original;}
+  });
 });

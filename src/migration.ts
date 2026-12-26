@@ -1,16 +1,19 @@
+import type { Memory } from "./memory.ts";
 import { createHash, timingSafeEqual } from "node:crypto";
 import { canonical, hash, now, type Store } from "./store.ts";
 import { ApiError, fail } from "./errors.ts";
 
 // Ordinary row tables only. FTS5 shadow tables are rebuilt, and vector buckets
 // are deterministically recreated by Store.run while memories are imported.
+// Short-lived memory_connector_upgrades approvals do not transfer to a new authority.
 export const MIGRATION_TABLES = [
   "workspaces", "principals", "credentials", "projects", "spaces", "grants",
   "sources", "revisions", "jobs", "facts", "supports", "idempotency", "audit",
-  "memory_bindings", "memory_grants", "memory_events", "memory_roots", "memory_heads",
-  "memory_jobs", "memory_entities", "memory_aliases", "memories", "memory_supports",
-  "memory_lineage", "memory_changes", "memory_change_invalidations", "memory_versions",
-  "memory_recalls", "memory_feedback", "memory_scoped_aliases", "memory_alias_sources",
+  "memory_bindings", "memory_connectors", "memory_connector_epochs", "memory_grants", "memory_events", "memory_roots", "memory_heads",
+  "memory_event_controls", "memory_jobs", "memory_entities", "memory_aliases", "memories", "memory_supports", "memory_view_exclusions",
+  "memory_source_references", "memory_preference_sources", "memory_request_witnesses", "memory_request_exclusions",
+  "memory_lineage", "memory_changes", "memory_change_invalidations", "memory_episode_change_jobs", "memory_versions",
+  "memory_recalls", "memory_delivery_links", "memory_reply_receipts", "memory_feedback", "memory_scoped_aliases", "memory_alias_sources",
   "memory_entity_targets", "memory_entity_equivalences",
   "memory_entity_equivalence_invalidations", "memory_reconciliations",
   "memory_admission_reviews", "memory_admission_demotions", "memory_reprocess_requests",
@@ -155,4 +158,60 @@ export function finalizeMigration(store: Store, expected: any) {
       });
   store.run("DROP TABLE IF EXISTS atlas_migration_batches");
   return { ...actual, quick_check: "ok", foreign_key_violations: 0 };
+}
+
+// The migration token authorizes the import, never an exemption from
+// communication admission or scope grants. Keyset pages advance even when
+// every row in a page is ineligible. Keep raw and historical rows untouched.
+function embeddingCandidate(memory:Memory,row:any) {
+  if(!row)return;
+  const at=now(),active=memory.effective(row,at,at);
+  if(!active)return;
+  const accessible=active.supports.filter((support:any)=>{
+    const actor=memory.store.one(`SELECT p.*,e.credential_id FROM memory_jobs j
+      JOIN memory_events e ON e.id=j.event_pk JOIN memory_heads h ON h.event_pk=e.id
+      JOIN principals p ON p.id=e.principal_id AND p.workspace_id=e.workspace_id
+      JOIN credentials c ON c.id=e.credential_id AND c.principal_id=p.id AND c.revoked_at IS NULL
+      WHERE j.id=? AND e.workspace_id=? AND e.reset_epoch=(SELECT epoch FROM derived_brain_reset_state WHERE singleton=1)`,
+      support.job_id,row.workspace_id);
+    if(!actor)return false;
+    try{
+      return ["read","write"].every(action=>memory.authorize(actor,support.agent_id,action).includes(row.scope));
+    }catch(e){
+      if(e instanceof ApiError && [401,403].includes(e.status))return false;
+      throw e;
+    }
+  });
+  if(!accessible.length)return;
+  const input=active.subject+" "+active.predicate+" "+active.object;
+  const proof=hash(canonical([row.id,active.version,active.scope,input,active.valid_to,accessible]));
+  return {id:row.id,input,proof};
+}
+
+export async function reembedMemories(memory:Memory) {
+  const model=process.env.THE_ATLAS_EMBEDDING_MODEL??"text-embedding-3-small";
+  const s=memory.store;
+  let updated=0,scanned=0,cursor="";
+  while(true) {
+    const page=s.all(`SELECT * FROM memories WHERE id>? AND
+      (embedding_model IS NULL OR embedding_model<>? OR embedding_json IS NULL) ORDER BY id LIMIT 24`,cursor,model);
+    if(!page.length)break;
+    cursor=page.at(-1)!.id;
+    scanned+=page.length;
+    const rows=page.map(row=>embeddingCandidate(memory,row)).filter(row=>row!==undefined);
+    if(!rows.length)continue;
+    const embedded=await memory.inference.embed(rows.map(row=>row.input));
+    if(embedded.model!==model || embedded.vectors.length!==rows.length)
+      throw new ApiError(503,"invalid_embedding","Hosted embedding model/count mismatch",true);
+    s.transaction(()=>{
+      rows.forEach((row,index)=>{
+        const current=embeddingCandidate(memory,s.one("SELECT * FROM memories WHERE id=?",row.id));
+        if(!current || current.proof!==row.proof)return;
+        s.run("UPDATE memories SET embedding_json=?,embedding_model=? WHERE id=?",
+          JSON.stringify(embedded.vectors[index]),embedded.model,row.id);
+        updated++;
+      });
+    });
+  }
+  return {updated,skipped:scanned-updated,model};
 }

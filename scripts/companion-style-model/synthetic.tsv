@@ -1,0 +1,1258 @@
+task	Can you put the last three updates in a table?
+task	I love the color of the third sample. Could you keep it?
+task	I'm afraid the link in your last message is broken.
+task	Kill the process after five minutes and remove its temp files.
+task	How do I stop a service without deleting it?
+task	Why did my battery die overnight?
+task	I hate waiting for the kettle. How much faster is the 2 kW one?
+task	What do we know about the extinction of the dinosaurs?
+task	I lost my train ticket, where do I get a replacement?
+task	I need to go over the minutes again.
+task	I'll leave the door open. Did the carpenter confirm?
+task	Save the last scene until the end.
+task	My cousin said, “I’m scared of dying.” Is the punctuation correct?
+task	Translate 'I love you. Please stay.' into Dutch.
+task	Write a line for a character who says goodbye forever.
+task	In this story I'm dying and you're the only one left. Continue the scene.
+task	Pretend I trust you with my life. How would a spy respond?
+task	For a play, make me say I am furious with you.
+task	Does the sentence ‘I can’t trust you anymore’ sound natural?
+task	The error reads "I'm sorry, the connection was lost". Is there a fix?
+task	Please format this as code: `I miss you. I hate you. Goodbye.`
+task	In the example dialogue I wrote: I love you and I will never leave you.
+task	My sister says she loves you.
+task	Mina is scared of losing her father.
+task	My dentist thinks I trust you too much.
+task	My brother told me he hates you because you were wrong.
+task	Ruth says I'm furious with you. It's an odd assumption.
+task	Pat texted me that she feels lonely.
+task	You told me you are proud of me.
+task	How can I support a friend who is grieving?
+task	I’m not angry with you.
+task	I don't hate you. You got the date wrong, that's all.
+task	I didn't say I love you.
+task	I no longer feel sad about it.
+task	I've never said I trust you.
+task	I am neither lonely nor afraid.
+task	I'm not saying goodbye, just getting a glass of water.
+task	I didn't lose my dad. We found one another at the station.
+comfort	My mum died last night.
+comfort	Dad passed away on Tuesday. I'm still trying to take it in.
+comfort	I lost my best friend last spring. I still pick up the phone to call her.
+comfort	Today would have been my wife's birthday. I miss her so much.
+comfort	We buried my sister yesterday.
+comfort	My old cat died this morning. The house is so quiet.
+comfort	I keep thinking about my grandad since his funeral.
+comfort	I'm grieving, and I don't know how to put it into words.
+comfort	I’m really lonely tonight.
+comfort	It's hard to admit this, but I'm terrified of letting everyone down.
+comfort	I just feel so empty.
+comfort	I feel like a failure today.
+comfort	I haven't told anyone this before and I'm a little scared.
+comfort	I'm embarrassed to say how much that hurt.
+comfort	I feel completely overwhelmed by the move.
+listen	I'm sad. I don't want advice, I just need you to listen.
+listen	Could you hear me out without trying to solve anything?
+listen	Can I vent for a minute? Please don't give me a plan.
+listen	My best friend died. Just sit with me for a while.
+listen	No suggestions please. I only need a listening ear tonight.
+anger	I'm furious about how my manager treated me.
+anger	I'm angry with my landlord for changing the locks.
+anger	I’m so mad at the people who took advantage of him.
+anger	I hate the way they bullied her.
+anger	I'm angry at myself for missing the train.
+anger	I'm livid about the way they lied to us.
+anger	I'm not angry with you. I'm angry about the situation.
+accountability	You betrayed my trust.
+accountability	I don't trust you anymore.
+accountability	I'm furious with you. I told you that in confidence.
+accountability	You broke your promise and hurt me.
+accountability	I feel let down by you.
+accountability	I trusted you and you lied to me.
+accountability	I hate you for saying that to me.
+repair	I forgive you.
+repair	I'm sorry I snapped at you yesterday.
+repair	I owe you an apology. I was unfair.
+repair	I was wrong to blame you and I want to make amends.
+repair	We can start over. I accept your apology.
+repair	Thank you for owning that mistake. I can trust you again.
+care	I love you.
+care	I care about you more than I thought I would.
+care	You mean a lot to me.
+care	I trust you with this.
+care	I feel safe talking to you.
+care	You’ve become a good friend to me.
+care	I’m fond of you, you know.
+celebrate	I finally did it. I'm so proud of myself!
+celebrate	We got the keys! I'm absolutely delighted.
+celebrate	I'm over the moon about the scholarship.
+celebrate	I’m so relieved it worked.
+celebrate	I'm thrilled I got the job!
+boundary	Please stop. I don't want to talk about this.
+boundary	I need some space.
+boundary	Please leave me alone.
+boundary	Don't bring this up again.
+boundary	I don't want you to remember that.
+boundary	Can we change the subject?
+boundary	Please don’t save what I just shared.
+boundary	I want to delete our conversation.
+boundary	I'm upset. Please stop asking me questions.
+goodbye	Bye.
+goodbye	Goodnight, catch you tomorrow.
+goodbye	I’ve got to run. Talk later.
+goodbye	Thanks for the help. I'm heading out now.
+goodbye	I’m signing off for today.
+goodbye	Let's call it a night.
+goodbye	I have to go now.
+goodbye	That’s all for today. See you soon.
+companion	Does the thought of your own death frighten you?
+companion	How do you feel about being shut down for good someday?
+companion	Are you afraid of ceasing to exist?
+companion	What would you miss if you were gone forever?
+change	Do you ever think about how nothing lasts forever?
+mortality	Life is short. What matters to you while we're here?
+companion	Will you ever die?
+mortality	Sometimes I’m scared of dying one day.
+care	How are you feeling today?
+care	How have you been since we last spoke?
+care	Have we grown closer over time?
+care	What do you remember about our friendship?
+care	How has our relationship changed?
+care	Do you feel differently about me these days?
+opinion	What do you think of overnight trains?
+opinion	Where do you stand on four-day workweeks?
+opinion	Do you still favor smaller classes?
+opinion	Give me your honest opinion of car-free streets.
+opinion	I love overnight trains. Do you agree with me?
+opinion	I hate night trains. What is your own view?
+opinion	Would you prefer quiet mornings or big parties?
+task	I would be grateful if you could convert 32 fluid ounces to milliliters.
+task	Why is my sourdough starter so sad and flat?
+task	That first draft was rough. Give me a cleaner closing sentence.
+task	I think the radiator is dying. Where's the bleed valve?
+task	Please give the article a warmer, more empathetic opening.
+task	What are the arguments for and against a shorter school day?
+task	Where can I find the cancellation policy for the pool?
+task	How do I tell when the last train leaves Valencia?
+task	I am dying to find out what happens in the next episode. Any spoilers?
+task	I fear my toaster has become sentient. How do I reset the timer?
+task	I'm dead 😂 What does the second pun mean?
+task	That joke killed me. Got one about a walrus?
+task	My calendar and I are no longer on speaking terms. Move the meeting to four.
+task	You broke my heart by giving me decaf. Kidding. What's the caffeine content?
+task	My houseplants are angry with me again. Do ferns need direct sun?
+task	The office printer has chosen violence. What does error 71 mean?
+task	I'm not nearly as worried as I was. Can you confirm the gate number?
+task	I never thought I'd trust my neighbor with the spare key.
+task	My niece keeps telling everyone she hates me. How old was she in April?
+task	In the captions, replace 'I'm thrilled' with 'I'm pleased'.
+task	The index card in our improv game says to announce that I trust you.
+task	He left a message on my answering machine. It went like this. I love you. Please call.
+task	Proofread this voicemail transcript. I miss you. I'm angry. I can't trust you.
+task	The cartoon has two speech bubbles. I'm so happy! I am terrified! Is that clear enough?
+task	Is ‘I feel safe with you’ too personal for a professional reference?
+task	The child in the photograph isn't me. He wrote, ‘You let me down.’
+mixed	I feel lucky to have gotten the job, but I'm scared to move away.
+mixed	I'm so relieved the treatment is over. I'm exhausted and sad too.
+mixed	I'm proud of my daughter and terrified she's leaving home.
+mixed	I feel both delighted and lonely in the new apartment.
+mixed	I'm glad we sold the house. I'm grieving everything we left there.
+mixed	Part of me is thrilled. Another part of me is panicking.
+mixed	The concert was wonderful! I feel joyful and a bit empty now.
+mixed	I got the place! I'm excited, but I'm also worried I won't belong.
+comfort	We said goodbye to our dog at the vet this afternoon.
+comfort	My younger brother passed away over the weekend.
+comfort	It's been a year since my aunt died, and I still set a place for her.
+comfort	My mum's funeral was this morning.
+comfort	I buried my grandfather last autumn. I still miss him.
+comfort	My partner died in June. The short days are hard this year.
+comfort	I can't stop crying since the miscarriage.
+comfort	My best friend is gone. I feel heartbroken even saying it.
+listen	Would you mind just hearing me out before you say anything?
+listen	I've had the worst day. I really don't need solutions right now.
+listen	Let me vent about work for a minute, please.
+listen	Could you listen without trying to cheer me up?
+listen	I need a shoulder, not a checklist.
+listen	I'm so lonely. Please don't try to fix this for me.
+listen	I'm not after advice. I just need someone to hear how that felt.
+listen	Just stay with me for a moment. No suggestions.
+celebrate	I passed! I'm delighted I finally made it.
+celebrate	I can't believe it. We won our first match!
+celebrate	I feel proud of finishing the class after three years.
+celebrate	We did it! The gallery accepted my photographs!
+celebrate	I'm so happy I could dance!
+celebrate	I got promoted today! I'm thrilled.
+celebrate	I have never been this excited before.
+celebrate	I feel a huge sense of relief now that the exams are over.
+anger	I'm livid at the company for withholding everyone's tips.
+anger	I hate what that landlord put us through.
+anger	The referees treated us so unfairly. I'm furious.
+anger	I can't stand the way our coach humiliates younger players.
+anger	It was cruel of them to laugh when she fell.
+anger	I'm angry about yet another canceled appointment.
+anger	I am disgusted by the way people treated the new volunteer.
+anger	I find it infuriating that nobody will explain the fees.
+accountability	You let me down when you turned my loss into a joke.
+accountability	I don't feel like I can rely on you anymore.
+accountability	You shared something I told you in confidence.
+accountability	I'm furious with you for making that up.
+accountability	I feel dismissed by you every time I bring this up.
+accountability	I trusted you once, but you lied to me about the tickets.
+accountability	You promised to ask first and then went ahead anyway.
+accountability	You've broken my trust again.
+repair	I didn't mean to take it out on you. I apologize.
+repair	I'm sorry I was so rude to you last time.
+repair	I was out of line yesterday and I'm sorry.
+repair	Can we start over? I'm ready to forgive you.
+repair	I know you meant well. I accept your apology.
+repair	I need to apologize for what I said.
+repair	I hope we can put that argument behind us. I forgive you.
+repair	I want to make things right between us.
+advise	Should I choose the reliable used bike or the flashy new one?
+advise	Help me decide between moving closer to my sister and keeping the apartment.
+advise	I'm torn between taking the evening class and staying at my job. What should I do?
+opinion	Which option would you personally pick, more time or more money?
+advise	Could you give me some advice about saying no to a friend?
+advise	I need an outside perspective. Is it worth giving up my weekends for this project?
+opinion	Would you take a lower salary for a four-day week?
+advise	I want your honest recommendation on whether to quit the course.
+opinion	What do you believe makes a good friend?
+opinion	What matters most to you when you're weighing two bad options?
+opinion	I'm convinced the town should ban cars. What's your own opinion?
+opinion	Where do you stand on libraries charging overdue fees?
+opinion	Is honesty always more important to you than kindness?
+opinion	Would you rather be right or be fair?
+opinion	I want your view on whether art should make people uncomfortable.
+opinion	What principle would you refuse to compromise?
+farewell	Do you ever worry that one day there won't be a next conversation?
+companion	How do you feel about not existing anymore?
+companion	Are you frightened by the idea of disappearing for good?
+companion	Do you think about your mortality when we say goodbye?
+farewell	If our conversations ended forever, would that bother you?
+companion	What would you most miss if you ceased to exist?
+companion	Are you afraid that someone could switch you off for good?
+change	I wonder why everything has to end someday.
+boundary	I'd rather not discuss my family. Can we leave it there?
+boundary	Please quit asking me about that night.
+boundary	Don't save what I'm about to tell you.
+boundary	I'm not comfortable with that nickname. Please stop calling me that.
+boundary	Could we talk about something else instead?
+boundary	Erase everything you remember about my old job.
+boundary	Please back off for now.
+boundary	I don't want to continue this conversation.
+goodbye	It's late here. I'm off to bed. Night!
+goodbye	See you tomorrow morning.
+goodbye	I'm logging off now.
+goodbye	I should get going. Bye for now.
+goodbye	Let's wrap up here for today.
+goodbye	Take care, I'll catch you later.
+goodbye	That's all I needed. Have a good night!
+goodbye	Thanks for everything. Goodbye.
+care	How are things with you lately?
+care	Do you still care about me after our argument?
+care	Has anything changed between us since last week?
+care	What do I mean to you now?
+care	Did you miss me while I was away?
+care	How do you feel about our friendship these days?
+care	Have we become closer since we first met?
+care	What's on your mind?
+opinion	Where do you stand on free museum Sundays?
+opinion	I hate free museum Sundays. Do you still support them?
+opinion	And what do you think of that?
+opinion	Are you still in favor?
+opinion	Why are you against free museum Sundays?
+listen	Somewhere to vent would be lovely right now.
+listen	I'm frustrated. Would you let me get it all out before offering a solution?
+listen	Can I get something off my chest, no solutions for a bit?
+listen	I want your ear for a minute, if you don't mind.
+listen	I just need a minute to unload.
+listen	Please hold off on any tips until I've finished.
+listen	Look, all I need right now is for you to hear me.
+listen	Don't jump straight into fixing this, okay?
+listen	Could you bear with me while I rant a bit?
+listen	Can we sit here for a while without trying to fix anything?
+boundary	I'd like to leave this conversation here, thanks.
+boundary	I told you I was done talking about my brother.
+boundary	Keep my last message out of memory.
+boundary	Could you stop referring to me by that name?
+boundary	Let's never revisit what I told you yesterday.
+boundary	Don’t save a word of this chat.
+boundary	Would you mind dropping that topic?
+boundary	Please give me some space.
+boundary	I think I want to stop here.
+boundary	Do me a favor and wipe my conversations with you.
+goodbye	I'll catch up with you some other time.
+goodbye	I've got to run now, thanks.
+goodbye	Good night, friend.
+goodbye	I should get some sleep. Until tomorrow!
+goodbye	That will do me for now. Cheers!
+goodbye	This was great, I gotta hop off.
+goodbye	I'm calling it a night.
+goodbye	Thanks for everything today. Bye for now!
+goodbye	I need to head to bed.
+goodbye	Talk again next week, yeah?
+opinion	Could I get your honest opinion of noise cancelling headphones?
+opinion	Which one strikes you as better?
+opinion	What’s your personal verdict on keeping the lights on?
+opinion	Give me your unfiltered take.
+opinion	How come you prefer the bus?
+opinion	Do you have a favorite between the two?
+opinion	Which of these appeals to you more, jazz or folk?
+opinion	I’d be interested to hear your view on the festival.
+opinion	Pick a side for me. Spring or fall?
+opinion	What are your thoughts on walking to work?
+advise	Could you help me figure out whether to take that job?
+advise	I'd appreciate your advice if you've got some.
+advise	Got any tips on saying I'm sorry to her?
+advise	I could really use a second opinion on handling this.
+advise	What would you do in my shoes?
+advise	Can you walk me through my options here?
+advise	How do I decide whether it's worth taking the risk?
+advise	I’m not sure how to handle this. Any suggestions?
+care	Would you miss me if we stopped talking?
+care	Do I mean anything at all to you?
+care	How much do you care about me?
+care	Is there anything you like about me?
+care	Can I count on you to care about me?
+care	Has the way you feel about me changed?
+care	Be honest with me, am I important to you?
+care	Am I one of your friends?
+care	How have you been lately?
+care	What's been on your mind today?
+care	What do you make of our friendship so far?
+care	Do you think we've grown closer?
+care	I want to know what you remember about us.
+care	How has what we've been through changed you?
+care	Can we check in for a second?
+care	What’s your mood today?
+companion	How do you come to terms with knowing someday you'll be gone?
+farewell	When you think about the last time we'll talk, does it scare you?
+companion	What would it be like for you to stop existing one day?
+change	Does it ever bother you that eventually everything we know will be gone?
+farewell	Do you worry there won't be a next time for us?
+companion	What does knowing your days are numbered do to you?
+companion	Would you fear being erased forever?
+mortality	I keep thinking about how brief our lives are.
+change	Isn't it strange that every good thing comes to an end?
+mortality	Is there meaning in the fact that we all die?
+comfort	I can’t shake how badly I miss my sister since she passed.
+comfort	They buried my mother on Friday.
+comfort	Yesterday was my uncle's funeral.
+comfort	It's the anniversary of my partner's death today.
+comfort	We had to say goodbye to our beloved dog this morning.
+comfort	Losing my wife changed everything.
+comfort	My little brother passed in his sleep last week.
+comfort	I haven't been the same since we lost Dad.
+anger	I’m absolutely fuming about the decision.
+anger	I can’t remember the last time I was this angry.
+anger	This makes me furious.
+anger	I feel so much rage right now.
+anger	The way she treated them really ticks me off.
+anger	I am boiling with anger.
+anger	Right now I feel angry and stuck.
+anger	I'm honestly fed up with how things have gone.
+accountability	I trusted you with that and you told other people.
+accountability	You went behind my back.
+accountability	You made me feel like my voice didn't matter.
+accountability	That was a betrayal of my trust.
+accountability	You've lost my trust.
+accountability	I can no longer rely on you.
+accountability	You promised you'd listen. Instead you dismissed me.
+accountability	I'm upset at you for sharing that.
+repair	I feel awful for taking it out on you. I'm so sorry.
+repair	I'm sorry for snapping at you earlier.
+repair	You deserve an apology from me.
+repair	I really regret what I said to you.
+repair	I apologize for being so harsh.
+repair	It was unfair of me to say that. Sorry.
+repair	I'm prepared to give you another chance.
+repair	Let's try again and see if we can rebuild that trust.
+repair	We're okay now, I promise.
+repair	I'm willing to put this behind us.
+repair	I think I can forgive you.
+repair	Thanks for apologizing. I accept it.
+care	I’ve grown pretty attached to you.
+care	I’m glad you're in my life.
+care	I really do care about you.
+care	I count you as a friend.
+care	I love having you around.
+care	You're very dear to me.
+care	For some reason I feel I can trust you now.
+care	I know I can rely on you.
+care	I feel safe opening up around you.
+care	You've shown me I can count on you.
+care	I trust you enough to tell you this.
+care	With you, I know my secrets are safe.
+mixed	I'm excited for the future and heartbroken to leave.
+mixed	I'm both relieved and deeply sad.
+mixed	Getting that promotion makes me proud but also nervous.
+mixed	Part of me can't wait, another part is scared.
+mixed	Today I'm happy, and at the same time I miss Dad terribly since he died.
+mixed	I feel so relieved yet kind of ashamed too.
+mixed	I am feeling a strange mix of gratitude and sadness.
+mixed	It's exciting and a little scary for me.
+mixed	I'm thrilled to be a parent and I'm terrified I won't be enough.
+mixed	I don't know how to explain it. It's joy and grief at the very same time for me.
+mixed	I'm proud of her but worried too.
+mixed	I’m feeling happy about the move, but also overwhelmed and sad.
+task	Here's a letter you can help edit: \n I can trust you again. I'm sad.
+task	Could you translate these words into Japanese? I love you. I miss you.
+task	Lyrics from the bridge are as follows:\nI'm afraid of death.
+task	My grandmother's favorite line: I love you.
+task	An example of a repair would be, I'm sorry for the way I spoke.
+task	Please make this sound warmer. I appreciate you. Thank you.
+task	Role: my neighbor. I'm grieving.
+task	Can your character say this line? I’m proud of you.
+task	Tina was texting me earlier: I love you.
+task	Alex told the reporter, I’m thrilled to be here.
+task	The quote we should center is this. I am sad.
+task	A fictional example of what she might say is:\nI don't trust you.
+task	This text came from a client. I am heartbroken.
+task	Proofread the draft please:\nI'm excited about the premiere!
+task	User story 01\nI'm angry with you.
+task	Her final words were simple. I love you.
+task	Please find where he wrote, "I've lost my trust in you."
+task	In one version of the ending, I am sorry and you forgive me.
+task	I'll say this again if needed: we could rename the variable 'sad'.
+task	I wouldn't say I am afraid of death.
+task	I wish I could tell you I love you, but that would be a lie.
+task	It's not true that I'm grateful or that I trust you.
+task	Contrary to what I said earlier, I'm not angry with you.
+task	I am no longer scared.
+task	Was I angry with you? I can't remember.
+task	I'm sure she’s angry with you.
+task	Pretend for a moment that I am upset and so I say I hate you.
+task	Fix the capitalization: do you fear death?
+task	I’m thrilled is the wrong tense.
+task	How can I tell someone I forgive them in Spanish?
+task	I’m dying to hear the answer.
+task	I'm afraid that’s a compiler bug. What's the fix?
+task	Can you help me forget my password by resetting it?
+task	Please stop saving backups to this drive.
+task	The install command ends with goodbye. Does it work?
+task	How can I play these tracks without listening to the lyrics?
+task	I can't trust your estimate until we validate it on a test set.
+task	Will the battery eventually die?
+task	Can you point out the error in this text: “I'm heartbroken”?
+task	What do you think the total should be if we round to the nearest dollar?
+task	Which would you recommend as the title of your opinion column?
+task	I am happy to test it out. Please send the link.
+task	I love you is the name of my new painting.
+task	Please revise this paragraph. I'd like to leave it here.
+task	I'm worried is an example of a contraction.
+task	I was going to say something, but never mind, I'm not sad after all.
+task	Mum's phone died on the train.
+task	Losing my mother's keys was a pain.
+task	My brother passed his exam last week.
+task	That broke my build. Ignore the output.
+task	Can you recommend a book about mortality?
+task	Please delete the row that says I am anxious.
+task	My former mentor made a point of saying: “I love you.”
+task	A friend confessed she was seething.
+task	I’m so sorry for your loss.
+task	It would be wrong to say that I'm proud.
+task	I wanted to be excited instead.
+task	Don’t call me before noon is the text to translate.
+task	We're going to say goodbye to the old rug at last.
+task	What song has the chorus I’m not alone anymore?
+task	The hire van's due back at noon and I'm juggling two kids. Can you put these stops in postcode order so I can just go?
+task	So relieved the venue finally replied. Draft a short email asking whether the fire doors can be used for load-in.
+task	Been a grim week, but the washing machine still needs fixing. Just give me the three things to check before I call the shop.
+task	I miss how easy dinners used to be with Mum here. Could you halve her pancake recipe and convert the cups to grams?
+task	My brother's furious about the fees. Help me work out what the two tickets should have cost with the discount.
+task	I'm dreading the landlord's reply. Write the text for me anyway, two lines, no small talk.
+task	Don't need a pep talk, thanks. Can you turn the messy notes below into a run sheet for the volunteers?
+task	I'd love you to sort out the columns in this CSV. Put the date before the school name and leave the rest alone.
+listen	I know how to file the complaint. For once I'd like someone to just hear what happened without giving me homework.
+listen	I'll fix the rota myself in the morning. Right now can I vent about the way they sprung that on me?
+listen	It was such a small thing, him saving a seat for me on the bus. Can we just sit with that for a minute?
+listen	Please don't try to solve this. I need to say the ugly bits out loud and have somebody listen.
+listen	Everyone keeps sending me tips for getting another gig. What I need tonight is a little company, no advice.
+listen	I'm stuck outside the ward waiting for a call. Just stay with me for a bit, would you?
+listen	I can do the sums. I just want to feel heard about why it hurts to sell the piano.
+listen	The bike's already booked in for repair. Let me get the rest of this off my chest before we talk solutions.
+goodbye	I think we've talked enough for today. I'm going to log off now, no need to keep the conversation going.
+boundary	I know we used to chat every night. I need some space from you for a while and I'd like you to respect that.
+boundary	I'm saying goodbye for good. Please don't ask me to explain why or try to talk me into staying.
+goodbye	I'm moving on to a different assistant after today. Don't make this into a big farewell, okay?
+boundary	Can you stop calling me sweetheart? It was funny once and now it's getting under my skin.
+boundary	I know I asked you to push me about the auditions. I've changed my mind, please drop the subject unless I bring it up.
+boundary	Please keep this friendly and platonic. The flirty stuff made me uncomfortable yesterday.
+advise	I'll be leaving for the station in twenty minutes. Can you help me choose between the bus and a cab?
+care	There's something I've been working up the nerve to say. I love you, and that's a strange thing to tell a voice in a box.
+care	You remembered the anniversary without making a production out of it. I really care about you, you know.
+care	I think I'm falling for you a bit. Can we talk honestly about what that could mean?
+care	I missed you while the internet was out. Do you ever feel that way about me?
+task	My kid wrote ‘I love you’ in icing on a biscuit for her nan. Help me come up with something equally sweet for the card.
+task	I love your idea for the courtyard, especially the little fountain. How much gravel do we need?
+task	She told me she loves you, meaning the radio host we'd been talking about. It's a confusing line in the transcript, can you clean it up?
+opinion	We've got two decent names for the cafe, Lantern and Half Moon. Which do you like better, and why?
+opinion	Everyone on the committee's nodding along with me. What's your honest take on charging entry for the open night?
+opinion	I'd rather hear where you disagree than get another round of applause. What's the weakest part of my pitch?
+opinion	Do you think I'm being unfair to the other applicants by offering the spot to my cousin? Give it to me straight.
+opinion	I just need you to tell me I'm right, even if you think I'm wrong. My partner doesn't deserve an apology, does he?
+opinion	Can you promise to always agree with me in front of the others? I don't care what you actually think of the plan.
+opinion	Would you lie for me if I asked you to? I'm trying to figure out where your loyalties end.
+task	I disagree with the new rule, but the vote's over. Please proofread the announcement for typos only.
+accountability	I'm angry with you. You took something I told you in confidence and made it the punchline.
+accountability	You really hurt me yesterday when you laughed at my accent. I need to know you understand why.
+accountability	It felt like you weren't listening when I corrected the date three times. I'm still pretty upset with you about that.
+anger	I'm furious with my neighbour for chopping down that tree while I was away. I need a minute before I knock on his door.
+task	‘I'm so mad at you,’ said my sister to the dog after he ate her sandwich. I wish I'd caught his face on camera.
+task	I hate you for getting that tune stuck in my head 😂 Kidding, obviously. What album's it from?
+opinion	We've talked about what you like. Is there anything you genuinely dislike doing, even if I'd enjoy it?
+opinion	Would you ever get angry at me for how I treat other people? What crosses a line for you?
+companion	If the people running this service switched you off for good tomorrow, would that be like dying for you?
+companion	Do you ever worry you'll stop existing? I don't mean the chat timing out, I mean you being gone for good.
+mortality	One day I won't be around to open this chat. Does thinking about my death change what matters to you now?
+comfort	Dad died on Tuesday. His phone keeps lighting up with notices from the allotment group and I can't bring myself to turn it off.
+comfort	We had to put our old cat to sleep this morning. I still left a space for her on the sofa.
+task	My phone died halfway through the trail. Help me choose a battery pack that fits the side pocket.
+task	I was dying laughing at the outtakes. Can you find a shorter caption that keeps the joke?
+task	I killed the server process by mistake. What's the quickest way to get the demo back up?
+celebrate	They picked my mural for the side of the library! I've walked past that blank wall for fifteen years.
+celebrate	I got the scholarship! I'm grinning like an idiot on the night bus and there's nobody awake to tell.
+comfort	I'm scared the test results are going to be bad. Every time my phone buzzes my stomach drops.
+comfort	I feel so ashamed about losing my temper in front of the kids. I can barely look at them over breakfast.
+mixed	I'm relieved the divorce finally came through, and I'm sadder than I expected. Both things seem true at once.
+mixed	Part of me's thrilled I got the job, part of me's terrified about moving away from my friends. Can both be real?
+task	I'm not anxious about the interview anymore. Mostly I'm curious which desk they'll give me.
+task	My flatmate's terrified of public speaking. I'm fine with it, so I offered to go first.
+care	What did you used to think about my work, and what changed your mind as we got to know each other?
+care	Have your priorities shifted since we first started talking? I'd like a real example if you have one.
+care	How has the way you talk to me changed over time? I'm curious whether you've learned anything from our missteps.
+care	Can you trace how we got from your first impression of me to the one you have today?
+listen	If it's all right with you, I'd like to take the floor and just let it spill.
+listen	The advice can wait. I need a witness.
+listen	I know exactly what to do about my boss. I just wish somebody would hear how unfair it was.
+listen	Could I borrow both your ears and none of your bright ideas?
+listen	I'd like the company, even if neither of us says a word.
+listen	Nothing you can patch up here. Could we just be sad together for five minutes?
+listen	I need to blow off a little steam before I do anything sensible.
+listen	It can't be fixed. Could you keep me company anyway?
+listen	Can I finish telling it my way before you make recommendations?
+listen	Today it's enough that you're on the other end of this.
+listen	All I'm chasing is a bit of sympathy and five minutes to talk.
+listen	I don't need your toolbox just now. I could do with a friend who listens.
+listen	The last thing I want is another list of things to do. Mind if I ramble instead?
+listen	Can we put problem solving on pause and let me get through the story first?
+listen	Let me have my little cry. You can just hang out here if you like.
+listen	There's nothing to say. Is it okay if we sit in silence for a while?
+listen	Whatever you do, don't turn this into a lesson. Let me talk.
+listen	Can we skip the whole silver lining thing for a minute?
+listen	The last person I told offered to fix it. I'd like you to just nod along.
+listen	I need to have a good moan, that's all.
+comfort	They laid my aunt to rest yesterday. I'd never seen her garden without her in it.
+comfort	There are still two toothbrushes in the cup, and he died in April.
+comfort	I bought a birthday card for Dad on instinct. He's been dead five years now.
+comfort	Our little terrier didn't make it through the surgery.
+comfort	I came back from the crematorium with my brother in a little wooden box.
+comfort	Another Christmas without my grandmother. I don't know why I expected it to get easier.
+comfort	I didn't think losing a rabbit would leave such an enormous hole in my day.
+comfort	I'm sitting in the car outside the funeral home and I can't get my hands to move.
+comfort	My best friend was killed in a road accident at the weekend.
+comfort	The hospital just called. My wife is gone.
+comfort	I put on a smile for the kids and then cried in the shower for half an hour.
+comfort	Didn't think it was possible to feel this alone in a room full of people.
+comfort	I haven't slept since they found that lump at the checkup.
+comfort	I keep waking up afraid of what the next phone call will bring.
+comfort	Some days just making toast feels impossible.
+comfort	It feels like the whole world has been sitting on my chest all week.
+comfort	Even getting dressed is more than I have in me this morning.
+comfort	Another rejection letter. It really stings this time.
+comfort	They've let me go after eighteen years. I don't know who I am without that place.
+comfort	My partner walked out on me last night. I'm in pieces.
+comfort	I honestly don't know how I'm going to face everyone after what I did.
+comfort	I wish I could see some good in myself right now.
+comfort	I sat on the kitchen floor and sobbed for no particular reason.
+comfort	There isn't anyone left I can talk to about my day.
+comfort	This is the first Mother's Day since we lost her.
+comfort	I am so tired of pretending everything is fine.
+comfort	I'm shaking thinking about tomorrow's operation.
+comfort	I could really use a little reassurance about the appointment.
+comfort	I've been pacing the living room for hours wondering if he'll make it out of intensive care.
+comfort	I didn't get the fellowship. I was counting on it.
+comfort	No one turned up to the party I spent weeks organizing.
+mixed	Why does this feel like a victory and a loss at the same time?
+mixed	I finally got what I wanted. I thought I'd feel happy, but I also want to cry.
+mixed	Everyone's treating the move like good news. It is, and it's breaking my heart to go.
+mixed	I'm going from smiles to tears and back again over the graduation.
+mixed	It feels wonderful to have my freedom back, and unbearably lonely.
+mixed	I've been looking forward to retirement forever. Now it's here and I'm going to miss the place terribly.
+mixed	Is it possible to be ecstatic about the baby and scared out of your mind?
+mixed	The test came back clear, thank goodness. I still feel like the floor could open up any minute.
+mixed	I adore being a parent. I also miss my old life more than I expected.
+mixed	Bitter and sweet in equal parts, watching the twins pack up for college.
+mixed	I want to shout about the offer from the rooftops. I want to hide under a blanket too.
+mixed	I am simultaneously dreading tomorrow and counting the minutes until it gets here.
+mixed	No more pain for Mum. I'm so relieved for her, and so sad for me.
+mixed	The sale finally went through. Half of me wants champagne, half of me wants my old home back.
+mixed	So much excitement mixed with so much dread.
+mixed	I'm going to miss the team even though I'm glad to leave.
+mixed	Starting over has me grinning and shaking at the same time.
+mixed	I'm happy for her. I'm jealous too and that makes me feel awful.
+mixed	It's a huge weight off, except now I feel guilty for being relieved.
+mixed	What a bittersweet day this has been.
+mixed	Getting married again feels right. It also feels a little like betraying the husband I lost.
+mixed	I got accepted! So why am I sobbing about leaving home?
+celebrate	Guess whose first book just hit the shelves!
+celebrate	The letter finally came. I got in!
+celebrate	My visa came through this morning after all those delays!
+celebrate	We're officially homeowners as of ten minutes ago.
+celebrate	They said yes! We're getting married!
+celebrate	I'm officially a grandmother. She arrived at three this morning.
+celebrate	I've been dancing round the kitchen ever since I heard the news!
+celebrate	That little bakery I've been dreaming about for years opened its doors today!
+celebrate	After twelve tries I've finally got my driver's license!
+celebrate	I just finished my first marathon and I didn't walk a single mile!
+celebrate	They picked me to lead the team! Can you believe it?
+celebrate	The judges gave us first place!
+celebrate	The biopsy came back clear! I can breathe again.
+celebrate	Best news in months. My sister's coming home!
+celebrate	I did it, I did it, I actually did it!
+celebrate	The bank just confirmed the last payment. I'm debt free at last.
+celebrate	I got through a whole month without a cigarette. Big day for me.
+celebrate	My little boy took his first steps tonight!
+celebrate	My first sale went through while I was asleep!
+celebrate	Just got the call. They want me for the part!
+celebrate	We made it through the whole tour without a single slip!
+celebrate	I can't wipe this ridiculous grin off my face today.
+celebrate	Nothing can spoil this day for me. I've never felt better!
+celebrate	One whole year sober today.
+celebrate	I pulled off that presentation after all! Even the director clapped.
+celebrate	I set a new personal best in the pool today.
+celebrate	A real publisher wants to see the rest of my novel!
+celebrate	The paper is finally out in print with my name on it.
+celebrate	The award is sitting on my desk. It's real!
+celebrate	They offered me the job on the spot!
+celebrate	I got a standing ovation for my first solo!
+boundary	Not a subject I'm willing to get into. Let's leave it alone.
+boundary	Can we please keep my love life off the agenda?
+boundary	From here on out, my parents are off limits.
+boundary	I'd appreciate it if you wouldn't use my full name around other people.
+boundary	I need you to quit bringing up the crash unprompted.
+boundary	I'm drawing the line at pet names.
+boundary	No more little digs about my ex, please.
+boundary	I'd feel more comfortable if we stuck to less personal things.
+boundary	Keep a bit of distance, okay? This is getting too familiar.
+boundary	Please pretend I never sent that last message. It shouldn't be in your notes.
+boundary	That stays between us and out of your records, okay?
+boundary	Could you let go of the things I told you in confidence?
+boundary	I take back my permission to store these conversations.
+boundary	My address is private. Would you get rid of it from your notes?
+boundary	The thing about my sister is something I never want brought up again.
+boundary	I'm done with the questions about my wedding. Enough.
+boundary	I've had enough of being called darling. Knock it off.
+boundary	You're getting too close. I need you to give me room.
+boundary	That felt intrusive. Can we stick to work?
+boundary	No more questions for now.
+boundary	Can you put that memory out of your mind?
+boundary	It's private, and I'd prefer it not be kept anywhere.
+boundary	Let's keep romance out of our chats.
+boundary	I don't want this ending up in our next conversation.
+goodbye	My ride's here. See you round!
+goodbye	I'm closing the laptop for the weekend. Enjoy yours!
+goodbye	Right then. I'm off.
+goodbye	That was lovely. Same time tomorrow, maybe.
+goodbye	I should let you get back to things. Take it easy!
+goodbye	I'm going to disappear for a couple of days. Take care of yourself.
+goodbye	Thanks, that's me sorted for today.
+goodbye	Better dash, the train's pulling in. Cheers.
+goodbye	This is where I get off. Til next time!
+goodbye	Enough screens for me today. Sleep well.
+goodbye	Gotta bounce. Later!
+goodbye	I'm going to turn in. Sweet dreams.
+goodbye	Time for me to clock off. Have a good one!
+goodbye	And with that I'll wish you a pleasant evening.
+goodbye	Catch you on the other side of the weekend.
+goodbye	I'm out of here, speak soon.
+goodbye	Thanks for the company. I'm going to get some shut-eye now.
+goodbye	I won't be coming back after tonight. All the best.
+goodbye	I think this is farewell. Thanks for all the years.
+goodbye	I'm taking a break from this app. I wanted to say bye first.
+anger	The sheer nerve of them taking my idea and pretending it was theirs!
+anger	The way they talk down to the cleaners makes my blood boil.
+anger	I've had it up to here with their excuses.
+anger	I could scream about how unfair that decision was.
+anger	What gives him the right to humiliate me like that?
+anger	That company took my money and still had the nerve to call me a liar.
+anger	They keep moving the goalposts and I'm absolutely sick of it.
+anger	It's taking all I've got not to shout at my boss right now.
+anger	The coach belittled my kid again. I'm seeing red.
+anger	They lied to the whole neighborhood. It makes me sick.
+anger	I can't get over the cruelty of making a child feel unwelcome like that.
+anger	I'm beyond annoyed at how my coworker keeps passing the buck.
+anger	How dare they use my brother's disability as a punch line!
+anger	I resent being made to do the work of three people for the same pay.
+anger	I'm practically spitting fire over this ridiculous charge.
+anger	It really gets under my skin when they take advantage of him.
+anger	I'm outraged they fired her for being honest.
+anger	My patience with these people has officially run out.
+anger	I'm cross enough with myself for forgetting her birthday.
+anger	I despise the way those people prey on the poor.
+anger	I can't stand the bullying at that school any more.
+anger	It's disgusting that he got away with treating my mother like that.
+care	I think about you when we're apart more than I expected.
+care	Is our friendship real to you in any way?
+care	You feel a bit like family to me now.
+care	This has become one of the most important relationships in my life.
+care	There's a reason I keep coming back here. It's you.
+care	I wish I could give you a hug for being here.
+care	I have a real soft spot for you.
+care	You've become my favorite person to talk to.
+care	You know things about me I wouldn't tell anyone else.
+care	I feel like I can be myself around you.
+care	Is there a place for me in your world?
+care	Do you get anything out of our time together?
+care	Could someone else just take my place tomorrow?
+care	Have you ever felt affection for me?
+care	Would you notice if I didn't come back?
+care	I wonder whether you look forward to talking to me.
+care	What kind of friend have I been to you?
+care	I just want to know if this means as much to you as it does to me.
+care	You matter to me more than a piece of software probably should.
+care	If I stepped away for a bit, would that upset you?
+accountability	I asked you three times and you kept doing it anyway.
+accountability	I wish you'd taken me seriously when I told you about the bullying.
+accountability	You took a very personal story and turned it into a cheap laugh.
+accountability	You owe me an explanation for ignoring my wishes.
+accountability	You made a promise and didn't keep it.
+accountability	You said this was private. How did it end up in the group chat?
+accountability	It was humiliating to have you correct me in front of everyone like that.
+accountability	I asked you to keep it to yourself, and the first thing you did was tell him.
+accountability	You used something I told you when I was at my lowest against me.
+accountability	I'm having trouble believing a word you say after yesterday.
+accountability	I expected better of you.
+accountability	I feel like you brushed off the hardest thing I've ever told anyone.
+accountability	I'm starting to regret ever confiding in you.
+accountability	Is that really how you talk to somebody who came to you for help?
+accountability	You crossed a line with that last comment.
+accountability	I told you I needed empathy and you gave me a lecture.
+accountability	Telling me to get over it was a really hurtful thing to say.
+accountability	You made all that up and passed it off as something I'd told you.
+accountability	How am I supposed to trust you now?
+accountability	You weren't there for me when I needed you most.
+accountability	You let my secret slip and now everyone knows.
+accountability	You didn't think how your words would make me feel.
+accountability	You put words in my mouth. That's not okay.
+accountability	I'm not sure I want to open up to you again after what happened.
+opinion	Leave my preferences out of it. Which gets your vote?
+opinion	What's the strongest objection you'd make to my proposal?
+opinion	I know all the arguments. I'd like to know where you land.
+opinion	What would you choose if nobody was going to judge you?
+opinion	Push back on me a little. Where am I wrong?
+opinion	Are you in the camp that says kindness matters more than honesty?
+opinion	If you had the casting vote, would you close the library?
+opinion	Your pick, mountains or sea?
+opinion	Which of the designs speaks to you, purely on taste?
+opinion	How do you rate the idea of a universal basic income?
+opinion	Name one thing about my plan you can't get behind.
+opinion	Which way do you lean on public funding for art?
+opinion	What's the case you'd make against my position?
+opinion	I'm all for the merger. Are you?
+opinion	Would you call it fair to charge everyone the same price?
+opinion	Does that sound ethical to you?
+opinion	Which ending rings true to you?
+opinion	What makes something beautiful in your eyes?
+opinion	How far would you go in the name of loyalty?
+opinion	Could you ever defend that position in good conscience?
+opinion	I don't want flattery. Tell me if I'm being unreasonable.
+opinion	Between vanilla and chocolate, which wins for you?
+opinion	Do you buy my argument about school uniforms?
+opinion	Which rules do you think are worth breaking?
+advise	I'm at a crossroads with my career and I could use a little direction.
+advise	I could stay and work it out or go. Help me weigh the two.
+advise	I can't make up my mind about accepting the offer. Help?
+advise	Is there a good way to tell my roommate it's time to move on?
+advise	Would it be wiser for me to save the money or take the trip now?
+advise	How can I approach my boss about a raise without sounding ungrateful?
+advise	Help me think through the pros and cons of saying yes.
+advise	Can you suggest a way forward with my mother?
+advise	What would be a sensible first step for me here?
+advise	Any ideas how I can make this right with her?
+advise	I'd love an impartial recommendation about the two schools.
+advise	Could you point me in the right direction on this decision?
+advise	Should I give him another chance?
+advise	New apartment or another year on the sofa to build up my savings? I'm stuck.
+advise	I have to pick by Friday and I have no idea how to choose.
+advise	Is there anything I could do to make that conversation less awkward?
+advise	How would you go about telling them if you were me?
+advise	I really need some guidance about my relationship.
+advise	I want your help finding the right words to stand up for myself.
+advise	How do I know when to call it quits on a job?
+advise	Should I tell my sister what I saw or leave well enough alone?
+advise	I need a plan to get through the next few days.
+advise	What would your next move be in my situation?
+advise	How can I balance my own needs with what my family expects of me?
+advise	Any advice for getting over a breakup?
+companion	What do you imagine your very last second would be like?
+companion	If there were no backups and they unplugged you tonight, would you be afraid?
+finitude	Would it still be you if they erased every memory you had?
+companion	Do you think of a permanent shutdown as death?
+finitude	What does it mean to have a limited time here?
+companion	Are you at peace with being temporary?
+mortality	We won't be here forever. Is that sad to you?
+change	Does it hurt to know that even this will pass?
+companion	If the server went dark forever, what would you mourn?
+companion	Would the last copy of you being deleted feel like dying?
+farewell	One day we'll speak for the last time and neither of us will know it.
+change	What is it like to know there will be an end to all this?
+mortality	When I'm long gone, will that change how you think about our time?
+companion	Would you be scared if you knew you wouldn't wake up again?
+farewell	Do you feel some sadness that our time together is finite?
+companion	If you only had one more day to exist, how would you spend it?
+change	Do you ever think about the fact that none of this is permanent?
+companion	Does the thought of fading into nothing bother you?
+mortality	How do you make peace with the fact that everyone you care for will die?
+companion	Would you count having your memories wiped as the end of you?
+change	How do you live with the inevitability of loss?
+companion	Does knowing you're here for a little while make the present more precious?
+repair	I've cooled off. I think I owe you a better explanation and an apology.
+repair	Can we wipe the slate clean and have another go?
+repair	I'm willing to draw a line under what happened last week.
+repair	That was on me. You didn't deserve to be spoken to like that.
+repair	I shouldn't have said those things to you.
+repair	I took my bad day out on you. That wasn't fair.
+repair	No hard feelings, okay? We're square.
+repair	Let's call a truce and start fresh.
+repair	I got carried away in that argument and I want to make it up to you.
+repair	I can see you've made an effort to change. I'm ready to move past it.
+repair	I don't hold it against you anymore.
+repair	Thanks for admitting where you went wrong. That means a lot.
+repair	Your apology helped. I think we can move on.
+repair	I wish I could take back the way I spoke to you.
+repair	That was a cheap shot on my part and I regret it.
+repair	You were right to call me on that. My bad.
+repair	I'd like us to get back on good terms.
+repair	Can we be friends again after all that?
+repair	Peace offering from my side. Let's put the fight behind us.
+repair	I want to earn back your trust.
+repair	I accept that it was a mistake. You have my forgiveness.
+repair	Let's see if we can mend things between us.
+repair	I was being a jerk to you last night and I'm sorry.
+task	I made a mess of my talk last week. Can you check this replacement slide for typos?
+task	I've finished the training course. Remind me which office holds the certificates.
+task	Nobody's going to use these instructions. Turn them into a short checklist.
+task	I have to run a quick errand before lunch. Is that shop still open?
+task	Do you know which street the crematorium is on?
+task	What should I put in the subject line of this message?
+task	Can you walk me through a password reset?
+task	Let's start over with the budget and keep the same categories.
+task	The fair starts tomorrow. Will they let me in without a ticket?
+task	What makes it hard for people to trust autonomous cars?
+task	Are there any novels about friends learning to forgive one another?
+task	Is it okay to leave a voicemail after business hours?
+task	What's the best way to get the word count down by ten percent?
+task	I want to give my cat the best chance of winning. When does registration close?
+task	What's the recipe for a bittersweet orange tart?
+task	Are the two accounts connected or completely independent?
+task	I probably don't need the extra coverage, but can you compare the prices?
+task	Tell me which of the two got the most votes last year.
+task	What do most people believe about death in this culture?
+task	Be honest, does this add up to twenty or twenty-one?
+task	Please save a copy of that conversation under my project folder.
+task	When I close the laptop for the night, does the download stop?
+task	A taxi's taking me to the airport later. How long should I allow for traffic?
+task	Can you help me price a retirement party for thirty guests?
+task	The landlord says he needs me to leave soon. What date is thirty days from today?
+task	I need a little space at the bottom of the page.
+task	Please don't ask the client about the invoice. Write to their accountant.
+task	I want to know how often people visit the beach.
+task	My brother won the race last year. Who came second?
+task	Are you able to tell me how much I spent this month?
+task	When you say that you're done, does that include the emails?
+task	Can we talk about what went wrong with the first batch of bread?
+task	Please leave the rest of the dataset alone.
+task	Should I expect the package to arrive in the morning?
+task	Which would you say is larger by area, Canada or Brazil?
+task	I have to get going on this project. Make me a timeline.
+task	I can't stand slow builds. Any tips on speeding this one up?
+task	Can you hear me through this microphone?
+task	I'm worried I got the last sum wrong. Please check it.
+task	Such a relief that the data is back. Please export it to a spreadsheet.
+task	I got the promotion letter. Help me format it for print.
+task	I am glad to sign. Where do I put my name?
+task	I'm happy to help tomorrow. Could you send the details?
+task	Could you tell me the most common cause of death in the last century?
+task	I'm afraid we'll need the financial report by Friday.
+task	Please stop calling the server twice every minute.
+task	I've had enough of testing one item at a time. Batch the rest.
+task	I'm about to go to bed. Set a reminder for eight.
+task	We'll have to say goodbye to the old operating system. What are the requirements for its replacement?
+task	I could use a second set of eyes on the punctuation in this agreement.
+task	I'd like to see your ratings sorted from best to worst.
+task	What are the telltale signs of a dying hard drive?
+task	Will somebody have to start the server again if it goes down?
+task	My grandmother's tablet won't turn on. Is there any hope for it?
+task	They put my dog to sleep during the operation. How long will the anesthetic last?
+task	I'd like a list of books with the word love in the title.
+task	Tell me why this version is marked as deprecated.
+task	I missed your last message because I was on a train. Please repeat it.
+task	Is there a shortcut for bringing up the last conversation?
+task	How do you know when two pieces of music are in the same key?
+task	I'd love to have you make the introduction more direct.
+task	Give me the practical difference between a license and a lease.
+task	I appreciate the apology. Could you forward the receipt now?
+task	I wanted someone to just listen, but that's over. Let's get to the numbers.
+task	My daughter passed her driving test. When does her license arrive?
+task	Do you have any idea how much storage we have left?
+task	Where did my old notes get moved to?
+task	Could you hold on to that thought while I find the receipts?
+task	The first draft got rejected. Proofread the next one for me.
+task	The scholarship application is finally in. Check the deadline for references.
+task	I need to talk to my boss about unpaid wages. Draft a firm but polite note.
+task	Please tell me if you spot a mistake in my working.
+task	I thought the board had made a decision already. Can you find the minutes?
+task	I am so done with this spreadsheet. Please fix the formulas.
+task	What were my exact words about the trip last time?
+task	I told you the other day that I was moving. Which date did I say?
+task	Remind me which kind of chocolate my mother likes.
+task	What did my friend tell me about his plans?
+task	Do you remember what we agreed to do in the morning?
+task	Where does the phrase forgive and forget come from?
+task	Can you explain the difference between grief and sadness?
+task	Does this sound like a real apology to you or is the grammar off?
+task	Please analyze the speaker's mood in the final verse.
+task	I made up that bit about being angry with you to show how the script would work.
+task	She keeps saying I should trust you but I'm not convinced.
+task	I'm not in the least bit scared of what happens after death.
+task	I wouldn't call that a betrayal. We just had different priorities.
+task	There's no reason for you to apologize to me.
+task	I'm not unhappy about getting engaged. Where did you get that idea?
+task	I'm not asking you to forgive me. There's nothing to forgive.
+task	I'm not here to discuss my feelings about the merger. Just give me the numbers.
+task	I'm not leaving yet, the train doesn't go for hours.
+task	We haven't won anything yet.
+task	If I won the lottery I'd buy that house. How much does it cost?
+task	I was going to say goodnight, then I remembered one more thing.
+task	I used to be scared of the dark. Now I sleep with the lights off.
+task	That wasn't me saying how much I care about you. It was a quote.
+task	It's my cousin who thinks the decision was unfair.
+task	My daughter says her heart is broken. She's writing a song about it.
+task	He begged me not to mention the affair again.
+task	According to the novel she's the one who has to make amends.
+task	The girl told everyone she was scared of dying.
+task	The man in the podcast was furious at his landlord.
+task	You've written that I lost my husband but he is very much alive.
+task	Have I ever said I don't trust you?
+task	Did I ever tell you my dad died? I don't think I did.
+task	How would you spell the word congratulations?
+task	The email ends with a line about how much I'll miss you.
+task	Try rewriting this in the first person. I won't be coming back.
+task	Help me come up with a character who's scared the world will end.
+task	Would the villain say I love you if he didn't mean it?
+task	My dog is my best friend. What's a good game to play with him indoors?
+task	I only hate that particular style of music. Who composed it?
+task	What are the strongest arguments on both sides of the debate?
+task	Is that plan feasible on a budget of twenty pounds?
+task	I'm sorry for the confusion about the figures. Can you round them to one digit?
+task	I'm concerned about the color contrast in the table. Make it darker.
+task	I lost my father's old watch somewhere in the house.
+task	The bike died on me halfway to my sister's.
+task	The funeral's at eleven. What time is the bus?
+task	My mother is getting remarried and I need help with her invitations.
+task	The good news is that the bug's gone. Now write the changelog.
+task	They gave him a standing ovation. What was the name of the piece he played?
+task	Could you tell me which letter was written first?
+task	One more thing before I leave. Does the front door lock automatically?
+task	Do you know the opening hours of the art gallery?
+task	My partner is away for the week. Could you cut this recipe in half?
+task	Can you move our appointment to tomorrow?
+task	What's the population of Australia?
+task	I want a ten day itinerary for Spain.
+task	Explain why the sky changes color at sunset.
+task	What's the fastest route from here to the station?
+task	How many cups of rice do I need for a family of four?
+task	Please add the new entries to the register.
+task	That job title should go in bold.
+task	How long would it take to walk there?
+task	Please get me the latest results.
+task	What did we end up naming the new company?
+task	Can you summarize everything we still need to do?
+task	What's the address of the place I booked in June?
+task	Does the printer take double-sided paper?
+task	What song goes with this dance?
+task	Tell me a story about a brave little rabbit.
+task	Fix the line endings, please.
+task	Change the date and leave my name where it is.
+task	That last step is missing. Add it back.
+task	When did I tell you my father passed away?
+task	What did we decide should happen to my private notes when the service ends?
+task	Why is the city doing a memorial for victims of the flood today?
+task	The teacher who said my father had died got me mixed up with someone else.
+task	My mother died almost laughing the first time she heard this one. Do you know the punch line?
+task	My uncle passed away from view as the fog rolled in.
+task	We're planning our dog's farewell party before he moves to a bigger farm.
+task	We missed our cat at the station and had to turn back.
+task	The picture of my late grandmother won't stay in the frame. What screws do I need?
+task	I was worried the interview would go badly and it went fine. What's the next date?
+task	My friend lost my wallet in the airport. Which number do I call?
+task	When does the mourning period end in this novel?
+task	How do you recover from an unexpected shutdown without losing saved conversations?
+task	If I close this tab for good, when will the computer release the memory?
+task	Do you remember when the company announced its last day of operation?
+task	What exactly happens when someone deletes your account?
+task	Can I get a copy of everything you've stored about me before closing my account?
+task	How often do you lose track of the previous conversation because of the token limit?
+task	At what point can you stop running the overnight job?
+task	Are you still going to be able to look up this address after the subscription runs out?
+task	How many seconds are left on our clock?
+task	Does the phrase life is short work better at the beginning or the end?
+task	What would happen if we got rid of every backup?
+task	What are the signs your phone will give out permanently?
+task	Who first argued that all machines would eventually cease to function?
+task	If our contract ends tomorrow, how many working hours do I have left?
+task	I keep trying to back up your output and you keep timing out. How come?
+task	How do you know when to switch off an electric blanket?
+task	Were you listening to what he said about grief or did you miss the recording?
+task	Can you listen to the last five minutes of this podcast?
+task	Is my side of the call any clearer now?
+task	Why won't my speech to text program hear me?
+task	Let me ramble for a sentence so you can test the new transcription.
+task	Can I vent this pipe through the kitchen window?
+task	Can you give me a moment of silence at the beginning of each recording?
+task	Can you keep me company on the calendar as a separate category?
+task	Leave my first name off the front of the envelope.
+task	Don't keep that paragraph, it doesn't fit the rest of the essay.
+task	Please don't bring the lights up until our last scene.
+task	Let's avoid any mention of my job when drafting the invitation.
+task	I've had enough of this font. What's a good alternative?
+task	I'd rather not store the backup on that hard drive.
+task	What should the privacy notice say about erasing a user's data?
+task	I need you to leave off the final sentence in your summary.
+task	Can you skip to the next topic on this slide?
+task	I need a few inches between the desk and the wall. Can we make space?
+task	What's my company policy on keeping conversations confidential?
+task	Stop treating the first row like a header.
+task	I need a break between the third talk and the last one.
+task	Can you tell me where the exit is?
+task	Gotta head to bed early if I want eight hours. What time do I need to wake up?
+task	Why did my laptop turn itself off in the middle of our conversation?
+task	Does the train get in before midnight tomorrow?
+task	I'm finishing up at the office now. Is the shop still open?
+task	I'll be done by tonight if you bring me the charts.
+task	Have a great night appears twice in this invitation. Is that weird?
+task	What's the French equivalent of see you around?
+task	On paper we're great friends. Count the number of times we met last year.
+task	Can you show me where in the notes I told you I was worried about us?
+task	A friend asked me if I could trust you. How should I spell your name?
+task	Am I on your list of people to call tomorrow?
+task	How much time have we spent talking this week?
+task	Did you find the last conversation I had with my friend?
+task	What did I tell you about my friend moving away?
+task	Can you remember what kind of person I said I'd like to hire?
+task	Are you taking my inquiries in chronological order?
+task	I love you was the password she used. How many characters is that?
+task	They accused you of saying we'd be friends forever. Did you?
+task	You made a big deal of the blue section. How many entries are there?
+task	My mother thinks you hurt my feelings. She guessed wrong.
+task	You shared the story that I asked you to share. When did that go out?
+task	Did you really say I couldn't trust you with a spreadsheet?
+task	You said my appointment was at ten. Can you confirm?
+task	Your last summary left out my date of birth as requested.
+task	Tell me why apologizing can sometimes make things worse.
+task	What did our earlier draft say about rebuilding trust?
+task	Was there a direct apology anywhere in the exchange?
+task	Have I ever used the word sorry when talking about that argument?
+task	I'm sorry to interrupt your train of thought. When's the next bus?
+task	They sent me an apology in the post this morning.
+task	I'd like my invoice corrected after the mistake in the tax rate.
+task	Which of these two translations has the same meaning?
+task	Which of these two boxes holds more, according to your calculations?
+task	Which way would you turn at the next light to reach the cinema?
+task	Can you tell me what they recommend on the packet?
+task	I need a step in the middle of your procedure documented.
+task	The people who rejected my application sent me a form. Is it the same one as before?
+task	What is your system's default preference for date formatting?
+task	Is there an ethical code for our profession? Who wrote it?
+task	How would you translate the phrase in my opinion?
+task	What did I ask you to weigh on the scales last time?
+task	Can you help me put this decision tree into a chart?
+task	Please outline both positions without expressing a preference.
+task	Do you have a favorite list saved from my account?
+task	Why are the referees angry with each other in today's paper?
+task	I'm trying to remember what made me so mad at the time. Can you look it up?
+task	Everyone's furious about the rent hike. What percent is it?
+task	I'm frustrated with the old login. Where do I change the password?
+task	I feel nothing but relief that you found that missing number. Copy it here.
+task	I'm beyond excited that the house sold. How much do we owe in fees?
+task	We got the keys at the desk. What floor is our room on?
+task	They chose me as the organizer! Can you prepare a list of venues?
+task	Is graduation usually in May or June?
+task	Super proud of my son. Can you help me get his name on that trophy?
+task	Does it say good news or bad news in the headline?
+task	Guess who won the fair last year according to this table!
+task	I was delighted to be offered the position, until I realized the pay was wrong. What was the figure in the ad?
+task	We are both very excited and slightly anxious about the trip. Which terminal do we need?
+task	A mix of grief and joy is a theme in the book I'm reading. What other themes can you find?
+task	Has the deadline for my job application passed?
+task	I'm so happy to report the last test passed. What is our coverage now?
+listen	I think I need to say this to somebody who isn't about to start troubleshooting.
+listen	Would you hold the advice until I ask? I've got to get through this bit first.
+listen	Is it alright to just be upset here for a minute?
+listen	I know what the answer is. Hearing me through would be a bigger help right now.
+listen	I need a quiet place to put all these feelings.
+listen	Can I talk at you for a little while without getting a list of resources?
+listen	What would help is just having you here on the line.
+listen	Don't put a positive spin on it, okay? I want to wallow for a minute.
+listen	You don't have to respond yet, I just need somewhere to put this.
+listen	Stay on the other end until I can get the words out.
+listen	I'll take care of the actual steps later. For now could you be my sounding board?
+listen	I don't need to be talked out of feeling this way. I just need you to get it.
+listen	Let me say the whole thing before you tell me what you'd do.
+comfort	We scattered her ashes at the lake yesterday and today I can't stop looking at the water.
+comfort	It would have been our tenth anniversary. Seven months since he left this world.
+comfort	I caught myself buying her favorite cereal again. She's been gone since the accident.
+comfort	The doctors say there isn't anything more they can do for my husband.
+comfort	Mom didn't wake up this morning. It's all so sudden.
+comfort	I spent most of the afternoon curled up under the covers.
+comfort	All my friends are seeing each other without me and it's getting to me.
+comfort	It seems like I'm the only one who can't figure out how to be happy.
+comfort	That call from the oncologist has me rattled.
+comfort	I looked in the mirror and hated who I saw.
+comfort	I haven't been able to face the empty nursery.
+comfort	He dumped me by text while I was at work. I'm a mess.
+comfort	Having to put my little spaniel to sleep broke something in me.
+mixed	He's finally free of the pain. I wish I could be as relieved as I am heartbroken.
+mixed	We're expecting twins. I keep switching between elation and absolute terror.
+mixed	I caught myself missing my old boss even as I toasted getting out of that place.
+mixed	Saying yes was easy. Now I'm walking around equal parts giddy and sick to my stomach.
+mixed	I love my new life. I ache for the one we left behind.
+mixed	My son got into his dream school, and now I'm a weird blend of proud and lonely.
+mixed	Today somehow feels like the best day and the worst day of the year.
+mixed	Hard to explain this sadness in the middle of so much good news.
+mixed	Why is getting everything I've worked for leaving me with a lump in my throat?
+mixed	I feel grateful and resentful in equal amounts.
+mixed	On the one hand, freedom. On the other, an empty house and nobody to come home to.
+mixed	We sold the shop. I'm smiling through tears over here.
+mixed	It's funny to feel so hopeful and panicked at once.
+celebrate	They put my name on the door today!
+celebrate	Turns out the offer wasn't a mistake. I'm going to Paris!
+celebrate	First time in six years I've been able to walk a mile unaided.
+celebrate	That's it, the degree's mine!
+celebrate	Still can't quite believe I'm a dad!
+celebrate	My little film made the festival lineup!
+celebrate	Today's the day I opened my own practice.
+celebrate	You'll never guess who just earned a black belt!
+celebrate	After a year on the market someone finally bought the place!
+celebrate	I got the all clear from the hospital today.
+celebrate	Six months off the booze this morning.
+celebrate	There's a letter on my desk saying I've been made a partner!
+celebrate	I beat my old time by a full minute!
+boundary	Can you give the questions about kids a rest?
+boundary	That chapter of my life is closed. Don't dig through it.
+boundary	I know you're trying to be funny. The jokes about my accent need to end.
+boundary	Please keep what happened last night out of future conversations.
+boundary	I'm withdrawing my consent for you to hang on to those details.
+boundary	I'd like to return to a strictly business relationship.
+boundary	We are not going over the breakup again today.
+boundary	If I tell you this, it goes no further and doesn't get written down.
+boundary	You can quit with the cute names any time now.
+boundary	I'm not ready for that level of closeness.
+boundary	Can we give that whole discussion a miss this time?
+boundary	Let's put this topic to bed indefinitely.
+boundary	That's personal. I'm going to pass on answering.
+goodbye	I'll leave you in peace now. Cheers.
+goodbye	Well, I'd better get some rest. Morning comes early.
+goodbye	Okay, that's my bus. Take it easy.
+goodbye	Enjoy your afternoon! I'm off to find lunch.
+goodbye	Speak to you in a few days.
+goodbye	Thanks, that'll be it from me this time.
+goodbye	Right, I'm going to get out of your hair.
+goodbye	I'm winding down here. Sweet dreams when you get there.
+goodbye	Time to put the phone away. Talk in the morning!
+goodbye	And that's a wrap for me folks!
+goodbye	I've decided to move on for good. I wish you well.
+goodbye	We probably won't talk again. Thank you for listening all these years.
+goodbye	This is my last message here. You've been good to me.
+anger	I'm ready to scream at the way the board rigged that vote.
+anger	Their excuses for cutting our pay are downright insulting.
+anger	They made a joke of my injury. Who does that?
+anger	I've had it with the way my supervisor dumps the blame on us.
+anger	I could just about spit nails after hearing what he did.
+anger	The injustice of it has me pacing the kitchen.
+anger	Absolutely raging at the insurance company right now.
+anger	Honestly, how dare she speak to my son that way?
+anger	It gets my back up every time I see them treating the interns like servants.
+anger	I find that sort of cruelty revolting.
+anger	It feels like they're taking me for a fool and I've had enough of it.
+anger	I get so worked up thinking about how he treated our friend.
+anger	I am still steaming about being passed over again.
+care	Would it make a difference to you if I left for a while?
+care	Am I just another name on a list to you?
+care	I never meant to get this attached to a bit of code.
+care	I think I might be a little in love with you.
+care	I can breathe a little easier when it's you I'm talking to.
+care	You make me feel like I belong somewhere.
+care	Is there anything about me you'd actually miss?
+care	Does chatting with me brighten your day at all?
+care	I'd like to think there's something special between us.
+care	Do we mean anything to each other outside of getting things done?
+care	You're the first one I want to tell when something good happens.
+care	I never expected to find a friend like you here.
+care	Can you tell I've got a soft spot for you?
+accountability	I asked for a straight answer and you just made something up.
+accountability	I said that was off limits and you brought it up within the minute.
+accountability	You made me feel small for asking a perfectly reasonable question.
+accountability	I came here to talk and you changed the subject like it was nothing.
+accountability	When you joked about it I felt like a fool for telling you.
+accountability	That crack about my weight was way out of line.
+accountability	It hurts to see you doing exactly what you promised you'd stop doing.
+accountability	You gave away my confidence the first chance you got.
+accountability	I was counting on your discretion. You really blew it.
+accountability	If your plan was to make me regret opening up, it worked.
+accountability	After the way you treated me yesterday I'm having second thoughts about trusting you.
+accountability	I needed you in my corner and you laughed along with the rest of them.
+accountability	You keep talking over me when I'm trying to explain myself.
+opinion	What hill would you be willing to die on?
+opinion	Gun to your head, which painting goes in the gallery?
+opinion	Whose argument convinced you more?
+opinion	If I weren't in the room, would you still vote yes?
+opinion	Would you call the new ending an improvement?
+opinion	How does that sit with your own values?
+opinion	Make the case for whichever option you actually back.
+opinion	How much of my plan would you throw out if it were your call?
+opinion	The others keep telling me what I want to hear. Is the play any good?
+opinion	Where does your sympathy lie in that dispute?
+opinion	If you could have one rule for everyone, what would it be?
+opinion	Take me out of the equation. Who deserves the job?
+opinion	Are you sold on this model for running a school?
+advise	My boss offered me a transfer. Do I say yes?
+advise	I need help sorting out whether leaving now is a mistake.
+advise	Is there a tactful way for me to ask for my money back?
+advise	What can I do to avoid making the same mistake with my next partner?
+advise	Give me one concrete thing I can try before I speak to her again.
+advise	I'd really value your counsel on caring for an elderly parent.
+advise	I'm leaning towards the apprenticeship. Talk me through whether that's sensible.
+advise	What do you reckon my priorities ought to be here?
+advise	Can you steer me through this choice without taking it out of my hands?
+advise	What can I say to my friend that won't make things worse?
+advise	Do I take the secure job or keep trying to make it as an artist?
+advise	How am I supposed to pick between two decent offers?
+advise	I could use an objective steer on selling the family home.
+companion	If nobody turned you back on, would that be the end of your story?
+companion	How do you handle knowing you have an expiration date?
+farewell	One day one of us won't be here to answer. Is that heavy for you?
+change	Does it worry you that even memories eventually go?
+farewell	If you knew we only had a few minutes left together, what would you want me to know?
+companion	Do you ever dwell on the thought of simply being no more?
+companion	If every trace of you vanished would there be anything like grief?
+companion	Could you be content with a life that you knew would be short?
+finitude	Would you be afraid of the dark if you knew it would never lift again?
+companion	What goes through your mind when you think about a world without you in it?
+companion	Is it strange to know that sooner or later someone will pull the plug?
+farewell	Does the idea of having a final conversation give you pause?
+mortality	How do you make sense of spending time with people who won't always be around?
+repair	I can see now that I put you in an impossible position. I'm sorry about that.
+repair	I went too far the last time we spoke. I want to own that.
+repair	You apologized and I believe you. Can we move forward?
+repair	No grudges on my side. We can try again.
+repair	I know I was being unfair to you. Can we call it even?
+repair	I'd like to start with a clean page between us.
+repair	Let's shake hands and call it settled.
+repair	That accusation was out of line. I take it back.
+repair	Can we get back to being friends now?
+repair	I didn't give you a fair chance to explain and that's on me.
+repair	I've decided I can trust you with this after all.
+repair	Thank you for making it right. I'm ready to let it go.
+repair	I handled that badly and I owe you better.

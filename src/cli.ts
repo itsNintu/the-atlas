@@ -1,7 +1,8 @@
 #!/usr/bin/env bun
 import { setting, databasePath } from "./config.ts";
 import { version } from "../package.json";
-import { Store, id } from "./store.ts";
+import { Store, hash, id } from "./store.ts";
+import { randomBytes } from "node:crypto";
 import {
   mkdirSync,
   openSync,
@@ -18,8 +19,12 @@ import { ApiError } from "./errors.ts";
 import { resetDerivedBrain } from "./derived-reset.ts";
 import { applyCanonicalGraphRepair, canonicalGraphRepairPlan } from "./memory-canonical-repair.ts";
 
-const args = process.argv.slice(2),
-  command = args.shift();
+const command = process.argv[2];
+const companionCheckUsage = "companion-check --credential-file AGENT_FILE [--expect-owner] [--expect-capture] [--expect-subscription-worker] [--url ORIGIN]";
+const workerCheckUsage = "worker-check [--expect-subscription]";
+// These commands have their own strict arguments. The offline worker
+// check accepts no database, agent credentials or server override.
+const args = command === "companion-stdio" || command === "worker-check" ? [] : process.argv.slice(3);
 function option(name: string, fallback?: string): string | undefined {
   const i = args.indexOf(`--${name}`);
   if (i < 0) return fallback;
@@ -30,23 +35,57 @@ function option(name: string, fallback?: string): string | undefined {
   return value;
 }
 const db = option("db");
-const credential_file = option(
-  "credential-file",
-  setting("CREDENTIAL_FILE") ?? "./data/admin.credentials.json",
-)!;
-const base = option(
-  "url",
-  setting("URL") ?? "http://127.0.0.1:8787",
-)!;
+const defaultCredential = setting("CREDENTIAL_FILE") ?? "./data/admin.credentials.json";
+const requestedFile = option("credential-file");
+const credential_file = requestedFile ?? defaultCredential;
+const urlOption = option("url");
+const requestedUrl = urlOption ?? setting("URL");
+// Keep the CLI and the portable clients on the same trusted origin. Older
+// token-only files still work with the default local listener.
+function serverOrigin(saved?: unknown) {
+  const raw = requestedUrl ?? (saved === undefined ? "http://127.0.0.1:8787" : saved);
+  const url = typeof raw === "string" && /^https?:\/\/[^@/\\?#\s]+\/?$/i.test(raw) ? URL.parse(raw) : null;
+  if (!url || url.port === "0" ||
+      (url.protocol !== "https:" && !["localhost", "127.0.0.1", "[::1]"].includes(url.hostname)))
+    throw new ApiError(400, "invalid_url", "Use a plain HTTPS origin or local HTTP loopback origin.");
+  return url.origin;
+}
 function output(x: unknown) {
   console.log(JSON.stringify(x, null, 2));
 }
-function readCredentials() {
-  if (process.platform !== "win32" && statSync(credential_file).mode & 0o077)
+function readCredentials(file = credential_file) {
+  if (process.platform !== "win32" && statSync(file).mode & 0o077)
     throw Error(
       "Credential file is group/world accessible; chmod 600 it first",
     );
-  return JSON.parse(readFileSync(credential_file, "utf8"));
+  return JSON.parse(readFileSync(file, "utf8"));
+}
+
+// Local SQLite only. The URL goes in the new credential. No HTTP call or
+// provider is needed, and the administrator credential never leaves this host.
+async function prepareAgent(database: string, name?: string) {
+  const agent_id = option("agent-id");
+  const adminFile = option("admin-credential", defaultCredential)!;
+  if (!agent_id || !requestedFile || args.length)
+    throw new ApiError(400, "invalid_request", "Usage: provision-agent --agent-id ID --credential-file NEW_FILE [--name NAME] [--admin-credential FILE] [--db FILE] [--url ORIGIN]");
+  if (!existsSync(database) || !existsSync(adminFile))
+    throw new ApiError(400, "local_workspace_required", "Bootstrap a local workspace first or specify its --db and --admin-credential files.");
+  if (existsSync(requestedFile))
+    throw new ApiError(409, "credential_file_exists", "Use a new credential filename. Existing credentials are never overwritten.");
+  const admin = readCredentials(adminFile);
+  const url = serverOrigin(admin.url);
+  const { Memory } = await import("./memory.ts");
+  const file = { url, agent_id, name: name ?? agent_id };
+  return {
+    file,
+    create(store: Store) {
+      const actor = store.authenticate(admin.token);
+      const token = "ta_" + randomBytes(32).toString("base64url");
+      const receipt = new Memory(store).provision(actor, { agent_id, name: file.name, token_hash: hash(token) });
+      store.audit(actor, id("req"), "cli provision-agent", receipt.principal_id);
+      return { ...receipt, token };
+    },
+  };
 }
 async function body() {
   const file = option("file");
@@ -55,16 +94,13 @@ async function body() {
 }
 async function api(method: string, path: string, value?: unknown) {
   const c = readCredentials(),
-    url = new URL(path, base),
-    target = new URL(base);
-  if (url.origin !== target.origin || !url.pathname.startsWith("/v1/"))
+    origin = serverOrigin(c.url),
+    url = new URL(path, origin);
+  if (url.origin !== origin || url.username || url.password || !url.pathname.startsWith("/v1/"))
     throw Error("Only same-origin /v1 paths allowed");
-  if (
-    target.protocol !== "https:" &&
-    !["localhost", "127.0.0.1", "[::1]"].includes(target.hostname)
-  )
-    throw Error("Use HTTPS for non-loopback servers");
   const response = await fetch(url, {
+    // Inherited Bun curl tracing can print Authorization and private message bodies.
+    verbose: false,
     method,
     redirect: "manual",
     headers: {
@@ -83,28 +119,34 @@ async function api(method: string, path: string, value?: unknown) {
   return result as any;
 }
 try {
-  if (command === "bootstrap" || command === "issue-key") {
-    const name = option("name", "My workspace")!,
-      principal = option("principal-id");
+  if (command === "bootstrap" || command === "issue-key" || command === "provision-agent") {
+    const database = db ?? databasePath();
+    const name = option("name");
+    const agent = command === "provision-agent" ? await prepareAgent(database, name) : undefined;
+    const principal = option("principal-id");
+    const url = agent?.file.url ?? serverOrigin();
     mkdirSync(dirname(resolve(credential_file)), {
       recursive: true,
       mode: 0o700,
     });
     const fd = openSync(credential_file, "wx", 0o600); // Reserve file before changing the DB; never overwrite an existing key.
     let store: Store | undefined;
+    let committed = false;
     try {
-      store = new Store(db ?? databasePath());
+      store = new Store(database);
       const result = store.transaction(() => {
-        const result =
+        const result = agent ? agent.create(store!) :
           command === "bootstrap"
-            ? store!.bootstrap(name)
+            ? store!.bootstrap(name ?? "My workspace")
             : { principal_id: principal, ...store!.issueKey(principal ?? "") };
-        writeFileSync(fd, JSON.stringify({ ...result, url: base }) + "\n", {
+        const saved = agent ? { ...agent.file, token: result.token } : { ...result, url };
+        writeFileSync(fd, JSON.stringify(saved) + "\n", {
           encoding: "utf8",
         });
         fsyncSync(fd);
         return result;
       });
+      committed = true;
       const { token, ...safe } = result;
       output({
         ...safe,
@@ -112,12 +154,36 @@ try {
         secret_printed: false,
       });
     } catch (e) {
-      unlinkSync(credential_file);
+      if (!committed) unlinkSync(credential_file);
       throw e;
     } finally {
       closeSync(fd);
       store?.close();
     }
+  } else if (command === "companion-stdio") {
+    const {stdioCommand}=await import("./companion-launch.ts");
+    output(await stdioCommand(process.argv.slice(3)));
+  } else if (command === "worker-check") {
+    const options = process.argv.slice(3);
+    if (options.length > 1 || options.length === 1 && options[0] !== "--expect-subscription")
+      throw new ApiError(400, "invalid_request", "Usage: " + workerCheckUsage);
+    const { workerCheck } = await import("./worker-check.ts");
+    const report = await workerCheck(options.length === 1);
+    output(report);
+    if (!report.ok) process.exitCode = 1;
+  } else if (command === "companion-check") {
+    const expectOwner = args.includes("--expect-owner"), expectCapture = args.includes("--expect-capture");
+    const expectSubscriptionWorker = args.includes("--expect-subscription-worker");
+    if (!requestedFile || args.length !== [expectOwner, expectCapture, expectSubscriptionWorker].filter(Boolean).length)
+      throw new ApiError(400, "invalid_request", "Usage: " + companionCheckUsage);
+    let key;
+    try { key = readCredentials(requestedFile); }
+    catch { throw new ApiError(400, "agent_file_required", "Use a readable private agent credential file with mode 0600."); }
+    const { companionCheck } = await import("./companion-check.ts");
+    const report = await companionCheck(serverOrigin(key?.url), key, expectOwner, expectCapture, expectSubscriptionWorker);
+    output(report);
+    if (!report.audience_matches || !report.capture_matches ||
+        (expectSubscriptionWorker && report.subscription_worker_matches !== true)) process.exitCode = 1;
   } else if (command === "reset-derived-brain") {
     const confirmation = option("confirm");
     if (!db || !existsSync(resolve(db)))
@@ -216,6 +282,10 @@ try {
       version,
       commands: [
         "bootstrap --name NAME --credential-file FILE [--db FILE]",
+        "provision-agent --agent-id ID --credential-file NEW_FILE [--name NAME] [--admin-credential FILE] [--db FILE] [--url ORIGIN] (local SQLite only)",
+        companionCheckUsage,
+        workerCheckUsage + " (offline service configuration)",
+        (await import("./companion-launch.ts")).stdioUsage,
         "issue-key --principal-id ID --credential-file NEW_FILE [--db FILE] (local OS operator)",
         "reset-derived-brain --db EXISTING_FILE --confirm RESET_DERIVED_BRAIN (offline; stopped full DB/config backup first)",
         "repair-canonical-graph --db EXISTING_FILE --preview | --expected-proof SHA256 (offline targeted repair; stopped backup first)",

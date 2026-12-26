@@ -1,3 +1,4 @@
+import {retireReviewed} from "./delivery-lineage.ts";
 import type { Memory } from './memory.ts';
 import { canonical, hash, id, now, type Actor } from './store.ts';
 import { fail, integer, text } from './errors.ts';
@@ -180,6 +181,7 @@ export function repairMemoryEntity(memory:Memory,a:Actor,body:EntityRepairReques
       return sibling_change;
     });
     s.run('INSERT INTO memory_reconciliations VALUES (?,?,?,?,?)',e.job_id,e.id,replacement.id,canonical({operation,model:'owner_directive',review:request.owner_review??null,principal_id:a.id,reason_code:reason,proof_sha256:plan.proof_sha256,old_memory_id:old.id,replacement_memory_id:replacement.id,change_id,closed_change_ids,closed_memory_ids:plan.closed_memory_ids,identity_excerpt_sha256:hash(request.identity_excerpt),invalidated_change_ids:plan.invalidate_change_ids}),at);
+    for(const m of [old,replacement,...siblings])retireReviewed(s,m.id);
     return {...plan,change_id,closed_change_ids,recorded_at:at,reason_code:reason};
   });
 }

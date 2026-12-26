@@ -1,5 +1,5 @@
 import { test, expect } from "bun:test";
-import { Store, now } from "../src/store.ts";
+import { Store, now, id } from "../src/store.ts";
 import { Memory, MemoryWorker, memoryTokens } from "../src/memory.ts";
 import { indexedCandidates, vectorBuckets } from "../src/memory-index.ts";
 import { Inference } from "../src/inference.ts";
@@ -14,7 +14,13 @@ function fixture(path = ":memory:") {
   const m = new Memory(s, inf), w = new MemoryWorker(s, inf); m.bind(a, a.id, "builder");
   const event = (event_id: string, content: string, extra: any = {}) => m.event(a, { client_id: "fixture", event_id, revision: 1, operation: "upsert", agent_id: "builder", thread_id: "loom", role: "user", author_id: "alex", occurred_at: at, observed_at: now(), content, metadata: {}, ...extra });
   const seed = (event_id: string, subject: string, predicate: string, object: string, scope = "business:alex", vector = [1,0]) => {
-    event(event_id, `${subject} ${predicate} ${object}`);
+    if (scope === 'agent:default') {
+      const principal=id("prn");
+      s.run("INSERT INTO principals VALUES (?,?,?,?,0,?)",principal,a.workspace_id,"default","agent",now());
+      m.bind(a,principal,"default");
+      m.event(s.authenticate(s.issueKey(principal).token),{client_id:"fixture",event_id,revision:1,operation:"upsert",agent_id:"default",
+        thread_id:"loom",role:"user",author_id:"alex",occurred_at:at,observed_at:now(),content:`${subject} ${predicate} ${object}`});
+    } else event(event_id, `${subject} ${predicate} ${object}`);
     const e = s.one("SELECT * FROM memory_events WHERE event_id=?", event_id);
     w.apply(e, { kind: "assertion", scope, subject, predicate, object, valid_from: at, valid_to: null, importance: .8, confidence: .9, evidence_event_ids: [event_id] }, vector, "deterministic-double", [scope]);
     s.run("UPDATE memory_jobs SET status='succeeded' WHERE event_pk=?", e.id);
@@ -78,7 +84,10 @@ test("FTS and semantic indexes enforce scope and delete/update cleanup synchrono
   f.event("visible", "changed", {revision:2});
   expect(f.s.one("SELECT COUNT(*) n FROM memory_vector_buckets WHERE memory_id=?",old).n).toBe(0);
   expect(indexedCandidates(f.s,f.a.workspace_id,["business:alex"],"Visible kiln")).toEqual([]);
-  f.event("private", "", {revision:2,operation:"delete"});
+  const privatePrincipal=f.s.one("SELECT principal_id FROM memory_bindings WHERE agent_id='default'").principal_id;
+  expect(()=>f.event("private", "", {revision:2,operation:"delete"})).toThrow("different source");
+  f.m.event(f.s.authenticate(f.s.issueKey(privatePrincipal).token),{client_id:"fixture",event_id:"private",revision:2,
+    operation:"delete",agent_id:"default",thread_id:"loom",role:"user",author_id:"alex",occurred_at:at,observed_at:now()});
   expect(f.s.one("SELECT COUNT(*) n FROM memory_vector_buckets").n).toBe(0);
   expect(f.s.one("SELECT COUNT(*) n FROM memories").n).toBe(0);
   f.s.close();
@@ -88,14 +97,14 @@ test("a correction cannot re-create the same invalidated positive claim under a 
   const f=fixture();f.seed("bad","Nola","manages","clay deliveries");
   const target=f.s.one("SELECT * FROM memories");
   const decision:any={kind:"update",scope:"business:alex",subject:"Nola",predicate:"manages",object:"clay deliveries",valid_from:"2026-02-01T00:00:00.000Z",valid_to:null,importance:.9,confidence:.9,evidence_event_ids:["correct"],change:{type:"correction",target_ids:[target.id]}};
-  expect(()=>f.w.validate([decision],{event_id:"correct",role:"user",agent_id:"builder"},["business:alex"],[target])).toThrow("Correction must express corrected");
+  expect(()=>f.w.validate([decision],{event_id:"correct",role:"user",author_id:"alex",agent_id:"builder"},["business:alex"],[target])).toThrow("Correction must express corrected");
   decision.change.aspect="interval";
-  expect(()=>f.w.validate([decision],{event_id:"correct",role:"user",agent_id:"builder"},["business:alex"],[target])).not.toThrow();
+  expect(()=>f.w.validate([decision],{event_id:"correct",role:"user",author_id:"alex",agent_id:"builder"},["business:alex"],[target])).not.toThrow();
   decision.valid_from=target.valid_from;
-  expect(()=>f.w.validate([decision],{event_id:"correct",role:"user",agent_id:"builder"},["business:alex"],[target])).toThrow("Interval correction");
+  expect(()=>f.w.validate([decision],{event_id:"correct",role:"user",author_id:"alex",agent_id:"builder"},["business:alex"],[target])).toThrow("Interval correction");
   delete decision.change.aspect;
   decision.subject="Leda";
-  expect(()=>f.w.validate([decision],{event_id:"correct",role:"user",agent_id:"builder"},["business:alex"],[target])).not.toThrow();
+  expect(()=>f.w.validate([decision],{event_id:"correct",role:"user",author_id:"alex",agent_id:"builder"},["business:alex"],[target])).not.toThrow();
   f.s.close();
 });
 

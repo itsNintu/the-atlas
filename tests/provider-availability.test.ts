@@ -3,6 +3,8 @@ import { Store, now } from '../src/store.ts';
 import { App } from '../src/app.ts';
 import { Memory, MemoryWorker } from '../src/memory.ts';
 import { ApiError } from '../src/errors.ts';
+import { renewMemoryLease } from '../src/memory-scheduler.ts';
+import { lunaRetryAt, recordProviderHold } from '../src/provider-availability.ts';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -39,10 +41,37 @@ async function waitFor(predicate: () => boolean) {
   throw new Error('Timed out waiting for synthetic provider call');
 }
 
+test('retention is independent of successful inference while pending, failed and capture-only evidence stay in custody',async()=>{
+  for(const mode of ["unavailable","held","idle"]){
+    const f=fixture();
+    try{
+      for(const [status,job] of [["processed","succeeded"],["captured","skipped"],["pending","failed"]]){
+        const result=f.event(status);
+        f.store.run("UPDATE memory_events SET status=? WHERE event_id=?",status,status);
+        f.store.run("UPDATE memory_jobs SET status=? WHERE id=?",job,result.job_id);
+      }
+      if(mode!=="idle")f.event("waiting");
+      f.store.run("UPDATE memory_events SET accepted_at='2000-01-01T00:00:00.000Z'");
+      if(mode==="unavailable")f.inference.ready=()=>false;
+      if(mode==="held"){
+        const {recordProviderHold}=await import("../src/provider-availability.ts");
+        recordProviderHold(f.store,"luna",new ApiError(503,"native_quota","fixture",true,{upstream_status:429,retry_after_ms:120000}));
+      }
+      expect(await f.worker.runOnce()).toBe(false);
+      expect(f.inputs).toEqual([]);
+      const body=(id:string)=>f.store.one("SELECT content FROM memory_events WHERE event_id=?",id).content;
+      expect(body("processed")).toBeNull();
+      for(const id of mode==="idle"?["captured","pending"]:["captured","pending","waiting"])expect(body(id)).toBeTruthy();
+    }finally{f.store.close()}
+  }
+});
+
 test('Luna capacity preserves attempts and terminal rows, blocks all memory claims, and admits one recovery probe', async () => {
   const f = diskFixture(), { first, second } = f;
   const oldNative = process.env.THE_ATLAS_NATIVE_WORKER, oldJev = process.env.THE_ATLAS_JEV_API_KEY;
-  process.env.THE_ATLAS_NATIVE_WORKER = 'true'; process.env.THE_ATLAS_JEV_API_KEY = 'fixture-not-a-real-key';
+  const oldAPI = process.env.THE_ATLAS_PROVIDER_API_KEY;
+  process.env.THE_ATLAS_PROVIDER_API_KEY = 'fixture-not-a-real-key';
+  process.env.THE_ATLAS_NATIVE_WORKER = 'true'; process.env.THE_ATLAS_JEV_API_KEY = 'fixture-not-a-real-key-jev';
   try {
     const terminal = first.event('already-terminal');
     first.store.run("UPDATE memory_jobs SET status='failed',attempts=5,error_code='ordinary_failure',completed_at=? WHERE id=?", now(), terminal.job_id);
@@ -91,8 +120,42 @@ test('Luna capacity preserves attempts and terminal rows, blocks all memory clai
   } finally {
     if (oldNative === undefined) delete process.env.THE_ATLAS_NATIVE_WORKER; else process.env.THE_ATLAS_NATIVE_WORKER = oldNative;
     if (oldJev === undefined) delete process.env.THE_ATLAS_JEV_API_KEY; else process.env.THE_ATLAS_JEV_API_KEY = oldJev;
+    if (oldAPI === undefined) delete process.env.THE_ATLAS_PROVIDER_API_KEY; else process.env.THE_ATLAS_PROVIDER_API_KEY = oldAPI;
     f.cleanup();
   }
+});
+
+test('a recovery probe follows its own job heartbeat across workers',()=>{
+  const f=diskFixture(),{first,second}=f;
+  try {
+    const other=first.event("other"),old=first.worker.claim()!;
+    expect(old.id).toBe(other.job_id);
+    first.event("recovery");
+    first.event("queued");
+    const hold=recordProviderHold(first.store,"luna",new ApiError(503,"native_quota","Capacity",true,
+      {upstream_status:429,retry_after_ms:1000}));
+    expect(lunaRetryAt(second.store,old.lease_token)).toBe(hold);
+    first.store.run("UPDATE memory_provider_holds SET hold_until=0");
+    expect(lunaRetryAt(second.store,old.lease_token,hold)).toBe(hold);
+    const recovery=second.worker.claim()!;
+    expect(recovery.luna_probe).toBe(true);
+    const probe=()=>first.store.one("SELECT probe_until,probe_token FROM memory_provider_holds WHERE provider='luna'");
+    const previous=probe();
+    renewMemoryLease(second.store,recovery,60_000);
+    const current=probe();
+    expect(current.probe_until).toBeGreaterThan(previous.probe_until);
+    expect(current.probe_token).toBe(recovery.lease_token);
+    expect(lunaRetryAt(first.store,recovery.lease_token,previous.probe_until)).toBeUndefined();
+    expect(lunaRetryAt(first.store,old.lease_token,previous.probe_until)).toBe(previous.probe_until);
+    expect(first.worker.claim()).toBeNull();
+    second.worker.finish(recovery,"cancelled");
+    const next=first.worker.claim()!;
+    const before=probe();
+    expect(before.probe_token).toBe(next.lease_token);
+    renewMemoryLease(second.store,recovery,120_000);
+    expect(probe()).toEqual(before);
+    expect(lunaRetryAt(second.store,next.lease_token)).toBeUndefined();
+  } finally {f.cleanup();}
 });
 
 test('JEV 402 opens only a bounded JEV circuit, fails open to Luna, and recovers after one real success', async () => {

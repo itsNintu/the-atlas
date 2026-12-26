@@ -99,15 +99,16 @@ test("forget root repairs echoes and pending retells but not independent later i
   f.set(async (i) => ({ decisions: [f.d(i.event.event_id)] }));
   f.event("root");
   await f.w.runOnce();
+  f.set(async (i) => ({ decisions: [f.d(i.event.event_id, {scope:"agent:default"})] }));
   f.event("echo", {
     role: "assistant",
     author_id: "default",
     causal_parent_ids: ["root"],
   });
   await f.w.runOnce();
-  const roots = f.m
-    .support(f.s.one("SELECT * FROM memories"))
+  const roots = f.s.all("SELECT * FROM memories").flatMap(m=>f.m.support(m))
     .flatMap((s) => s.evidence_root_ids);
+  expect(roots.length).toBe(2);
   expect(new Set(roots).size).toBe(1);
   f.event("pending-echo", {
     role: "inter_agent",
@@ -117,7 +118,7 @@ test("forget root repairs echoes and pending retells but not independent later i
   f.set(async (i) => ({
     decisions: [
       f.d(i.event.event_id, {
-        object: "verified independent success",
+        scope: "agent:default", object: "verified independent success",
         valid_from: mar,
       }),
     ],
@@ -132,7 +133,8 @@ test("forget root repairs echoes and pending retells but not independent later i
   await f.w.runOnce();
   await f.w.runOnce();
   f.event("root", { revision: 2, operation: "delete" });
-  const r = await f.recall();
+  const r = await f.recall(f.a);
+  expect((await f.recall(f.b)).memories).toHaveLength(0);
   expect(r.memories.every((m: any) => m.object !== "A")).toBe(true);
   expect(
     r.memories.some((m: any) => m.object === "verified independent success"),

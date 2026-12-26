@@ -1,12 +1,14 @@
 {
   "name": "the-atlas",
   "description": "The Atlas: source-linked graph/context memory for agents",
-  "owner": { "name": "The Atlas maintainers" },
+  "owner": {
+    "name": "The Atlas maintainers"
+  },
   "plugins": [
     {
       "name": "atlas-memory",
       "source": "./plugins/atlas-memory",
-      "description": "Automatic Atlas capture and pre-answer recall for Claude Code, plus Atlas MCP tools"
+      "description": "Atlas memory for authorized Claude Code turns with local delivery and optional read-only tools."
     }
   ]
 }

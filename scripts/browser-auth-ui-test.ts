@@ -64,7 +64,26 @@ try {
   await expect(page.locator("#account-name")).toContainText("Synthetic Workspace / synthetic-owner");
   await expect(page.locator("#agents option")).toHaveCount(2);
   await expect(page.locator("#relations")).toContainText("Hidden Builder"); // first agent sorted: builder
-  await page.locator("#query").fill("Hidden"); await page.locator("#refresh").click();
+  await page.locator("#relations .relation").filter({ hasText: "Hidden Builder" }).first().click();
+  await expect(page.locator("#detail")).toContainText("Hidden Builder");
+  // Hold a real query in flight while the graph's ResizeObserver runs.
+  const pending = Promise.withResolvers<void>();
+  await page.route("**/v1/memory/graph", async route => {
+    await pending.promise;
+    await route.continue();
+  }, { times: 1 });
+  await page.locator("#query").fill("Hidden");
+  try {
+    await Promise.all([page.waitForRequest("**/v1/memory/graph"), page.locator("#refresh").click()]);
+    await page.setViewportSize({ width: 1100, height: 800 });
+    await page.evaluate(() => new Promise<void>(done => requestAnimationFrame(() => requestAnimationFrame(() => done()))));
+    assert.deepEqual(errors, []);
+    await expect(page.locator("#scene .node")).toHaveCount(0);
+    await expect(page.locator("#workspace")).not.toContainText("Hidden Builder");
+  } finally { pending.resolve(); }
+  await expect(page.locator("#relations")).toContainText("Hidden Builder");
+  await page.setViewportSize({ width: 1500, height: 1100 });
+  checks.push("Changing the query clears the old graph and inspector while loading, even during resize");
   await page.locator("#agents").selectOption("default");
   await expect(page.locator("#relations .relation")).toHaveCount(8);
   await expect(page.locator("#query")).toHaveValue("");

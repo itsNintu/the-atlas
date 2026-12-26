@@ -1,16 +1,17 @@
-import { setting } from "./config.ts";
+import { booleanSetting, setting } from "./config.ts";
 import { BrowserAuth } from "./browser-auth.ts";
 import { browserSignInError } from "./browser-signin-error.ts";
 import { Memory } from "./memory.ts";
 import { repairPlan, repairReconciliation } from "./memory-repair.ts";
 import { entityRepairPlan, repairMemoryEntity, authorizeEntityRepair } from './memory-entity-repair.ts';
 import { memoryGraph } from "./memory-graph.ts";
+import { bindRead, sealRead } from "./recall-delivery.ts";
 import { inferenceStatus } from "./inference.ts";
 import { providerDiagnostics } from "./provider-availability.ts";
 import { assertCurrentJobEpoch } from "./reset-state.ts";
 import { SCHEMA_VERSION } from "./schema.ts";
 import { Store, id, now, hash, canonical, type Actor } from "./store.ts";
-import { ApiError, fail, integer, object, text, timestamp } from "./errors.ts";
+import { ApiError, diagnosticCategory, fail, integer, object, text, timestamp } from "./errors.ts";
 import {
   providerStatus,
   OpenAICompatible,
@@ -19,6 +20,10 @@ import {
 } from "./provider.ts";
 import { readFileSync } from "node:fs";
 import { Mcp } from "./mcp.ts";
+import { authorizeJobWrite, discover, jobState, replaceGrants } from "./connector.ts";
+import { authorizeUpgrade, upgradeConnector } from "./connector-upgrade.ts";
+import { confirmDelivery } from "./delivery-lineage.ts";
+import { authorizeControl, correctMemory, forgetMemory, inspectMemory } from "./owner-controls.ts";
 
 const actions = ["read", "write", "delete"];
 const chars = (s: string) => Array.from(s).length;
@@ -170,10 +175,14 @@ export class App {
             "Workspace and identity come from the credential, not request fields",
           );
       }
+      const inspecting=method==="GET" && (path==="/v1/status" || path==="/v1/memory/connector");
+      const checked=inspecting ? await this.memory.inference.signIn?.inspect() : undefined;
       const browser = !bearer ? await this.browserAuth.session(request) : null;
       if (!bearer && !browser) fail(401, "unauthorized", "Creator sign-in required");
       const a = machineActor ?? this.browserAuth.actor(browser!, path === "/v1/memory/graph" ? b.agent_id ?? null : undefined);
       this.store.active(a); // Revalidate after streamed body consumption.
+      const restartRequired=inspecting && this.memory.inference.nativeRestartRequired===true;
+      const signIn=restartRequired ? {ready:false,jevConflict:false} : checked;
       const write = (authorize: () => void, act: () => any) =>
         this.store.write(
           a,
@@ -192,24 +201,38 @@ export class App {
           hash(a.id + path + (u.searchParams.get("space_id") ?? "")),
         );
       let result: any;
+      let confirm: ReturnType<typeof bindRead>;
       const match = (pattern: RegExp) => path.match(pattern)?.[1];
-      if (method === "POST" && path === "/v1/events")
-        result = {
-          data: write(
-            () => {
-              this.memory.authorize(
-                a,
-                b.agent_id,
-                b.operation === "delete" ? "delete" : "write",
-              );
-            },
-            () => this.memory.event(a, b),
-          ),
-        };
-      else if (method === "POST" && path === "/v1/recall")
+      if (method === "GET" && path === "/v1/memory/connector")
+        result = { data: discover(this.memory,a,request.headers.get("X-Atlas-Capture-Key"),signIn) };
+      else if(method==="POST" && ["/v1/memory/connector/prepare","/v1/memory/connector/upgrade"].includes(path)){
+        const prepare=path.endsWith("/prepare");
+        result={data:write(()=>authorizeUpgrade(this.store,a,b,prepare),()=>upgradeConnector(this.store,a,b,prepare))};
+      }
+      else if (method === "GET" && match(/^\/v1\/memory\/jobs\/([^/]+)$/))
+        result = { data: jobState(this.memory,a,match(/^\/v1\/memory\/jobs\/([^/]+)$/)!) };
+      else if (method === "POST" && path === "/v1/events") {
+        result={data:this.memory.recordEvent(a,b,request.headers.get("idempotency-key")??"",request_id,
+          request.headers.get("X-Atlas-Capture-Key"))};
+      }
+      else if (method === "POST" && path === "/v1/recall") {
+        confirm=bindRead(request,b);
         result = { data: await this.memory.recall(a, b) };
-      else if (method === "POST" && path === "/v1/memory/graph")
+      } else if (method === "POST" && path === "/v1/memory/graph") {
+        confirm=bindRead(request,request);
+        const stamp=this.store.readStamp();
         result = { data: memoryGraph(this.memory, a, b) };
+        sealRead(request,this.store,stamp);
+      } else if(method==="POST" && path==="/v1/memory/confirm")
+        result={data:confirmDelivery(this.memory,a,b)};
+      else if(method==="POST" && path==="/v1/memory/inspect")
+        result={data:inspectMemory(this.memory,a,b)};
+      else if(method==="POST" && ["/v1/memory/forget","/v1/memory/correct"].includes(path)) {
+        const proof=request.headers.get("X-Atlas-Capture-Key");
+        const forget=path.endsWith("/forget");
+        result={data:write(()=>authorizeControl(this.memory,a,b,proof,forget?"delete":"write"),
+          ()=>forget?forgetMemory(this.memory,a,b):correctMemory(this.memory,a,b,proof))};
+      }
       else if (method === "POST" && path === '/v1/memory/entities/repair-preview')
         result={data:entityRepairPlan(this.memory,a,b)};
       else if (method === "POST" && path === '/v1/memory/entities/repair')
@@ -221,12 +244,12 @@ export class App {
       else if (method === "POST" && path === "/v1/feedback")
         result = {
           data: write(
-            () => {
-              this.memory.authorize(a, b.agent_id, "write");
-            },
+            () => this.memory.feedbackAccess(a,b),
             () => this.memory.feedback(a, b),
           ),
         };
+      else if (method === "POST" && path === "/v1/memory/grants")
+        result = { data: write(admin, () => replaceGrants(this.memory,a,b)) };
       else if (method === "POST" && path === "/v1/memory/agents")
         result = { data: write(admin, () => this.memory.provision(a, b)) };
       else if (method === "POST" && path === "/v1/memory/bind")
@@ -249,7 +272,7 @@ export class App {
       else if (method === "POST" && match(/^\/v1\/memory\/jobs\/([^/]+)\/admission-review$/))
         result = {
           data: write(
-            () => { this.memory.authorize(a, b.agent_id, "read"); this.memory.authorize(a, b.agent_id, "write"); },
+            () => authorizeJobWrite(this.memory,a,b.agent_id,path.split("/")[4]!),
             () => this.memory.reviewAdmission(a,b.agent_id,match(/^\/v1\/memory\/jobs\/([^/]+)\/admission-review$/)!,b.memory_id,b.expected_revision,b.reason_code),
           ),
         };
@@ -260,7 +283,7 @@ export class App {
         result = {
           data: write(
             () => {
-              this.memory.authorize(a, b.agent_id, "write");
+              authorizeJobWrite(this.memory,a,b.agent_id,path.split("/")[4]!);
             },
             () =>
               path.endsWith("/reprocess")
@@ -281,7 +304,12 @@ export class App {
           api_version: "v1",
           schema_version: SCHEMA_VERSION,
           provider: providerStatus(),
-          memory_inference: { ...inferenceStatus(), availability: providerDiagnostics(this.store) },
+          memory_inference: {
+            ...inferenceStatus("service",signIn,restartRequired), availability: providerDiagnostics(this.store,Date.now(),signIn),
+            // Configured scheduler switch. Runtime health is separate.
+            worker_enabled: booleanSetting("WORKER") === true &&
+              !(this.store.storage_kind === "cloudflare_durable_object_sqlite" && setting("MIGRATION_TOKEN")),
+          },
           storage: this.store.storage_kind,
           sqlite_version: this.store.sqlite_version,
           sqlite_wal_reset_fix: this.store.sqlite_wal_reset_fix,
@@ -698,11 +726,15 @@ export class App {
         );
       } else fail(404, "not_found", "Route not found");
       if (browser) { this.browserAuth.current(browser); this.store.active(a); }
-      return this.json({ api_version: "v1", request_id, ...result });
+      // A second WAL connection can revoke a grant during serialization.
+      // Hand off the completed bytes only after checking the original read.
+      const response=this.json({ api_version: "v1", request_id, ...result });
+      confirm?.(this.store);
+      return response;
     } catch (e) {
       if (!(e instanceof ApiError))
         console.error(JSON.stringify({ event: "atlas_request_error", request_id,
-          error: new URL(request.url).pathname === "/auth/callback" ? "callback_failed" : String(e) }));
+          error: new URL(request.url).pathname === "/auth/callback" ? "callback_failed" : diagnosticCategory(e) }));
       const error =
         e instanceof ApiError
           ? e
