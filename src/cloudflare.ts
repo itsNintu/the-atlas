@@ -1,5 +1,6 @@
 import { DurableObject } from "cloudflare:workers";
 import { App } from "./app.ts";
+import { hostedTransition } from "./hosted-transition.ts";
 import { boundedBody } from "./browser-auth.ts";
 import { Store } from "./store.ts";
 import { DurableObjectSQLite } from "./sqlite.ts";
@@ -37,7 +38,7 @@ type AtlasEnvironment = Record<string, any> & {
 
 function configureEnvironment(env: AtlasEnvironment) {
   for (const [key, value] of Object.entries(env))
-    if (typeof value === "string") process.env[key] = value;
+    if (typeof value === "string" && key !== "ATLAS_HOSTED_TRANSITION") process.env[key] = value;
   process.env.THE_ATLAS_WORKER = setting("WORKER",env) ?? "true";
   // The Connect release ignored both legacy owner aliases. A Worker
   // deployment with --keep-vars can still carry them. Require a fresh,
@@ -112,6 +113,8 @@ export class AtlasDurableObject extends DurableObject<AtlasEnvironment> {
   async fetch(request: Request): Promise<Response> {
     configureEnvironment(this.env);
     const url = new URL(request.url);
+    if (url.pathname.startsWith("/v1/memory/connector/transition/"))
+      return hostedTransition(this.app.memory, request, this.env.ATLAS_HOSTED_TRANSITION);
     if (url.pathname.startsWith("/internal/operations/v1/")) {
       try {
         migrationAuthorized(request, this.env.THE_ATLAS_OPERATIONS_TOKEN);
