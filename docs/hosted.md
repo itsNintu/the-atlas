@@ -39,7 +39,10 @@ a notebook. The notebook works independently of any app connection.
 Grok Bot can read only the selected private space. Personal and Business spaces
 are shared and stay unavailable to Grok Bot. If an existing private space is
 missing, check the Creator account and workspace before enabling a new notebook.
-A new notebook starts empty.
+If this is your first visit and you want a new notebook, select **Private space**
+and choose **Create private space**. This starts an empty notebook and prevents
+linking this account to an older workspace. It gives Grok Bot no access.
+Review the new space and select **Allow read access** separately.
 
 These are **custom connections**. Availability depends on your plan, workspace settings and
 administrator policy. No Atlas API key, local server or browser extension is required.

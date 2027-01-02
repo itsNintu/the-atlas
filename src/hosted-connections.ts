@@ -125,7 +125,26 @@ export class HostedConnections {
     };
   }
 
-  private enable(session: BrowserSession, sharing: unknown) {
+  // Called in the issuer's nonce-checked transaction, separately from approval.
+  canStartPrivate(s: BrowserSession) {
+    this.auth.current(s);
+    return !!this.store.one(`SELECT 1 FROM browser_accounts a
+      WHERE a.identity_key=? AND a.explicit_binding=0
+      AND EXISTS (SELECT 1 FROM browser_agent_access WHERE identity_key=a.identity_key AND principal_id=a.principal_id)
+      AND NOT EXISTS (SELECT 1 FROM memory_bindings WHERE principal_id=a.principal_id)
+      AND NOT EXISTS (SELECT 1 FROM memory_grants WHERE principal_id=a.principal_id)
+      AND NOT EXISTS (SELECT 1 FROM grants WHERE principal_id=a.principal_id)
+      AND NOT EXISTS (SELECT 1 FROM hosted_notebooks WHERE identity_key=a.identity_key)
+      AND NOT EXISTS (SELECT 1 FROM browser_agent_access WHERE identity_key=a.identity_key
+        AND principal_id<>a.principal_id)`, s.identity_key);
+  }
+
+  startPrivate(s: BrowserSession) {
+    if (!this.canStartPrivate(s)) fail(403,"binding_conflict","Refresh your available spaces");
+    this.enable(s, "private", "POST /oauth/consent");
+  }
+
+  private enable(session: BrowserSession, sharing: unknown, route = "POST /auth/connections/enable") {
     if (sharing !== "private" && sharing !== "personal") fail(400,"invalid_request","Select a notebook audience");
     const db = this.store, {identity_key:key, workspace_id:workspace} = session;
     const existing = db.one("SELECT sharing FROM hosted_notebooks WHERE identity_key=?",key);
@@ -151,7 +170,7 @@ export class HostedConnections {
       (identity_key,workspace_id,principal_id,credential_id,sharing,created_at,sponsor_id)
       VALUES (?,?,?,?,?,?,?)`,key,workspace,principal,credential,sharing,at,sponsor);
     db.run("INSERT INTO browser_agent_access VALUES (?,?)",key,principal);
-    db.audit(this.notebook(session)!.actor,id("req"),"POST /auth/connections/enable",principal);
+    db.audit(this.notebook(session)!.actor,id("req"),route,principal);
   }
 
   private notebook(s: BrowserSession): Notebook | null {

@@ -163,6 +163,14 @@ The other redirect URIs in that document are outside this registration policy.
 Each individual registration must include the callback it uses. Grok Bot can read
 only one explicitly chosen agent's private space. Consent, exchange, renewal and
 each tool call enforce that restriction even when the agent has wider access.
+
+On an unbound account with no notebook or linked agents, Grok Bot consent offers
+an optional private notebook setup. An explicit `decision=create_private` and
+`setup=private` POST uses the same Origin, session, flow and single-use nonce
+checks as consent. It creates the notebook through the existing provisioning
+path and redirects to a fresh review. It returns no authorization code. The
+owner must make a second decision before the app receives any access.
+
 After checking the active grant and current evidence, a successful Grok Bot recall
 emits the result count, serialized response bytes and private-only status for
 live verification. The event excludes identifiers, queries, credentials and content.

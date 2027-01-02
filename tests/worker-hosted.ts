@@ -110,13 +110,22 @@ export async function workerHosted(start:(port:number)=>Promise<Host>) {
       assert.equal(location(callback).href,atlas+"/oauth/consent");
       browser.Cookie=cookie(callback,"session");
       const empty=await request("/oauth/consent",200,{Cookie:browser.Cookie+"; "+flow});
-      assert.ok((await empty.text()).includes('href="/connect"'));
+      const setup=await documentBody(empty,"none");
+      assert.ok(setup.includes('href="/connect"')&&setup.includes('value="create_private"'));
+      assert.ok(!setup.includes("Allow read access"));
       const user=await overview();
       assert.deepEqual(user.agents,[]);
       assert.equal(user.notebook,null);
       assert.match(user.view_context,/^[a-f0-9]{64}$/);
       await request("/auth/connections/enable",403,browser,{sharing:"private"});
       browser["X-Atlas-View-Context"]=user.view_context;
+      const nonce=/name="nonce" value="([^"]+)"/.exec(setup)![1];
+      const created=await request("/oauth/consent",303,{...browser,Cookie:browser.Cookie+"; "+flow},
+        new URLSearchParams({nonce,decision:"create_private",setup:"private"}));
+      assert.equal(location(created).href,atlas+"/oauth/consent");
+      const ready=await overview();
+      assert.equal(ready.notebook.sharing,"private");
+      assert.deepEqual(ready.connections,[]);
       await change("enable",{sharing:"private"});
     }
     const {notebook:{agent}}=await overview();
@@ -167,6 +176,7 @@ export async function workerHosted(start:(port:number)=>Promise<Host>) {
     const issuer=await json(await request("/.well-known/oauth-authorization-server"));
     assert.equal(issuer.issuer,atlas);
     assert.equal(issuer.registration_endpoint,atlas+"/oauth/register");
+    const grok=await connect("https://www.cursor.com/bot/mcp/oauth/callback");
     const gpt=await connect(chat);
     const tools=(await gpt.rpc("tools/list",{})).result.tools;
     assert.deepEqual(tools.map((tool:any)=>tool.name).sort(),["fetch","recall","search"]);
@@ -200,7 +210,6 @@ export async function workerHosted(start:(port:number)=>Promise<Host>) {
     const cite="/auth/connections/source?"+new URLSearchParams({id:ref,agent:gpt.agent});
     assert.equal((await json(await request(cite,200,browser))).object,"juniper palette");
     await request(cite,401);
-    const grok=await connect("https://www.cursor.com/bot/mcp/oauth/callback");
     assert.equal(grok.agent,gpt.agent);
     await grok.refresh();
     const recalled=(await grok.tool("recall",query)).structuredContent.results;
@@ -232,7 +241,7 @@ export async function workerHosted(start:(port:number)=>Promise<Host>) {
     assert.ok(loggedOut);
     await other.rpc("tools/list",{},401);
     assert.ok(!providers.phases.includes("rejected"));
-    return {reopens:1,apps:3,grok_private_recall:true,credential_rotation:true,alarm:true,learned:2,citation:true,correction:true,
+    return {reopens:1,apps:3,private_setup_before_consent:true,grok_private_recall:true,credential_rotation:true,alarm:true,learned:2,citation:true,correction:true,
       withdrawal:true,disconnect:true,logout:true};
   } finally {
     await host?.stop();

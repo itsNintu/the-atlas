@@ -62,7 +62,7 @@ function scopeLabel(scope: string, notebook: Selection["notebook"]) {
 
 export function consent(input: {
   client: string; workspace: string; nonce: string; offline: boolean;
-  selections: Selection[]; missingScope?: string;
+  selections: Selection[]; missingScope?: string; canStartPrivate?: boolean;
 }) {
   const { client, workspace, nonce, offline, selections, missingScope } = input;
   const grok = client === grokBot.client_name;
@@ -86,8 +86,16 @@ ${scopes.map(scope => `<label><input type="checkbox" name="scope" value="${escap
   const access = grok
     ? "Grok Bot can read one private space. Shared Personal and Business memories stay out of this connection."
     : escape(client) + " can search and read current memories in the spaces you select.";
+  const setup = grok && input.canStartPrivate ? `
+<form method="post" action="/oauth/consent" class="card" autocomplete="off">
+${proof}<fieldset><legend>Set up your own space</legend>
+<label><input type="checkbox" name="setup" value="private" required>
+<span>Private space · Start with a new, empty Atlas notebook</span></label>
+<p class="small">This account will keep its own notebook and can’t be linked to an earlier workspace later. Creating it gives Grok Bot no access. You’ll review sharing on the next screen.</p>
+<button type="submit" name="decision" value="create_private" class="primary">Create private space</button>
+</fieldset></form>` : "";
   const empty = grok
-    ? "This Creator account has no private space available. If you already use Atlas, restart the connection with the Creator account and workspace you used before. To start with an empty space, enable a private notebook in Atlas and refresh this list."
+    ? "This account has no private space available. Looking for existing memories? Restart the connection with the Creator account and workspace you used before."
     : "This workspace has no available agents. Enable your notebook in Atlas, then return here and refresh the list.";
   const intro = selections.length ? `
 <p>${selections.length > 1 ? choose + " " : ""}${access} It can’t add, edit or delete memories.</p>
@@ -97,7 +105,7 @@ ${scopes.map(scope => `<label><input type="checkbox" name="scope" value="${escap
 You can <a href="/connect">disconnect at any time</a>.</p>
 ${missingScope ? `<p class="notice" role="alert">${retry ? "Choose at least one scope by selecting a space below." : "That agent is no longer available. Review the remaining choices."}</p>` : ""}
 ${forms}` : `
-<p>${empty}</p>
+<p>${empty}</p>${setup}
 <p><a class="signin" href="/connect" target="_blank" rel="noopener noreferrer">Open Atlas in a new tab</a></p>
 <p><a href="/oauth/consent">Refresh available agents</a></p>`;
   return page(`Connect ${client}?`, `<p>Workspace · <strong>${escape(workspace)}</strong></p>${intro}
