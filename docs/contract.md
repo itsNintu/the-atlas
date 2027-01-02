@@ -151,7 +151,21 @@ Unauthenticated POST to `/mcp` challenges with `WWW-Authenticate` pointing to
 `/.well-known/oauth-protected-resource/mcp`. Resource and authorization server
 metadata are also at `/.well-known/oauth-protected-resource` and
 `/.well-known/oauth-authorization-server`. The resource is the exact production
-`/mcp` URL. Only the registered web callbacks for ChatGPT and Claude can receive a code.
+`/mcp` URL. Only registered web callbacks for ChatGPT, Claude and Grok Bot can receive a code.
+The issuer's `atlas_grok_bot` extension lists the client name and exact HTTPS callbacks
+shown in Grok Bot's custom MCP setup. Both appear in the
+[shared client metadata](https://cursor.com/oauth/mcp-client.json).
+
+- `https://www.cursor.com/agents/mcp/oauth/callback`
+- `https://www.cursor.com/bot/mcp/oauth/callback`
+
+The other redirect URIs in that document are outside this registration policy.
+Each individual registration must include the callback it uses. Grok Bot can read
+only one explicitly chosen agent's private space. Consent, exchange, renewal and
+each tool call enforce that restriction even when the agent has wider access.
+After checking the active grant and current evidence, a successful Grok Bot recall
+emits the result count, serialized response bytes and private-only status for
+live verification. The event excludes identifiers, queries, credentials and content.
 
 Public clients register via `POST /oauth/register` with an exact redirect list,
 authorization code flow and no token endpoint authentication. `GET /oauth/authorize`

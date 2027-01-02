@@ -1,15 +1,17 @@
 import { randomBytes } from "node:crypto";
+import { grokBot } from "./connector-oauth-protocol.ts";
 
 const escape = (value: string) => value.replaceAll("&", "&amp;").replaceAll("<", "&lt;")
   .replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#39;");
 
-function page(heading: string, content: string, status = 200) {
+function page(heading: string, content: string, status = 200, grok = false) {
+  const callbacks = grok ? grokBot.redirect_uris.join(" ") : "https://chatgpt.com https://claude.ai";
   const nonce = randomBytes(20).toString("base64url");
   const headers = {
     "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store",
     // Native same-origin form POSTs need a non-null Origin for the CSRF check.
     "Referrer-Policy": "same-origin", "X-Frame-Options": "DENY", "X-Content-Type-Options": "nosniff",
-    "Content-Security-Policy": `default-src 'none'; script-src-elem 'none'; base-uri 'none'; frame-ancestors 'none'; style-src 'self' 'nonce-${nonce}'; img-src 'self'; font-src 'self'; form-action 'self' https://chatgpt.com https://claude.ai`,
+    "Content-Security-Policy": `default-src 'none'; script-src-elem 'none'; base-uri 'none'; frame-ancestors 'none'; style-src 'self' 'nonce-${nonce}'; img-src 'self'; font-src 'self'; form-action 'self' ${callbacks}`,
   };
   return new Response(`<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src-elem 'none'; script-src 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -63,6 +65,7 @@ export function consent(input: {
   selections: Selection[]; missingScope?: string;
 }) {
   const { client, workspace, nonce, offline, selections, missingScope } = input;
+  const grok = client === grokBot.client_name;
   const proof = `<input type="hidden" name="nonce" value="${nonce}">`;
   const retry = selections.find(s => s.agent === missingScope);
   const book = selections.find(s => s.notebook);
@@ -70,29 +73,35 @@ export function consent(input: {
   const choices = first ? [first, ...selections.filter(s => s !== first)] : selections;
   const forms = choices.map(({ agent, name, scopes, notebook }) => `
 <details class="card" name="agent"${first?.agent === agent ? " open" : ""}>
-<summary>${notebook ? "" : "Agent · "}<bdi>${escape(name)}</bdi>${notebook === "personal" ? " · Personal space" : notebook ? " · Notebook only" : ""}
+<summary>${notebook ? "" : "Agent · "}<bdi>${escape(name)}</bdi>${grok && notebook ? " · Private space" : notebook === "personal" ? " · Personal space" : notebook ? " · Notebook only" : ""}
 <code>${escape(agent)}</code></summary>
 <form method="post" action="/oauth/consent" autocomplete="off">
 ${proof}<input type="hidden" name="agent" value="${escape(agent)}">
 <fieldset><legend>Which spaces can ${escape(client)} read?</legend>
-${notebook === "personal" && !scopes.includes("user:alex") ? '<p class="notice">Personal access is unavailable for this notebook.</p>' : ""}
+${!grok && notebook === "personal" && !scopes.includes("user:alex") ? '<p class="notice">Personal access is unavailable for this notebook.</p>' : ""}
 ${scopes.map(scope => `<label><input type="checkbox" name="scope" value="${escape(scope)}"><span>${scopeLabel(scope, notebook)}<code>${escape(scope)}</code></span></label>`).join("")}
 </fieldset><div class="actions"><button class="primary" type="submit" name="decision" value="allow">Allow read access</button></div>
 </form></details>`).join("");
   const choose = book ? "Choose your notebook or one agent." : "Choose one agent.";
+  const access = grok
+    ? "Grok Bot can read one private space. Shared Personal and Business memories stay out of this connection."
+    : escape(client) + " can search and read current memories in the spaces you select.";
+  const empty = grok
+    ? "This Creator account has no private space available. If you already use Atlas, restart the connection with the Creator account and workspace you used before. To start with an empty space, enable a private notebook in Atlas and refresh this list."
+    : "This workspace has no available agents. Enable your notebook in Atlas, then return here and refresh the list.";
   const intro = selections.length ? `
-<p>${selections.length > 1 ? choose + " " : ""}${escape(client)} can search and read current memories in the spaces you select. It can’t add, edit or delete memories.</p>
+<p>${selections.length > 1 ? choose + " " : ""}${access} It can’t add, edit or delete memories.</p>
 <p class="small">${offline
     ? "The app can renew access while you’re away, until this Creator Labs session ends."
     : "Access lasts up to one hour and ends if you sign out."}
 You can <a href="/connect">disconnect at any time</a>.</p>
 ${missingScope ? `<p class="notice" role="alert">${retry ? "Choose at least one scope by selecting a space below." : "That agent is no longer available. Review the remaining choices."}</p>` : ""}
 ${forms}` : `
-<p>This workspace has no available agents. Enable your notebook in Atlas, then return here and refresh the list.</p>
+<p>${empty}</p>
 <p><a class="signin" href="/connect" target="_blank" rel="noopener noreferrer">Open Atlas in a new tab</a></p>
 <p><a href="/oauth/consent">Refresh available agents</a></p>`;
   return page(`Connect ${client}?`, `<p>Workspace · <strong>${escape(workspace)}</strong></p>${intro}
 <form method="post" action="/oauth/consent" class="actions">${proof}
 <button type="submit" name="decision" value="deny">Deny access</button>
-<p class="small">Only continue if you started this request.</p></form>`, missingScope ? 400 : 200);
+<p class="small">Only continue if you started this request.</p></form>`, missingScope ? 400 : 200, grok);
 }

@@ -134,6 +134,7 @@ export class HostedMcp {
           : value,
       });
       let body = serialize(result);
+      let recallCount: number | undefined;
       if (method === "tools/call" && params.name === "recall") {
         // Include the escaped text mirror, protocol metadata and caller-supplied id.
         // Drop whole lower-ranked citations so both representations stay in sync.
@@ -145,6 +146,7 @@ export class HostedMcp {
           rows.pop();
           body = serialize(toolOutput({ results: rows }));
         }
+        if (Array.isArray(rows)) recallCount = rows.length;
       }
       const response = new Response(body, { headers: { ...headers, "Content-Type": "application/json" } });
       // Recheck the grant and the evidence after serialization. No async gap
@@ -152,6 +154,11 @@ export class HostedMcp {
       access.confirm();
       if (stamp !== this.memory.store.readStamp())
         return error(id, 409, -32000, "Memory changed during lookup. Retry the request.");
+      // A live tail can verify delivery size without logging queries, identifiers or content.
+      if (access.grokBot && recallCount !== undefined) {
+        console.info(JSON.stringify({ event: "atlas_grok_recall", results: recallCount, bytes: Buffer.byteLength(body),
+          private_only: access.scopes.length === 1 && access.scopes[0] === "agent:" + access.agent }));
+      }
       return response;
     } catch (cause) {
       if (cause instanceof ApiError) {

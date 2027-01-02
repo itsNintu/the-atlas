@@ -23,7 +23,7 @@ hosted notebook and app workflow. The Worker uses a direct, dedicated OpenAI API
 project and JEV. A ChatGPT subscription is separate from that API project.
 
 After a release verify the actual `/connect` assets, protected-resource and issuer
-metadata, unauthenticated challenge, both approved registration callbacks and
+metadata, unauthenticated challenge, approved registration callbacks and
 redirect to Creator sign-in. Stop before entering a personal account. The
 `test:connect-worker` suite verifies the rest in isolated storage with synthetic
 identity and provider responses, including a restart with live grants and a
@@ -31,7 +31,7 @@ newly learned claim. Never use production messages for a synthetic rehearsal.
 
 From the matching checkout, run `bun run check:hosted` to compare public assets,
 challenge and discovery metadata. Run `bun run check:hosted --registration` once
-for a release check that also creates two public client registrations and
+for a release check that also creates three public client registrations and
 short-lived sign-in transactions. It stops at the Creator redirect, never uses a
 personal account, and reports only check names. These checks target production
 and are deliberately separate from the isolated test suite.

@@ -142,6 +142,80 @@ test("public registration uses exact web callbacks in one family and ignores sel
   expect(f.broker.calls).toBe(0);
 });
 
+const grokRedirects = ["https://www.cursor.com/agents/mcp/oauth/callback", "https://www.cursor.com/bot/mcp/oauth/callback"];
+
+test("Grok Bot discovery and public registration agree on the two documented HTTPS callbacks", async () => {
+  const f = fixture();
+  const meta = await payload(await f.oauth.route(request("/.well-known/oauth-authorization-server")));
+  expect(meta.atlas_grok_bot).toEqual({ client_name: "Grok Bot", redirect_uris: grokRedirects });
+  const registered = await f.register(grokRedirects, { client_name: "Claude", grant_types: ["authorization_code", "refresh_token"] });
+  expect(registered.status).toBe(201);
+  const client = await payload(registered);
+  expect(client).toMatchObject({ client_name: "Grok Bot", redirect_uris: grokRedirects,
+    token_endpoint_auth_method: "none", response_types: ["code"], grant_types: ["authorization_code","refresh_token"] });
+  expect(client.client_secret).toBeUndefined();
+  for (const uri of grokRedirects) {
+    expect((await f.authorize(client.client_id, uri)).headers.get("location")).toBe("/oauth/consent");
+    for (const redirects of [[chat, uri], [uri, claude], [uri + "/"], [uri + "?extra"], [uri + "#extra"],
+      [uri.replace("https:", "http:")], [uri.replace("cursor.com", "cursor.com.example.invalid")]]) {
+      expect((await f.register(redirects)).status).toBe(400);
+    }
+  }
+  const single = await f.client(grokRedirects[0]);
+  const other = await f.authorize(single, grokRedirects[1]);
+  expect(other.status).toBe(400);
+  expect(other.headers.get("location")).toBeNull();
+});
+
+test("Grok Bot consent offers only an explicitly chosen agent's private space through renewal", async () => {
+  const f = fixture();
+  f.bind([f.actor.id, f.builder.id]);
+  for (const uri of grokRedirects) {
+    const a = await f.start(uri);
+    const page = await f.review(a.cookies), html = await page.text();
+    expect(page.headers.get("content-security-policy")).toContain(uri);
+    expect(html).toContain("Connect Grok Bot?");
+    expect(html).toContain("Private space");
+    expect(html).not.toContain("checked");
+    expect(html.match(/name="scope" value="[^"]+"/g)?.sort()).toEqual([
+      'name="scope" value="agent:builder"', 'name="scope" value="agent:default"'
+    ]);
+    const proof = nonce(html);
+    for (const scope of ["user:alex", "business:alex", "agent:builder"]) {
+      expect((await f.decide(a.cookies, proof, { scope })).status).toBe(403);
+    }
+    expect((await f.decide(a.cookies, proof, { scope: "agent:default" }, {}, "&scope=user:alex")).status).toBe(403);
+    const choice = await f.decide(a.cookies, proof, { scope: "agent:default" });
+    expect(choice.status).toBe(303);
+    const dest = location(choice);
+    expect(dest.origin + dest.pathname).toBe(uri);
+    const tokens = await payload(await f.exchange(a.client_id, dest.searchParams.get("code")!, { redirect_uri: uri }));
+    const fresh = await payload(await f.refresh(a.client_id, tokens.refresh_token));
+    const access = await f.oauth.authenticate(bearer(fresh.access_token));
+    expect(access.scopes).toEqual(["agent:default"]);
+    access.confirm();
+    const active = f.oauth.connections(await f.session(a.browser));
+    expect(active[0]).toMatchObject({ client: "Grok Bot", agent: "default", scopes: ["agent:default"] });
+    f.store.run("UPDATE connector_oauth_grants SET scopes_json=? WHERE client_id=?", JSON.stringify(["user:alex"]), a.client_id);
+    expect(() => access.confirm()).toThrow();
+    await expect(f.oauth.authenticate(bearer(fresh.access_token))).rejects.toThrow();
+    expect((await f.refresh(a.client_id, fresh.refresh_token)).status).toBe(400);
+  }
+});
+
+test("Grok Bot empty account can return with a private notebook, never picks a space on its own", async () => {
+  const f = fixture(), a = await f.start(grokRedirects[1]);
+  expect(a.html).not.toContain("Allow read access");
+  expect(a.html).toContain("/connect");
+  expect(a.html).toContain("/oauth/consent");
+  const agent = await f.enable(a.browser, "private");
+  const html = await (await f.review(a.cookies)).text();
+  expect(html).toContain("Private space");
+  expect(html).toContain('name="scope" value="agent:' + agent + '"');
+  expect(html).not.toContain("checked");
+  expect(f.oauth.connections(await f.session(a.browser))).toHaveLength(0);
+});
+
 test("authorization never redirects to an unregistered URI and returns state and issuer on protocol errors", async () => {
   const f = fixture(), client = await f.client();
   for (const uri of [custom, claude, chat + "#fragment", "https://other.invalid/redirect"]) {
