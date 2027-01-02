@@ -8,7 +8,7 @@
 | --- | --- | --- |
 | Hosted notebook | Opt in, save, review processing and learned counts, retry failures, correct and withdraw. | One audience per notebook. Personal sharing requires existing grants. Original text expires under retention. |
 | ChatGPT and Claude web | One remote MCP endpoint with OAuth discovery, consent, PKCE, revocation, optional renewal and current citations. | Custom apps only. No chat capture, transcript import, marketplace listing or tool-initiated writes. |
-| Memory lookup | Search, fetch and recall from selected readable spaces, with signed-in citations. | Lexical ranking over bounded candidates. Excludes unsupported, disputed, historical, guest and private companion material. |
+| Memory lookup | Search for references, recall up to five cited snippets, or fetch a full current claim by ID. | Hosted recall responses fit in 12 KiB. Lexical ranking over bounded candidates excludes unsupported, disputed, historical, guest and private companion material. |
 | Connected apps | See the selected agent, spaces, last use and expiry. Disconnect an app or sign out. | A recipient can retain previously returned evidence. Every new read requires a live Creator session. |
 
 The deployed product uses the hosted Worker and Durable Object as its only memory service.

@@ -1,7 +1,7 @@
 import { ApiError } from "./errors.ts";
 import type { Memory } from "./memory.ts";
 import { MCP_PROTOCOL_VERSIONS } from "./mcp.ts";
-import { callHostedTool, hostedInstructions, hostedTools, type HostedAccess } from "./hosted-mcp-tools.ts";
+import { callHostedTool, hostedInstructions, hostedTools, toolOutput, type HostedAccess } from "./hosted-mcp-tools.ts";
 export { hostedDocument } from "./hosted-mcp-tools.ts";
 
 interface OAuth {
@@ -27,6 +27,7 @@ function record(value: unknown): value is Record<string, any> {
 }
 
 const maxBytes = 64 * 1024;
+const maxRecallBytes = 12 * 1024;
 async function readMessage(request: Request) {
   if (Number(request.headers.get("content-length")) > maxBytes)
     return error(null, 413, -32600, "Request too large");
@@ -127,11 +128,25 @@ export class HostedMcp {
         if (!result) return error(id, modern ? 400 : 200, -32602, "Unknown tool");
       } else return error(id, modern ? 404 : 200, -32601, "Method not found");
 
-      const response = Response.json({
+      const serialize = (value: object) => JSON.stringify({
         jsonrpc: "2.0", id, result: modern
-          ? { ...result, resultType: "complete", _meta: { "io.modelcontextprotocol/serverInfo": server } }
-          : result,
-      }, { headers });
+          ? { ...value, resultType: "complete", _meta: { "io.modelcontextprotocol/serverInfo": server } }
+          : value,
+      });
+      let body = serialize(result);
+      if (method === "tools/call" && params.name === "recall") {
+        // Include the escaped text mirror, protocol metadata and caller-supplied id.
+        // Drop whole lower-ranked citations so both representations stay in sync.
+        const rows = "structuredContent" in result && record(result.structuredContent)
+          ? result.structuredContent.results : undefined;
+        while (Buffer.byteLength(body) > maxRecallBytes) {
+          if (!Array.isArray(rows) || rows.length <= 1)
+            return error(null, 400, -32600, "Use a shorter request id");
+          rows.pop();
+          body = serialize(toolOutput({ results: rows }));
+        }
+      }
+      const response = new Response(body, { headers: { ...headers, "Content-Type": "application/json" } });
       // Recheck the grant and the evidence after serialization. No async gap
       // between this check and returning the finished response.
       access.confirm();

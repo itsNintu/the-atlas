@@ -36,12 +36,12 @@ export const hostedTools = [
   },
   {
     name: "fetch", title: "Read an Atlas memory",
-    description: "Read the current claim and its source information using the exact id from search.",
+    description: "Read the full current claim and its source information using the exact id from search or recall.",
     inputSchema: object({ id: { ...string, minLength: 1, maxLength: maxId } }), outputSchema: document,
   },
   {
     name: "recall", title: "Recall from Atlas",
-    description: "Find a short list of relevant current claims and citations for a question about past context.",
+    description: "Find up to five current claim snippets with citations. Use fetch with a returned id to read the full claim.",
     inputSchema: query, outputSchema: list(document),
   },
 ].map(tool => ({
@@ -53,6 +53,11 @@ export const hostedTools = [
 // Never expose raw sources, speaker IDs, private companion episodes, diagnostics,
 // prior versions or grant names. Keep the citation and its page in lockstep.
 const present = ownerPresentation("", false);
+function excerpt(value: string, limit: number) {
+  const characters = Array.from(value);
+  return characters.length <= limit ? value : characters.slice(0, limit - 1).join("").trimEnd() + "…";
+}
+
 function toDocument(agent: string, claim: any) {
   const subject = present(claim) ?? claim.subject;
   const fact = [subject, claim.predicate.replaceAll("_", " "), claim.object]
@@ -60,8 +65,7 @@ function toDocument(agent: string, claim: any) {
   const source = [...new Set(claim.supports.map((s: any) => s.role))].sort().join(", ");
   const kind = claim.kind === "hypothesis" ? "Tentative hypothesis" : claim.kind === "episode" ? "Reported episode" : "Claim";
   const text = kind + " (" + source + ") — " + fact;
-  const characters = Array.from(kind === "Claim" && source === "user" ? fact : text);
-  const title = characters.length <= 140 ? characters.join("") : characters.slice(0, 139).join("").trimEnd() + "…";
+  const title = excerpt(kind === "Claim" && source === "user" ? fact : text, 140);
   const params = new URLSearchParams({ source: claim.id, agent });
   return {
     id: claim.id as string, title, text, url: "https://atlas.creator.gg/connect?" + params,
@@ -76,6 +80,11 @@ export function hostedDocument(memory: Memory, actor: Actor, agent: string, scop
 
 function inputError(text: string) {
   return { isError: true, content: [{ type: "text", text }] };
+}
+
+// ChatGPT research and company knowledge require both representations.
+export function toolOutput(structuredContent: object) {
+  return { structuredContent, content: [{ type: "text", text: JSON.stringify(structuredContent) }] };
 }
 
 // Undefined is a protocol error (unknown tool). Bad arguments for an existing
@@ -100,8 +109,9 @@ export function callHostedTool(memory: Memory, access: HostedAccess, name: strin
     const question = value.replace(/\bpreferences?\b/gi, "prefer");
     const results = ownerClaims(memory, actor, agent, scopes, { question }, name === "search" ? 10 : 5)
       .map(m => toDocument(agent, m));
-    structuredContent = { results: name === "search" ? results.map(({ id, title, url }) => ({ id, title, url })) : results };
+    structuredContent = { results: name === "search"
+      ? results.map(({ id, title, url }) => ({ id, title, url }))
+      : results.map(doc => ({ ...doc, text: excerpt(doc.text, 192) })) };
   }
-  // ChatGPT research and company knowledge require both representations.
-  return { structuredContent, content: [{ type: "text", text: JSON.stringify(structuredContent) }] };
+  return toolOutput(structuredContent);
 }
