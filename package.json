@@ -75,7 +75,8 @@
     "@types/bun": "1.4.4",
     "tiktoken": "1.0.22",
     "typescript": "5.9.2",
-    "wrangler": "4.125.0"
+    "workerd": "1.20260828.1",
+    "wrangler": "4.127.1"
   },
   "dependencies": {
     "js-tiktoken": "^1.0.21"

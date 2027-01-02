@@ -60,10 +60,10 @@ The [hosted service](connector-evidence.md#hosted-service-verification) went liv
 enroll a device or replace an existing observer.
 Run `bun run build:cloudflare` for a **dry run only**, then `bun run test:connect-worker` to
 exercise the actual dry-run bundle in local `workerd`. The test uses synthetic input, its own
-SQLite storage, no Internet access and the earlier of the installed and configured compatibility
-dates. It routes all alarm-driven provider calls to a single fixed synthetic loopback responder.
-The report includes both dates. Use `bun run test:connect-worker --runtime "$WORKERD"` to check
-the configured date with an absolute path to a trusted, sufficiently recent local binary.
+SQLite storage, no Internet access and the compatibility date in `wrangler.jsonc`.
+It routes all alarm-driven provider calls to a single fixed synthetic loopback responder.
+The test stops before starting a Worker if the runtime cannot support the configured date.
+To use another trusted binary, pass its absolute path to `bun run test:connect-worker --runtime "$WORKERD"`.
 Fresh writes advance a later idle alarm. Provider holds continue to apply at claim time.
 Never use the deployment or migration
 commands below as verification against an existing brain. A protected release needs separate
