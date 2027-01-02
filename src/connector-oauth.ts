@@ -6,6 +6,8 @@ import {
   authorizationResponse, challenge, clientName, discovery, form, grokBot, invalid, issuer, json,
   oauthScope, redirect, registration, requestedOffline, resource, unique,
 } from "./connector-oauth-protocol.ts";
+import { HostedConnections } from "./hosted-connections.ts";
+import type { Memory } from "./memory.ts";
 import type { HostedAccess } from "./hosted-mcp-tools.ts";
 import { consent, consentError, signIn } from "./connector-oauth-ui.ts";
 
@@ -31,7 +33,7 @@ type Connection = {
 
 export class ConnectorOAuth {
   readonly challenge = challenge;
-  constructor(private auth: BrowserAuth) {}
+  constructor(private auth: BrowserAuth, private memory: Memory) {}
   private get store() { return this.auth.store; }
 
   async route(request: Request): Promise<Response> {
@@ -136,7 +138,9 @@ export class ConnectorOAuth {
     const pending = this.flow(digest);
     const client = clientName(pending.redirect_uri)!;
     const fields = post ? await form(request, true) : null;
-    if (fields && [...fields.keys()].some(k => !["agent", "decision", "nonce", "scope"].includes(k))) invalid();
+    const setup = fields?.get("decision") === "create_private";
+    const allowedFields = setup ? ["decision", "nonce", "setup"] : ["agent", "decision", "nonce", "scope"];
+    if (fields && [...fields.keys()].some(k => !allowedFields.includes(k))) invalid();
     if (fields && (!pending.nonce_hash || pending.nonce_hash !== hash(fields.get("nonce") ?? ""))) invalid("invalid_request", 403);
     let session: BrowserSession | null;
     try { session = await this.auth.session(request); }
@@ -152,6 +156,7 @@ export class ConnectorOAuth {
       const s = this.auth.current(session);
       const flow = this.flow(digest);
       if (flow.session_hash && flow.session_hash !== s.token_hash) invalid("invalid_request", 403);
+      const hosted = new HostedConnections(this.memory, this.auth, this);
       const display = (missingScope?: string) => {
         // Names and agent IDs can look like a notebook. Label only the owner's
         // actual notebook, and only if it is already in the live agent list.
@@ -164,10 +169,19 @@ export class ConnectorOAuth {
         this.store.run("UPDATE connector_oauth_flows SET session_hash=?,nonce_hash=? WHERE flow_hash=?",
           s.token_hash, hash(nonce), digest);
         return consent({ client, workspace: JSON.parse(s.identity_json).workspace_name, nonce,
+          canStartPrivate: client === grokBot.client_name && !selections.length && hosted.canStartPrivate(s),
           offline: !!flow.offline, selections, missingScope });
       };
       if (!fields) return display();
       if (!flow.session_hash || flow.nonce_hash !== hash(fields.get("nonce") ?? "")) invalid("invalid_request", 403);
+      if (setup) {
+        if (client !== grokBot.client_name) invalid("invalid_request", 403);
+        if (fields.get("setup") !== "private") invalid();
+        hosted.startPrivate(s);
+        // A new screen and a separate affirmative action are required to grant access.
+        this.store.run("UPDATE connector_oauth_flows SET nonce_hash=NULL WHERE flow_hash=?", digest);
+        return redirect("/oauth/consent");
+      }
       if (fields.get("decision") === "deny") {
         this.store.run("DELETE FROM connector_oauth_flows WHERE flow_hash=?", digest);
         return authorizationResponse(flow.redirect_uri, flow.state, { error: "access_denied" }, true);

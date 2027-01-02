@@ -46,7 +46,7 @@ function fixture() {
     }
     return Response.json({ identity: broker.identity, expires_at: broker.expires, grant_token: "cat_" + "f".repeat(43) });
   });
-  const oauth = new ConnectorOAuth(auth);
+  const oauth = new ConnectorOAuth(auth, f.memory);
   const enable = async (browser: string, sharing: "private" | "personal") => {
     const hosted = new HostedConnections(f.memory, auth, oauth);
     const overview = () => hosted.route(request("/auth/connections", browser)).then(payload);
@@ -214,6 +214,69 @@ test("Grok Bot empty account can return with a private notebook, never picks a s
   expect(html).toContain('name="scope" value="agent:' + agent + '"');
   expect(html).not.toContain("checked");
   expect(f.oauth.connections(await f.session(a.browser))).toHaveLength(0);
+});
+
+test("Grok Bot can offer a new private notebook without granting the app access", async () => {
+  const f = fixture(), a = await f.start(grokRedirects[1]);
+  const setup = (cookies: string, proof: string, fields = "", originHeader = origin) =>
+    f.oauth.route(request("/oauth/consent", cookies, new URLSearchParams(
+      "nonce=" + proof + "&decision=create_private" + fields), { Origin: originHeader }));
+  expect(a.html).toContain('name="setup" value="private" required');
+  expect(a.html).toContain("Create private space");
+  expect(a.html).not.toContain("checked");
+  expect(a.html).not.toContain("Allow read access");
+  for (const extra of ["", "&setup=personal", "&setup=private&agent=default", "&setup=private&scope=user:alex",
+      "&setup=private&setup=private"]) {
+    expect((await setup(a.cookies, a.proof, extra)).status).toBe(400);
+  }
+  expect((await setup(a.cookies, a.proof, "&setup=private", "https://example.invalid")).status).toBe(403);
+  expect((await setup(a.cookies, "wrong", "&setup=private")).status).toBe(403);
+  expect(f.store.all("SELECT * FROM hosted_notebooks")).toHaveLength(0);
+  const created = await setup(a.cookies, a.proof, "&setup=private");
+  expect(created.status).toBe(303);
+  expect(created.headers.get("location")).toBe("/oauth/consent");
+  expect(f.store.all("SELECT sharing FROM hosted_notebooks")).toEqual([{ sharing: "private" }]);
+  expect(f.store.all("SELECT * FROM connector_oauth_tokens")).toHaveLength(0);
+  expect(f.store.all("SELECT * FROM connector_oauth_grants")).toHaveLength(0);
+  expect((await setup(a.cookies, a.proof, "&setup=private")).status).toBe(403);
+  const html = await (await f.review(a.cookies)).text();
+  expect(html).not.toContain("checked");
+  expect(html).not.toContain("create_private");
+  expect(html).toContain("Allow read access");
+  const agent = f.auth.agents(await f.session(a.browser))[0].agent_id;
+  expect(html).toContain('name="scope" value="agent:' + agent + '"');
+  expect((await setup(a.cookies, nonce(html), "&setup=private")).status).toBe(403);
+  expect((await f.decide(a.cookies, a.proof, { agent, scope: "agent:" + agent })).status).toBe(403);
+  const allowed = await f.decide(a.cookies, nonce(html), { agent, scope: "agent:" + agent });
+  expect(allowed.status).toBe(303);
+  expect(location(allowed).searchParams.has("code")).toBeTrue();
+});
+
+test("private notebook setup requires an empty account and a Grok Bot flow", async () => {
+  for (const existing of [false, true]) {
+    const f = fixture();
+    if (existing) f.bind();
+    const a = await f.start(existing ? grokRedirects[0] : chat);
+    expect(a.html).not.toContain("create_private");
+    const response = await f.oauth.route(request("/oauth/consent", a.cookies, new URLSearchParams({
+      nonce: a.proof, decision: "create_private", setup: "private",
+    }), { Origin: origin }));
+    expect(response.status).toBe(403);
+    expect(f.store.all("SELECT * FROM hosted_notebooks")).toHaveLength(0);
+  }
+});
+
+test("a binding change during Grok Bot setup preserves the account and stops creation", async () => {
+  const f = fixture(), a = await f.start(grokRedirects[1]);
+  const s = await f.session(a.browser);
+  f.store.run("INSERT INTO memory_bindings VALUES(?,?,?,?)", s.principal_id, s.workspace_id, "attached", new Date().toISOString());
+  const response = await f.oauth.route(request("/oauth/consent", a.cookies, new URLSearchParams({
+    nonce: a.proof, decision: "create_private", setup: "private",
+  }), { Origin: origin }));
+  expect(response.status).toBe(403);
+  expect(await (await f.review(a.cookies)).text()).not.toContain("create_private");
+  expect(f.store.all("SELECT * FROM hosted_notebooks")).toHaveLength(0);
+  expect(f.store.all("SELECT * FROM connector_oauth_grants")).toHaveLength(0);
 });
 
 test("authorization never redirects to an unregistered URI and returns state and issuer on protocol errors", async () => {

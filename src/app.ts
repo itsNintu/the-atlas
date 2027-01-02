@@ -125,20 +125,20 @@ export class App {
           request_id,
         });
       if (path === "/auth/connections" || path.startsWith("/auth/connections/")) {
-        const response = await new HostedConnections(this.memory, this.browserAuth, new ConnectorOAuth(this.browserAuth)).route(request);
+        const response = await new HostedConnections(this.memory, this.browserAuth, new ConnectorOAuth(this.browserAuth, this.memory)).route(request);
         status = response.status; return response;
       }
       if (path.startsWith("/auth/")) {
         const response = await this.browserAuth.route(request); status = response.status; return response;
       }
       if (path.startsWith("/.well-known/") || path.startsWith("/oauth/")) {
-        const response = await new ConnectorOAuth(this.browserAuth).route(request);
+        const response = await new ConnectorOAuth(this.browserAuth, this.memory).route(request);
         status = response.status; return response;
       }
       // Neither MCP transport accepts browser cookies as a bearer credential.
       if (path === "/mcp") {
         if (hosted) {
-          const oauth = new ConnectorOAuth(this.browserAuth);
+          const oauth = new ConnectorOAuth(this.browserAuth, this.memory);
           if (!request.headers.has("authorization") || oauth.isToken(request)) {
             const response = await new HostedMcp(this.memory, oauth).fetch(request);
             status = response.status; return response;
