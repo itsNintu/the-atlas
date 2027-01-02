@@ -106,6 +106,73 @@ test("ranked natural questions produce citable search/fetch and matching structu
   expect(f.store.one("SELECT COUNT(*) n FROM memory_recalls").n).toBe(0);
 });
 
+test("recall bounds both wire formats and preserves ranked citations for full fetch", async () => {
+  const f = fixture();
+  for (const [word, unit] of [["Ivory", "界"], ["Amber", '"\\'], ["Violet", "🌱"]]) {
+    const full = unit.repeat(4096 / unit.length);
+    for (let n = 1; n <= 10; n++) {
+      f.add(word + " " + n, "description", full);
+      if (![1, 5, 10].includes(n)) continue;
+      f.owner();
+      const stamp = f.store.readStamp();
+      const hits = (await f.call("search", { query: word })).result.structuredContent.results;
+      expect(hits).toHaveLength(n);
+      for (const newer of [false, true]) {
+        const params = { name: "recall", arguments: { query: word }, ...(newer ? { _meta: meta } : {}) };
+        const response = await f.post({ jsonrpc: "2.0", id: 3, method: "tools/call", params },
+          newer ? { "MCP-Protocol-Version": modern, "Mcp-Method": "tools/call", "Mcp-Name": "recall" } : {});
+        expect(response.status).toBe(200);
+        const body = await response.arrayBuffer();
+        expect(body.byteLength).toBeLessThanOrEqual(12 * 1024);
+        const { result } = JSON.parse(new TextDecoder().decode(body));
+        const rows = result.structuredContent.results;
+        if (newer) {
+          expect(result.resultType).toBe("complete");
+          expect(result._meta["io.modelcontextprotocol/serverInfo"].name).toBe("the-atlas");
+        }
+        expect(JSON.parse(result.content[0].text)).toEqual(result.structuredContent);
+        expect(rows.length).toBeGreaterThan(0);
+        expect(rows.length).toBeLessThanOrEqual(Math.min(n, 5));
+        if (word === "Violet" && n >= 5) expect(rows.length).toBeLessThan(5);
+        for (const [index, row] of rows.entries()) {
+          expect(row).toMatchObject(hits[index]);
+          expect(Array.from(row.text).length).toBeLessThanOrEqual(192);
+          expect(row.text).toEndWith("…");
+          expect(row.text).not.toMatch(/[\ud800-\udfff]/u);
+          const doc = (await f.call("fetch", { id: row.id })).result.structuredContent;
+          expect(doc.url).toBe(row.url);
+          expect(doc.metadata).toEqual(row.metadata);
+          expect(doc.text).toContain(full);
+          expect(doc.text.startsWith(row.text.slice(0, -1))).toBe(true);
+        }
+      }
+      expect(f.store.readStamp()).toBe(stamp);
+    }
+  }
+});
+
+test("recall counts escaped text and the RPC id before returning a result", async () => {
+  const f = fixture();
+  for (let i = 0; i < 10; i++) f.add("Teal " + i, "description", "short");
+  f.owner();
+  const send = (id: string) => f.post({ jsonrpc: "2.0", id, method: "tools/call",
+    params: { name: "recall", arguments: { query: "Teal" } } });
+  const small = await send("normal");
+  expect((await small.json() as any).result.structuredContent.results).toHaveLength(5);
+  const id = '"'.repeat(5200);
+  const tight = await send(id);
+  const bytes = await tight.arrayBuffer();
+  expect(bytes.byteLength).toBeLessThanOrEqual(12 * 1024);
+  const reply = JSON.parse(new TextDecoder().decode(bytes));
+  expect(reply.id).toBe(id);
+  expect(reply.result.structuredContent.results.length).toBeGreaterThan(0);
+  expect(reply.result.structuredContent.results.length).toBeLessThan(5);
+  expect(JSON.parse(reply.result.content[0].text)).toEqual(reply.result.structuredContent);
+  const oversized = await send("x".repeat(13000));
+  expect(oversized.status).toBe(400);
+  expect(await oversized.json()).toMatchObject({ id: null, error: { code: -32600 } });
+});
+
 test("connector grants, owner audience and current supporting evidence apply equally to search and direct citation reads", async () => {
   const f = fixture();
   const companion = f.add("speaker", "personal_moment", "Lantern keepsake", "agent:default", { kind: "episode" });
