@@ -8,6 +8,7 @@ export interface HostedAccess {
   actor: Actor;
   agent: string;
   scopes: string[];
+  grokBot?: boolean;
   confirm(): void;
 }
 

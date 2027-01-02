@@ -3,9 +3,10 @@ import { BrowserAuth, oauthFlowCookie, oauthFlowHash, type BrowserSession } from
 import { ApiError, fail } from "./errors.ts";
 import { hash, id, type Actor } from "./store.ts";
 import {
-  authorizationResponse, challenge, clientName, discovery, form, invalid, issuer, json,
+  authorizationResponse, challenge, clientName, discovery, form, grokBot, invalid, issuer, json,
   oauthScope, redirect, registration, requestedOffline, resource, unique,
 } from "./connector-oauth-protocol.ts";
+import type { HostedAccess } from "./hosted-mcp-tools.ts";
 import { consent, consentError, signIn } from "./connector-oauth-ui.ts";
 
 const minute = 60_000, hour = 60 * minute, clientLifetime = 180 * 24 * hour;
@@ -27,7 +28,6 @@ type Connection = {
   id: string; client: string; agent: string; scopes: string[];
   created_at: number; expires_at: number; last_used_at: number | null;
 };
-type Authenticated = { actor: Actor; agent: string; scopes: string[]; confirm: () => void };
 
 export class ConnectorOAuth {
   readonly challenge = challenge;
@@ -112,11 +112,12 @@ export class ConnectorOAuth {
     return redirect("/oauth/consent", oauthFlowCookie(flow));
   }
 
-  private scopes(principal: string, agent: string): string[] {
+  private scopes(principal: string, agent: string, client: string): string[] {
     const grants = this.store.all("SELECT scope FROM memory_grants WHERE principal_id=? AND action='read'", principal);
     // Keep the same agent boundary as Memory.authorize, even if an unexpected
     // cross-agent row was added to the underlying principal's grants.
-    return ["agent:" + agent, "user:alex", "business:alex"].filter(scope => grants.some(g => g.scope === scope));
+    const allowed = client === grokBot.client_name ? ["agent:" + agent] : ["agent:" + agent, "user:alex", "business:alex"];
+    return allowed.filter(scope => grants.some(g => g.scope === scope));
   }
 
   private flow(digest: string) {
@@ -157,7 +158,7 @@ export class ConnectorOAuth {
         const notebook = this.store.one("SELECT principal_id,sharing FROM hosted_notebooks WHERE identity_key=? AND workspace_id=?",
           s.identity_key, s.workspace_id);
         const nonce = randomBytes(32).toString("base64url"), selections = this.auth.agents(s).map(a => ({
-          agent: a.agent_id, name: a.name, scopes: this.scopes(a.principal_id, a.agent_id),
+          agent: a.agent_id, name: a.name, scopes: this.scopes(a.principal_id, a.agent_id, client),
           notebook: notebook?.principal_id === a.principal_id ? notebook.sharing : undefined,
         }));
         this.store.run("UPDATE connector_oauth_flows SET session_hash=?,nonce_hash=? WHERE flow_hash=?",
@@ -174,7 +175,7 @@ export class ConnectorOAuth {
       const agent = fields.get("agent"), selected = fields.getAll("scope");
       if (fields.get("decision") !== "allow" || !agent) invalid();
       if (!selected.length) return display(agent);
-      const actor = this.auth.actor(s, agent), available = this.scopes(actor.id, agent);
+      const actor = this.auth.actor(s, agent), available = this.scopes(actor.id, agent, client);
       if (new Set(selected).size !== selected.length || selected.some(scope => !available.includes(scope))) invalid("invalid_scope", 403);
       const now = Date.now(), grant = id("atlas_connection"), code = secret("code");
       const expires = Math.min(s.expires_at, now + 2 * minute);
@@ -209,8 +210,10 @@ export class ConnectorOAuth {
     if (actor && !this.auth.agents(s).some(row => row.principal_id === g.principal_id && row.agent_id === g.agent)) invalidGrant();
     this.store.active(a);
     const scopes = JSON.parse(g.scopes_json) as string[];
-    const available = this.scopes(g.principal_id, g.agent);
-    if (!scopes.length || scopes.some(scope => !available.includes(scope))) invalidGrant();
+    const client = clientName(g.redirect_uri);
+    if (!client) return invalidGrant();
+    const available = this.scopes(g.principal_id, g.agent, client);
+    if (!scopes.length || new Set(scopes).size !== scopes.length || scopes.some(scope => !available.includes(scope))) invalidGrant();
     return { actor: a, scopes, expires: live.expires_at as number };
   }
 
@@ -295,7 +298,7 @@ export class ConnectorOAuth {
     return /^Bearer +ta_oauth_access_/i.test(request.headers.get("authorization") ?? "");
   }
 
-  authenticate(request: Request): Promise<Authenticated> {
+  authenticate(request: Request): Promise<HostedAccess> {
     return this.access(request).catch(error => this.accessError(error));
   }
 
@@ -304,7 +307,7 @@ export class ConnectorOAuth {
     throw error;
   }
 
-  private async access(request: Request): Promise<Authenticated> {
+  private async access(request: Request): Promise<HostedAccess> {
     const bearer = /^Bearer +(ta_oauth_access_[a-f0-9]{64})$/i.exec(request.headers.get("authorization") ?? "");
     if (!bearer || request.url !== resource) return invalidToken();
     request.headers.forEach((_, name) => { if (name.toLowerCase().startsWith("x-atlas-")) invalidToken(); });
@@ -319,11 +322,11 @@ export class ConnectorOAuth {
     if (g.last_used_at === null || g.last_used_at <= now - minute)
       this.store.run("UPDATE connector_oauth_grants SET last_used_at=? WHERE id=?", now, g.id);
     return {
-      actor, agent: g.agent, scopes,
+      actor, agent: g.agent, scopes, grokBot: clientName(g.redirect_uri) === grokBot.client_name,
       confirm: () => {
         try {
           const live = this.proof(digest, "access");
-          if (live.id !== g.id || live.client_id !== g.client_id || live.scopes_json !== g.scopes_json) invalidToken();
+          if (live.id !== g.id || live.client_id !== g.client_id || live.redirect_uri !== g.redirect_uri || live.scopes_json !== g.scopes_json) invalidToken();
           this.validate(session, live, actor);
         } catch (error) { this.accessError(error); }
       },

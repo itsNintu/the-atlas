@@ -7,6 +7,15 @@ const protectedPath = "/.well-known/oauth-protected-resource";
 const metadataPath = "/.well-known/oauth-authorization-server";
 const scopes = ["atlas.read", "offline_access"];
 const grantTypes = ["authorization_code", "refresh_token"];
+// Grok Bot's custom MCP setup lists these two web callbacks. Its shared
+// client metadata also serves other products and local clients.
+export const grokBot = {
+  client_name: "Grok Bot",
+  redirect_uris: [
+    "https://www.cursor.com/agents/mcp/oauth/callback",
+    "https://www.cursor.com/bot/mcp/oauth/callback",
+  ],
+};
 export const challenge = `Bearer resource_metadata="${issuer + protectedPath}/mcp", scope="${scopes.join(" ")}"`;
 
 const headers = {
@@ -27,7 +36,7 @@ export function discovery(path: string) {
     token_endpoint_auth_methods_supported: ["none"], revocation_endpoint_auth_methods_supported: ["none"],
     code_challenge_methods_supported: ["S256"], authorization_response_iss_parameter_supported: true,
     response_types_supported: ["code"], response_modes_supported: ["query"], grant_types_supported: grantTypes,
-    scopes_supported: scopes, service_documentation: issuer + "/connect",
+    scopes_supported: scopes, service_documentation: issuer + "/connect", atlas_grok_bot: grokBot,
   } : undefined;
   if (!meta) return json({ error: "not_found" }, 404);
   return Response.json(meta, { headers: { ...headers, "Access-Control-Allow-Origin": "*" } });
@@ -45,6 +54,7 @@ export function clientName(uri: string) {
   if (uri === "https://chatgpt.com/connector_platform_oauth_redirect" ||
       /^https:\/\/chatgpt\.com\/connector\/oauth\/[A-Za-z0-9_-]{1,128}$/.test(uri)) return "ChatGPT";
   if (uri === "https://claude.ai/api/mcp/auth_callback") return "Claude";
+  if (grokBot.redirect_uris.includes(uri)) return grokBot.client_name;
   return null;
 }
 export function authorizationResponse(uri: string, state: string | null, result: { code: string } | { error: string }, clear = false) {

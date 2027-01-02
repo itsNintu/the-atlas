@@ -1,4 +1,4 @@
-# Use Atlas in ChatGPT and Claude
+# Use Atlas in ChatGPT, Claude and Grok Bot
 
 [Open Atlas](https://atlas.creator.gg/connect) · [Knowledge graph](https://atlas.creator.gg/brain) · [Machine clients](connectors.md)
 
@@ -34,16 +34,22 @@ a notebook. The notebook works independently of any app connection.
 | --- | --- |
 | [ChatGPT](https://developers.openai.com/apps-sdk/deploy/connect-chatgpt/) | In the web app, open Settings → Apps → Advanced settings and enable developer mode. Return to Apps, choose Create app, name it Atlas, paste the URL above and choose OAuth. |
 | [Claude](https://support.claude.com/en/articles/11175166) | On the web, open Settings → Connectors → Add custom connector. Name it Atlas, paste the URL above, add the connector and choose Connect. |
+| [Grok Bot](https://docs.grok.com/grok-bot/mcp) | Add a custom remote MCP connector with the Atlas URL and OAuth. Choose one agent or notebook, check **Private space** and approve read access. |
 
-Both are **custom connections**. Availability depends on your plan, workspace settings and
+Grok Bot can read only the selected private space. Personal and Business spaces
+are shared and stay unavailable to Grok Bot. If an existing private space is
+missing, check the Creator account and workspace before enabling a new notebook.
+A new notebook starts empty.
+
+These are **custom connections**. Availability depends on your plan, workspace settings and
 administrator policy. No Atlas API key, local server or browser extension is required.
 Use the URL exactly as shown. Signing in to Atlas and authorizing an app are separate steps.
 
 1. Check the app and workspace on the Atlas approval page. Choose **My notebook**
    or one agent. Select only the spaces you want that app to read. For **Notebook
-   only**, choose its private space. For a shared notebook, choose **Personal
+   only**, choose its private space. In ChatGPT or Claude, for a shared notebook, choose **Personal
    space**. This includes memories from other agents that share that space.
-   Use the same notebook or shared space for both apps to see the same evidence.
+   Use the same notebook or shared space for those two apps to see the same evidence.
 2. Choose **Allow read access** or **Deny access**. If there are no agents, use the
    notebook link in the approval page, then refresh the choices within ten minutes.
 3. Enable Atlas for a conversation. Ask the app to look something up in Atlas and cite

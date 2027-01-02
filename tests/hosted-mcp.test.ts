@@ -19,14 +19,14 @@ function fixture() {
   const owner = () => f.store.run("UPDATE memory_events SET author_id='alex' WHERE agent_id='default' AND role='user'");
   owner();
   const scopes = ["user:alex"];
-  const guards = { confirm: () => {}, authenticate: () => {} };
+  const guards = { grokBot: false, confirm: () => {}, authenticate: () => {} };
   const mcp = new HostedMcp(f.memory, {
     challenge,
     async authenticate(request) {
       if (request.headers.get("authorization") !== "Bearer fixture")
         throw new ApiError(401, "unauthorized", "sensitive detail");
       guards.authenticate();
-      return { actor: f.actor, agent: "default", scopes, confirm: () => guards.confirm() };
+      return { actor: f.actor, agent: "default", scopes, grokBot: guards.grokBot, confirm: () => guards.confirm() };
     },
   });
   const post = (message: unknown, extra = {}) => mcp.fetch(new Request(endpoint, {
@@ -76,6 +76,37 @@ test("hosted discovery exposes three read-only OAuth tools with strict schemas a
       expect(tool._meta.securitySchemes).toEqual(tool.securitySchemes);
     }
   }
+});
+
+test("Grok receipt counts only completed recall results and contains no identifiers or content", async () => {
+  const f = fixture();
+  const privateHit = f.add("Lantern", "palette", "青みどり", "agent:default");
+  f.add("Lantern", "studio", "Aster", "business:alex");
+  f.owner();
+  f.scopes.splice(0, 1, "agent:default");
+  const events: string[] = [];
+  const original = console.info;
+  try {
+    console.info = message => events.push(message);
+    const params = { name: "recall", arguments: { query: "Lantern" } };
+    await f.rpc("tools/call", params);
+    f.guards.grokBot = true;
+    await f.call("search", params.arguments);
+    await f.call("recall", {});
+    expect(events).toEqual([]);
+    const response = await f.post({ jsonrpc: "2.0", id: 123, method: "tools/call", params });
+    const body = await response.arrayBuffer();
+    expect(response.status).toBe(200);
+    const rows = JSON.parse(new TextDecoder().decode(body)).result.structuredContent.results;
+    expect(rows.map((row: any) => row.id)).toEqual([privateHit.id]);
+    expect(rows[0].text).toContain("青みどり");
+    expect(events.map(e => JSON.parse(e))).toEqual([{
+      event: "atlas_grok_recall", bytes: body.byteLength, private_only: true, results: 1,
+    }]);
+    f.guards.confirm = () => { throw new ApiError(401, "unauthorized", "Expired"); };
+    expect((await f.rpc("tools/call", params)).status).toBe(401);
+    expect(events).toHaveLength(1);
+  } finally { console.info = original; }
 });
 
 test("ranked natural questions produce citable search/fetch and matching structured and text results without writes", async () => {

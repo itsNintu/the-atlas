@@ -200,8 +200,19 @@ export async function workerHosted(start:(port:number)=>Promise<Host>) {
     const cite="/auth/connections/source?"+new URLSearchParams({id:ref,agent:gpt.agent});
     assert.equal((await json(await request(cite,200,browser))).object,"juniper palette");
     await request(cite,401);
+    const grok=await connect("https://www.cursor.com/bot/mcp/oauth/callback");
+    assert.equal(grok.agent,gpt.agent);
+    await grok.refresh();
+    const recalled=(await grok.tool("recall",query)).structuredContent.results;
+    assert.equal(recalled.length,1);
+    assert.equal(recalled[0].id,ref);
+    assert.equal(recalled[0].url,results[0].url);
     const {connections}=await overview();
-    assert.equal(connections.length,2);
+    assert.equal(connections.length,3);
+    const connected=connections.find((c:any)=>c.client==="Grok Bot");
+    assert.deepEqual(connected.scopes,["agent:"+grok.agent]);
+    await change("disconnect",{id:connected.id});
+    await grok.rpc("tools/list",{},401);
     await change("save",{id,revision:2,text:"I chose marigold glazing for my private Pomelo project."});
     assert.ok((await gpt.tool("fetch",{id:ref})).isError);
     await request(cite,404,browser);
@@ -221,7 +232,7 @@ export async function workerHosted(start:(port:number)=>Promise<Host>) {
     assert.ok(loggedOut);
     await other.rpc("tools/list",{},401);
     assert.ok(!providers.phases.includes("rejected"));
-    return {reopens:1,apps:2,credential_rotation:true,alarm:true,learned:2,citation:true,correction:true,
+    return {reopens:1,apps:3,grok_private_recall:true,credential_rotation:true,alarm:true,learned:2,citation:true,correction:true,
       withdrawal:true,disconnect:true,logout:true};
   } finally {
     await host?.stop();

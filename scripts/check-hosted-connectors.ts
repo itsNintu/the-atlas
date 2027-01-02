@@ -4,6 +4,7 @@ import { createHash, randomBytes } from "node:crypto";
 import { readFileSync } from "node:fs";
 
 const site = "https://atlas.creator.gg", resource = site + "/mcp";
+const grokRedirects = ["https://www.cursor.com/agents/mcp/oauth/callback", "https://www.cursor.com/bot/mcp/oauth/callback"];
 const checks: string[] = [];
 const complete = process.argv.length === 3 && process.argv[2] === "--registration";
 if (process.argv.length !== 2 && !complete) {
@@ -61,6 +62,8 @@ async function publicCheck() {
     assert(metadata.scopes_supported.includes("atlas.read"));
   }
   const server = await json(await get("/.well-known/oauth-authorization-server"));
+  assert(server.atlas_grok_bot?.client_name === "Grok Bot" &&
+    JSON.stringify(server.atlas_grok_bot.redirect_uris) === JSON.stringify(grokRedirects));
   assert(server.issuer === site && server.authorization_response_iss_parameter_supported === true);
   for (const [name,suffix] of Object.entries({registration:"register",token:"token",authorization:"authorize",revocation:"revoke"}))
     assert(server[name+"_endpoint"] === site+"/oauth/"+suffix);
@@ -68,15 +71,19 @@ async function publicCheck() {
   done(checking);
 }
 
-async function registration(app: string, redirect_uri: string) {
+async function registration(app: string, ...redirect_uris: string[]) {
   checking = app + " registration";
-  const client = await json(await get("/oauth/register",201,post({redirect_uris:[redirect_uri],
+  const client = await json(await get("/oauth/register",201,post({redirect_uris,
     token_endpoint_auth_method:"none",grant_types:["authorization_code","refresh_token"],response_types:["code"]})));
-  assert(client.client_name === app && !!client.client_id && !client.client_secret && client.redirect_uris[0] === redirect_uri);
+  assert(client.client_name === app && !!client.client_id && !client.client_secret && JSON.stringify(client.redirect_uris) === JSON.stringify(redirect_uris));
   done(checking);
+  for (const uri of redirect_uris) await authorization(app, client.client_id, uri);
+}
+
+async function authorization(app: string, client_id: string, redirect_uri: string) {
   checking = app + " authorization";
   const code_challenge = createHash("sha256").update(randomBytes(32).toString("base64url")).digest("base64url");
-  const auth = await get("/oauth/authorize?" + new URLSearchParams({client_id:client.client_id,redirect_uri,
+  const auth = await get("/oauth/authorize?" + new URLSearchParams({client_id,redirect_uri,
     scope:"atlas.read offline_access",response_type:"code",code_challenge,code_challenge_method:"S256",
     state:randomBytes(16).toString("hex"),resource}),303);
   assert(new URL(auth.headers.get("location") ?? "",site).href === site + "/oauth/consent");
@@ -106,6 +113,7 @@ try {
   if (complete) {
     await registration("ChatGPT","https://chatgpt.com/connector_platform_oauth_redirect");
     await registration("Claude","https://claude.ai/api/mcp/auth_callback");
+    await registration("Grok Bot", ...grokRedirects);
   }
   console.log(JSON.stringify({ok:true,resource,checks,signed_in:false,personal_data:false}));
 } catch {
