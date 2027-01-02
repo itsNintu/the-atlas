@@ -35,8 +35,9 @@ const runtime=selectRuntime();
 const root=resolve(import.meta.dir,"..");
 const output=join(root,".private/cloudflare-dry-run");
 const config=JSON.parse(readFileSync(join(root,"wrangler.jsonc"),"utf8"));
-const compatibilityDate=[runtime.compatibilityDate,config.compatibility_date].sort()[0];
-if(options.length)assert.equal(compatibilityDate,config.compatibility_date,"Selected workerd predates the target compatibility date");
+const compatibilityDate=config.compatibility_date;
+assert.ok(runtime.compatibilityDate>=compatibilityDate,
+  `workerd supports ${runtime.compatibilityDate}, but wrangler.jsonc requires ${compatibilityDate}. Update workerd or supply --runtime.`);
 const home=mkdtempSync(join(tmpdir(),"atlas-workerd-"));
 const key=crypto.randomUUID()+crypto.randomUUID();
 const quote=JSON.stringify;

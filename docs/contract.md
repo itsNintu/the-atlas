@@ -168,8 +168,13 @@ client and access or refresh token. Only token digests are stored.
 OAuth access tokens authorize `search({query})`, `fetch({id})` and `recall({query})`.
 The server supports legacy initialization and stateless discovery. Every result
 requires live membership, the original mapping, grants, consent and supported
-current evidence at handoff. Search returns up to ten references, recall up to
-five documents and fetch one document. App tools cannot provide a different agent
+current evidence at handoff. Search returns up to ten references. Recall returns
+up to five ranked snippets of at most 192 Unicode code points each, with an ellipsis
+when shortened. A successful UTF-8 JSON-RPC recall response fits in 12 KiB, including
+the request ID, metadata and text copy. Lower-ranked items are omitted first.
+If even one item cannot fit with the request ID, retry with a shorter ID.
+Fetch accepts an ID from search or recall and returns the full current claim with its citation.
+App tools cannot provide a different agent
 or scope, write a message, set owner headers or read historical source text.
 Browser cookies alone never authorize the MCP endpoint. User messages can be
 added in the notebook or captured by an independent attested agent.
